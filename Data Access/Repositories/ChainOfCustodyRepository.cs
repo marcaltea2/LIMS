@@ -100,7 +100,7 @@ namespace Data_Access.Repositories
 
             return await query.ToListAsync();
         }
-
+         
         private IQueryable<ChainOfCustody> BuildIncludes()
         {
             return _db.ChainOfCustodies
