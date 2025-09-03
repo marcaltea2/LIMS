@@ -1,0 +1,68 @@
+﻿using Domain.Constants;
+using Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
+
+namespace Data_Access.Seeder
+{
+    public static class RolePermissionsSeeder
+    {
+        public static async Task SeedAsync(RoleManager<Role> roleManager)
+        {
+            // Permission matrix config
+            var rolePermissions = new Dictionary<string, List<string>>
+            {
+                { "Admin", new List<string>
+                    {
+                        Permissions.User.View, Permissions.User.Add, Permissions.User.Edit, Permissions.User.Delete,
+                        Permissions.Client.View, Permissions.Client.Add, Permissions.Client.Edit, Permissions.Client.Delete,
+                        Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                    }
+                },
+                { "Client", new List<string>
+                    {
+                        Permissions.Client.View,
+                        Permissions.Product.View,
+                        Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
+                        Permissions.LaboratoryTest.View
+                    }
+                },
+                { "Tester", new List<string>
+                    {
+                        Permissions.ChainOfCustody.View,
+                        Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Add, Permissions.LaboratoryTest.Edit, Permissions.LaboratoryTest.Delete,
+                    }
+                },
+                { "Certifier", new List<string>
+                    {
+                        Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
+                    }
+                },
+                { "Approver", new List<string>
+                    {
+                        Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
+                    }
+                }
+            };
+
+            foreach (var roleEntry in rolePermissions)
+            {
+                var role = await roleManager.FindByNameAsync(roleEntry.Key);
+                foreach (var permission in roleEntry.Value)
+                {
+                    await AddPermission(roleManager, role, permission);
+                }
+            }
+        }
+
+        private static async Task AddPermission(RoleManager<Role> roleManager,
+                                                Role role, string permission)
+        {
+            var claims = await roleManager.GetClaimsAsync(role);
+            if (!claims.Any(c => c.Type == "Permission" && c.Value == permission))
+            {
+                await roleManager.AddClaimAsync(role, new Claim("Permission", permission));
+            }
+        }
+    }
+}

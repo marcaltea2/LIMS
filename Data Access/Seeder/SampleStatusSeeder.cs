@@ -1,0 +1,39 @@
+﻿using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Data_Access.Seeder
+{
+    public static class SampleStatusSeeder
+    {
+        public static void SeedSampleStatus(ModelBuilder builder)
+        {
+            builder.Entity<SampleStatus>().HasData(
+                new SampleStatus
+                {
+                    StatusId = 1,
+                    StatusName = "In-transit"
+                },
+                new SampleStatus
+                {
+                    StatusId = 2,
+                    StatusName = "On-going Testing"
+                },
+                new SampleStatus
+                {
+                    StatusId = 3,
+                    StatusName = "For Approval"
+                },
+                new SampleStatus
+                {
+                    StatusId = 4,
+                    StatusName = "Archived"
+                }
+            );
+        }
+    }
+}

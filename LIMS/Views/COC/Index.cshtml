@@ -1,0 +1,38 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Chain Of Custody";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetCOCs", "COC")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                @* <button class="btn btn-primary" id="addCOCBtn"><i class="fas fa-plus"></i> Add COC</button> *@
+                <a class="btn btn-primary" asp-controller="COC" asp-action="Upsert"><i class="fas fa-plus"></i> Add COC</a>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="coc-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Date</th>
+                        <th>Client Name</th>
+                        <th>Requested By</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/chainofcustody/coc-list.js"></script>
+}
+
+

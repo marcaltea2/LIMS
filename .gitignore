@@ -1,0 +1,65 @@
+# Visual Studio cache and settings
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+ 
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Bb]in/
+[Oo]bj/
+ 
+# IDE folders
+.idea/
+.vscode/
+ 
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+ 
+# Auto-generated files
+*.dbmdl
+*.bak
+*.log
+*.ldf
+*.ndf
+ 
+# IIS Express
+/.vs/config/applicationhost.config
+ 
+# Visual Studio Code coverage
+*.coverage
+*.coveragexml
+ 
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+ 
+# Node modules (if using frontend)
+node_modules/
+ 
+# Other files
+*.swp
+*.tmp
+*.temp
+*.cache
+*.pdb
+ 
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+ 
+# Rider
+.idea/
+ 
+# Visual Studio Test Results
+TestResult*/
+[Ll]og/

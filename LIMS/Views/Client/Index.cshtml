@@ -1,0 +1,45 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Clients";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetClients", "Client")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            @* <div class="card-title p-3">
+                <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index"><i class="fas fa-arrow-left"></i> Go Back</a>
+                <input type="hidden" class="form-control text-left" id="cwStatus" value="@ViewBag.type">
+            </div> *@
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addClientBtn"><i class="fas fa-plus"></i> Add Client</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="clients-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Client Name</th>
+                        <th>Contact Person</th>
+                        <th>Client Type</th>
+                        <th>Phone No.</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new ClientDto())
+
+@section Scripts {
+
+    <script src="~/js/client/clients-list.js"></script>
+    <script src="~/js//client/client-modal.js"></script>
+}
+
+

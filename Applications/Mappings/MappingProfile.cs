@@ -1,0 +1,29 @@
+﻿using Applications.DTOs;
+using AutoMapper;
+using Common.Helpers.Models;
+using Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Applications.Mappings
+{
+    public class MappingProfile : Profile
+    {
+        public MappingProfile()
+        {
+            CreateMap<User, UserDto>().ReverseMap();
+            CreateMap<Role, RoleDto>().ReverseMap();
+            CreateMap<Log, LogDto>().ReverseMap();
+            CreateMap<Client, ClientDto>().ReverseMap();
+            CreateMap<LabLocation, LabLocationDto>().ReverseMap();
+            CreateMap<Product, ProductDto>().ReverseMap();
+            CreateMap<ProductType, ProductTypeDto>().ReverseMap();
+            CreateMap<ChainOfCustody, ChainOfCustodyDto>().ReverseMap();
+            CreateMap<Sample, SampleDto>().ReverseMap();
+            CreateMap<SampleStatus, SampleStatusDto>().ReverseMap();
+        }
+    }
+}

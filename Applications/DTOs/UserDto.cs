@@ -1,0 +1,73 @@
+﻿using Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Applications.DTOs
+{
+    public class UserDto : IValidatableObject
+    {
+        public int id { get; set; }
+
+        [Required(ErrorMessage = "Username is required.")]
+        [StringLength(50, ErrorMessage = "Username cannot exceed 50 characters.")]
+        public string Username { get; set; }
+
+        [StringLength(255, ErrorMessage = "Password cannot exceed 255 characters.")]
+        public string? Password { get; set; }
+
+        [Required(ErrorMessage = "First name is required.")]
+        [StringLength(100, ErrorMessage = "First name cannot exceed 100 characters.")]
+        [Display(Name = "First Name")]
+        public string FirstName { get; set; }
+
+        [Required(ErrorMessage = "Middle initial is required.")]
+        [StringLength(1, ErrorMessage = "Middle initial cannot exceed 100 characters.")]
+        [Display(Name = "Middle Initial")]
+        public string MiddleInitial { get; set; }
+
+        [Required(ErrorMessage = "Last name is required.")]
+        [StringLength(100, ErrorMessage = "Last name cannot exceed 100 characters.")]
+        [Display(Name = "Last Name")]
+        public string LastName { get; set; }
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
+        [StringLength(100, ErrorMessage = "Email cannot exceed 100 characters.")]
+        public string Email { get; set; }
+
+        [StringLength(50, ErrorMessage = "PRC License cannot exceed 50 characters.")]
+        [Display(Name = "PRC License No.")]
+        public string? PRCLicenseNo { get; set; }
+
+        [Display(Name = "Client")]
+        public int? ClientId { get; set; }
+
+        [Required(ErrorMessage = "Role is required.")]
+        [Display(Name = "Role")]
+        public int RoleId { get; set; }
+
+        [Display(Name = "Lab Location")]
+        public int? LabLocationId { get; set; }
+
+        public bool IsInternal { get; set; }
+        public bool IsActive { get; set; } = true;
+
+        public ClientDto? Client { get; set; }
+        public RoleDto? Role { get; set; }
+        public LabLocationDto? LabLocation { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (!IsInternal && string.IsNullOrWhiteSpace(Password))
+            {
+                yield return new ValidationResult(
+                    "Password is required for external accounts.",
+                    new[] { nameof(Password) });
+            }
+        }
+    }
+}
