@@ -1,0 +1,54 @@
+C:\Jher Files\Petron\LIMS\Applications\bin\Debug\net8.0\Applications.deps.json
+C:\Jher Files\Petron\LIMS\Applications\bin\Debug\net8.0\Applications.dll
+C:\Jher Files\Petron\LIMS\Applications\bin\Debug\net8.0\Applications.pdb
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.csproj.AssemblyReference.cache
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.GeneratedMSBuildEditorConfig.editorconfig
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.AssemblyInfoInputs.cache
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.AssemblyInfo.cs
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.csproj.CoreCompileInputs.cache
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.dll
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\refint\Applications.dll
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applications.pdb
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\ref\Applications.dll
+C:\Jher Files\Petron\LIMS\Applications\bin\Debug\net8.0\Domain.dll
+C:\Jher Files\Petron\LIMS\Applications\bin\Debug\net8.0\Domain.pdb
+C:\Jher Files\Petron\LIMS\Applications\obj\Debug\net8.0\Applicat.B7D1A39B.Up2Date
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Applications.deps.json
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Applications.dll
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Applications.pdb
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Common.dll
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Data Access.dll
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Domain.dll
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Common.pdb
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Data Access.pdb
+C:\Program Files\Developments\LIMS\Applications\bin\Debug\net8.0\Domain.pdb
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.csproj.AssemblyReference.cache
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.AssemblyInfoInputs.cache
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.AssemblyInfo.cs
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.csproj.CoreCompileInputs.cache
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.sourcelink.json
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applicat.B7D1A39B.Up2Date
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.dll
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\refint\Applications.dll
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\Applications.pdb
+C:\Program Files\Developments\LIMS\Applications\obj\Debug\net8.0\ref\Applications.dll
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Applications.deps.json
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Applications.dll
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Applications.pdb
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Common.dll
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Data Access.dll
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Domain.dll
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Common.pdb
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Data Access.pdb
+C:\Program Files\Developments\LIMS2\Applications\bin\Debug\net8.0\Domain.pdb
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.csproj.AssemblyReference.cache
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.AssemblyInfoInputs.cache
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.AssemblyInfo.cs
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.csproj.CoreCompileInputs.cache
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applicat.B7D1A39B.Up2Date
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.dll
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\refint\Applications.dll
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\Applications.pdb
+C:\Program Files\Developments\LIMS2\Applications\obj\Debug\net8.0\ref\Applications.dll

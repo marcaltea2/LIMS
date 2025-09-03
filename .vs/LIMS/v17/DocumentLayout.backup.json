@@ -1,0 +1,138 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Program Files\\Developments\\LIMS2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3EC4B7C5-6CED-4F2C-8068-0876C3F6E1E6}|Applications\\Applications.csproj|c:\\program files\\developments\\lims2\\applications\\services\\chainofcustodyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3EC4B7C5-6CED-4F2C-8068-0876C3F6E1E6}|Applications\\Applications.csproj|solutionrelative:applications\\services\\chainofcustodyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EB6B3280-5544-45E3-BDA6-5D505DE056D0}|Data Access\\Data Access.csproj|c:\\program files\\developments\\lims2\\data access\\repositories\\repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EB6B3280-5544-45E3-BDA6-5D505DE056D0}|Data Access\\Data Access.csproj|solutionrelative:data access\\repositories\\repository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|c:\\program files\\developments\\lims2\\lims\\controllers\\coccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|solutionrelative:lims\\controllers\\coccontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|c:\\program files\\developments\\lims2\\lims\\wwwroot\\js\\chainofcustody\\coc-list.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|solutionrelative:lims\\wwwroot\\js\\chainofcustody\\coc-list.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|c:\\program files\\developments\\lims2\\lims\\wwwroot\\js\\coc\\samples.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|solutionrelative:lims\\wwwroot\\js\\coc\\samples.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|c:\\program files\\developments\\lims2\\lims\\views\\coc\\upsert.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|solutionrelative:lims\\views\\coc\\upsert.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|c:\\program files\\developments\\lims2\\lims\\views\\coc\\_samples.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F8B895EB-6F86-4186-B039-3C4D8FA29D4D}|LIMS\\LIMS.csproj|solutionrelative:lims\\views\\coc\\_samples.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Repository.cs",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\Data Access\\Repositories\\Repository.cs",
+              "RelativeDocumentMoniker": "Data Access\\Repositories\\Repository.cs",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\Data Access\\Repositories\\Repository.cs",
+              "RelativeToolTip": "Data Access\\Repositories\\Repository.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwBwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T02:40:04.746Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ChainOfCustodyService.cs",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\Applications\\Services\\ChainOfCustodyService.cs",
+              "RelativeDocumentMoniker": "Applications\\Services\\ChainOfCustodyService.cs",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\Applications\\Services\\ChainOfCustodyService.cs",
+              "RelativeToolTip": "Applications\\Services\\ChainOfCustodyService.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAUwEUAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-03T02:28:49.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "coc-list.js",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\wwwroot\\js\\chainofcustody\\coc-list.js",
+              "RelativeDocumentMoniker": "LIMS\\wwwroot\\js\\chainofcustody\\coc-list.js",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\wwwroot\\js\\chainofcustody\\coc-list.js",
+              "RelativeToolTip": "LIMS\\wwwroot\\js\\chainofcustody\\coc-list.js",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-03T01:28:27.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "COCController.cs",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Controllers\\COCController.cs",
+              "RelativeDocumentMoniker": "LIMS\\Controllers\\COCController.cs",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Controllers\\COCController.cs",
+              "RelativeToolTip": "LIMS\\Controllers\\COCController.cs",
+              "ViewState": "AgIAAHYAAAAAAAAAAAAowIMAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-02T05:29:00.113Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "samples.js",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\wwwroot\\js\\coc\\samples.js",
+              "RelativeDocumentMoniker": "LIMS\\wwwroot\\js\\coc\\samples.js",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\wwwroot\\js\\coc\\samples.js",
+              "RelativeToolTip": "LIMS\\wwwroot\\js\\coc\\samples.js",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAQwIoAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-01T05:44:55.92Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Upsert.cshtml",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Views\\COC\\Upsert.cshtml",
+              "RelativeDocumentMoniker": "LIMS\\Views\\COC\\Upsert.cshtml",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Views\\COC\\Upsert.cshtml",
+              "RelativeToolTip": "LIMS\\Views\\COC\\Upsert.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAQwBQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-01T04:55:08.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Samples.cshtml",
+              "DocumentMoniker": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Views\\COC\\_Samples.cshtml",
+              "RelativeDocumentMoniker": "LIMS\\Views\\COC\\_Samples.cshtml",
+              "ToolTip": "C:\\Program Files\\Developments\\LIMS2\\LIMS\\Views\\COC\\_Samples.cshtml",
+              "RelativeToolTip": "LIMS\\Views\\COC\\_Samples.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAuwDIAAAByAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-01T04:54:12.612Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

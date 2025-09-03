@@ -1,0 +1,48 @@
+﻿using Domain.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Data_Access.Identity
+{
+    public class ApplicationClaimsPrincipalFactory : UserClaimsPrincipalFactory<User, Role>
+    {
+        public ApplicationClaimsPrincipalFactory(
+            UserManager<User> userManager,
+            RoleManager<Role> roleManager,
+            IOptions<IdentityOptions> optionsAccessor)
+            : base(userManager, roleManager, optionsAccessor) { }
+
+        protected override async Task<ClaimsIdentity> GenerateClaimsAsync(User user)
+        {
+            var identity = await base.GenerateClaimsAsync(user);
+
+            var roles = await UserManager.GetRolesAsync(user);
+            foreach (var roleName in roles)
+            {
+                var role = await RoleManager.FindByNameAsync(roleName);
+                if (role != null)
+                {
+                    var roleClaims = await RoleManager.GetClaimsAsync(role);
+                    foreach (var claim in roleClaims)
+                    {
+                        identity.AddClaim(claim);
+                    }
+                }
+            }
+
+            identity.AddClaim(new Claim("FullName", $"{user.LastName}, {user.FirstName} {user.MiddleInitial?.ToUpper()}"));
+            identity.AddClaim(new Claim("PRCLicenseNo", user.PRCLicenseNo ?? ""));
+            identity.AddClaim(new Claim("RoleId", user.RoleId.ToString()));
+            identity.AddClaim(new Claim("ClientId", user.ClientId?.ToString() ?? ""));
+            identity.AddClaim(new Claim("LabLocationId", user.LabLocationId?.ToString() ?? ""));
+            
+            return identity;
+        }
+    }
+}

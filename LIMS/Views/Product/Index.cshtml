@@ -1,0 +1,40 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Products";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetProducts", "Product")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Add Product</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="products-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Product Code</th>
+                        <th>Product Name</th>
+                        <th>Product Type</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new ProductDto())
+
+@section Scripts {
+
+    <script src="~/js/product/products-list.js"></script>
+    <script src="~/js//product/product-modal.js"></script>
+}
+
+

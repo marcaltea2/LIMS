@@ -1,0 +1,23 @@
+﻿.modal-content {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+    .modal-content label {
+        font-weight: normal !important;
+    }
+
+.modal-header {
+    padding: 0.4rem 0.8rem !important;
+    min-height: 40px !important;
+    border-bottom: 1px solid #ddd;
+}
+
+    .modal-header .modal-title {
+        font-size: 1rem;
+    }
+
+.modal-footer {
+    border-top: 1px solid #ddd;
+    padding: 0.4rem 0.8rem !important;
+}

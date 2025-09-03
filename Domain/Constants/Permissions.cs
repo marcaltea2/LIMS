@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Constants
+{
+    public static class Permissions
+    {
+        public static class  User
+        {
+            public const string View = "Permissions.User.View";
+            public const string Add = "Permissions.User.Add";
+            public const string Edit = "Permissions.User.Edit";
+            public const string Delete = "Permissions.User.Delete";
+        }
+
+        public static class Client
+        {
+            public const string View = "Permissions.Client.View";
+            public const string Add = "Permissions.Client.Add";
+            public const string Edit = "Permissions.Client.Edit";
+            public const string Delete = "Permissions.Client.Delete";
+        }
+
+        public static class Product
+        {
+            public const string View = "Permissions.Product.View";
+            public const string Add = "Permissions.Product.Add";
+            public const string Edit = "Permissions.Product.Edit";
+            public const string Delete = "Permissions.Product.Delete";
+        }
+
+        public static class ChainOfCustody
+        {
+            public const string View = "Permissions.ChainOfCustody.View";
+            public const string Add = "Permissions.ChainOfCustody.Add";
+            public const string Edit = "Permissions.ChainOfCustody.Edit";
+            public const string Delete = "Permissions.ChainOfCustody.Delete";
+        }
+
+        public static class LaboratoryTest
+        {
+            public const string View = "Permissions.LaboratoryTest.View";
+            public const string Add = "Permissions.LaboratoryTest.Add";
+            public const string Edit = "Permissions.LaboratoryTest.Edit";
+            public const string Delete = "Permissions.LaboratoryTest.Delete";
+        }
+    }
+}
