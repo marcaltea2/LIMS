@@ -71,7 +71,8 @@ namespace Applications.Services
             }
 
             chainOfCustody = await _unitOfWork.ChainOfCustody.UpdateCOC(chainOfCustody);
-
+            await _unitOfWork.Save();
+            
             await _auditLogService.SaveLog(new LogDto
             {
                 Action = "Chain Of Custody Update",

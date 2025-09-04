@@ -11,6 +11,9 @@ obj/
 [Bb]uild/
 [Bb]in/
 [Oo]bj/
+*.exe
+*.dll
+*.pdb
  
 # IDE folders
 .idea/
