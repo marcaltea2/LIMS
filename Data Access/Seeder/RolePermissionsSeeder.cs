@@ -24,12 +24,14 @@ namespace Data_Access.Seeder
                         Permissions.Client.View,
                         Permissions.Product.View,
                         Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
+                        Permissions.Sample.View, 
                         Permissions.LaboratoryTest.View
                     }
                 },
                 { "Tester", new List<string>
                     {
                         Permissions.ChainOfCustody.View,
+                        Permissions.Sample.View,
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Add, Permissions.LaboratoryTest.Edit, Permissions.LaboratoryTest.Delete,
                     }
                 },

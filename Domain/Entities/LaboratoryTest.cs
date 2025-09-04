@@ -24,6 +24,7 @@ namespace Domain.Entities
         public int? ApprovedById { get; set; }
         public DateTime? DateApproved { get; set; }
         public bool IsActive { get; set; }
+        public bool IsArchived { get; set; }
 
         public virtual Sample Sample { get; set; }
         public virtual User? TestedBy { get; set; }

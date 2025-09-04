@@ -163,6 +163,9 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LTRNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -361,7 +364,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "2706c4ab-d75a-432c-9818-ba471b9e1a28",
+                            ConcurrencyStamp = "8841c432-8e5b-44e3-a026-466b076629ed",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -369,7 +372,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "7e102257-12c2-4c8f-b73a-96b0c96043d6",
+                            ConcurrencyStamp = "8ef61276-0e65-4490-b145-3d342864bbe5",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -377,7 +380,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "0121409c-be6b-440b-8a63-9c1fa4df5025",
+                            ConcurrencyStamp = "6028a4b4-9819-4606-9ced-42bf552985ac",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -385,7 +388,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "6587a6da-2221-49ce-9705-858399cd4408",
+                            ConcurrencyStamp = "86cc817f-4eb3-4e39-9cd8-e0260a47f8ef",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -393,7 +396,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "7ccf6ff0-535c-4f37-87bd-ffd98d2c5a51",
+                            ConcurrencyStamp = "9c0085ad-99cd-4c6d-ad82-f2b8b2ed87d0",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"

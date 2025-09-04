@@ -48,6 +48,16 @@ namespace LIMS.Extensions
                 options.AddPolicy(Permissions.ChainOfCustody.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.ChainOfCustody.Delete));
 
+                // Sample Permissions
+                options.AddPolicy(Permissions.Sample.View,
+                    policy => policy.RequireClaim("Permission", Permissions.Sample.View));
+                options.AddPolicy(Permissions.Sample.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.Sample.Add));
+                options.AddPolicy(Permissions.Sample.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.Sample.Edit));
+                options.AddPolicy(Permissions.Sample.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.Sample.Delete));
+
                 // Laboratory Test Permissions
                 options.AddPolicy(Permissions.LaboratoryTest.View,
                     policy => policy.RequireClaim("Permission", Permissions.LaboratoryTest.View));

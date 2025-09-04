@@ -62,9 +62,9 @@ namespace Applications.DTOs
         [Display(Name = "Date Approved")]
         public DateTime? DateApproved { get; set; }
 
-        [Required]
-        [Display(Name = "Active")]
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
+
+        public bool IsArchived { get; set; } = false;
 
         // 🔗 Navigation properties
         public virtual SampleDto Sample { get; set; }

@@ -11,6 +11,7 @@ namespace Applications.Interfaces
 {
     public interface ISampleService
     {
-        Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null, string? includeProperties = null);
+        Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter);
+        Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null);
     }
 }

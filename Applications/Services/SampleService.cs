@@ -23,9 +23,21 @@ namespace Applications.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null, string? includeProperties = null)
+        public async Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter)
         {
-            var samples = await _unitOfWork.Sample.GetAll(filter, includeProperties);
+            var sample = await _unitOfWork.Sample.GetSample(filter);
+
+            if (sample == null)
+            {
+                return null;
+            }
+
+            return _mapper.Map<SampleDto>(sample);
+        }
+
+        public async Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null)
+        {
+            var samples = await _unitOfWork.Sample.GetSamples(filter);
 
             if(samples == null)
             {

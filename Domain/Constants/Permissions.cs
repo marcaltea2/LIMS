@@ -47,5 +47,13 @@ namespace Domain.Constants
             public const string Edit = "Permissions.LaboratoryTest.Edit";
             public const string Delete = "Permissions.LaboratoryTest.Delete";
         }
+
+        public static class Sample
+        {
+            public const string View = "Permissions.Sample.View";
+            public const string Add = "Permissions.Sample.Add";
+            public const string Edit = "Permissions.Sample.Edit";
+            public const string Delete = "Permissions.Sample.Delete";
+        }
     }
 }

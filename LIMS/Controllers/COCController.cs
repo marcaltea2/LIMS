@@ -1,15 +1,17 @@
 ﻿using Applications.DTOs;
-using Applications.DummyDatas;
 using Applications.Factories;
 using Applications.Interfaces;
 using Common.Helpers;
+using Domain.Constants;
 using LIMS.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Threading.Tasks;
 
 namespace LIMS.Controllers
 {
+    [Authorize(Roles = "Client")]
     public class COCController : Controller
     {
         private readonly IChainOfCustodyService _chainOfCustodyService;
@@ -24,11 +26,13 @@ namespace LIMS.Controllers
             _productService = productService;
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.View)]
         public async Task<IActionResult> Index()
         {
             return View();
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.View)]
         [HttpGet]
         public async Task<IActionResult> GetCOCs()
         {
@@ -37,7 +41,7 @@ namespace LIMS.Controllers
                                                                        c.Samples.Any() && 
                                                                        c.Samples.Any(s => s.LaboratoryTest == null));
 
-            var result = chainOfCustodies?.Select(c => new ChainOfCustodyListDto
+            var result = chainOfCustodies?.Select(c => new ChainOfCustodyListVM
             {
                 COCId = c.COCId,
                 CreatedDate = c.CreatedDate,
@@ -48,6 +52,7 @@ namespace LIMS.Controllers
             return Json(result);
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.View)]
         public async Task<IActionResult> Upsert(int? id)
         {
             var products = await _productService.GetAll();
@@ -94,6 +99,8 @@ namespace LIMS.Controllers
             return View(_model);
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.Add)]
+        [Authorize(Policy = Permissions.ChainOfCustody.Edit)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Save(ChainOfCustodyVM vm)
@@ -123,6 +130,7 @@ namespace LIMS.Controllers
                 ? await _chainOfCustodyService.Update(dto)
                 : await _chainOfCustodyService.Save(dto);
 
+            // Uncomment if client want qrcode generator
             //var pdfUrl = await GenerateAndSavePdfAsync(dto);
 
             return Json(new
@@ -134,6 +142,7 @@ namespace LIMS.Controllers
             });
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {

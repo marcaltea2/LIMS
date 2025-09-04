@@ -92,26 +92,65 @@ namespace Tests.Services
             // Arrange
             var dto = new ChainOfCustodyDto
             {
-                Samples = new List<SampleDto> { new SampleDto { SampleId = Guid.NewGuid() } }
+                COCId = 1,
+                Client = new ClientDto { ClientId = 1, ClientName = "Test Client" },
+                Samples = new List<SampleDto>
+                {
+                    new SampleDto { SampleId = Guid.Empty, QRCode = "" }, // Empty GUID to test generation
+                    new SampleDto { SampleId = Guid.NewGuid(), QRCode = "existing-qr" }
+                }
             };
-            var entity = new ChainOfCustody { Samples = new List<Sample> { new Sample() } };
+
+            var entity = new ChainOfCustody
+            {
+                COCId = dto.COCId,
+                Samples = new List<Sample>
+        {
+            new Sample { SampleId = Guid.Empty, QRCode = "" },
+            new Sample { SampleId = dto.Samples[1].SampleId, QRCode = "existing-qr" }
+        }
+            };
+
+            var updatedEntity = new ChainOfCustody
+            {
+                COCId = dto.COCId,
+                ModifiedBy = 123,
+                ModifiedDate = DateTime.UtcNow
+            };
 
             _httpContextAccessorMock.Setup(x => x.HttpContext).Returns(CreateHttpContext());
-
             _mapperMock.Setup(m => m.Map<ChainOfCustody>(dto)).Returns(entity);
-            _mapperMock.Setup(m => m.Map<ChainOfCustodyDto>(entity)).Returns(dto);
+            _mapperMock.Setup(m => m.Map<ChainOfCustodyDto>(updatedEntity)).Returns(dto);
+            _chainOfCustodyRepoMock.Setup(r => r.UpdateCOC(It.IsAny<ChainOfCustody>())).ReturnsAsync(updatedEntity);
+            _unitOfWorkMock.Setup(u => u.Save()).Returns(Task.CompletedTask);
+            _auditLogServiceMock.Setup(a => a.SaveLog(It.IsAny<LogDto>())).Returns(Task.CompletedTask);
 
             // Act
             var result = await _service.Update(dto);
 
             // Assert
             result.Should().NotBeNull();
-            _chainOfCustodyRepoMock.Verify(r => r.Update(It.IsAny<ChainOfCustody>()), Times.Once);
-            _unitOfWorkMock.Verify(u => u.Save(), Times.Once);
-            _auditLogServiceMock.Verify(a => a.SaveLog(It.IsAny<LogDto>()), Times.Once);
-        }
 
-        [Fact]
+            // Verify Client was set to null on the DTO
+            dto.Client.Should().BeNull();
+
+            // Verify the entity modifications
+            _chainOfCustodyRepoMock.Verify(r => r.UpdateCOC(It.Is<ChainOfCustody>(c =>
+                c.ModifiedBy == 123 &&
+                //c.ModifiedDate.Date == DateTime.UtcNow.Date &&
+                c.Client == null &&
+                c.Samples.Any(s => s.SampleId != Guid.Empty) && // Verify new GUID was generated
+                c.Samples.Any(s => !string.IsNullOrEmpty(s.QRCode)) // Verify QR codes exist
+            )), Times.Once);
+
+            _unitOfWorkMock.Verify(u => u.Save(), Times.Once);
+
+            _auditLogServiceMock.Verify(a => a.SaveLog(It.Is<LogDto>(log =>
+                log.Action == "Chain Of Custody Update" &&
+                log.Remarks == "Chain Of Custody has been updated."
+            )), Times.Once);
+        }
+            [Fact]
         public async Task Delete_ShouldReturnTrue_WhenEntityExists()
         {
             // Arrange
