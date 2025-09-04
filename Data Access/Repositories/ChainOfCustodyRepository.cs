@@ -45,7 +45,7 @@ namespace Data_Access.Repositories
             existingCOC.ModifiedDate = entity.ModifiedDate;
 
             await UpdateSamplesAsync(existingCOC, entity.Samples?.ToList() ?? new List<Sample>());
-
+             
             //var samplesToRemove = existingCOC.Samples
             //    .Where(s => !entity.Samples.Any(es => es.SampleId == s.SampleId))
             //    .ToList();
