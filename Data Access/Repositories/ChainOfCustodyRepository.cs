@@ -46,47 +46,6 @@ namespace Data_Access.Repositories
 
             await UpdateSamplesAsync(existingCOC, entity.Samples?.ToList() ?? new List<Sample>());
              
-            //var samplesToRemove = existingCOC.Samples
-            //    .Where(s => !entity.Samples.Any(es => es.SampleId == s.SampleId))
-            //    .ToList();
-
-            //foreach (var sample in samplesToRemove) 
-            //{ 
-            //    existingCOC.Samples.Remove(sample);
-            //    _db.Samples.Remove(sample); // Mark the sample for deletion
-            //}
-
-            //// Add or update samples
-            //foreach (var sample in entity.Samples)
-            //{
-            //    var existingSample = existingCOC.Samples
-            //        .FirstOrDefault(s => s.SampleId == sample.SampleId);
-
-            //    if (existingSample != null)
-            //    {
-            //        // Update existing sample properties
-            //        existingSample.ProductId = sample.ProductId;
-            //        existingSample.SampleSource = sample.SampleSource;
-            //        existingSample.SampledDate = sample.SampledDate;
-            //        existingSample.Quantity = sample.Quantity;
-            //        existingSample.TestRequired = sample.TestRequired;
-            //        existingSample.Notes = sample.Notes;
-            //        existingSample.StatusId = 1;
-            //        existingSample.LaboratoryTest = null;
-            //    }
-            //    else
-            //    {
-            //        // Add new sample
-            //        sample.COCId = existingCOC.COCId;
-            //        sample.StatusId = 1;
-            //        existingCOC.Samples.Add(sample);
-            //        //await _db.SaveChangesAsync();
-            //    }
-
-            //}
-
-            //_db.Entry(existingCOC).State = EntityState.Modified;
-            //await _db.SaveChangesAsync();
             return existingCOC;
         }
 
@@ -111,6 +70,7 @@ namespace Data_Access.Repositories
         private IQueryable<ChainOfCustody> BuildIncludes()
         {
             return _db.ChainOfCustodies
+                .Where(c => c.IsActive) // View only active COCs
                 .Include(c => c.Client)
                 .Include(c => c.Samples)
                     .ThenInclude(s => s.Product)

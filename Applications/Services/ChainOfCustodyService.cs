@@ -116,6 +116,7 @@ namespace Applications.Services
                 return null;
             }
 
+            chainOfCustody.Samples = chainOfCustody.Samples.OrderBy(s => s.SampledDate).ThenBy(s => s.Product.ProductName).ToList();
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
 

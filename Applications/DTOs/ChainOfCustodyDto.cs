@@ -28,7 +28,7 @@ namespace Applications.DTOs
         [StringLength(500, ErrorMessage = "Comments cannot exceed 500 characters.")]
         public string? Comments { get; set; }
 
-        public bool IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
 
         public int CreatedBy { get; set; }
 

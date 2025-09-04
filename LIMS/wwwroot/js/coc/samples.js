@@ -1,4 +1,5 @@
 ﻿$(document).ready(function () {
+    let isDeleting = false;
     initSelect2();
     initTooltips();
     initSelect2Tooltips();
@@ -49,9 +50,26 @@
         rowIndex++;
     });
 
+    function reindexRows() {
+        $("#samplesTable tbody tr").each(function (i, row) {
+            $(row).find("select, input").each(function () {
+                let name = $(this).attr("name");
+                if (name) {
+                    // Replace the index inside the square brackets [x]
+                    name = name.replace(/\[\d+\]/, `[${i}]`);
+                    $(this).attr("name", name);
+                }
+            });
+        });
+
+        // Reset the rowIndex counter
+        rowIndex = $("#samplesTable tbody tr").length;
+    }
+
     // Remove sample row
     $(document).on("click", ".remove-row", function () {
         $(this).closest("tr").remove();
+        reindexRows();
     });
 
     $("form").on("submit", function (e) {
@@ -118,19 +136,19 @@
                         timer: 1500,
                         showConfirmButton: false
                     }).then(() => {
-                       /* if (response.pdfUrl) window.open(response.pdfUrl, '_blank');*/
-                    });
+                        /* if (response.pdfUrl) window.open(response.pdfUrl, '_blank');*/
 
-                    // If editing, update row in table
-                    if (response.isEdit) {
-                        window.location.href = res.redirectUrl;
-                    } else {
-                        form[0].reset();
-                        initSelect2();
-                        initTooltips();
-                        $("#samplesTable tbody").empty();
-                        addRow(0);
-                    }
+                        // If editing, update row in table
+                        if (response.isEdit) {
+                            window.location.href = '/COC/Index';
+                        } else {
+                            form[0].reset();
+                            initSelect2();
+                            initTooltips();
+                            $("#samplesTable tbody").empty();
+                            addRow(0);
+                        }
+                    });
                 } else {
                     Swal.fire({
                         title: 'Error',
@@ -153,7 +171,67 @@
             }
         });
     });
-      
+
+    // Delete
+    $("#btnDelete").on("click", function () {
+        if (isDeleting) return;
+        let button = $(this);
+        let originalText = button.html();
+        let selectedCOCId = $("#cocForm input[name='ChainOfCustody.COCId']").val();
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This action cannot be undone.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                isDeleting = true;
+                button.prop('disabled', true);
+                button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
+
+                $.ajax({
+                    url: `/COC/Delete/${selectedCOCId}`,
+                    type: "DELETE",
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: response.message || "Chain of Custody has been deleted.",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => {
+                                window.location.href = '/COC/Index';
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: response.message || "Failed to delete Chain of Custody.",
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: "Error",
+                            text: "An error occurred while deleting the Chain of Custody.",
+                            icon: "error"
+                        });
+                    },
+                    complete: function () {
+                        isDeleting = false;
+                        button.prop('disabled', false);
+                        button.html(originalText);
+                    }
+                });
+            }
+        });
+    });
 
     function initSelect2() {
         $(".product-select").select2({

@@ -37,12 +37,12 @@ namespace LIMS.Controllers
                                                                        c.Samples.Any() && 
                                                                        c.Samples.Any(s => s.LaboratoryTest == null));
 
-            var result = chainOfCustodies.Select(c => new ChainOfCustodyListDto
+            var result = chainOfCustodies?.Select(c => new ChainOfCustodyListDto
             {
                 COCId = c.COCId,
                 CreatedDate = c.CreatedDate,
                 ClientName = c.Client?.ClientName ?? "",
-                CreatedByName = c.CreatedByUser.Username ?? ""
+                CreatedByName = c.CreatedByUser?.Username ?? ""
             }).ToList();
 
             return Json(result);
@@ -87,21 +87,11 @@ namespace LIMS.Controllers
             }
 
             _model.ChainOfCustody = await _chainOfCustodyService.Get(c => c.COCId == id);
+
             if (_model.ChainOfCustody == null)
                 return NotFound();
 
             return View(_model);
-        }
-
-        [HttpGet]
-        public IActionResult Edit(int id)
-        {
-            var coc = DummyChainOfCustody.ChainOfCustodies.FirstOrDefault(c => c.COCId == id);
-            if (coc == null)
-            {
-                return NotFound(new { message = "Chain Of Custody not found." });
-            }
-            return Json(coc);
         }
 
         [HttpPost]
@@ -138,31 +128,31 @@ namespace LIMS.Controllers
             return Json(new
             {
                 success = true,
-                message = isEdit ? "COC updated successfully." : "COCadded successfully.",
+                message = isEdit ? "Chain of Custody updated successfully." : "Chain of Custody added successfully.",
                 isEdit,
                 //pdfUrl
             });
         }
 
         [HttpDelete]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            try
+            var deleted = await _chainOfCustodyService.Delete(id);
+
+            if (!deleted)
             {
-                var coc = DummyChainOfCustody.ChainOfCustodies.FirstOrDefault(c => c.COCId == id);
-                if (coc == null)
+                return Json(new
                 {
-                    return Json(new { success = false, message = "Chain Of Custody not found." });
-                }
-
-                DummyChainOfCustody.ChainOfCustodies.Remove(coc);
-
-                return Json(new { success = true, message = "Chain Of Custody deleted successfully." });
+                    success = false,
+                    message = "Chain of Custody not found."
+                });
             }
-            catch (Exception ex)
+
+            return Json(new
             {
-                return Json(new { success = false, message = $"Error: {ex.Message}" });
-            }
+                success = true,
+                message = "Chain of Custody deleted successfully."
+            });
         }
 
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)
