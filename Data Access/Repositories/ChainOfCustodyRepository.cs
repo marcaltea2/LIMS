@@ -19,7 +19,7 @@ namespace Data_Access.Repositories
         {
             _db = db;
         }
-
+         
         public void SoftRemove(ChainOfCustody entity)
         {
             entity.IsActive = false;
