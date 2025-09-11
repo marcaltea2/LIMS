@@ -1,0 +1,66 @@
+﻿@model IEnumerable<SampleListVM>
+
+<div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">
+    <div class="card card-primary card-outline">
+        <div class="card-header bg-gray-dark d-flex justify-content-between align-items-center">
+            <h3 class="card-title">@ViewBag.TableTitle</h3>
+
+            <!-- Action Buttons -->
+           @*  <div class="header-actions d-flex align-items-center">
+                <div id="selectedCount" class="text-light me-3 small" style="display: none;">
+                    <span id="countText">0 items selected</span>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="checkAllBtn" class="btn btn-outline-light btn-sm small-button">
+                        <i class="fas fa-check-square me-1"></i>
+                        Check All
+                    </button>
+                    <button type="button" id="approveBtn" class="btn btn-success btn-sm" style="display: none;">
+                        <i class="fas fa-check-circle me-1"></i>
+                        Approve Selected
+                    </button>
+                </div>
+            </div> *@
+        </div>
+        <div class="card-body">
+            <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th hidden>SampleId</th>
+                        <th hidden>LabTestId</th>
+                        <th>Client</th>
+                        <th>Sample</th>
+                        <th>Source</th>
+                        <th>Sample Date</th>
+                        <th>LTR No.</th>
+                        <th>Qty.</th>
+                        <th>Requested By</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderBy(s => s.StatusId).ThenBy(s => s.SampledDate))
+                    {
+                        <tr class="text-center">
+                            <td hidden>@item.SampleId</td>
+                            <td hidden>@item.LabTestId</td>
+                            <td>@item.ClientName</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.SampleSource</td>
+                            <td>@item.SampledDate.ToString("dd-MMM-yy")</td>
+                            <td>@item.LabTestNumber</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.RequestedBy</td>
+                            <td>@item.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+

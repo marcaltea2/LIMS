@@ -142,11 +142,16 @@ namespace Data_Access.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("BargeNumber")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("CertifiedById")
                         .HasColumnType("int");
+
+                    b.Property<int>("CreatedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("DateApproved")
                         .HasColumnType("datetime2");
@@ -163,12 +168,24 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsCertified")
                         .HasColumnType("bit");
 
                     b.Property<string>("LTRNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ModifiedBy")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Remarks")
                         .HasColumnType("nvarchar(max)");
@@ -187,6 +204,10 @@ namespace Data_Access.Migrations
                     b.HasIndex("ApprovedById");
 
                     b.HasIndex("CertifiedById");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("ModifiedBy");
 
                     b.HasIndex("SampleId")
                         .IsUnique();
@@ -364,7 +385,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "8841c432-8e5b-44e3-a026-466b076629ed",
+                            ConcurrencyStamp = "142fa129-52d2-44d3-bfec-d63eea039906",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -372,7 +393,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "8ef61276-0e65-4490-b145-3d342864bbe5",
+                            ConcurrencyStamp = "c157df69-749b-4f59-94b6-3842066fbca1",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -380,7 +401,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "6028a4b4-9819-4606-9ced-42bf552985ac",
+                            ConcurrencyStamp = "6f9e2710-596d-4f3b-a274-0955bde4cba9",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -388,7 +409,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "86cc817f-4eb3-4e39-9cd8-e0260a47f8ef",
+                            ConcurrencyStamp = "85cd8a28-016f-494e-a290-ecdd28fb4f85",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -396,7 +417,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "9c0085ad-99cd-4c6d-ad82-f2b8b2ed87d0",
+                            ConcurrencyStamp = "2bf5a14c-b767-4122-bedc-a0a1b67616c2",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -506,6 +527,11 @@ namespace Data_Access.Migrations
                         new
                         {
                             StatusId = 4,
+                            StatusName = "Approved"
+                        },
+                        new
+                        {
+                            StatusId = 5,
                             StatusName = "Archived"
                         });
                 });
@@ -523,6 +549,9 @@ namespace Data_Access.Migrations
 
                     b.Property<string>("Result")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RowNumber")
+                        .HasColumnType("int");
 
                     b.Property<string>("TestMethod")
                         .HasColumnType("nvarchar(max)");
@@ -787,6 +816,17 @@ namespace Data_Access.Migrations
                         .HasForeignKey("CertifiedById")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Domain.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.User", "ModifiedByUser")
+                        .WithMany()
+                        .HasForeignKey("ModifiedBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Entities.Sample", "Sample")
                         .WithOne("LaboratoryTest")
                         .HasForeignKey("Domain.Entities.LaboratoryTest", "SampleId")
@@ -801,6 +841,10 @@ namespace Data_Access.Migrations
                     b.Navigation("ApprovedBy");
 
                     b.Navigation("CertifiedBy");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("ModifiedByUser");
 
                     b.Navigation("Sample");
 

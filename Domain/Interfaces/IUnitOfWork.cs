@@ -19,6 +19,7 @@ namespace Domain.Interfaces
         IRoleRepository Role { get; }
         ILabLocationRepository LabLocation { get; }
         ISampleRepository Sample { get; }
+        ILaboratoryTestRepository LaboratoryTest { get; }
 
         Task Save();
     }

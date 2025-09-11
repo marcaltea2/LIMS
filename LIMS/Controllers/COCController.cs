@@ -3,7 +3,7 @@ using Applications.Factories;
 using Applications.Interfaces;
 using Common.Helpers;
 using Domain.Constants;
-using LIMS.ViewModels;
+using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace LIMS.Controllers
 {
     [Authorize(Roles = "Client")]
-    public class COCController : Controller
+    public class COCController : BaseController
     {
         private readonly IChainOfCustodyService _chainOfCustodyService;
         private readonly IClientService _clientService;
@@ -27,7 +27,7 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
             return View();
         }
@@ -106,21 +106,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Save(ChainOfCustodyVM vm)
         {
             if (!ModelState.IsValid)
-            {
-                var errors = ModelState
-                    .Where(x => x.Value.Errors.Count > 0)
-                    .ToDictionary(
-                        kvp => kvp.Key,
-                        kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
-                    );
-               
-                return Json(new
-                {
-                    success = false,
-                    message = "Validation failed. Please correct the errors and try again.",
-                    errors
-                });
-            }
+                return ValidationErrorResponse();
 
             var dto = vm.ChainOfCustody;
 

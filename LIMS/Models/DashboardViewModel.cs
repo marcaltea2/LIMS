@@ -7,5 +7,6 @@
         public int ReportsForApproval { get; set; }
         public int InventoryItems { get; set; }
         public int Equipments { get; set; }
+        public List<SampleListVM> SampleList { get; set; }
     }
 }
