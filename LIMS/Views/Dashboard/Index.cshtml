@@ -3,10 +3,10 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<div id="main-dashboard-container" class="content p-4">
+<div id="main-dashboard-container" class="content p-4 pb-0">
     <div class="row">
 
-        <div class="col-xl-3">
+        <div class="col-xl-3" asp-authorize-roles="Client, Tester">
             <div class="bg-info small-box">
                 <div class="inner">
                     <h3>@Model.SamplesForTesting</h3>
@@ -15,10 +15,10 @@
                 <div class="icon">
                     <i class="fas fa-vials"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Tester">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Tester">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
             </div>
         </div>
-        <div class="col-xl-3">
+        <div class="col-xl-3" asp-authorize-roles="Client, Certifier">
             <div class="bg-primary small-box">
                 <div class="inner">
                     <h3>@Model.ReportsForCertification</h3>
@@ -27,10 +27,10 @@
                 <div class="icon">
                     <i class="fas fa-certificate"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Certifier">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Certifier">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
             </div>
         </div>
-        <div class="col-xl-3">
+        <div class="col-xl-3" asp-authorize-roles="Client, Approver">
             <div class="bg-success small-box">
                 <div class="inner">
                     <h3>@Model.ReportsForApproval</h3>
@@ -39,7 +39,7 @@
                 <div class="icon">
                     <i class="fas fa-thumbs-up"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Approver">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Approver">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
             </div>
         </div>
         @* <div class="col-xl-3">
@@ -58,8 +58,8 @@
 </div>
 
 
-<div id="admin-dashboard-container" class="content p-4" asp-authorize-roles="Admin">
-    <h4>&nbsp&nbsp Admin Dashboard</h4>
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="Admin">
+   @*  <h4>&nbsp&nbsp Admin Dashboard</h4> *@
     <div class="row">
         <div class="col-xl-3">
             <div class="bg-info small-box">
@@ -87,3 +87,19 @@
         </div>
     </div>
 </div>
+
+<div class="content p-4 pt-1">
+     @* <h5>&nbsp&nbsp Samples</h5> *@
+    @await Html.PartialAsync("_Samples", Model.SampleList)
+
+</div>
+
+@section Scripts {
+    <script>
+        urls = {
+            labTestUpsertUrl: '@Url.Action("Upsert", "LaboratoryTest")',
+            labTestDetailsUrl: '@Url.Action("Details", "LaboratoryTest")'
+        };
+    </script>
+    <script src="~/js/dashboard/dashboard.js"></script>
+}

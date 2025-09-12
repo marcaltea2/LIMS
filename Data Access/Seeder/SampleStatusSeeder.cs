@@ -31,6 +31,11 @@ namespace Data_Access.Seeder
                 new SampleStatus
                 {
                     StatusId = 4,
+                    StatusName = "Approved"
+                },
+                new SampleStatus
+                {
+                    StatusId = 5,
                     StatusName = "Archived"
                 }
             );

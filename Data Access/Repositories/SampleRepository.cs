@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,6 +18,21 @@ namespace Data_Access.Repositories
         public SampleRepository(ApplicationDbContext db) : base(db)
         {
             _db = db;
+        }
+
+        public async Task<Sample?> UpdateStatus(Guid sampleId, int statusId)
+        {
+            var existingSample = await _db.Samples
+                    .FirstOrDefaultAsync(s => s.SampleId == sampleId);
+
+            if (existingSample == null)
+            {
+                return null;
+            }
+
+            existingSample.StatusId = statusId;
+
+            return existingSample;
         }
 
         public async Task<Sample?> GetSample(Expression<Func<Sample, bool>> filter)
@@ -41,6 +57,10 @@ namespace Data_Access.Repositories
         {
             return _db.Samples
                     .Where(s => s.LaboratoryTest == null || s.LaboratoryTest.IsActive || !s.LaboratoryTest.IsArchived)
+                    .Include(s => s.ChainOfCustody)
+                        .ThenInclude(c => c.CreatedByUser)
+                    .Include(s => s.ChainOfCustody)
+                        .ThenInclude(c => c.Client)
                     .Include(s => s.Product)
                     .Include(s => s.SampleStatus)
                     .Include(s => s.LaboratoryTest);

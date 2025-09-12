@@ -1,7 +1,7 @@
 ﻿using Applications.DTOs;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace LIMS.ViewModels
+namespace LIMS.Models
 {
     public class ChainOfCustodyVM
     {

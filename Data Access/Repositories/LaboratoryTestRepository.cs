@@ -1,0 +1,227 @@
+﻿using Data_Access.DbContext;
+using Domain.Entities;
+using Domain.Interfaces;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text;
+using System.Threading.Tasks;
+using Common.Helpers;
+using iText.Kernel.Pdf.Canvas.Parser.ClipperLib;
+
+namespace Data_Access.Repositories
+{
+    public class LaboratoryTestRepository : Repository<LaboratoryTest>, ILaboratoryTestRepository
+    {
+        private readonly ApplicationDbContext _db;
+
+        public LaboratoryTestRepository(ApplicationDbContext db) : base(db)
+        {
+            _db = db;
+        }
+
+        public void SoftRemove(LaboratoryTest entity)
+        {
+            entity.IsActive = false;
+            _db.LaboratoryTests.Update(entity);
+        }
+
+        public async Task<LaboratoryTest?> UpdateLabTest(LaboratoryTest entity)
+        {
+            var existingLabTest = await _db.LaboratoryTests
+                    .Include(l => l.TestResults)
+                    .FirstOrDefaultAsync(l => l.LabTestId == entity.LabTestId);
+
+            if (existingLabTest == null)
+            {
+                return null;
+            }
+
+            // Update scalar properties of LaboratoryTest
+            existingLabTest.TestDate = entity.TestDate;
+            existingLabTest.DateReceived = entity.DateReceived;
+            existingLabTest.DateTested = entity.DateTested;
+            existingLabTest.BargeNumber = entity.BargeNumber;
+            existingLabTest.Remarks = entity.Remarks;
+            existingLabTest.ModifiedBy = entity.ModifiedBy;
+            existingLabTest.ModifiedDate = entity.ModifiedDate;
+
+            await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
+
+            return existingLabTest;
+        }
+
+        public async Task<bool> CertifyLabTest(int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.Sample.StatusId = 3; // Certified
+            existingLabTest.IsCertified = true;
+            existingLabTest.CertifiedById = userId;
+            existingLabTest.DateCertified = DateTime.UtcNow;
+
+            return true;
+        }
+
+        public async Task<bool> ApproveLabTest(int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.Sample.StatusId = 4; // Approved
+            existingLabTest.IsApproved = true;
+            existingLabTest.ApprovedById = userId;
+            existingLabTest.DateApproved = DateTime.UtcNow;
+
+            return true;
+        }
+
+        public async Task<bool> ArchiveLabTest(int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.Sample.StatusId = 5; // Archived
+            existingLabTest.IsArchived = true;
+            existingLabTest.ModifiedBy = userId;
+            existingLabTest.ModifiedDate = DateTime.UtcNow;
+
+            return true;
+        }
+
+        public async Task<bool> ArchiveLabTests(List<int> ids, int userId)
+        {
+            if (ids == null || !ids.Any())
+                return false;
+
+            var tests = await _db.LaboratoryTests
+                .Where(t => ids.Contains(t.LabTestId))
+                .ToListAsync();
+
+            if (!tests.Any())
+                return false;
+
+            foreach (var test in tests)
+            {
+                test.IsArchived = true;
+                test.ModifiedBy = userId;
+                test.ModifiedDate = DateTime.UtcNow; // if you have tracking
+            }
+
+            return true;
+        }
+
+        public async Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter)
+        {
+            return await BuildIncludes()
+                .FirstOrDefaultAsync(filter);
+        }
+
+        public async Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null)
+        {
+            var query = BuildIncludes();
+
+            if (filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            return await query.ToListAsync();
+        }
+
+        public async Task<string> GenerateLTRNumber()
+        {
+            var year = DateTime.UtcNow.Year;
+
+            // Get the latest record for the current year
+            var lastLTR = await _db.LaboratoryTests
+                .Where(t => t.TestDate.Year == year)
+                .OrderByDescending(t => t.LabTestId)
+                .Select(t => t.LTRNumber)
+                .FirstOrDefaultAsync();
+
+            int nextSeq = 1;
+
+            if (!string.IsNullOrEmpty(lastLTR))
+            {
+                // Extract the sequence from the last LTR number
+                var parts = lastLTR.Split('-'); // ["H", "2025", "L", "00001"]
+                if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
+                {
+                    nextSeq = lastSeq + 1;
+                }
+            }
+
+            // Format: H-2025-L-00001
+            return $"H-{year}-L-{nextSeq:D5}";
+        }
+
+        private IQueryable<LaboratoryTest> BuildIncludes()
+        {
+            return _db.LaboratoryTests
+                .Where(l => l.IsActive && !l.IsArchived) // View only active
+                .Include(l => l.Sample)
+                    .ThenInclude(s => s.Product)
+                .Include(l => l.Sample)
+                    .ThenInclude(s => s.SampleStatus)
+                .Include(l => l.Sample)
+                    .ThenInclude(s => s.ChainOfCustody)
+                        .ThenInclude(c => c.Client)
+                .Include(l => l.CertifiedBy)
+                .Include(l => l.ApprovedBy)
+                .Include(l => l.TestResults)
+                .Include(c => c.CreatedByUser)
+                .Include(c => c.ModifiedByUser);
+        }
+
+        private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)
+        {
+            var existingTestResults = existingLabTest.TestResults.ToList();
+            var newTestResultIds = newTestResults.Where(r => r.ResultId != 0).Select(r => r.ResultId).ToList();
+            var existingTestResultIds = existingTestResults.Select(r => r.ResultId).ToList();
+
+            // DELETE - Remove test results that are not in the new list
+            var testResultsToDelete = existingTestResults.Where(r => !newTestResultIds.Contains(r.ResultId)).ToList();
+            if (testResultsToDelete.Any())
+            {
+                _db.TestResults.RemoveRange(testResultsToDelete);
+            }
+
+            // UPDATE - Update existing test results
+            var testResultsToUpdate = newTestResults.Where(r => r.ResultId != 0 && existingTestResultIds.Contains(r.ResultId)).ToList();
+            foreach (var updatedTestResult in testResultsToUpdate)
+            {
+                var existingTestResult = existingTestResults.First(r => r.ResultId == updatedTestResult.ResultId);
+
+                // Update properties
+                existingTestResult.TestProperty = updatedTestResult.TestProperty;
+                existingTestResult.TestMethod = updatedTestResult.TestMethod;
+                existingTestResult.TestSpecification = updatedTestResult.TestSpecification;
+                existingTestResult.Result = updatedTestResult.Result;
+            }
+
+            // ADD - Add new test result (those with empty id or not in existing list)
+            var testResultsToAdd = newTestResults.Where(r => r.ResultId == 0 || !existingTestResultIds.Contains(r.ResultId)).ToList();
+            foreach (var newTestResult in testResultsToAdd)
+            {
+                newTestResult.LabTestId = existingLabTest.LabTestId;
+                _db.TestResults.Add(newTestResult);
+            }
+        }
+
+        
+    }
+}

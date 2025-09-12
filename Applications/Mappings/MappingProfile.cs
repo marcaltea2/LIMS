@@ -24,6 +24,8 @@ namespace Applications.Mappings
             CreateMap<ChainOfCustody, ChainOfCustodyDto>().ReverseMap();
             CreateMap<Sample, SampleDto>().ReverseMap();
             CreateMap<SampleStatus, SampleStatusDto>().ReverseMap();
+            CreateMap<LaboratoryTest, LaboratoryTestDto>().ReverseMap();
+            CreateMap<TestResult, TestResultDto>().ReverseMap();
         }
     }
 }

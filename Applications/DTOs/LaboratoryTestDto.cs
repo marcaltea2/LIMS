@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -16,8 +17,7 @@ namespace Applications.DTOs
         [Display(Name = "Sample")]
         public Guid SampleId { get; set; }
 
-        [Required(ErrorMessage = "LTR Number is required.")]
-        [StringLength(50, ErrorMessage = "LTR Number cannot exceed 50 characters.")]
+        [ValidateNever]
         [Display(Name = "LTR Number")]
         public string LTRNumber { get; set; }
 
@@ -29,17 +29,15 @@ namespace Applications.DTOs
         [Required(ErrorMessage = "Date Received is required.")]
         [DataType(DataType.Date)]
         [Display(Name = "Date Received")]
-        public DateTime DateReceived { get; set; }
+        public DateTime DateReceived { get; set; } = DateTime.Today;
 
         [Required(ErrorMessage = "Date Tested is required.")]
         [DataType(DataType.Date)]
         [Display(Name = "Date Tested")]
-        public DateTime DateTested { get; set; }
+        public DateTime DateTested { get; set; } = DateTime.Today;
 
-        [Required(ErrorMessage = "Barge Number is required.")]
-        [StringLength(100, ErrorMessage = "Barge Number cannot exceed 100 characters.")]
         [Display(Name = "Barge Number")]
-        public string BargeNumber { get; set; }
+        public string? BargeNumber { get; set; }
 
         [StringLength(500, ErrorMessage = "Remarks cannot exceed 500 characters.")]
         [Display(Name = "Remarks")]
@@ -62,14 +60,36 @@ namespace Applications.DTOs
         [Display(Name = "Date Approved")]
         public DateTime? DateApproved { get; set; }
 
+        public bool IsCertified { get; set; }
+
+        public bool IsApproved { get; set; }
+
         public bool IsActive { get; set; } = true;
 
         public bool IsArchived { get; set; } = false;
 
+        public int CreatedBy { get; set; }
+
+        public DateTime CreatedDate { get; set; }
+
+        public int? ModifiedBy { get; set; }
+
+        public DateTime? ModifiedDate { get; set; }
+
         // 🔗 Navigation properties
         public virtual SampleDto Sample { get; set; }
+        [ValidateNever]
         public virtual UserDto? TestedBy { get; set; }
+        [ValidateNever]
         public virtual UserDto? CertifiedBy { get; set; }
+        [ValidateNever]
         public virtual UserDto? ApprovedBy { get; set; }
+        [ValidateNever]
+        public virtual UserDto? CreatedByUser { get; set; }
+        [ValidateNever]
+        public virtual UserDto? ModifiedByUser { get; set; }
+
+        [Required(ErrorMessage = "Test Results is required is required.")]
+        public virtual List<TestResultDto> TestResults { get; set; }
     }
 }

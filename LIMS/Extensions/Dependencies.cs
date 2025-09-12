@@ -32,6 +32,7 @@ namespace LIMS.Extensions
             services.AddScoped<ILabLocationService, LabLocationService>();
             services.AddScoped<ISampleService, SampleService>();
             services.AddScoped<ISampleStatusService, SampleStatusService>();
+            services.AddScoped<ILaboratoryTestService, LaboratoryTestService>();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
