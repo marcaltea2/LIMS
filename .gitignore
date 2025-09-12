@@ -313,7 +313,7 @@ OpenCover/
  
 # Azure Stream Analytics
 ASALocalRun/
-  
+ 
 # MSBuild logs
 *.binlog
  
@@ -337,6 +337,3 @@ MigrationBackup/
  
 # Fody
 FodyWeavers.xsd
-bin/
-obj/
-.vs/
