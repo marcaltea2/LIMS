@@ -34,9 +34,6 @@ namespace LIMS.Extensions
             services.AddScoped<ISampleStatusService, SampleStatusService>();
             services.AddScoped<ILaboratoryTestService, LaboratoryTestService>();
 
-            services.AddScoped<IReportService, ReportService>();
-            services.AddTransient<IEmailService, EmailService>();
-
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             //services.AddAutoMapper(typeof(MappingProfile));
