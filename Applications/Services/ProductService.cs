@@ -27,6 +27,13 @@ namespace Applications.Services
 
         public async Task<ProductDto> Save(ProductDto dto)
         {
+            var existingProduct = await _unitOfWork.Product.Get(p => p.ProductName == dto.ProductName);
+
+            if (existingProduct != null)
+            {
+                throw new InvalidOperationException($"Product '{dto.ProductName}' already exists.");
+            }
+
             var product = _mapper.Map<Product>(dto);
 
             _unitOfWork.Product.Add(product);
@@ -46,6 +53,16 @@ namespace Applications.Services
 
         public async Task<ProductDto> Update(ProductDto dto)
         {
+            // Check for duplicates, excluding the current product
+            var duplicate = await _unitOfWork.Product.Get(p =>
+                p.ProductName == dto.ProductName &&
+                p.ProductId != dto.ProductId);
+
+            if (duplicate != null)
+            {
+                throw new InvalidOperationException($"Product '{dto.ProductName}' already exists.");
+            }
+
             var product = _mapper.Map<Product>(dto);
 
             _unitOfWork.Product.Update(product);

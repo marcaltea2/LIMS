@@ -1,4 +1,5 @@
 ﻿using Applications.Interfaces;
+using Common.Helpers;
 using Common.Helpers.Models;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
@@ -17,6 +18,9 @@ namespace Applications.Services
 
         public async Task SendEmailAsync(string toEmail, string subject, string body, bool isHtml = true)
         {
+            if (!EmailHelper.IsValidEmail(toEmail))
+                return;
+
             var email = new MimeMessage();
             email.From.Add(new MailboxAddress(_emailSettings.SenderName, _emailSettings.SenderEmail));
             email.To.Add(MailboxAddress.Parse(toEmail));

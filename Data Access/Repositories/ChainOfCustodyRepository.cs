@@ -74,6 +74,7 @@ namespace Data_Access.Repositories
                 .Include(c => c.Client)
                 .Include(c => c.Samples)
                     .ThenInclude(s => s.Product)
+                        .ThenInclude(p => p.ProductType)
                 .Include(c => c.Samples)
                     .ThenInclude(s => s.SampleStatus)
                 .Include(c => c.Samples)

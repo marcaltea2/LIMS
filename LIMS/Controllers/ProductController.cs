@@ -55,17 +55,38 @@ namespace LIMS.Controllers
                 return ValidationErrorResponse();
 
             bool isEdit = dto.ProductId > 0;
-            var savedProduct = isEdit
+
+            try
+            {
+                var savedProduct = isEdit
                 ? await _productService.Update(dto)
                 : await _productService.Save(dto);
 
-            return Json(new
+                return Json(new
+                {
+                    success = true,
+                    message = isEdit ? "Product updated successfully." : "Product added successfully.",
+                    isEdit,
+                    data = savedProduct
+                });
+            }
+            catch (InvalidOperationException ex)
             {
-                success = true,
-                message = isEdit ? "Product updated successfully." : "Product added successfully.",
-                isEdit,
-                data = savedProduct
-            });
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while saving the product."
+                });
+            }
         }
 
         [Authorize(Policy = Permissions.Product.Delete)]

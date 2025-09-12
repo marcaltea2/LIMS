@@ -1,0 +1,105 @@
+[33mcommit 90a3d10dbf49d68eb7858bf499d6a0c0ddde7114[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Fri Sep 12 16:04:03 2025 +0800
+
+    Revert "Email Service"
+    
+    This reverts commit 68ea469a060e1e127252f65a061cf69970aefa3c.
+
+[33mcommit f4759f71378f5d9394239af7e6fce638c7dfea01[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Fri Sep 12 15:57:24 2025 +0800
+
+    Revert "commit gitignore"
+    
+    This reverts commit ab3625d5931eac7e9ae7c9711f0fe7f05e35a258.
+
+[33mcommit ab3625d5931eac7e9ae7c9711f0fe7f05e35a258[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Fri Sep 12 13:41:35 2025 +0800
+
+    commit gitignore
+
+[33mcommit 1548d2412249c6044097e38ae8045b0a3aae56e4[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Fri Sep 12 13:35:50 2025 +0800
+
+    commit .gitignore
+
+[33mcommit 68ea469a060e1e127252f65a061cf69970aefa3c[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Fri Sep 12 13:11:16 2025 +0800
+
+    Email Service
+
+[33mcommit 3600d90b23df067dfa81297f413c2036c50d1833[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 11 16:59:21 2025 +0800
+
+    Laboratory Test Save, Update, View, Approvals
+
+[33mcommit 40923618b4ff4d3dc6f220c17fa37c71a40f495e[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 17:56:19 2025 +0800
+
+    Sample tracer
+
+[33mcommit 72ebd95ebc1e7bfa74b04a2358f9536a8e1a22be[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 15:20:15 2025 +0800
+
+    Chain of Custody - CRUD
+
+[33mcommit 4f98741e6d590d835c175063143cb131876810c1[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 11:02:43 2025 +0800
+
+    pushp
+
+[33mcommit c55987b1a637f6972f9af4b6d6fdcee81ba1d033[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 10:58:59 2025 +0800
+
+    Commit with .gitignore
+
+[33mcommit 08da39da60d25cb28bcee1c51b3924f786360719[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 09:58:25 2025 +0800
+
+    try push
+
+[33mcommit e7996607ca8898fdbb33d14be5bc33fa1022b4d7[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Thu Sep 4 09:28:48 2025 +0800
+
+    update coc debug
+
+[33mcommit 939f99bf0b4f7b42b4d75a7f3cb45d24084cb945[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Wed Sep 3 15:40:47 2025 +0800
+
+    to remove error
+
+[33mcommit e8648192841eed3b1e5e41ce312c293256f39e96[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Wed Sep 3 15:04:57 2025 +0800
+
+    update coc
+
+[33mcommit 945cbb373a910ebe3a5ea13cd666febbe324b186[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Wed Sep 3 15:01:03 2025 +0800
+
+    Initial commit with .gitignore
+
+[33mcommit bbbcfaae8f30711356162f197c2e3d2cdc2438a0[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Wed Sep 3 14:06:55 2025 +0800
+
+    Remove unnecessary files
+
+[33mcommit b85013f039f9b8efb3c8af3ffb46f4be85a13c4b[m
+Author: Jeramine D. Belano <jbelano@smits.sanmiguel.com.ph>
+Date:   Wed Sep 3 13:39:22 2025 +0800
+
+    Initial Commit

@@ -27,6 +27,13 @@ namespace Applications.Services
 
         public async Task<ClientDto> Save(ClientDto dto)
         {
+            var existingClient = await _unitOfWork.Client.Get(c => c.ClientName == dto.ClientName);
+
+            if (existingClient != null)
+            {
+                throw new InvalidOperationException($"Client '{dto.ClientName}' already exists.");
+            }
+
             var client = _mapper.Map<Client>(dto);
 
             _unitOfWork.Client.Add(client);
@@ -44,6 +51,15 @@ namespace Applications.Services
 
         public async Task<ClientDto> Update(ClientDto dto)
         {
+            var duplicate = await _unitOfWork.Client.Get(c =>
+                c.ClientName == dto.ClientName &&
+                c.ClientId != dto.ClientId);
+
+            if (duplicate != null)
+            {
+                throw new InvalidOperationException($"Client '{dto.ClientName}' already exists.");
+            }
+
             var client = _mapper.Map<Client>(dto);
 
             _unitOfWork.Client.Update(client);

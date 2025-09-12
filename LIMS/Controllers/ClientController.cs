@@ -52,17 +52,37 @@ namespace LIMS.Controllers
                 return ValidationErrorResponse();
 
             bool isEdit = dto.ClientId > 0;
-            var savedClient = isEdit
-                ? await _clientService.Update(dto)
-                : await _clientService.Save(dto);
 
-            return Json(new
+            try
             {
-                success = true,
-                message = isEdit ? "Client updated successfully." : "Client added successfully.",
-                isEdit,
-                data = savedClient
-            });
+                var savedClient = isEdit
+               ? await _clientService.Update(dto)
+               : await _clientService.Save(dto);
+
+                return Json(new
+                {
+                    success = true,
+                    message = isEdit ? "Client updated successfully." : "Client added successfully.",
+                    isEdit,
+                    data = savedClient
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while saving the client."
+                });
+            }
         }
 
         [Authorize(Policy = Permissions.Client.Delete)]
