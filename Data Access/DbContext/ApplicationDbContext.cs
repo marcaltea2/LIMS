@@ -163,16 +163,6 @@ namespace Data_Access.DbContext
                     .WithOne()
                     .HasForeignKey(tr => tr.LabTestId)
                     .OnDelete(DeleteBehavior.Cascade);
-
-                entity.HasOne(c => c.CreatedByUser)
-                    .WithMany()
-                    .HasForeignKey(c => c.CreatedBy)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(c => c.ModifiedByUser)
-                    .WithMany()
-                    .HasForeignKey(c => c.ModifiedBy)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }

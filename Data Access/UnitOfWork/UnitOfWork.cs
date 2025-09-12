@@ -29,7 +29,6 @@ namespace Data_Access.UnitOfWork
         public IRoleRepository Role { get; private set; }
         public ILabLocationRepository LabLocation { get; private set; }
         public ISampleRepository Sample { get; private set; }
-        public ILaboratoryTestRepository LaboratoryTest { get; private set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager)
@@ -50,7 +49,6 @@ namespace Data_Access.UnitOfWork
             Role = new RoleRepository(_db);
             LabLocation = new LabLocationRepository(_db);
             Sample = new SampleRepository(_db);
-            LaboratoryTest = new LaboratoryTestRepository(_db);
             _signInManager = signInManager;
         }
 

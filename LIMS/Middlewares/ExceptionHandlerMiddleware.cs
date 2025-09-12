@@ -26,53 +26,47 @@ namespace LIMS.Middlewares
             }
             catch (Exception ex)
             {
-                var errorId = Guid.NewGuid();
+                // Extract controller and action from route
+                var errorId = Guid.NewGuid().ToString();
                 var errorMessage = Uri.EscapeDataString(ex.Message);
                 var routeData = httpContext.GetRouteData();
-                var controller = routeData?.Values["controller"]?.ToString() ?? "";
-                var action = routeData?.Values["action"]?.ToString() ?? "";
+                var controller = routeData?.Values["controller"]?.ToString() ?? "UnknownController";
+                var action = routeData?.Values["action"]?.ToString() ?? "UnknownAction";
 
-                // Always log to file/console first
-                _logger.LogError(ex, "Unhandled exception in {Controller}/{Action}. ErrorId: {ErrorId}", controller, action, errorId);
+                //Log Exception
+                _logger.LogError(ex, ex.Message);
 
-                // Try saving to DB safely
-                await TrySaveLogAsync(errorId, controller, action, ex);
-
-                // Redirect user to error page
                 httpContext.Response.Redirect($"/Error?errorId={errorId}&message={errorMessage}");
-            }
-        }
 
-        private async Task TrySaveLogAsync(Guid errorId, string controller, string action, Exception ex)
-        {
-            try
-            {
-                using var scope = _scopeFactory.CreateScope();
-                var auditLogService = scope.ServiceProvider.GetRequiredService<IAuditLogService>();
-                var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-
-                // Check DB connectivity
-                if (!await context.Database.CanConnectAsync())
+                try
                 {
-                    _logger.LogWarning("Skipping audit log. Database is unreachable. ErrorId: {ErrorId}", errorId);
-                    return;
+                    //Save error log
+                    using (var scope = _scopeFactory.CreateScope())
+                    {
+                        var auditLogService = scope.ServiceProvider.GetRequiredService<IAuditLogService>();
+
+                        var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+                        // Check DB connectivity (will fail fast if DB is unreachable)
+                        if (!await context.Database.CanConnectAsync())
+                        {
+                            _logger.LogWarning("Skipping audit log. Database is unreachable.");
+                            return;
+                        }
+
+                        await auditLogService.SaveLog(new LogDto
+                        {
+                            Action = $"{controller}/{action}",
+                            ErrorMessage = ex.ToString(),
+                            StackTrace = ex.StackTrace,
+                            Remarks = $"Exception occurred in {controller}/{action}: {ex.Message}"
+                        });
+                    }
                 }
-
-                await auditLogService.SaveLog(new LogDto
+                catch (Exception logEx)
                 {
-                    LogId = errorId,
-                    Action = $"{controller}/{action}",
-                    ErrorMessage = ex.ToString(),
-                    StackTrace = ex.StackTrace,
-                    Remarks = $"Exception occurred in {controller}/{action}: {ex.Message}"
-                });
-
-                _logger.LogInformation("Error {ErrorId} successfully logged to DB.", errorId);
-            }
-            catch (Exception logEx)
-            {
-                // Fallback logging only
-                _logger.LogError(logEx, "Failed to save log to DB. ErrorId: {ErrorId}", errorId);
+                    _logger.LogError("Failed to save log to DB.");
+                }                
             }
         }
     }

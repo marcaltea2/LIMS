@@ -60,27 +60,6 @@ namespace Applications.DTOs
         public RoleDto? Role { get; set; }
         public LabLocationDto? LabLocation { get; set; }
 
-        [Display(Name = "Full Name")]
-        public string FullName
-        {
-            get
-            {
-                var firstInitial = !string.IsNullOrWhiteSpace(FirstName) ? FirstName[0].ToString().ToUpper() : "";
-                var middleInitial = !string.IsNullOrWhiteSpace(MiddleInitial) ? MiddleInitial.ToUpper() : "";
-                var lastName = LastName ?? "";
-
-                // Handle cases where some parts might be missing
-                if (string.IsNullOrWhiteSpace(firstInitial) && string.IsNullOrWhiteSpace(middleInitial))
-                    return lastName;
-                if (string.IsNullOrWhiteSpace(middleInitial))
-                    return $"{firstInitial}. {lastName}";
-                if (string.IsNullOrWhiteSpace(firstInitial))
-                    return $"{middleInitial}. {lastName}";
-
-                return $"{firstInitial}. {middleInitial}. {lastName}";
-            }
-        }
-
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (!IsInternal && string.IsNullOrWhiteSpace(Password))

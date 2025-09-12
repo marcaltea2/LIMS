@@ -7,7 +7,7 @@ using System.Security.Claims;
 
 namespace LIMS.Controllers
 {
-    public class AccountController : BaseController
+    public class AccountController : Controller
     {
         private readonly IAuthService _authService;
 
@@ -30,8 +30,22 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Login(LoginDto dto)
         {
             if (!ModelState.IsValid)
-                return ValidationErrorResponse();
+            {
+                var errors = ModelState
+                .Where(x => x.Value.Errors.Count > 0)
+                .ToDictionary(
+                    kvp => kvp.Key,
+                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                );
 
+                return Json(new
+                {
+                    success = false,
+                    message = "Validation failed. Please fix the errors below.",
+                    errors
+                });
+            }
+               
             var result = await _authService.Login(dto.Username, dto.Password);
 
             if (!result.Succeeded)

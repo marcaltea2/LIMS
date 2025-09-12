@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LIMS.Controllers
 {
     [Authorize(Roles = "Admin")]
-    public class ClientController : BaseController
+    public class ClientController : Controller
     {
         private readonly IClientService _clientService;
 
@@ -49,7 +49,21 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Save(ClientDto dto)
         {
             if (!ModelState.IsValid)
-                return ValidationErrorResponse();
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Count > 0)
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    message = "Validation failed. Please correct the errors and try again.",
+                    errors
+                });
+            }
 
             bool isEdit = dto.ClientId > 0;
             var savedClient = isEdit

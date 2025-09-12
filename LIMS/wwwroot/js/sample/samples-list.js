@@ -8,8 +8,8 @@
             dataSrc: ''
         },
         columns: [
-            { data: 'productName', width: "35%" },
-            { data: 'sampleSource', width: "15%" },
+            { data: 'productName', width: "40%" },
+            { data: 'sampleSource', width: "20%" },
             {
                 data: 'sampledDate',
                 width: "10%",
@@ -24,8 +24,7 @@
                     return `${day}-${month}-${year}`;
                 }
             },
-            { data: 'labTestNumber', width: "15%" },
-            { data: 'quantity', width: "5%" },
+            { data: 'quantity', width: "10%" 
             { data: 'requestedBy', width: "10%" },
             { data: 'status', width: "10%" }
         ],

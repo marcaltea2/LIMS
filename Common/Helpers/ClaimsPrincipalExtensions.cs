@@ -1,5 +1,4 @@
-﻿using Common.Constants;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,18 +12,6 @@ namespace Common.Helpers
     {
         public static string? GetUserId(this ClaimsPrincipal user) =>
             user?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-        public static UserRoleEnum? GetUserRole(this ClaimsPrincipal user)
-        {
-            var role = user.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value;
-
-            if (Enum.TryParse<UserRoleEnum>(role, ignoreCase: true, out var parsedRole))
-            {
-                return parsedRole;
-            }
-
-            return null;
-        }
 
         public static string? GetFullName(this ClaimsPrincipal user) =>
             user?.FindFirst("FullName")?.Value;

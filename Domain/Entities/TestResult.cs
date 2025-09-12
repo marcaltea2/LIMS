@@ -12,7 +12,6 @@ namespace Domain.Entities
         [Key]
         public int ResultId { get; set; }
         public int LabTestId { get; set; }
-        public int RowNumber { get; set; }
         public string TestProperty { get; set; }
         public string? TestMethod { get; set; }
         public string? TestSpecification { get; set; }

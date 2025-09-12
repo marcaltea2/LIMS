@@ -16,29 +16,20 @@ namespace Domain.Entities
         public DateTime TestDate { get; set; }
         public DateTime DateReceived { get; set; }
         public DateTime DateTested { get; set; }
-        public string? BargeNumber { get; set; }
+        public string BargeNumber { get; set; }
         public string? Remarks { get; set; }
         public int? TestedById { get; set; }
         public int? CertifiedById { get; set; }
         public DateTime? DateCertified { get; set; }
         public int? ApprovedById { get; set; }
         public DateTime? DateApproved { get; set; }
-        public bool IsCertified { get; set; }
-        public bool IsApproved { get; set; }
         public bool IsActive { get; set; }
         public bool IsArchived { get; set; }
-
-        public int CreatedBy { get; set; }
-        public DateTime CreatedDate { get; set; }
-        public int? ModifiedBy { get; set; }
-        public DateTime? ModifiedDate { get; set; }
 
         public virtual Sample Sample { get; set; }
         public virtual User? TestedBy { get; set; }
         public virtual User? CertifiedBy { get; set; }
         public virtual User? ApprovedBy { get; set; }
         public virtual ICollection<TestResult> TestResults { get; set; }
-        public virtual User CreatedByUser { get; set; }
-        public virtual User? ModifiedByUser { get; set; }
     }
 }

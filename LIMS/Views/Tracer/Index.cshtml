@@ -1,0 +1,32 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Sample Tracer";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetSamples", "Tracer")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-body">
+            <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th>Sample</th>
+                        <th>Source</th>
+                        <th>Sample Date</th>
+                        <th>Qty.</th>
+                        <th>Requested By</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/sample/samples-list.js"></script>
+}
+
+

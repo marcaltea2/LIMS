@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LIMS.Controllers
 {
     [Authorize(Roles = "Admin")]
-    public class ProductController : BaseController
+    public class ProductController : Controller
     {
         private readonly IProductTypeService _productTypeService;
         private readonly IProductService _productService;
@@ -52,7 +52,21 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Save(ProductDto dto)
         {
             if (!ModelState.IsValid)
-                return ValidationErrorResponse();
+            {
+                var errors = ModelState
+                    .Where(x => x.Value.Errors.Count > 0)
+                    .ToDictionary(
+                        kvp => kvp.Key,
+                        kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                    );
+
+                return Json(new
+                {
+                    success = false,
+                    message = "Validation failed. Please correct the errors and try again.",
+                    errors
+                });
+            }
 
             bool isEdit = dto.ProductId > 0;
             var savedProduct = isEdit
