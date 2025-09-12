@@ -1,56 +1,225 @@
-﻿body {
-    background: linear-gradient(135deg, #0a0f2c, #162447, #1f4068) !important;
-    background-attachment: fixed;
-    background-size: cover;
-   /* color: #b0b0b0;*/
-}
+﻿/* Modern AdminLTE Sidebar Navigation Styles */
 
-.content-wrapper,
-.main-sidebar,
-.main-footer {
-    background: transparent !important;
-    background-color: transparent !important;
-}
-
-/* Make header/navbar transparent */
-.main-header {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important; /* remove default shadow */
-    border: none !important; /* remove any border */
-}
-
-/* Navbar text and icons */
-.navbar, .navbar a, .navbar-nav .nav-link {
-    color: #b0b0b0 !important;
-    font-weight: 500;
-}
-
-    .navbar a:hover, .navbar-nav .nav-link:hover {
-        color: #b0b0b0 !important; /* Gold hover effect */
-    }
-
-/* Glassmorphism Sidebar */
+/* Main sidebar container */
 .main-sidebar {
-    background: rgba(255, 255, 255, 0.1) !important; /* Semi-transparent white */
-    backdrop-filter: blur(12px); /* Frosted glass effect */
-    -webkit-backdrop-filter: blur(12px); /* Safari support */
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); /* Depth */
-    color: #fff !important;
+    background: #2596be !important;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Sidebar links */
-.sidebar a {
-    color: #e0e0e0 !important; /* Softer white for text */
-    transition: color 0.3s ease, background 0.3s ease;
+/* Brand logo area */
+.brand-link {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    text-decoration: none;
 }
 
-    .sidebar a:hover {
-        color: #ffffff !important; /* Pure white on hover */
-        background: rgba(255, 255, 255, 0.15); /* Slight hover highlight */
+.brand-text {
+    color: white !important;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* Sidebar menu container */
+.sidebar {
+    padding: 20px 15px;
+}
+
+/* Navigation menu */
+.nav-sidebar {
+    padding: 0;
+}
+
+    .nav-sidebar > .nav-item {
+        margin-bottom: 8px;
     }
 
-/* Sidebar headers */
-.sidebar .nav-header {
-    color: #bbbbbb !important; /* Muted header text */
+    /* Menu items styling */
+    .nav-sidebar .nav-item .nav-link {
+        background: transparent;
+        color: rgba(255, 255, 255, 0.9) !important;
+        border-radius: 12px;
+        padding: 12px 18px;
+        margin: 0 5px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-weight: 500;
+        font-size: 14px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        /* Icon styling */
+        .nav-sidebar .nav-item .nav-link i {
+            color: rgba(255, 255, 255, 0.8);
+            margin-right: 12px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effects */
+        .nav-sidebar .nav-item .nav-link:hover {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+            .nav-sidebar .nav-item .nav-link:hover i {
+                color: white;
+                transform: scale(1.1);
+            }
+
+        /* Active menu item */
+        .nav-sidebar .nav-item.menu-open > .nav-link,
+        .nav-sidebar .nav-item .nav-link.active {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transform: translateX(3px);
+        }
+
+            .nav-sidebar .nav-item.menu-open > .nav-link i,
+            .nav-sidebar .nav-item .nav-link.active i {
+                color: white;
+            }
+
+            /* Active indicator */
+            .nav-sidebar .nav-item .nav-link.active::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 4px;
+                height: 60%;
+                background: white;
+                border-radius: 0 4px 4px 0;
+            }
+
+/* Submenu styling */
+.nav-treeview {
+    padding-left: 0;
+    margin-top: 8px;
 }
+
+    .nav-treeview .nav-item .nav-link {
+        color: rgba(255, 255, 255, 0.7) !important;
+        padding: 8px 18px 8px 45px;
+        font-size: 13px;
+        margin: 2px 5px;
+        border-radius: 8px;
+    }
+
+        .nav-treeview .nav-item .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
+            transform: translateX(3px);
+        }
+
+        .nav-treeview .nav-item .nav-link.active {
+            background: rgba(255, 255, 255, 0.15) !important;
+            color: white !important;
+        }
+
+/* Dropdown arrow */
+.nav-sidebar .nav-item .nav-link .right {
+    transition: transform 0.3s ease;
+}
+
+.nav-sidebar .nav-item.menu-open > .nav-link .right {
+    transform: rotate(-90deg);
+}
+
+/* Scrollbar styling */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+}
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+/* User panel styling (if present) */
+.user-panel {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+    .user-panel .info a {
+        color: white !important;
+        font-weight: 500;
+    }
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .main-sidebar {
+        margin-left: -250px;
+    }
+
+    .sidebar-open .main-sidebar {
+        margin-left: 0;
+    }
+}
+
+/* Animation for menu items */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nav-sidebar .nav-item {
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+    .nav-sidebar .nav-item:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .nav-sidebar .nav-item:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .nav-sidebar .nav-item:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .nav-sidebar .nav-item:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .nav-sidebar .nav-item:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .nav-sidebar .nav-item:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    /* Focus states for accessibility */
+    .nav-sidebar .nav-item .nav-link:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.5);
+        outline-offset: 2px;
+    }

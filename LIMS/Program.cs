@@ -1,4 +1,5 @@
 ﻿using Applications.Interfaces;
+using Common.Helpers.Models;
 using Data_Access.DbContext;
 using Data_Access.Seeder;
 using Domain.Entities;
@@ -87,6 +88,11 @@ builder.Services.Configure<IdentityOptions>(options =>
 
 #region Authorization Policies
 builder.Services.AddPermissionPolicies();
+#endregion
+
+#region Email Settings
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
 #endregion
 
 builder.Services.ConfigureApplicationCookie(options =>

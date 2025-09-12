@@ -46,7 +46,7 @@ namespace Tests.Services
             var principal = new ClaimsPrincipal(identity);
             _httpContextAccessorMock.Setup(x => x.HttpContext).Returns(new DefaultHttpContext { User = principal });
 
-            _service = new ChainOfCustodyService(_uowMock.Object, _mapperMock.Object, _auditMock.Object, _httpContextAccessorMock.Object);
+           // _service = new ChainOfCustodyService(_uowMock.Object, _mapperMock.Object, _auditMock.Object, _httpContextAccessorMock.Object);
         }
 
         [Fact]

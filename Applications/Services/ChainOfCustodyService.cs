@@ -6,6 +6,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using System.Linq.Expressions;
+using System.Text;
 
 namespace Applications.Services
 {
@@ -15,13 +16,15 @@ namespace Applications.Services
         private readonly IMapper _mapper;
         private readonly IAuditLogService _auditLogService;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IEmailService _emailService;
 
-        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService, IHttpContextAccessor httpContextAccessor)
+        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService, IHttpContextAccessor httpContextAccessor, IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _auditLogService = auditLogService;
             _httpContextAccessor = httpContextAccessor;
+            _emailService = emailService;
         }
 
         public async Task<ChainOfCustodyDto> Save(ChainOfCustodyDto dto)
@@ -41,6 +44,8 @@ namespace Applications.Services
 
             _unitOfWork.ChainOfCustody.Add(chainOfCustody);
             await _unitOfWork.Save();
+
+            await SendEmailToTesters(chainOfCustody.COCId);
 
             await _auditLogService.SaveLog(new LogDto
             {
@@ -130,6 +135,50 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<ChainOfCustodyDto>>(chainOfCustodies);
+        }
+
+        private async Task SendEmailToTesters(int id)
+        {
+            var coc = await _unitOfWork.ChainOfCustody.GetChainOfCustody(c => c.COCId == id);
+
+            var subject = $"Chain Of Custody Created - {coc?.Client?.ClientName ?? ""}";
+
+            var sb = new StringBuilder();
+            sb.AppendLine("<p>Dear Laboratory Tester,</p>");
+            sb.AppendLine($"<p>The following samples have been created for testing purposes upon request by <strong>{coc?.CreatedByUser.LastName ?? ""}, {coc?.CreatedByUser.FirstName ?? ""} {coc?.CreatedByUser.MiddleInitial ?? ""}</strong> from <strong>{coc?.Client?.ClientName ?? ""}</strong>:</p>");
+
+            sb.AppendLine("<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>");
+            sb.AppendLine("<tr style='background-color:#f2f2f2;'>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Name</th>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Type</th>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Source</th>");
+            sb.AppendLine("<th style='text-align:center;'>Date Sampled</th>");
+            sb.AppendLine("<th style='text-align:center;'>Quantity</th>");
+            sb.AppendLine("<th style='text-align:center;'>Test Required</th>");
+            sb.AppendLine("<th style='text-align:center;'>Notes</th>");
+
+            sb.AppendLine("</tr>");
+
+            foreach (var sample in coc.Samples)
+            {
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td>{sample.Product.ProductName}</td>");
+                sb.AppendLine($"<td>{sample.Product.ProductType.ProductTypeName}</td>");
+                sb.AppendLine($"<td>{sample.SampleSource}</td>");
+                sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
+                sb.AppendLine($"<td>{sample.Quantity}</td>");
+                sb.AppendLine($"<td>{sample.TestRequired}</td>");
+                sb.AppendLine($"<td>{sample.Notes}</td>");
+                sb.AppendLine("</tr>");
+            }
+
+            sb.AppendLine("</table>");
+
+            var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == "Tester" && u.IsActive);
+            foreach (var tester in testers)
+            {
+                await _emailService.SendEmailAsync(tester.Email, subject, sb.ToString(), true);
+            }
         }
     }
 }
