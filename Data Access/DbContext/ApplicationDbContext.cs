@@ -32,6 +32,12 @@ namespace Data_Access.DbContext
         public DbSet<SampleStatus> SampleStatuses { get; set; }
         public DbSet<LaboratoryTest> LaboratoryTests { get; set; }
         public DbSet<TestResult> TestResults { get; set; }
+        public DbSet<InventoryItemCategory> InventoryItemCategories { get; set; }
+        public DbSet<InventoryItem> InventoryItems { get; set; }
+        public DbSet<InventoryTransaction> InventoryTransactions { get; set; }
+        public DbSet<EquipmentStatus> EquipmentStatuses { get; set; }
+        public DbSet<Equipment> Equipments { get; set; }
+        public DbSet<Calibration> Calibrations { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -42,57 +48,87 @@ namespace Data_Access.DbContext
             RoleSeeder.SeedRoles(builder);
             SampleStatusSeeder.SeedSampleStatus(builder);
             ProductTypeSeeder.SeedProductTypes(builder);
+            InventoryItemCategorySeeder.SeedInventoryItemCategories(builder);
+            LabLocationsSeeder.SeedLabLocations(builder);
+            EquipmentStatusSeeder.SeedEquipmentStatus(builder);
             #endregion
 
-            builder.Entity<IdentityUserRole<int>>()
-                .HasOne<User>()
-                .WithMany()
-                .HasForeignKey(ur => ur.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            builder.Entity<IdentityUserRole<int>>()
-                .HasOne<Role>()
-                .WithMany()
-                .HasForeignKey(ur => ur.RoleId)
-                .OnDelete(DeleteBehavior.Restrict);
-
+            #region Identity
             builder.Entity<User>().Property(u => u.Id).ValueGeneratedOnAdd();
             builder.Entity<Role>().Property(r => r.Id).ValueGeneratedOnAdd();
-            builder.Entity<Client>().Property(c => c.ClientId).ValueGeneratedOnAdd();
-            builder.Entity<LabLocation>().Property(l => l.LabLocationId).ValueGeneratedOnAdd();
-            builder.Entity<Product>().Property(p => p.ProductId).ValueGeneratedOnAdd();
-            builder.Entity<ChainOfCustody>().Property(c => c.COCId).ValueGeneratedOnAdd();
-            builder.Entity<SampleStatus>().Property(s => s.StatusId).ValueGeneratedOnAdd();
-            builder.Entity<LaboratoryTest>().Property(l => l.LabTestId).ValueGeneratedOnAdd();
-            builder.Entity<TestResult>().Property(t => t.ResultId).ValueGeneratedOnAdd();
 
-            builder.Entity<RoleModuleAccess>()
-                .HasKey(rm => new { rm.RoleId, rm.ModuleId });
+            builder.Entity<IdentityUserRole<int>>(entity =>
+            {
+                entity.HasOne<User>()
+                    .WithMany()
+                    .HasForeignKey(ur => ur.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Entity<RoleModuleAccess>()
-                .HasOne(rm => rm.Role)
-                .WithMany(r => r.RoleModulesAccess)
-                .HasForeignKey(rm => rm.RoleId);
+                entity.HasOne<Role>()
+                    .WithMany()
+                    .HasForeignKey(ur => ur.RoleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+            #endregion
 
-            builder.Entity<RoleModuleAccess>()
-                .HasOne(rm => rm.Module)
-                .WithMany(m => m.RoleModulesAccess)
-                .HasForeignKey(rm => rm.ModuleId);
+            #region RoleModuleAccess
+            builder.Entity<RoleModuleAccess>(entity =>
+            {
+                entity.HasKey(rm => new { rm.RoleId, rm.ModuleId });
 
+                entity.HasOne(rm => rm.Role)
+                    .WithMany(r => r.RoleModulesAccess)
+                    .HasForeignKey(rm => rm.RoleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(rm => rm.Module)
+                    .WithMany(m => m.RoleModulesAccess)
+                    .HasForeignKey(rm => rm.ModuleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+            #endregion
+
+            #region Log
             builder.Entity<Log>()
                 .HasOne(l => l.User)
                 .WithMany()
                 .HasForeignKey(l => l.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            #endregion
 
-            builder.Entity<Product>()
-                 .HasOne(p => p.ProductType)
-                 .WithMany()
-                 .HasForeignKey(p => p.ProductTypeId)
-                 .OnDelete(DeleteBehavior.Restrict);
+            #region Product
+            builder.Entity<Product>(entity =>
+            {
+                entity.Property(p => p.ProductId)
+                    .ValueGeneratedOnAdd();
 
+                entity.HasOne(p => p.ProductType)
+                    .WithMany()
+                    .HasForeignKey(p => p.ProductTypeId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+            #endregion
+
+            #region Client
+            builder.Entity<Client>().Property(c => c.ClientId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region LabLocation
+            builder.Entity<LabLocation>().Property(l => l.LabLocationId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region ChainOfCustody
             builder.Entity<ChainOfCustody>(entity =>
             {
+                entity.Property(c => c.COCId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
+                entity.Property(e => e.CreatedDate)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
                 entity.HasOne(c => c.Client)
                     .WithMany()
                     .HasForeignKey(c => c.ClientId)
@@ -113,7 +149,9 @@ namespace Data_Access.DbContext
                     .HasForeignKey(c => c.ModifiedBy)
                     .OnDelete(DeleteBehavior.Restrict);
             });
+            #endregion
 
+            #region Sample
             builder.Entity<Sample>(entity =>
             {
                 entity.HasOne(s => s.ChainOfCustody)
@@ -136,9 +174,24 @@ namespace Data_Access.DbContext
                     .HasForeignKey<LaboratoryTest>(l => l.SampleId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
+            #endregion
 
+            #region SmapleStatus
+            builder.Entity<SampleStatus>().Property(s => s.StatusId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region LaboratoryTest
             builder.Entity<LaboratoryTest>(entity =>
             {
+                entity.Property(l => l.LabTestId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.CreatedDate)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
                 entity.HasOne(l => l.Sample)
                     .WithOne(s => s.LaboratoryTest)
                     .HasForeignKey<LaboratoryTest>(l => l.SampleId)
@@ -174,6 +227,119 @@ namespace Data_Access.DbContext
                     .HasForeignKey(c => c.ModifiedBy)
                     .OnDelete(DeleteBehavior.Restrict);
             });
+            #endregion
+
+            #region TestResult
+            builder.Entity<TestResult>().Property(t => t.ResultId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region InventoryItemCategory
+            builder.Entity<InventoryItemCategory>().Property(c => c.CategoryId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region InventoryItem
+            builder.Entity<InventoryItem>(entity =>
+            {
+                entity.Property(i => i.ItemId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
+                entity.HasOne(d => d.InventoryItemCategory)
+                    .WithMany()
+                    .HasForeignKey(d => d.CategoryId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+            #endregion
+
+            #region InventoryTransaction
+            builder.Entity<InventoryTransaction>(entity =>
+            {
+                entity.Property(t => t.TransactionId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.CreatedDate)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
+                entity.HasOne(e => e.InventoryItem)
+                    .WithMany()
+                    .HasForeignKey(e => e.ItemId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.LabLocation)
+                    .WithMany()
+                    .HasForeignKey(e => e.LabLocationId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.CreatedBy)
+                    .WithMany()
+                    .HasForeignKey(e => e.CreatedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.ModifiedBy)
+                    .WithMany()
+                    .HasForeignKey(e => e.ModifiedById)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+            #endregion
+
+            #region Equipment
+            builder.Entity<Equipment>(entity =>
+            {
+                entity.Property(e => e.EquipmentId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
+                entity.HasOne(e => e.EquipmentStatus)
+                    .WithMany()
+                    .HasForeignKey(e => e.EquipStausId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.LabLocation)
+                    .WithMany()
+                    .HasForeignKey(e => e.LabLocationId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+            #endregion
+
+            #region Calibration
+            builder.Entity<Calibration>(entity =>
+            {
+                entity.Property(e => e.CalibrationId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.IsActive)
+                    .HasDefaultValue(true);
+
+                entity.Property(e => e.CreatedDate)
+                    .HasDefaultValueSql("GETUTCDATE()");
+
+                entity.HasOne(e => e.Equipment)
+                    .WithMany()
+                    .HasForeignKey(e => e.EquipmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.CreatedBy)
+                    .WithMany()
+                    .HasForeignKey(e => e.CreatedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.ModifiedfBy)
+                    .WithMany()
+                    .HasForeignKey(e => e.ModifiedById)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired(false);
+            });
+
+            #endregion
         }
     }
 }

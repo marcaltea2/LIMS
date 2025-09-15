@@ -22,6 +22,61 @@ namespace Data_Access.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Domain.Entities.Calibration", b =>
+                {
+                    b.Property<int>("CalibrationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CalibrationId"));
+
+                    b.Property<string>("CalibratedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CalibrationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CreatedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<int>("EquipmentId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<int>("ModifiedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("NextCalibrationDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Remarks")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CalibrationId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.HasIndex("ModifiedById");
+
+                    b.ToTable("Calibrations");
+                });
+
             modelBuilder.Entity("Domain.Entities.ChainOfCustody", b =>
                 {
                     b.Property<int>("COCId")
@@ -40,10 +95,14 @@ namespace Data_Access.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<bool>("IsRegularTAT")
                         .HasColumnType("bit");
@@ -105,6 +164,211 @@ namespace Data_Access.Migrations
                     b.ToTable("Clients");
                 });
 
+            modelBuilder.Entity("Domain.Entities.Equipment", b =>
+                {
+                    b.Property<int>("EquipmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentId"));
+
+                    b.Property<int>("EquipStausId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<int?>("LabLocationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("EquipmentId");
+
+                    b.HasIndex("EquipStausId");
+
+                    b.HasIndex("LabLocationId");
+
+                    b.ToTable("Equipments");
+                });
+
+            modelBuilder.Entity("Domain.Entities.EquipmentStatus", b =>
+                {
+                    b.Property<int>("EquipStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipStatusId"));
+
+                    b.Property<string>("StatusName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("EquipStatusId");
+
+                    b.ToTable("EquipmentStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            EquipStatusId = 1,
+                            StatusName = "Available"
+                        },
+                        new
+                        {
+                            EquipStatusId = 2,
+                            StatusName = "In Use"
+                        },
+                        new
+                        {
+                            EquipStatusId = 3,
+                            StatusName = "Under Maintenance"
+                        },
+                        new
+                        {
+                            EquipStatusId = 4,
+                            StatusName = "Decommissioned"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryItem", b =>
+                {
+                    b.Property<int>("ItemId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemId"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CriticalLevel")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ItemId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("InventoryItems");
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryItemCategory", b =>
+                {
+                    b.Property<int>("CategoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CategoryId");
+
+                    b.ToTable("InventoryItemCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            CategoryId = 1,
+                            CategoryName = "Laboratory Reagents"
+                        },
+                        new
+                        {
+                            CategoryId = 2,
+                            CategoryName = "Chemicals"
+                        },
+                        new
+                        {
+                            CategoryId = 3,
+                            CategoryName = "Glasswares"
+                        },
+                        new
+                        {
+                            CategoryId = 4,
+                            CategoryName = "Office Supplies"
+                        },
+                        new
+                        {
+                            CategoryId = 5,
+                            CategoryName = "Equipment"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryTransaction", b =>
+                {
+                    b.Property<int>("TransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TransactionId"));
+
+                    b.Property<int>("CreatedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LabLocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ModifiedById")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("TransactionDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TransactionId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("LabLocationId");
+
+                    b.HasIndex("ModifiedById");
+
+                    b.ToTable("InventoryTransactions");
+                });
+
             modelBuilder.Entity("Domain.Entities.LabLocation", b =>
                 {
                     b.Property<int>("LabLocationId")
@@ -128,6 +392,36 @@ namespace Data_Access.Migrations
                     b.HasKey("LabLocationId");
 
                     b.ToTable("LabLocations");
+
+                    b.HasData(
+                        new
+                        {
+                            LabLocationId = 1,
+                            Address = "Jesus, Manila, Philippines",
+                            Name = "Petron Research & Laboratory Center",
+                            Site = "Manila"
+                        },
+                        new
+                        {
+                            LabLocationId = 2,
+                            Address = "Petron Corporation Mandaue Terminal, Looc, Mandaue City, Cebu",
+                            Name = "Petron Research & Testing Center – Mandaue",
+                            Site = "Mandaue Terminal, Looc, Mandaue City, Cebu"
+                        },
+                        new
+                        {
+                            LabLocationId = 3,
+                            Address = "San Vicente, Casinglot, Tagoloan, Misamis Oriental",
+                            Name = "Petron Research & Testing Center – Tagoloan",
+                            Site = "Tagoloan Terminal"
+                        },
+                        new
+                        {
+                            LabLocationId = 4,
+                            Address = "Brgy. 128 Zone 10, Vitas, Tondo, Manila",
+                            Name = "Petron Research & Testing Center – Harbor",
+                            Site = "Manila North Harbor Center"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.LaboratoryTest", b =>
@@ -151,7 +445,9 @@ namespace Data_Access.Migrations
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
 
                     b.Property<DateTime?>("DateApproved")
                         .HasColumnType("datetime2");
@@ -166,7 +462,9 @@ namespace Data_Access.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<bool>("IsApproved")
                         .HasColumnType("bit");
@@ -385,7 +683,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "142fa129-52d2-44d3-bfec-d63eea039906",
+                            ConcurrencyStamp = "66458630-60f0-49a1-ab14-af8d8b9955ce",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -393,7 +691,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "c157df69-749b-4f59-94b6-3842066fbca1",
+                            ConcurrencyStamp = "5fcd1d4f-b5f3-4a26-8039-f702d56645d4",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -401,7 +699,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "6f9e2710-596d-4f3b-a274-0955bde4cba9",
+                            ConcurrencyStamp = "34b65ea7-5d31-4888-8b6e-58072e5916f2",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -409,7 +707,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "85cd8a28-016f-494e-a290-ecdd28fb4f85",
+                            ConcurrencyStamp = "8c9ffb49-2e7c-47f3-bc36-0e9502c34dc8",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -417,7 +715,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "2bf5a14c-b767-4122-bedc-a0a1b67616c2",
+                            ConcurrencyStamp = "7c988a27-d2c3-40a1-9dea-0d8d2c40a75c",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -778,6 +1076,32 @@ namespace Data_Access.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Domain.Entities.Calibration", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.Equipment", "Equipment")
+                        .WithMany()
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.User", "ModifiedfBy")
+                        .WithMany()
+                        .HasForeignKey("ModifiedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Equipment");
+
+                    b.Navigation("ModifiedfBy");
+                });
+
             modelBuilder.Entity("Domain.Entities.ChainOfCustody", b =>
                 {
                     b.HasOne("Domain.Entities.Client", "Client")
@@ -802,6 +1126,69 @@ namespace Data_Access.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("ModifiedByUser");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Equipment", b =>
+                {
+                    b.HasOne("Domain.Entities.EquipmentStatus", "EquipmentStatus")
+                        .WithMany()
+                        .HasForeignKey("EquipStausId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.LabLocation", "LabLocation")
+                        .WithMany()
+                        .HasForeignKey("LabLocationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("EquipmentStatus");
+
+                    b.Navigation("LabLocation");
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryItem", b =>
+                {
+                    b.HasOne("Domain.Entities.InventoryItemCategory", "InventoryItemCategory")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("InventoryItemCategory");
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryTransaction", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.InventoryItem", "InventoryItem")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.LabLocation", "LabLocation")
+                        .WithMany()
+                        .HasForeignKey("LabLocationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.User", "ModifiedBy")
+                        .WithMany()
+                        .HasForeignKey("ModifiedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("InventoryItem");
+
+                    b.Navigation("LabLocation");
+
+                    b.Navigation("ModifiedBy");
                 });
 
             modelBuilder.Entity("Domain.Entities.LaboratoryTest", b =>
@@ -877,13 +1264,13 @@ namespace Data_Access.Migrations
                     b.HasOne("Domain.Entities.Module", "Module")
                         .WithMany("RoleModulesAccess")
                         .HasForeignKey("ModuleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Domain.Entities.Role", "Role")
                         .WithMany("RoleModulesAccess")
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Module");
