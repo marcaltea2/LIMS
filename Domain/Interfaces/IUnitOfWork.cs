@@ -20,6 +20,8 @@ namespace Domain.Interfaces
         ILabLocationRepository LabLocation { get; }
         ISampleRepository Sample { get; }
         ILaboratoryTestRepository LaboratoryTest { get; }
+        IInventoryItemCategoryRepository InventoryItemCategory { get; }
+        IInventoryItemRepository InventoryItem { get; }
 
         Task Save();
     }

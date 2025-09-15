@@ -30,6 +30,8 @@ namespace Data_Access.UnitOfWork
         public ILabLocationRepository LabLocation { get; private set; }
         public ISampleRepository Sample { get; private set; }
         public ILaboratoryTestRepository LaboratoryTest { get; private set; }
+        public IInventoryItemCategoryRepository InventoryItemCategory { get; private set; }
+        public IInventoryItemRepository InventoryItem { get; private set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager)
@@ -51,6 +53,8 @@ namespace Data_Access.UnitOfWork
             LabLocation = new LabLocationRepository(_db);
             Sample = new SampleRepository(_db);
             LaboratoryTest = new LaboratoryTestRepository(_db);
+            InventoryItemCategory = new InventoryItemCategoryRepository(_db);
+            InventoryItem = new InventoryItemRepository(_db);
             _signInManager = signInManager;
         }
 

@@ -33,6 +33,8 @@ namespace LIMS.Extensions
             services.AddScoped<ISampleService, SampleService>();
             services.AddScoped<ISampleStatusService, SampleStatusService>();
             services.AddScoped<ILaboratoryTestService, LaboratoryTestService>();
+            services.AddScoped<IInventoryItemCategoryService, InventoryItemCategoryService>();
+            services.AddScoped<IInventoryItemService, InventoryItemService>();
 
             services.AddScoped<IReportService, ReportService>();
             services.AddTransient<IEmailService, EmailService>();

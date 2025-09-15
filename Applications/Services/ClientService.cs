@@ -1,6 +1,7 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using AutoMapper;
+using Common.Helpers;
 using Domain.Entities;
 using Domain.Interfaces;
 using System;
@@ -29,10 +30,7 @@ namespace Applications.Services
         {
             var existingClient = await _unitOfWork.Client.Get(c => c.ClientName == dto.ClientName);
 
-            if (existingClient != null)
-            {
-                throw new InvalidOperationException($"Client '{dto.ClientName}' already exists.");
-            }
+            DuplicateValidator.ValidateDuplicate(existingClient, "Client", dto.ClientName, x => x.IsActive);
 
             var client = _mapper.Map<Client>(dto);
 
@@ -55,10 +53,7 @@ namespace Applications.Services
                 c.ClientName == dto.ClientName &&
                 c.ClientId != dto.ClientId);
 
-            if (duplicate != null)
-            {
-                throw new InvalidOperationException($"Client '{dto.ClientName}' already exists.");
-            }
+            DuplicateValidator.ValidateDuplicate(duplicate, "Client", dto.ClientName, x => x.IsActive);
 
             var client = _mapper.Map<Client>(dto);
 

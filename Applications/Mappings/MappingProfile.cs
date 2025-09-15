@@ -26,6 +26,8 @@ namespace Applications.Mappings
             CreateMap<SampleStatus, SampleStatusDto>().ReverseMap();
             CreateMap<LaboratoryTest, LaboratoryTestDto>().ReverseMap();
             CreateMap<TestResult, TestResultDto>().ReverseMap();
+            CreateMap<InventoryItemCategory, InventoryItemCategoryDto>().ReverseMap();
+            CreateMap<InventoryItem, InventoryItemDto>().ReverseMap();
         }
     }
 }

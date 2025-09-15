@@ -1,6 +1,7 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using AutoMapper;
+using Common.Helpers;
 using Domain.Entities;
 using Domain.Interfaces;
 using System;
@@ -29,18 +30,15 @@ namespace Applications.Services
         {
             var existingProduct = await _unitOfWork.Product.Get(p => p.ProductName == dto.ProductName);
 
-            if (existingProduct != null)
-            {
-                throw new InvalidOperationException($"Product '{dto.ProductName}' already exists.");
-            }
-
+            DuplicateValidator.ValidateDuplicate(existingProduct, "Product", dto.ProductName, x => x.IsActive);
+            
             var product = _mapper.Map<Product>(dto);
 
             _unitOfWork.Product.Add(product);
 
             await _unitOfWork.Save();
 
-            var savedProduct = await _unitOfWork.Product.Get(p => p.ProductId == product.ProductId, includeProperties: "ProductType");
+            product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
             await _auditLogService.SaveLog(new LogDto
             {
@@ -48,7 +46,7 @@ namespace Applications.Services
                 Remarks = $"Product {dto.ProductName} has been created."
             });
 
-            return _mapper.Map<ProductDto>(savedProduct);
+            return _mapper.Map<ProductDto>(product);
         }
 
         public async Task<ProductDto> Update(ProductDto dto)
@@ -58,10 +56,7 @@ namespace Applications.Services
                 p.ProductName == dto.ProductName &&
                 p.ProductId != dto.ProductId);
 
-            if (duplicate != null)
-            {
-                throw new InvalidOperationException($"Product '{dto.ProductName}' already exists.");
-            }
+            DuplicateValidator.ValidateDuplicate(duplicate, "Product", dto.ProductName, x => x.IsActive);
 
             var product = _mapper.Map<Product>(dto);
 
@@ -69,7 +64,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            var savedProduct = await _unitOfWork.Product.Get(p => p.ProductId == product.ProductId, includeProperties: "ProductType");
+            product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
             await _auditLogService.SaveLog(new LogDto
             {
@@ -77,7 +72,7 @@ namespace Applications.Services
                 Remarks = $"Product {dto.ProductName} has been updated."
             });
 
-            return _mapper.Map<ProductDto>(savedProduct);
+            return _mapper.Map<ProductDto>(product);
         }
 
         public async Task<bool> Delete(int id)
@@ -124,6 +119,6 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<ProductDto>>(products);
-        }
+        }       
     }
 }
