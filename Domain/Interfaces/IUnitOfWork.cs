@@ -10,7 +10,6 @@ namespace Domain.Interfaces
     {
         IAuthRepository Auth { get; }
         IUserRepository User { get; }
-        ILogRepository Log { get; }
         IClientRepository Client { get; }
         IProductRepository Product { get; }
         IProductTypeRepository ProductType { get; }
@@ -22,6 +21,7 @@ namespace Domain.Interfaces
         ILaboratoryTestRepository LaboratoryTest { get; }
         IInventoryItemCategoryRepository InventoryItemCategory { get; }
         IInventoryItemRepository InventoryItem { get; }
+        IActivityLoggerRepository ActivityLogger { get; }
 
         Task Save();
     }

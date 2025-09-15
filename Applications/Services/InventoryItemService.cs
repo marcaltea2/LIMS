@@ -18,13 +18,11 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IAuditLogService _auditLogService;
 
-        public InventoryItemService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService)
+        public InventoryItemService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _auditLogService = auditLogService;
         }
 
         public async Task<InventoryItemDto> Save(InventoryItemDto dto)
@@ -41,11 +39,7 @@ namespace Applications.Services
 
             item.InventoryItemCategory = (await _unitOfWork.InventoryItemCategory.Get(c => c.CategoryId == dto.CategoryId))!;
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Inventory Item Save",
-                Remarks = $"Inventory Item {dto.Name} has been created."
-            });
+            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Save", $"Inventory Item {dto.Name} has been created.");
 
             return _mapper.Map<InventoryItemDto>(item);
         }
@@ -67,12 +61,8 @@ namespace Applications.Services
 
             item.InventoryItemCategory = (await _unitOfWork.InventoryItemCategory.Get(c => c.CategoryId == dto.CategoryId))!;
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Inventory Item Update",
-                Remarks = $"Inventory Item {dto.Name} has been updated."
-            });
-
+            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Update", $"Inventory Item {dto.Name} has been updated.");
+           
             return _mapper.Map<InventoryItemDto>(item);
         }
 
@@ -89,12 +79,8 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Inventory Item Delete",
-                Remarks = $"Inventory Item {item.Name} has been deleted."
-            });
-
+            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Delete", $"Inventory Item {item.Name} has been deleted.");
+           
             return true;
         }
 
