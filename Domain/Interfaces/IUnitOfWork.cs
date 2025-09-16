@@ -22,6 +22,8 @@ namespace Domain.Interfaces
         IInventoryItemCategoryRepository InventoryItemCategory { get; }
         IInventoryItemRepository InventoryItem { get; }
         IActivityLoggerRepository ActivityLogger { get; }
+        IEquipmentStatusRepository EquipmentStatus { get; }
+        IEquipmentRepository Equipment { get; }
 
         Task Save();
     }

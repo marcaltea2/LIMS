@@ -28,6 +28,8 @@ namespace Applications.Mappings
             CreateMap<TestResult, TestResultDto>().ReverseMap();
             CreateMap<InventoryItemCategory, InventoryItemCategoryDto>().ReverseMap();
             CreateMap<InventoryItem, InventoryItemDto>().ReverseMap();
+            CreateMap<EquipmentStatus, EquipmentStatusDto>().ReverseMap();
+            CreateMap<Equipment, EquipmentDto>().ReverseMap();
         }
     }
 }

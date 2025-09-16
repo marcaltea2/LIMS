@@ -34,6 +34,8 @@ namespace Data_Access.UnitOfWork
         public IInventoryItemCategoryRepository InventoryItemCategory { get; private set; }
         public IInventoryItemRepository InventoryItem { get; private set; }
         public IActivityLoggerRepository ActivityLogger { get; set; }
+        public IEquipmentStatusRepository EquipmentStatus { get; set; }
+        public IEquipmentRepository Equipment { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager, IActivityLoggerRepository activityLogger)
@@ -56,6 +58,8 @@ namespace Data_Access.UnitOfWork
             LaboratoryTest = new LaboratoryTestRepository(_db);
             InventoryItemCategory = new InventoryItemCategoryRepository(_db);
             InventoryItem = new InventoryItemRepository(_db);
+            EquipmentStatus = new EquipmentStatusRepository(_db);
+            Equipment = new EquipmentRepository(_db);
 
             ActivityLogger = activityLogger;
 
