@@ -18,11 +18,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public InventoryItemService(IUnitOfWork unitOfWork, IMapper mapper)
+        public InventoryItemService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<InventoryItemDto> Save(InventoryItemDto dto)
@@ -39,7 +41,7 @@ namespace Applications.Services
 
             item.InventoryItemCategory = (await _unitOfWork.InventoryItemCategory.Get(c => c.CategoryId == dto.CategoryId))!;
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Save", $"Inventory Item {dto.Name} has been created.");
+            await _activityLoggerService.LogInfoAsync("InventoryItem/Save", $"Inventory Item {dto.Name} has been created.");
 
             return _mapper.Map<InventoryItemDto>(item);
         }
@@ -61,7 +63,7 @@ namespace Applications.Services
 
             item.InventoryItemCategory = (await _unitOfWork.InventoryItemCategory.Get(c => c.CategoryId == dto.CategoryId))!;
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Update", $"Inventory Item {dto.Name} has been updated.");
+            await _activityLoggerService.LogInfoAsync("InventoryItem/Update", $"Inventory Item {dto.Name} has been updated.");
            
             return _mapper.Map<InventoryItemDto>(item);
         }
@@ -79,7 +81,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("InventoryItem/Delete", $"Inventory Item {item.Name} has been deleted.");
+            await _activityLoggerService.LogInfoAsync("InventoryItem/Delete", $"Inventory Item {item.Name} has been deleted.");
            
             return true;
         }

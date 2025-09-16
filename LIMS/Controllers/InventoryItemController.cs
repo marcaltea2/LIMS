@@ -18,7 +18,8 @@ namespace LIMS.Controllers
 
         public async Task<IActionResult> Index()
         {
-            ViewBag.Categories = await _inventoryItemCategoryService.GetAll();
+            var categories = await _inventoryItemCategoryService.GetAll();
+            ViewBag.Categories = categories;
 
             return View();
         }

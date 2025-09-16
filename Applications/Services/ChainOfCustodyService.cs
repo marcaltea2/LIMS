@@ -16,13 +16,15 @@ namespace Applications.Services
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IEmailService _emailService;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, IEmailService emailService)
+        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, IEmailService emailService, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _emailService = emailService;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<ChainOfCustodyDto> Save(ChainOfCustodyDto dto)
@@ -45,7 +47,7 @@ namespace Applications.Services
 
             //await SendEmailToTesters(chainOfCustody.COCId);
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
+            await _activityLoggerService.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
 
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
@@ -72,7 +74,7 @@ namespace Applications.Services
             chainOfCustody = await _unitOfWork.ChainOfCustody.UpdateCOC(chainOfCustody);
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Update", "Chain Of Custody has been updated.");
+            await _activityLoggerService.LogInfoAsync("COC/Update", "Chain Of Custody has been updated.");
 
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
@@ -93,7 +95,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Delete", "Chain Of Custody has been deleted.");
+            await _activityLoggerService.LogInfoAsync("COC/Delete", "Chain Of Custody has been deleted.");
                         
             return true;
         }

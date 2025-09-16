@@ -17,11 +17,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public ProductService(IUnitOfWork unitOfWork, IMapper mapper)
+        public ProductService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<ProductDto> Save(ProductDto dto)
@@ -38,7 +40,7 @@ namespace Applications.Services
 
             product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Save", $"Product {dto.ProductName} has been created.");
+            await _activityLoggerService.LogInfoAsync("Product/Save", $"Product {dto.ProductName} has been created.");
 
             return _mapper.Map<ProductDto>(product);
         }
@@ -60,7 +62,7 @@ namespace Applications.Services
 
             product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Update", $"Product {dto.ProductName} has been updated.");
+            await _activityLoggerService.LogInfoAsync("Product/Update", $"Product {dto.ProductName} has been updated.");
             
             return _mapper.Map<ProductDto>(product);
         }
@@ -78,7 +80,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Update", $"Product {product.ProductName} has been deleted.");
+            await _activityLoggerService.LogInfoAsync("Product/Update", $"Product {product.ProductName} has been deleted.");
                       
             return true;
         }

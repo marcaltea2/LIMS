@@ -19,12 +19,14 @@ namespace Applications.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public LaboratoryTestService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor)
+        public LaboratoryTestService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto)
@@ -41,7 +43,7 @@ namespace Applications.Services
             _unitOfWork.LaboratoryTest.Add(laboratoryTest);
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
+            await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
@@ -56,7 +58,7 @@ namespace Applications.Services
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
+            await _activityLoggerService.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
                         
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
@@ -71,7 +73,7 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
-                await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/CertifyLabTest", "Laboratory Test has been certified.");                
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/CertifyLabTest", "Laboratory Test has been certified.");                
             }
 
             return result;
@@ -87,7 +89,7 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
-                await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/ApproveLabTest", "Laboratory Test has been approved.");
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/ApproveLabTest", "Laboratory Test has been approved.");
             }
 
             return result;
@@ -103,7 +105,7 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
-                await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/ArchiveLabTest", "Laboratory Test has been archived.");
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/ArchiveLabTest", "Laboratory Test has been archived.");
             }
 
             return result;
@@ -119,7 +121,7 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
-                await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/ArchiveLabTests", "Group of Laboratory Test has been archived.");                
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/ArchiveLabTests", "Group of Laboratory Test has been archived.");                
             }
 
             return result;
@@ -141,7 +143,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("LaboratoryTest/DeleteLabTest", "Group of Laboratory Test has been deleted.");          
+            await _activityLoggerService.LogInfoAsync("LaboratoryTest/DeleteLabTest", "Group of Laboratory Test has been deleted.");          
 
             return true;
         }

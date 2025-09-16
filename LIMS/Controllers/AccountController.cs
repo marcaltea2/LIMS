@@ -1,5 +1,6 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Common.Helpers;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Mvc;
@@ -10,10 +11,12 @@ namespace LIMS.Controllers
     public class AccountController : BaseController
     {
         private readonly IAuthService _authService;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public AccountController(IAuthService authService)
+        public AccountController(IAuthService authService, IActivityLoggerService activityLoggerService)
         {
             _authService = authService;
+            _activityLoggerService = activityLoggerService;
         }
 
         public IActionResult Index()

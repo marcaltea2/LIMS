@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
 	  <!--<OutputPath>C:\Users\jdbelano\DevBin\</OutputPath>-->
+	  <!--<OutputPath>bin\Debug\net8.0\LIMS2\</OutputPath>-->
   </PropertyGroup>
 
   <ItemGroup>

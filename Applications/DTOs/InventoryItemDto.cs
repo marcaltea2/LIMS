@@ -25,6 +25,6 @@ namespace Applications.DTOs
 
         public bool IsActive { get; set; } = true;
 
-        public InventoryItemCategoryDto? Category { get; set; }
+        public InventoryItemCategoryDto? InventoryItemCategory { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using Applications.Mappings;
 using Applications.Services;
 using Data_Access.Identity;
+using Data_Access.Repositories;
 using Data_Access.UnitOfWork;
 using Domain.Entities;
 using Domain.Interfaces;
@@ -22,7 +23,8 @@ namespace LIMS.Extensions
             services.AddScoped<IUserClaimsPrincipalFactory<User>, ApplicationClaimsPrincipalFactory>();
 
             services.AddScoped<IUserService, UserService>();
-           
+
+            services.AddScoped<IActivityLoggerRepository, ActivityLoggerRepository>();
             services.AddScoped<IActivityLoggerService, ActivityLoggerService>();
             services.AddScoped<IClientService, ClientService>();
             services.AddScoped<IProductService, ProductService>();

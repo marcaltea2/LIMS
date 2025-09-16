@@ -11,13 +11,13 @@
             { data: 'itemId', visible: false, searchable: false },
             { data: "name", width: "65%" },
             {
-                data: 'category',
+                data: 'inventoryItemCategory',
                 width: "15%",
                 render: function (data) {
                     return data && data.categoryName ? data.categoryName : '';
                 }
-            }
-            { data: 'criticalLevel', width: "20%" },
+            },
+            { data: 'criticalLevel', width: "20%" }
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' }

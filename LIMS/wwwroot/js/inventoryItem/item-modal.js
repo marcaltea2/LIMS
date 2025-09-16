@@ -36,7 +36,7 @@
 
     // Open modal for Edit (click on table row)
     $("#items-table").on("click", "tr", function () {
-        let data = itemsTable.row(this).data(); // store item object in tr's data-product
+        let data = itemsTable.row(this).data(); // store item object in tr's data-item
 
         if (!data) return;
 
@@ -53,7 +53,7 @@
                         const lowerKey = key.toLowerCase();
                         $(`[name]`).each(function () {
                             if ($(this).attr("name").toLowerCase() === lowerKey) {
-                                $(this).val(product[key]);
+                                $(this).val(item[key]);
                             }
                         });
                     }
@@ -121,7 +121,7 @@
                         row.data({
                             itemId: response.data.itemId,
                             name: response.data.name,
-                            categoryName: response.data.categoryName,
+                            inventoryItemCategory: response.data.inventoryItemCategory,
                             criticalLevel: response.data.criticalLevel
                         }).draw(false);
 
@@ -132,7 +132,7 @@
                         itemsTable.row.add({
                             itemId: response.data.itemId,
                             name: response.data.name,
-                            categoryName: response.data.categoryName,
+                            inventoryItemCategory: response.data.inventoryItemCategory,
                             criticalLevel: response.data.criticalLevel
                         }).draw(false);
 
@@ -167,7 +167,7 @@
         if (isDeleting) return;
         let button = $(this);
         let originalText = button.html();
-        let selectedProductId = $("#itemForm input[name='ProductId']").val();
+        let selectedItemId = $("#itemForm input[name='ItemId']").val();
 
         if (!selectedItemId) {
             Swal.fire({

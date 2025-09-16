@@ -8,7 +8,7 @@ namespace Domain.Interfaces
 {
     public interface IActivityLoggerRepository
     {
-        Task LogInfoAsync(string action, string message);
-        Task LogErrorAsync(Guid logId, string action, Exception ex);
+        Task LogInfoAsync(string action, string message, int? userId, string ipAddress);
+        Task LogErrorAsync(Guid logId, string action, Exception ex, int? userId, string ipAddress);
     }
 }

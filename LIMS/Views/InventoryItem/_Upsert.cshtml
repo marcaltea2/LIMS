@@ -1,7 +1,7 @@
 ﻿@using Applications.DTOs
 @model InventoryItemDto
 @{
-    var types = ViewBag.Categories as List<InventoryItemCategoryDto>;
+    var categories = ViewBag.Categories as List<InventoryItemCategoryDto>;
 }
 
 <div class="modal fade" id="itemModal" data-backdrop="static" data-keyboard="false" aria-labelledby="itemModalLabel" aria-hidden="true">
@@ -29,12 +29,16 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label asp-for="CategoryId" class="font-weight-normal small-label"></label>
-                            <select asp-for="CategoryId" id="ProductTypeId" class="form-control form-control-sm">
+                            <select asp-for="CategoryId" id="CategoryId" class="form-control form-control-sm">
                                 <option value="">-- Select Category --</option>
-                                @foreach (var type in types)
+                                @if (categories != null && categories.Any())
                                 {
-                                    <option value="@type.CategoryId">@type.CategoryName</option>
+                                    @foreach (var category in categories)
+                                    {
+                                        <option value="@category.CategoryId">@category.CategoryName</option>
+                                    }
                                 }
+                                
                             </select>
                             <span asp-validation-for="CategoryId" class="text-danger small-label"></span>
                         </div>

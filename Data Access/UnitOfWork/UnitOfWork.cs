@@ -19,8 +19,6 @@ namespace Data_Access.UnitOfWork
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
         private readonly SignInManager<User> _signInManager;
-        private readonly ILogger<ActivityLoggerRepository> _activityLoggerLogger;
-        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public IAuthRepository Auth { get; private set; }
         public IUserRepository User { get; private set; }
@@ -38,7 +36,7 @@ namespace Data_Access.UnitOfWork
         public IActivityLoggerRepository ActivityLogger { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
-                              RoleManager<Role> roleManager, SignInManager<User> signInManager)
+                              RoleManager<Role> roleManager, SignInManager<User> signInManager, IActivityLoggerRepository activityLogger)
         {
             _db = db;
             _userManager = userManager;
@@ -58,7 +56,8 @@ namespace Data_Access.UnitOfWork
             LaboratoryTest = new LaboratoryTestRepository(_db);
             InventoryItemCategory = new InventoryItemCategoryRepository(_db);
             InventoryItem = new InventoryItemRepository(_db);
-            ActivityLogger = new ActivityLoggerRepository(_db, _activityLoggerLogger, _httpContextAccessor);
+
+            ActivityLogger = activityLogger;
 
             _signInManager = signInManager;
         }

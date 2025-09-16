@@ -25,13 +25,8 @@ namespace Data_Access.Repositories
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task LogInfoAsync(string action, string message)
+        public async Task LogInfoAsync(string action, string message, int? userId, string ipAddress)
         {
-            var context = _httpContextAccessor.HttpContext;
-            var ipAddress = _httpContextAccessor.HttpContext?.User.GetIpAddress(context) ?? "Unknown IP";
-            var userIdStr = _httpContextAccessor.HttpContext?.User.GetUserId();
-            int? userId = int.TryParse(userIdStr, out var id) ? id : null;
-
             _logger.LogInformation("{Action} - {Message}", action, message);
 
             var log = new Log
@@ -42,6 +37,8 @@ namespace Data_Access.Repositories
                 TimeStamp = DateTime.UtcNow,
                 IPAddress = ipAddress,
                 IsError = false,
+                ErrorMessage = null,
+                StackTrace = null,
                 Remarks = message
             };
 
@@ -49,13 +46,8 @@ namespace Data_Access.Repositories
             await _db.SaveChangesAsync();
         }
 
-        public async Task LogErrorAsync(Guid logId, string action, Exception ex)
+        public async Task LogErrorAsync(Guid logId, string action, Exception ex, int? userId, string ipAddress)
         {
-            var context = _httpContextAccessor.HttpContext;
-            var ipAddress = _httpContextAccessor.HttpContext?.User.GetIpAddress(context) ?? "Unknown IP";
-            var userIdStr = _httpContextAccessor.HttpContext?.User.GetUserId();
-            int? userId = int.TryParse(userIdStr, out var id) ? id : null;
-
             _logger.LogError(ex, "{Action} failed", action);
 
             var log = new Log
@@ -68,6 +60,7 @@ namespace Data_Access.Repositories
                 IsError = true,
                 ErrorMessage = ex.Message,
                 StackTrace = ex.StackTrace,
+                Remarks = ex.InnerException?.Message
             };
 
             _db.Logs.Add(log);

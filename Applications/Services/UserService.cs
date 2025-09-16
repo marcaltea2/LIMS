@@ -17,11 +17,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public UserService(IUnitOfWork unitOfWork, IMapper mapper)
+        public UserService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<(bool Success, string Message, UserDto? User)> Save(UserDto dto)
@@ -49,7 +51,7 @@ namespace Applications.Services
                 return (false, $"Failed to create user: {errors}", dto);
             }
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Save", $"User {dto.Username} has been created.");           
+            await _activityLoggerService.LogInfoAsync("User/Save", $"User {dto.Username} has been created.");           
 
             var savedUser = await _unitOfWork.User.Get(u => u.UserName == dto.Username, includeProperties:"Role,LabLocation,Client");
             var userDto = _mapper.Map<UserDto>(savedUser);
@@ -79,7 +81,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Updated", $"User {dto.Username} has been updated.");
+            await _activityLoggerService.LogInfoAsync("User/Updated", $"User {dto.Username} has been updated.");
            
             var updatedUser = await _unitOfWork.User.Get(u => u.Id == dto.id, includeProperties: "Role,LabLocation,Client");
             var userDto = _mapper.Map<UserDto>(updatedUser);
@@ -100,7 +102,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Delete", $"User {existingUser.UserName} has been deleted.");
+            await _activityLoggerService.LogInfoAsync("User/Delete", $"User {existingUser.UserName} has been deleted.");
 
             return (true, "User deleted successfully.");
         }
