@@ -16,9 +16,11 @@ namespace Applications.DTOs
         public string Name { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Category is required.")]
+        [Display(Name = "Category")]
         public int CategoryId { get; set; }
 
         [Range(0, int.MaxValue, ErrorMessage = "Critical level must be a non-negative number.")]
+        [Display(Name = "Critical Level")]
         public int CriticalLevel { get; set; }
 
         public bool IsActive { get; set; } = true;
