@@ -17,11 +17,15 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IUserRepository _userRepository;
+        private readonly IAuditLogService _auditLogService;
 
-        public UserService(IUnitOfWork unitOfWork, IMapper mapper)
+        public UserService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _userRepository = unitOfWork.User;
+            _auditLogService = auditLogService;
         }
 
         public async Task<(bool Success, string Message, UserDto? User)> Save(UserDto dto)
@@ -32,7 +36,7 @@ namespace Applications.Services
                 dto.Password = Globals.DEFAULT_PASSWORD;
             }
 
-            var existingUser = await _unitOfWork.User.Get(u => u.UserName == dto.Username && u.IsActive);
+            var existingUser = await _userRepository.Get(u => u.UserName == dto.Username && u.IsActive);
             if (existingUser != null)
             {
                 var status = existingUser.IsActive ? "" : ", but inactive";
@@ -41,7 +45,7 @@ namespace Applications.Services
 
             var user = _mapper.Map<User>(dto);
 
-            var result = await _unitOfWork.User.SaveUser(user, dto.Password!);
+            var result = await _userRepository.SaveUser(user, dto.Password!);
 
             if (!result.Succeeded)
             {
@@ -49,9 +53,13 @@ namespace Applications.Services
                 return (false, $"Failed to create user: {errors}", dto);
             }
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Save", $"User {dto.Username} has been created.");           
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "User Save",
+                Remarks = $"User {dto.Username} has been created."
+            });
 
-            var savedUser = await _unitOfWork.User.Get(u => u.UserName == dto.Username, includeProperties:"Role,LabLocation,Client");
+            var savedUser = await _userRepository.Get(u => u.UserName == dto.Username, includeProperties:"Role,LabLocation,Client");
             var userDto = _mapper.Map<UserDto>(savedUser);
 
             return (true, "User has been saved successfully.", userDto);
@@ -65,7 +73,7 @@ namespace Applications.Services
                 dto.Password = Globals.DEFAULT_PASSWORD;
             }
 
-            var existingUser = await _unitOfWork.User.Get(u => u.UserName == dto.Username && u.IsActive);
+            var existingUser = await _userRepository.Get(u => u.UserName == dto.Username && u.IsActive);
 
             if (existingUser != null && existingUser.Id != dto.id)
             {
@@ -75,13 +83,17 @@ namespace Applications.Services
 
             var user = _mapper.Map<User>(dto);
 
-            await _unitOfWork.User.UpdateUser(user, dto.Password);
+            await _userRepository.UpdateUser(user, dto.Password);
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Updated", $"User {dto.Username} has been updated.");
-           
-            var updatedUser = await _unitOfWork.User.Get(u => u.Id == dto.id, includeProperties: "Role,LabLocation,Client");
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "User Update",
+                Remarks = $"User {dto.Username} has been updated."
+            });
+
+            var updatedUser = await _userRepository.Get(u => u.Id == dto.id, includeProperties: "Role,LabLocation,Client");
             var userDto = _mapper.Map<UserDto>(updatedUser);
 
             return (true, "User has been updated successfully.", userDto);
@@ -89,25 +101,29 @@ namespace Applications.Services
 
         public async Task<(bool Success, string Message)> Delete(int id)
         {
-            var existingUser = await _unitOfWork.User.Get(u => u.Id == id);
+            var existingUser = await _userRepository.Get(u => u.Id == id);
 
             if (existingUser == null)
             {
                 return (false, "User not found");
             }
 
-            _unitOfWork.User.SoftRemove(existingUser);
+            _userRepository.SoftRemove(existingUser);
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("User/Delete", $"User {existingUser.UserName} has been deleted.");
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "User Delete",
+                Remarks = $"User {existingUser.UserName} has been deleted."
+            });
 
             return (true, "User deleted successfully.");
         }
 
         public async Task<IEnumerable<UserDto>?> GetUsers()
         {
-            var users = await _unitOfWork.User.GetUsers();
+            var users = await _userRepository.GetUsers();
 
             if (users == null)
             {
@@ -118,7 +134,7 @@ namespace Applications.Services
 
         public async Task<UserDto?> GetUser(int id)
         {
-            var user = await _unitOfWork.User.GetUser(id);
+            var user = await _userRepository.GetUser(id);
 
             if (user == null)
             {

@@ -23,7 +23,7 @@ namespace LIMS.Extensions
 
             services.AddScoped<IUserService, UserService>();
            
-            services.AddScoped<IActivityLoggerService, ActivityLoggerService>();
+            services.AddScoped<IAuditLogService, AuditLogService>();
             services.AddScoped<IClientService, ClientService>();
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IProductTypeService, ProductTypeService>();

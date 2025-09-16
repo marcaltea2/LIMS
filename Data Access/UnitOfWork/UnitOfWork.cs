@@ -2,9 +2,7 @@
 using Data_Access.Repositories;
 using Domain.Entities;
 using Domain.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,11 +17,10 @@ namespace Data_Access.UnitOfWork
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
         private readonly SignInManager<User> _signInManager;
-        private readonly ILogger<ActivityLoggerRepository> _activityLoggerLogger;
-        private readonly IHttpContextAccessor _httpContextAccessor;
 
         public IAuthRepository Auth { get; private set; }
         public IUserRepository User { get; private set; }
+        public ILogRepository Log { get; private set; }
         public IClientRepository Client { get; private set; }
         public IProductRepository Product { get; private set; }
         public IProductTypeRepository ProductType { get; private set; }
@@ -35,7 +32,6 @@ namespace Data_Access.UnitOfWork
         public ILaboratoryTestRepository LaboratoryTest { get; private set; }
         public IInventoryItemCategoryRepository InventoryItemCategory { get; private set; }
         public IInventoryItemRepository InventoryItem { get; private set; }
-        public IActivityLoggerRepository ActivityLogger { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager)
@@ -47,6 +43,7 @@ namespace Data_Access.UnitOfWork
 
             Auth = new AuthRepository(_signInManager, _userManager);
             User = new UserRepository(_db, _userManager, _roleManager);
+            Log = new LogRepository(_db);
             Client = new ClientRepository(_db);
             Product = new ProductRepository(_db);
             ProductType = new ProductTypeRepository(_db);
@@ -58,8 +55,6 @@ namespace Data_Access.UnitOfWork
             LaboratoryTest = new LaboratoryTestRepository(_db);
             InventoryItemCategory = new InventoryItemCategoryRepository(_db);
             InventoryItem = new InventoryItemRepository(_db);
-            ActivityLogger = new ActivityLoggerRepository(_db, _activityLoggerLogger, _httpContextAccessor);
-
             _signInManager = signInManager;
         }
 

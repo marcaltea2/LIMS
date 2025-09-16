@@ -17,11 +17,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IAuditLogService _auditLogService;
 
-        public ClientService(IUnitOfWork unitOfWork, IMapper mapper)
+        public ClientService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _auditLogService = auditLogService;
         }
 
         public async Task<ClientDto> Save(ClientDto dto)
@@ -36,7 +38,11 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Client/Save", $"Client {dto.ClientName} has been created.");
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Client Save",
+                Remarks = $"Client {dto.ClientName} has been created."
+            });
 
             return _mapper.Map<ClientDto>(client);
         }
@@ -55,7 +61,11 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Client/Update", $"Client {dto.ClientName} has been updated.");                     
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Client Update",
+                Remarks = $"Client {dto.ClientName} has been updated."
+            });
 
             return _mapper.Map<ClientDto>(client);
         }
@@ -73,7 +83,11 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("Client/Delete", $"Client {client.ClientName} has been deleted.");
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Client Delete",
+                Remarks = $"Client {client.ClientName} has been deleted."
+            });
 
             return true;
         }

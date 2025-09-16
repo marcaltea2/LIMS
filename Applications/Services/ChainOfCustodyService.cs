@@ -14,13 +14,15 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IAuditLogService _auditLogService;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IEmailService _emailService;
 
-        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, IEmailService emailService)
+        public ChainOfCustodyService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService, IHttpContextAccessor httpContextAccessor, IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _auditLogService = auditLogService;
             _httpContextAccessor = httpContextAccessor;
             _emailService = emailService;
         }
@@ -45,7 +47,11 @@ namespace Applications.Services
 
             //await SendEmailToTesters(chainOfCustody.COCId);
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Chain Of Custody Save",
+                Remarks = $"Chain Of Custody has been created."
+            });
 
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
@@ -71,8 +77,12 @@ namespace Applications.Services
 
             chainOfCustody = await _unitOfWork.ChainOfCustody.UpdateCOC(chainOfCustody);
             await _unitOfWork.Save();
-
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Update", "Chain Of Custody has been updated.");
+            
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Chain Of Custody Update",
+                Remarks = $"Chain Of Custody has been updated."
+            });
 
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
@@ -93,8 +103,12 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _unitOfWork.ActivityLogger.LogInfoAsync("COC/Delete", "Chain Of Custody has been deleted.");
-                        
+            await _auditLogService.SaveLog(new LogDto
+            {
+                Action = "Chain Of Custody Delete",
+                Remarks = $"Chain of Custody has been deleted."
+            });
+
             return true;
         }
 
