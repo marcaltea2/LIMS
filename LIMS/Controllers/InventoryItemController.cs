@@ -1,13 +1,104 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Applications.DTOs;
+using Applications.Interfaces;
+using Applications.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
     public class InventoryItemController : BaseController
     {
-        private readonly ILogger<InventoryItemController> _logger;
-        public IActionResult Index()
+        private readonly IInventoryItemService _inventoryItemService;
+        private readonly IInventoryItemCategoryService _inventoryItemCategoryService;
+
+        public InventoryItemController(IInventoryItemService inventoryItemService, IInventoryItemCategoryService inventoryItemCategoryService)
         {
+            _inventoryItemService = inventoryItemService;
+            _inventoryItemCategoryService = inventoryItemCategoryService;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            ViewBag.Categories = await _inventoryItemCategoryService.GetAll();
+
             return View();
+        }
+
+        public async Task<IActionResult> GetItems()
+        {
+            var items = await _inventoryItemService.GetAll(includeProperties: "InventoryItemCategory");
+            return Json(items);
+        }
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            var item = await _inventoryItemService.Get(i => i.ItemId == id, includeProperties: "InventoryItemCategory");
+            if (item == null)
+            {
+                return NotFound(new { message = "Item not found." });
+            }
+            return Json(item);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Save(InventoryItemDto dto)
+        {
+            if (!ModelState.IsValid)
+                return ValidationErrorResponse();
+
+            bool isEdit = dto.ItemId > 0;
+
+            try
+            {
+                var savedItem = isEdit
+                ? await _inventoryItemService.Update(dto)
+                : await _inventoryItemService.Save(dto);
+
+                return Json(new
+                {
+                    success = true,
+                    message = isEdit ? "Item updated successfully." : "Item added successfully.",
+                    isEdit,
+                    data = savedItem
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while saving the item."
+                });
+            }
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _inventoryItemService.Delete(id);
+
+            if (!deleted)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Item not found."
+                });
+            }
+
+            return Json(new
+            {
+                success = true,
+                message = "Item deleted successfully."
+            });
         }
     }
 }

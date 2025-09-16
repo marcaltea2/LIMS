@@ -1,0 +1,40 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Inventory Items";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetItems", "InventoryItem")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addItemBtn"><i class="fas fa-plus"></i> Add Item</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="items-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Critical Level</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new InventoryItemDto())
+
+@section Scripts {
+
+    <script src="~/js/inventoryItem/items-list.js"></script>
+    <script src="~/js//inventoryItem/item-modal.js"></script>
+}
+
+
