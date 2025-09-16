@@ -32,7 +32,7 @@ namespace Applications.Services
                 return null;
             }
 
-            return _mapper.Map<IEnumerable<InventoryItemCategoryDto>>(categories).OrderBy(c => c.CategoryName);
+            return _mapper.Map<IEnumerable<InventoryItemCategoryDto>>(categories);
         }
     }
 }
