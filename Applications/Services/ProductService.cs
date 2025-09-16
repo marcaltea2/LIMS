@@ -17,13 +17,11 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IAuditLogService _auditLogService;
 
-        public ProductService(IUnitOfWork unitOfWork, IMapper mapper, IAuditLogService auditLogService)
+        public ProductService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _auditLogService = auditLogService;
         }
 
         public async Task<ProductDto> Save(ProductDto dto)
@@ -40,11 +38,7 @@ namespace Applications.Services
 
             product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Product Save",
-                Remarks = $"Product {dto.ProductName} has been created."
-            });
+            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Save", $"Product {dto.ProductName} has been created.");
 
             return _mapper.Map<ProductDto>(product);
         }
@@ -66,12 +60,8 @@ namespace Applications.Services
 
             product.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Product Update",
-                Remarks = $"Product {dto.ProductName} has been updated."
-            });
-
+            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Update", $"Product {dto.ProductName} has been updated.");
+            
             return _mapper.Map<ProductDto>(product);
         }
 
@@ -88,12 +78,8 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _auditLogService.SaveLog(new LogDto
-            {
-                Action = "Product Delete",
-                Remarks = $"Product {product.ProductName} has been deleted."
-            });
-
+            await _unitOfWork.ActivityLogger.LogInfoAsync("Product/Update", $"Product {product.ProductName} has been deleted.");
+                      
             return true;
         }
 

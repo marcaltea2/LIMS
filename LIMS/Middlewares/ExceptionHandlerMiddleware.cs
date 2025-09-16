@@ -48,7 +48,7 @@ namespace LIMS.Middlewares
             try
             {
                 using var scope = _scopeFactory.CreateScope();
-                var auditLogService = scope.ServiceProvider.GetRequiredService<IAuditLogService>();
+                var activityLoggerService = scope.ServiceProvider.GetRequiredService<IActivityLoggerService>();
                 var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
                 // Check DB connectivity
@@ -58,14 +58,7 @@ namespace LIMS.Middlewares
                     return;
                 }
 
-                await auditLogService.SaveLog(new LogDto
-                {
-                    LogId = errorId,
-                    Action = $"{controller}/{action}",
-                    ErrorMessage = ex.ToString(),
-                    StackTrace = ex.StackTrace,
-                    Remarks = $"Exception occurred in {controller}/{action}: {ex.Message}"
-                });
+                await activityLoggerService.LogErrorAsync(errorId, $"{controller}/{action}", ex);
 
                 _logger.LogInformation("Error {ErrorId} successfully logged to DB.", errorId);
             }
