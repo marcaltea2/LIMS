@@ -299,7 +299,7 @@ namespace Data_Access.DbContext
 
                 entity.HasOne(e => e.EquipmentStatus)
                     .WithMany()
-                    .HasForeignKey(e => e.EquipStausId)
+                    .HasForeignKey(e => e.EquipStatusId)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(e => e.LabLocation)

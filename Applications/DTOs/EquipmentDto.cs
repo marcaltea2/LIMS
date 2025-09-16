@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -29,6 +30,8 @@ namespace Applications.DTOs
         public bool IsActive { get; set; } = true;
 
         public LabLocationDto? LabLocation { get; set; }
+
+        [ValidateNever]
         public EquipmentStatusDto EquipmentStatus { get; set; }
     }
 }

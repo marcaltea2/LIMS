@@ -1,10 +1,12 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using Applications.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class InventoryItemController : BaseController
     {
         private readonly IInventoryItemService _inventoryItemService;
@@ -19,7 +21,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Index()
         {
             var categories = await _inventoryItemCategoryService.GetAll();
-            ViewBag.Categories = categories;
+            ViewBag.Categories = categories?.OrderBy(c => c.CategoryName).ToList() ?? null;
 
             return View();
         }
@@ -27,7 +29,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> GetItems()
         {
             var items = await _inventoryItemService.GetAll(includeProperties: "InventoryItemCategory");
-            return Json(items);
+            return Json(items?.OrderBy(i => i.Name).ToList() ?? new List<InventoryItemDto>());
         }
 
         public async Task<IActionResult> Edit(int id)

@@ -39,7 +39,12 @@ namespace LIMS.Middlewares
                 await TrySaveLogAsync(errorId, controller, action, ex);
 
                 // Redirect user to error page
-                httpContext.Response.Redirect($"/Error?errorId={errorId}&message={errorMessage}");
+                if (!httpContext.Response.HasStarted)
+                {
+                    httpContext.Response.Clear();
+                    httpContext.Response.Redirect($"/Error?errorId={errorId}&message={errorMessage}");
+                    return; // ✅ Stop pipeline
+                }
             }
         }
 

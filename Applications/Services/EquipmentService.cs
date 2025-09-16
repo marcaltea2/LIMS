@@ -38,7 +38,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            var savedEquipment = (await _unitOfWork.Equipment.Get(e => e.EquipmentId == equipment.EquipmentId))!;
+            var savedEquipment = (await _unitOfWork.Equipment.Get(e => e.EquipmentId == equipment.EquipmentId, includeProperties: "EquipmentStatus,LabLocation"))!;
 
             await _activityLoggerService.LogInfoAsync("Equipment/Save", $"Equipment {dto.Name} has been created.");
 
@@ -60,7 +60,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            var savedEquipment = (await _unitOfWork.Equipment.Get(e => e.EquipmentId == equipment.EquipmentId))!;
+            var savedEquipment = (await _unitOfWork.Equipment.Get(e => e.EquipmentId == equipment.EquipmentId, includeProperties: "EquipmentStatus,LabLocation"))!;
 
             await _activityLoggerService.LogInfoAsync("Equipment/Update", $"Equipment {dto.Name} has been updated.");
 

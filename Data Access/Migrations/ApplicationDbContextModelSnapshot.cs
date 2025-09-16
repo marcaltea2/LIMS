@@ -172,7 +172,7 @@ namespace Data_Access.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EquipmentId"));
 
-                    b.Property<int>("EquipStausId")
+                    b.Property<int>("EquipStatusId")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsActive")
@@ -193,7 +193,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("EquipmentId");
 
-                    b.HasIndex("EquipStausId");
+                    b.HasIndex("EquipStatusId");
 
                     b.HasIndex("LabLocationId");
 
@@ -683,7 +683,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "66458630-60f0-49a1-ab14-af8d8b9955ce",
+                            ConcurrencyStamp = "d77cd9bb-68b6-449e-942d-378de9ba610e",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -691,7 +691,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "5fcd1d4f-b5f3-4a26-8039-f702d56645d4",
+                            ConcurrencyStamp = "c4612388-c8f7-40ea-9425-e31f247c51ec",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -699,7 +699,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "34b65ea7-5d31-4888-8b6e-58072e5916f2",
+                            ConcurrencyStamp = "914a7e72-7535-46f1-b838-0a96c79c08e0",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -707,7 +707,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "8c9ffb49-2e7c-47f3-bc36-0e9502c34dc8",
+                            ConcurrencyStamp = "f83acb4f-187f-43ad-ac0b-095400d8578c",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -715,7 +715,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "7c988a27-d2c3-40a1-9dea-0d8d2c40a75c",
+                            ConcurrencyStamp = "5e5201e8-196b-4c1e-bf45-f597b4aa5b69",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1132,7 +1132,7 @@ namespace Data_Access.Migrations
                 {
                     b.HasOne("Domain.Entities.EquipmentStatus", "EquipmentStatus")
                         .WithMany()
-                        .HasForeignKey("EquipStausId")
+                        .HasForeignKey("EquipStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

@@ -13,7 +13,7 @@ namespace Domain.Entities
         public int EquipmentId { get; set; }
         public string Name { get; set; }
         public string Model { get; set; }
-        public int EquipStausId { get; set; }
+        public int EquipStatusId { get; set; }
         public int? LabLocationId { get; set; }
         public bool IsActive { get; set; }
 

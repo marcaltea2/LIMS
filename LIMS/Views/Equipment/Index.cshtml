@@ -1,0 +1,41 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Equipments";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetEquipments", "Equipment")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addEquipmentBtn"><i class="fas fa-plus"></i> Add Equipment</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="equipments-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Equipment Name</th>
+                        <th>Model</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new EquipmentDto())
+
+@section Scripts {
+
+    <script src="~/js/equipment/equipments-list.js"></script>
+    <script src="~/js//equipment/equipment-modal.js"></script>
+}
+
+
