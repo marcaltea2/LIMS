@@ -1,10 +1,14 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using Applications.Services;
+using Common.Helpers.Models;
+using Domain.Constants;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
+    [Authorize(Roles = RoleNames.Admin)]
     public class EquipmentController : BaseController
     {
         private readonly IEquipmentService _equipmentService;
@@ -18,6 +22,7 @@ namespace LIMS.Controllers
             _labLocationService = labLocationService;
         }
 
+        [Authorize(Policy = Permissions.Equipment.View)]
         public async Task<IActionResult> Index()
         {
             var statuses = await _equipmentStatusService.GetAll();
@@ -28,12 +33,14 @@ namespace LIMS.Controllers
             return View();
         }
 
+        [Authorize(Policy = Permissions.Equipment.View)]
         public async Task<IActionResult> GetEquipments()
         {
             var equipments = await _equipmentService.GetAll(includeProperties: "EquipmentStatus,LabLocation");
             return Json(equipments?.OrderBy(e => e.Name).ToList() ?? new List<EquipmentDto>());
         }
 
+        [Authorize(Policy = Permissions.Equipment.View)]
         public async Task<IActionResult> Edit(int id)
         {
             var equipment = await _equipmentService.Get(e => e.EquipmentId == id, includeProperties: "EquipmentStatus,LabLocation");
@@ -44,6 +51,8 @@ namespace LIMS.Controllers
             return Json(equipment);
         }
 
+        [Authorize(Policy = Permissions.Equipment.Add)]
+        [Authorize(Policy = Permissions.Equipment.Edit)]
         [HttpPost]
         public async Task<IActionResult> Save(EquipmentDto dto)
         {
@@ -85,6 +94,7 @@ namespace LIMS.Controllers
             }
         }
 
+        [Authorize(Policy = Permissions.Equipment.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {

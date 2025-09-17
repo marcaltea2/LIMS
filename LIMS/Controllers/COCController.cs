@@ -2,6 +2,7 @@
 using Applications.Factories;
 using Applications.Interfaces;
 using Common.Helpers;
+using Common.Helpers.Models;
 using Domain.Constants;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = "Client")]
+    [Authorize(Roles = RoleNames.Client)]
     public class COCController : BaseController
     {
         private readonly IChainOfCustodyService _chainOfCustodyService;

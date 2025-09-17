@@ -55,5 +55,29 @@ namespace Domain.Constants
             public const string Edit = "Permissions.Sample.Edit";
             public const string Delete = "Permissions.Sample.Delete";
         }
+
+        public static class InventoryItem
+        {
+            public const string View = "Permissions.InventoryItem.View";
+            public const string Add = "Permissions.InventoryItem.Add";
+            public const string Edit = "Permissions.InventoryItem.Edit";
+            public const string Delete = "Permissions.InventoryItem.Delete";
+        }
+
+        public static class InventoryTransaction
+        {
+            public const string View = "Permissions.InventoryTransaction.View";
+            public const string Add = "Permissions.InventoryTransaction.Add";
+            public const string Edit = "Permissions.InventoryTransaction.Edit";
+            public const string Delete = "Permissions.InventoryTransaction.Delete";
+        }
+
+        public static class Equipment
+        {
+            public const string View = "Permissions.Equipment.View";
+            public const string Add = "Permissions.Equipment.Add";
+            public const string Edit = "Permissions.Equipment.Edit";
+            public const string Delete = "Permissions.Equipment.Delete";
+        }
     }
 }

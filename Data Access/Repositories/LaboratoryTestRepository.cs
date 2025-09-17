@@ -218,7 +218,7 @@ namespace Data_Access.Repositories
             foreach (var newTestResult in testResultsToAdd)
             {
                 newTestResult.LabTestId = existingLabTest.LabTestId;
-                _db.TestResults.Add(newTestResult);
+                await _db.TestResults.AddAsync(newTestResult);
             }
         }
 

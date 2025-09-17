@@ -1,4 +1,5 @@
 ﻿@using System.Security.Claims
+@using Common.Helpers.Models
 @{
     Layout = null;
 }
@@ -107,7 +108,7 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a asp-controller="User" asp-action="Index" class="nav-link">
                                     <i class="nav-icon fas fa-users"></i>
                                     <p>
@@ -115,15 +116,15 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a asp-controller="Client" asp-action="Index" class="nav-link">
                                     <i class="nav-icon fas fa-handshake"></i>
                                     <p>
-                                        Clients
+                                        Organization
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a asp-controller="Product" asp-action="Index" class="nav-link">
                                     <i class="nav-icon fas fa-wine-bottle"></i>
                                     <p>
@@ -131,7 +132,7 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="Client">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Client">
                                 <a asp-controller="COC" asp-action="Index" class="nav-link">
                                     <i class="nav-icon fas fa-vials"></i>
                                     <p>
@@ -139,46 +140,7 @@
                                     </p>
                                 </a>
                             </li>
-                            @* <li class="nav-item" asp-authorize-roles="Client, Tester, Certifier, Approver">
-                                <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-flask"></i>
-                                    <p>
-                                        Laboratory Test
-                                        <i class="fas fa-angle-left right"></i>
-                                    </p>
-                                </a>
-
-                                <ul class="nav nav-treeview">
-                                    <li class="nav-item" asp-authorize-roles="Tester">
-                                        <a asp-controller="" asp-action="" class="nav-link">
-                                            <i class="nav-icon fas fa-vial"></i>
-                                            <p>Samples</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" asp-authorize-roles="Certifier">
-                                        <a asp-controller="" asp-action="" class="nav-link">
-                                            <i class="nav-icon fas fa-check"></i>
-                                            <p>Certify</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" asp-authorize-roles="Approver">
-                                        <a asp-controller="" asp-action="" class="nav-link">
-                                            <i class="nav-icon fas fa-check"></i>
-                                            <p>Approval</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" asp-authorize-roles="Client">
-                                        <a asp-controller="Tracer" asp-action="Index" class="nav-link">
-                                            <i class="nav-icon fas fa-file"></i>
-                                            <p>Tracer</p>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <hr class="dropdown-divider" />
-                                    </li>
-                                </ul>
-                            </li> *@
-                            <li class="nav-item" asp-authorize-roles="Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-warehouse"></i>
                                     <p>
@@ -195,9 +157,9 @@
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a asp-controller="" asp-action="" class="nav-link">
-                                            <i class="nav-icon fas fa-spinner"></i>
-                                            <p>Transactions</p>
+                                        <a asp-controller="Inventory" asp-action="Index" class="nav-link">
+                                            <i class="fas fa-boxes"></i>
+                                            <p> Stocks</p>
                                         </a>
                                     </li>
 
@@ -206,7 +168,7 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-microscope"></i>
                                     <p>
@@ -309,6 +271,15 @@
         <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
         <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
         <partial name="_ValidationScriptsPartial" />
+        <script>
+            window.Roles = {
+                Admin: "@RoleNames.Admin",
+                Client: "@RoleNames.Client",
+                Tester: "@RoleNames.Tester",
+                Certifier: "@RoleNames.Certifier",
+                Approver: "@RoleNames.Approver"
+            };
+        </script>
     </div>
 </body>
 </html>

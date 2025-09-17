@@ -5,16 +5,16 @@
         var labTestId = $(this).data("labtestid");
 
         switch (role) {
-            case "Admin":
+            case Roles.Admin:
                 updateLabTest("Archive", labTestId, $btn);
                 break;
-            case "Certifier":
+            case Roles.Certifier:
                 updateLabTest("Certify", labTestId, $btn);
                 break;
-            case "Approver":
+            case Roles.Approver:
                 updateLabTest("Approve", labTestId, $btn);
                 break;
-            case "Client":
+            case Roles.Client:
                 window.location.href = `/LaboratoryTest/Print?labTestId=${labTestId}`;
                 break;
         }

@@ -37,7 +37,7 @@ namespace Data_Access.Repositories
                 var role = await _roleManager.FindByIdAsync(user.RoleId.ToString());
                 if (role != null)
                 {
-                    await _userManager.AddToRoleAsync(user, role.Name);
+                    await _userManager.AddToRoleAsync(user, role.Name!);
                 }
             }
 

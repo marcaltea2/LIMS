@@ -1,0 +1,42 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Inventory Transactions";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetItemStocks", "InventoryTransaction", new { itemId = ViewBag.ItemId })" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addTransactionBtn"><i class="fas fa-plus"></i> Add Transaction</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="transactions-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Date</th>
+                        <th>Item</th>
+                        <th>Location</th>
+                        <th>In</th>
+                        <th>Out</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new InventoryTransactionDto())
+
+@section Scripts {
+
+    <script src="~/js/inventory/transactions-list.js"></script>
+    <script src="~/js//inventory/transaction-modal.js"></script>
+}
+
+

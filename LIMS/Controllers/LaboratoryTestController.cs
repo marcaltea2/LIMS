@@ -3,6 +3,7 @@ using Applications.Interfaces;
 using Applications.Services;
 using Common.Constants;
 using Common.Helpers;
+using Common.Helpers.Models;
 using Domain.Constants;
 using LIMS.Models;
 using LIMS.TestReportTemplates;
@@ -93,7 +94,7 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RoleNames.Admin)]
         [HttpPost]
         public async Task<IActionResult> Archive(int labTestId)
         {
@@ -102,7 +103,7 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
-        [Authorize(Roles = "Certifier")]
+        [Authorize(Roles = RoleNames.Certifier)]
         [HttpPost]
         public async Task<IActionResult> Certify(int labTestId)
         {
@@ -111,7 +112,7 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
-        [Authorize(Roles = "Approver")]
+        [Authorize(Roles = RoleNames.Approver)]
         [HttpPost]
         public async Task<IActionResult> Approve(int labTestId)
         {

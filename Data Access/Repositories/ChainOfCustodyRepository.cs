@@ -117,7 +117,7 @@ namespace Data_Access.Repositories
             {
                 newSample.SampleId = Guid.NewGuid();
                 newSample.COCId = existingCOC.COCId;
-                _db.Samples.Add(newSample);
+                await _db.Samples.AddAsync(newSample);
             }
         }
     }

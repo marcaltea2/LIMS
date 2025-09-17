@@ -24,6 +24,7 @@ namespace Domain.Interfaces
         IActivityLoggerRepository ActivityLogger { get; }
         IEquipmentStatusRepository EquipmentStatus { get; }
         IEquipmentRepository Equipment { get; }
+        IInventoryTransactionRepository InventoryTransaction { get; }
 
         Task Save();
     }

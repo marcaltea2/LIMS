@@ -1,4 +1,5 @@
-﻿@model LIMS.Models.DashboardViewModel
+﻿@using Common.Helpers.Models
+@model LIMS.Models.DashboardViewModel
 @{
     ViewData["Title"] = "Dashboard";
 }
@@ -58,7 +59,7 @@
 </div>
 
 
-<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="Admin">
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin">
    @*  <h4>&nbsp&nbsp Admin Dashboard</h4> *@
     <div class="row">
         <div class="col-xl-3">
@@ -70,7 +71,19 @@
                 <div class="icon">
                     <i class="fas fa-warehouse"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-xl-3">
+            <div class="bg-danger small-box">
+                <div class="inner">
+                    <h3>@Model.CriticalItems</h3>
+                    <p>Critical Items</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
         <div class="col-xl-3">
@@ -82,7 +95,7 @@
                 <div class="icon">
                     <i class="fas fa-microscope"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
     </div>

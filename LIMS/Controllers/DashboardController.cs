@@ -2,6 +2,7 @@ using Applications.DTOs;
 using Applications.Interfaces;
 using Common.Constants;
 using Common.Helpers;
+using Common.Helpers.Models;
 using iText.Layout.Element;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -15,10 +16,12 @@ namespace LIMS.Controllers
     public class DashboardController : Controller
     {
         private readonly ISampleService _sampleService;
+        private readonly IInventoryTransactionService _inventoryTransactionService;
 
-        public DashboardController(ISampleService sampleService)
+        public DashboardController(ISampleService sampleService, IInventoryTransactionService inventoryTransactionService)
         {
             _sampleService = sampleService;
+            _inventoryTransactionService = inventoryTransactionService;
         }
 
         public async Task<IActionResult> Index()
@@ -26,10 +29,10 @@ namespace LIMS.Controllers
             var clientId = User.GetClientId();
             var role = User.GetUserRole();
             
-            var sampleListVM = await GetSamples(clientId, role.Value);
-            var dashboardCounts = await GetCounts(clientId, role.Value);
+            var sampleListVM = await GetSamples(clientId, role);
+            var dashboardCounts = await GetCounts(clientId, role);
 
-            ViewBag.TableTitle = GetTableTitleByRole(role.Value);
+            ViewBag.TableTitle = GetTableTitleByRole(role);
             ViewBag.UserRole = role;
 
             var model = new DashboardViewModel
@@ -37,9 +40,10 @@ namespace LIMS.Controllers
                 SamplesForTesting = dashboardCounts.SamplesForTesting,
                 ReportsForCertification = dashboardCounts.ReportsForCertification,
                 ReportsForApproval = dashboardCounts.ReportsForApproval,
-                InventoryItems = 154,
-                Equipments = 36,
-                SampleList = sampleListVM
+                InventoryItems = dashboardCounts.NoOfStocks,
+                CriticalItems = dashboardCounts.NoOfCriticalStocks,
+                Equipments = dashboardCounts.NoOfEquipments,
+                SampleList = sampleListVM!
             };
 
             return View(model);
@@ -56,26 +60,26 @@ namespace LIMS.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
-        private async Task<List<SampleListVM>?> GetSamples(int? clientId, UserRoleEnum role)
+        private async Task<List<SampleListVM>?> GetSamples(int? clientId, string role)
         {
             IEnumerable<SampleDto>? samples = new List<SampleDto>();
 
             samples = role switch
             {
-                UserRoleEnum.Admin => await _sampleService.GetAll(s =>
+                RoleNames.Admin => await _sampleService.GetAll(s =>
                     s.LaboratoryTest != null && s.LaboratoryTest.IsApproved && !s.LaboratoryTest.IsArchived),
 
-                UserRoleEnum.Client => await _sampleService.GetAll(s =>
+                RoleNames.Client => await _sampleService.GetAll(s =>
                     s.ChainOfCustody.ClientId == clientId &&
                     (s.LaboratoryTest == null || !s.LaboratoryTest.IsArchived)),
 
-                UserRoleEnum.Tester => await _sampleService.GetAll(s =>
+                RoleNames.Tester => await _sampleService.GetAll(s =>
                     s.LaboratoryTest == null || !s.LaboratoryTest.IsCertified),
 
-                UserRoleEnum.Certifier => await _sampleService.GetAll(s =>
+                RoleNames.Certifier => await _sampleService.GetAll(s =>
                     s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
 
-                UserRoleEnum.Approver => await _sampleService.GetAll(s =>
+                RoleNames.Approver => await _sampleService.GetAll(s =>
                     s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
 
                 _ => samples
@@ -90,7 +94,7 @@ namespace LIMS.Controllers
                 SampleSource = c.SampleSource ?? "",
                 SampledDate = c.SampledDate,
                 Quantity = c.Quantity,
-                RequestedBy = c.ChainOfCustody.CreatedByUser?.Username ?? "",
+                RequestedBy = c.ChainOfCustody?.CreatedByUser?.Username ?? "",
                 StatusId = c.StatusId,
                 Status = c.SampleStatus.StatusName,
                 LabTestNumber = c.LaboratoryTest?.LTRNumber ?? ""
@@ -99,23 +103,28 @@ namespace LIMS.Controllers
             return result ?? new List<SampleListVM>();
         }
 
-        private async Task<DashboardCounts> GetCounts(int? clientId, UserRoleEnum role)
+        private async Task<DashboardCounts> GetCounts(int? clientId, string role)
         {
             var counts = new DashboardCounts();
             switch (role)
             {
-                case UserRoleEnum.Client:
+                case RoleNames.Admin:
+                    counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
+                    counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
+                    counts.NoOfEquipments = 0; // To be implemented
+                    break;
+                case RoleNames.Client:
                     counts.SamplesForTesting = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest == null)))?.Count() ?? 0;
                     counts.ReportsForCertification = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified)))?.Count() ?? 0;
                     counts.ReportsForApproval = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved)))?.Count() ?? 0;
                     break;
-                case UserRoleEnum.Tester:
+                case RoleNames.Tester:
                     counts.SamplesForTesting = (await _sampleService.GetAll(s => s.LaboratoryTest == null))?.Count() ?? 0;
                     break;
-                case UserRoleEnum.Certifier:
+                case RoleNames.Certifier:
                     counts.ReportsForCertification = (await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified))?.Count() ?? 0;
                     break;
-                case UserRoleEnum.Approver:
+                case RoleNames.Approver:
                     counts.ReportsForApproval = (await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved))?.Count() ?? 0;
                     break;
                 default:
@@ -124,15 +133,15 @@ namespace LIMS.Controllers
             return counts;
         }
 
-        private string GetTableTitleByRole(UserRoleEnum role)
+        private string GetTableTitleByRole(string role)
         {
             return role switch
             {
-                UserRoleEnum.Admin => "Approved Laboratory Reports",
-                UserRoleEnum.Client => "Sample Requests",
-                UserRoleEnum.Tester => "Samples Pending for Testing",
-                UserRoleEnum.Certifier => "Reports Pending for Certification",
-                UserRoleEnum.Approver => "Reports Pending for Approval",
+                RoleNames.Admin => "Approved Laboratory Reports",
+                RoleNames.Client => "Sample Requests",
+                RoleNames.Tester => "Samples Pending for Testing",
+                RoleNames.Certifier => "Reports Pending for Certification",
+                RoleNames.Approver => "Reports Pending for Approval",
                 _ => "Sample List"
             };
         }

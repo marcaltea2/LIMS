@@ -1,0 +1,81 @@
+﻿@using Applications.DTOs
+@model InventoryTransactionDto
+@{
+    var labLocations = ViewBag.LabLocations as List<LabLocationDto>;
+}
+
+<div class="modal fade" id="transactionModal" data-backdrop="static" data-keyboard="false" aria-labelledby="transactionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="transactionModalLabel">"Add Item"</h5>
+                <button type="button" id="close-modal-transaction" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="transactionForm" method="post">
+                <div class="modal-body">
+
+                    <input type="hidden" name="TransactId" asp-for="TransactionId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="TransactionDate" class="font-weight-normal small-label"></label>
+                            <input asp-for="TransactionDate" class="form-control form-control-sm" />
+                            <span asp-validation-for="TransactionDate" class="text-danger small-label"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TransactionType" class="font-weight-normal small-label"></label>
+                            <select asp-for="TransactionType"
+                                    asp-items="@(new SelectList(ViewBag.TransactionTypes))"
+                                    class="form-control">
+                                <option value="">-- Select Type --</option>
+                            </select>
+                            <span asp-validation-for="TransactionType" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="ItemId" class="font-weight-normal small-label"></label>
+                            <input asp-for="InventoryItem.Name" class="form-control form-control-sm" readonly/>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Quantity" class="font-weight-normal small-label"></label>
+                            <input asp-for="Quantity" class="form-control form-control-sm" />
+                            <span asp-validation-for="Quantity" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="LabLocationId" class="font-weight-normal small-label"></label>
+                            <select asp-for="LabLocationId" id="LabLocationId" class="form-control form-control-sm">
+                                <option value="">-- Select Location --</option>
+                                @if (labLocations != null && labLocations.Any())
+                                {
+                                    @foreach (var labLocation in labLocations)
+                                    {
+                                        <option value="@labLocation.LabLocationId">@labLocation.Name</option>
+                                    }
+                                }
+
+                            </select>
+                            <span asp-validation-for="LabLocationId" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="deleteTransactionBtn" class="btn btn-danger btn-sm me-auto">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

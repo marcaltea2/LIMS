@@ -1,12 +1,14 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using Applications.Services;
+using Common.Helpers.Models;
+using Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public class InventoryItemController : BaseController
     {
         private readonly IInventoryItemService _inventoryItemService;
@@ -18,6 +20,7 @@ namespace LIMS.Controllers
             _inventoryItemCategoryService = inventoryItemCategoryService;
         }
 
+        [Authorize(Policy = Permissions.InventoryItem.View)]
         public async Task<IActionResult> Index()
         {
             var categories = await _inventoryItemCategoryService.GetAll();
@@ -26,12 +29,14 @@ namespace LIMS.Controllers
             return View();
         }
 
+        [Authorize(Policy = Permissions.InventoryItem.View)]
         public async Task<IActionResult> GetItems()
         {
             var items = await _inventoryItemService.GetAll(includeProperties: "InventoryItemCategory");
             return Json(items?.OrderBy(i => i.Name).ToList() ?? new List<InventoryItemDto>());
         }
 
+        [Authorize(Policy = Permissions.InventoryItem.View)]
         public async Task<IActionResult> Edit(int id)
         {
             var item = await _inventoryItemService.Get(i => i.ItemId == id, includeProperties: "InventoryItemCategory");
@@ -42,6 +47,8 @@ namespace LIMS.Controllers
             return Json(item);
         }
 
+        [Authorize(Policy = Permissions.InventoryItem.Add)]
+        [Authorize(Policy = Permissions.InventoryItem.Edit)]
         [HttpPost]
         public async Task<IActionResult> Save(InventoryItemDto dto)
         {
@@ -83,6 +90,7 @@ namespace LIMS.Controllers
             }
         }
 
+        [Authorize(Policy = Permissions.InventoryItem.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {

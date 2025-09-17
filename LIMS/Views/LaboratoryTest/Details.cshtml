@@ -1,4 +1,4 @@
-﻿@using Common.Constants
+﻿@using Common.Helpers.Models
 @model LaboratoryTestDetailsVM
 
 @{
@@ -140,10 +140,10 @@
                 @(
                     Model.UserRole switch
                     {
-                        UserRoleEnum.Admin => "Archive",
-                        UserRoleEnum.Client => "Print",
-                        UserRoleEnum.Certifier => "Certify",
-                        UserRoleEnum.Approver => "Approve",
+                        RoleNames.Admin => "Archive",
+                        RoleNames.Client => "Print",
+                        RoleNames.Certifier => "Certify",
+                        RoleNames.Approver => "Approve",
                         _ => ""
                     }
                  )

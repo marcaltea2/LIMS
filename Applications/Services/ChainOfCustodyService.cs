@@ -2,6 +2,7 @@
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
+using Common.Helpers.Models;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -162,7 +163,7 @@ namespace Applications.Services
 
             sb.AppendLine("</table>");
 
-            var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == "Tester" && u.IsActive);
+            var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == RoleNames.Tester && u.IsActive);
             foreach (var tester in testers)
             {
                 await _emailService.SendEmailAsync(tester.Email, subject, sb.ToString(), true);

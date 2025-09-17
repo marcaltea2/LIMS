@@ -6,12 +6,9 @@ using System.Threading.Tasks;
 
 namespace Common.Constants
 {
-    public enum UserRoleEnum
+    public enum TransactionType
     {
-        Admin,
-        Client,
-        Tester,
-        Certifier,
-        Approver
+        In = 0,
+        Out = 1
     }
 }

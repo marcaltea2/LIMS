@@ -67,6 +67,36 @@ namespace LIMS.Extensions
                     policy => policy.RequireClaim("Permission", Permissions.LaboratoryTest.Edit));
                 options.AddPolicy(Permissions.LaboratoryTest.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.LaboratoryTest.Delete));
+
+                // Inventory Item Permissions
+                options.AddPolicy(Permissions.InventoryItem.View,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryItem.View));
+                options.AddPolicy(Permissions.InventoryItem.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryItem.Add));
+                options.AddPolicy(Permissions.InventoryItem.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryItem.Edit));
+                options.AddPolicy(Permissions.InventoryItem.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryItem.Delete));
+
+                // Inventory Transaction Permissions
+                options.AddPolicy(Permissions.InventoryTransaction.View,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryTransaction.View));
+                options.AddPolicy(Permissions.InventoryTransaction.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryTransaction.Add));
+                options.AddPolicy(Permissions.InventoryTransaction.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryTransaction.Edit));
+                options.AddPolicy(Permissions.InventoryTransaction.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.InventoryTransaction.Delete));
+
+                // Equipment Permissions
+                options.AddPolicy(Permissions.Equipment.View,
+                    policy => policy.RequireClaim("Permission", Permissions.Equipment.View));
+                options.AddPolicy(Permissions.Equipment.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.Equipment.Add));
+                options.AddPolicy(Permissions.Equipment.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.Equipment.Edit));
+                options.AddPolicy(Permissions.Equipment.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.Equipment.Delete));
             });
 
             return services;

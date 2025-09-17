@@ -21,23 +21,23 @@
         let labTestId = rowData[1];
         let status = rowData[9];
         let userRole = $(".container-fluid").data("user-role");
-        console.log(rowData);
+
         switch (userRole)
         {
-            case "Admin":
+            case Roles.Admin:
                 break;
-            case "Client":
+            case Roles.Client:
                 if (labTestId != 0 && status==="Approved") {
                     DetailsLabTest(labTestId);
                 }
                 break;
-            case "Tester":
+            case Roles.Tester:
                 CreateEditLabTest(sampleId, labTestId);
                 break;
-            case "Certifier":
+            case Roles.Certifier:
                 DetailsLabTest(labTestId);
                 break;
-            case "Approver":
+            case Roles.Approver:
                 DetailsLabTest(labTestId);
                 break;
             default:

@@ -36,6 +36,7 @@ namespace Data_Access.UnitOfWork
         public IActivityLoggerRepository ActivityLogger { get; set; }
         public IEquipmentStatusRepository EquipmentStatus { get; set; }
         public IEquipmentRepository Equipment { get; set; }
+        public IInventoryTransactionRepository InventoryTransaction { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager, IActivityLoggerRepository activityLogger)
@@ -60,6 +61,7 @@ namespace Data_Access.UnitOfWork
             InventoryItem = new InventoryItemRepository(_db);
             EquipmentStatus = new EquipmentStatusRepository(_db);
             Equipment = new EquipmentRepository(_db);
+            InventoryTransaction = new InventoryTransactionRepository(_db);
 
             ActivityLogger = activityLogger;
 

@@ -1,4 +1,5 @@
-﻿using Domain.Constants;
+﻿using Common.Helpers.Models;
+using Domain.Constants;
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
@@ -12,14 +13,17 @@ namespace Data_Access.Seeder
             // Permission matrix config
             var rolePermissions = new Dictionary<string, List<string>>
             {
-                { "Admin", new List<string>
+                { RoleNames.Admin, new List<string>
                     {
                         Permissions.User.View, Permissions.User.Add, Permissions.User.Edit, Permissions.User.Delete,
                         Permissions.Client.View, Permissions.Client.Add, Permissions.Client.Edit, Permissions.Client.Delete,
                         Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                        Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
+                        Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
+                        Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                     }
                 },
-                { "Client", new List<string>
+                { RoleNames.Client, new List<string>
                     {
                         Permissions.Client.View,
                         Permissions.Product.View,
@@ -28,19 +32,19 @@ namespace Data_Access.Seeder
                         Permissions.LaboratoryTest.View
                     }
                 },
-                { "Tester", new List<string>
+                { RoleNames.Tester, new List<string>
                     {
                         Permissions.ChainOfCustody.View,
                         Permissions.Sample.View,
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Add, Permissions.LaboratoryTest.Edit, Permissions.LaboratoryTest.Delete,
                     }
                 },
-                { "Certifier", new List<string>
+                { RoleNames.Certifier, new List<string>
                     {
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
                     }
                 },
-                { "Approver", new List<string>
+                { RoleNames.Approver, new List<string>
                     {
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
                     }
@@ -52,7 +56,7 @@ namespace Data_Access.Seeder
                 var role = await roleManager.FindByNameAsync(roleEntry.Key);
                 foreach (var permission in roleEntry.Value)
                 {
-                    await AddPermission(roleManager, role, permission);
+                    await AddPermission(roleManager, role!, permission);
                 }
             }
         }

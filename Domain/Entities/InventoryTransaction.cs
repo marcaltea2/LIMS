@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Common.Constants;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -12,7 +13,7 @@ namespace Domain.Entities
         [Key]
         public int TransactionId { get; set; }
         public int ItemId { get; set; }
-        public string TransactionType { get; set; }
+        public TransactionType TransactionType { get; set; }
         public int Quantity { get; set; }
         public DateTime TransactionDate { get; set; }
         public int LabLocationId { get; set; }

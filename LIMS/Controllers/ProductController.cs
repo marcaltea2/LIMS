@@ -1,12 +1,13 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Common.Helpers.Models;
 using Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RoleNames.Admin)]
     public class ProductController : BaseController
     {
         private readonly IProductTypeService _productTypeService;

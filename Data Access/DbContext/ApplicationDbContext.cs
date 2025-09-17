@@ -266,7 +266,7 @@ namespace Data_Access.DbContext
                     .HasDefaultValue(true);
 
                 entity.HasOne(e => e.InventoryItem)
-                    .WithMany()
+                    .WithMany(i => i.InventoryTransactions)
                     .HasForeignKey(e => e.ItemId)
                     .OnDelete(DeleteBehavior.Restrict);
 

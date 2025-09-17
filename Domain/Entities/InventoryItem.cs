@@ -17,5 +17,8 @@ namespace Domain.Entities
         public bool IsActive { get; set; }
 
         public virtual InventoryItemCategory InventoryItemCategory { get; set; }
+
+        public virtual ICollection<InventoryTransaction> InventoryTransactions { get; set; }
+        = new List<InventoryTransaction>();
     }
 }
