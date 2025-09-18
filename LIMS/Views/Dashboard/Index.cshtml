@@ -71,7 +71,7 @@
                 <div class="icon">
                     <i class="fas fa-warehouse"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+                <a asp-controller="Inventory" asp-action="Index" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
         <div class="col-xl-3">
@@ -83,7 +83,7 @@
                 <div class="icon">
                     <i class="fas fa-boxes"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+                <a asp-controller="Inventory" asp-action="Index" asp-route-isCritical="true" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
         <div class="col-xl-3">

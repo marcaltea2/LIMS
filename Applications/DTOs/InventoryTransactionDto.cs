@@ -28,6 +28,7 @@ namespace Applications.DTOs
         public int Quantity { get; set; }
 
         [Display(Name = "Date")]
+        [DataType(DataType.Date)]
         public DateTime TransactionDate { get; set; }
 
         [Required(ErrorMessage = "Laboratory location is required.")]

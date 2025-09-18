@@ -25,6 +25,9 @@
         switch (userRole)
         {
             case Roles.Admin:
+                if (labTestId != 0 && status === "Approved") {
+                    DetailsLabTest(labTestId);
+                }
                 break;
             case Roles.Client:
                 if (labTestId != 0 && status==="Approved") {

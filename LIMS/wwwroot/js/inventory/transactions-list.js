@@ -5,11 +5,26 @@
         ajax: {
             url: listUrl,
             type: 'GET',
-            dataSrc: ''
+            dataSrc: function (json) {
+                return json; 
+            }
         },
         columns: [
-            { data: 'itemId', visible: false, searchable: false },
-            { data: "transactionDate", width: "15%" },
+            { data: 'transactionId', visible: false, searchable: false },
+            {
+                data: "transactionDate",
+                width: "15%",
+                render: function (data) {
+                    if (!data) return '';
+                    let date = new Date(data);
+                    return date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    // Example output: "Sep 16, 2025"
+                }
+            },
             {
                 data: 'inventoryItem',
                 width: "45%",
@@ -29,7 +44,7 @@
                 width: "10%",
                 render: function (data, type, row) {
                     if (row.transactionType === 0) { // In
-                        return `<span class="badge bg-success text-white">${row.quantity}</span>`;
+                        return row.quantity;
                     }
                     return '';
                 }
@@ -39,7 +54,7 @@
                 width: "10%",
                 render: function (data, type, row) {
                     if (row.transactionType === 1) { // Out
-                        return `<span class="badge bg-danger text-white">${row.quantity}</span>`;
+                        return row.quantity;
                     }
                     return '';
                 }

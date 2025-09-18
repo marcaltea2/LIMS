@@ -17,15 +17,18 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.InventoryTransaction.View)]
-        public IActionResult Index()
+        public IActionResult Index(bool isCritical=false)
         {
+            ViewBag.IsCritical = isCritical;
             return View();
         }
 
         [Authorize(Policy = Permissions.InventoryTransaction.View)]
-        public async Task<IActionResult> GetStocks()
+        public async Task<IActionResult> GetStocks(bool isCritical)
         {
-            var stocks = await _inventoryTransactionService.GetAllItemStocks();
+            var stocks = isCritical ?
+                         await _inventoryTransactionService.GetCriticalItemStocks() :
+                         await _inventoryTransactionService.GetAllItemStocks();
 
             return Json(stocks?.OrderByDescending(s => s.IsCritical).ToList() ?? new List<ItemStock>());
         }

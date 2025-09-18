@@ -27,7 +27,7 @@ namespace Data_Access.Repositories
             if (transaction.TransactionType == TransactionType.Out &&
                 transaction.Quantity > currentStock)
             {
-                throw new Exception("Not enough stock available to perform this transaction.");
+                throw new InvalidOperationException("Not enough stock available to perform this transaction.");
             }
 
             _db.InventoryTransactions.Add(transaction);
@@ -39,7 +39,7 @@ namespace Data_Access.Repositories
         {
             var existing = await _db.InventoryTransactions.FindAsync(transaction.TransactionId);
             if (existing == null)
-                throw new Exception("Transaction not found.");
+                throw new InvalidOperationException("Transaction not found.");
 
             int currentStock = await GetItemStock(transaction.ItemId, excludeTransactionId: transaction.TransactionId);
 
@@ -47,7 +47,7 @@ namespace Data_Access.Repositories
             if (transaction.TransactionType == TransactionType.Out &&
                 transaction.Quantity > currentStock)
             {
-                throw new Exception("Not enough stock available after update.");
+                throw new InvalidOperationException("Not enough stock available after update.");
             }
 
             existing.ItemId = transaction.ItemId;

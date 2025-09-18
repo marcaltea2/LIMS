@@ -18,6 +18,7 @@ namespace Data_Access.Seeder
                         Permissions.User.View, Permissions.User.Add, Permissions.User.Edit, Permissions.User.Delete,
                         Permissions.Client.View, Permissions.Client.Add, Permissions.Client.Edit, Permissions.Client.Delete,
                         Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                        Permissions.LaboratoryTest.View,
                         Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,

@@ -16,6 +16,12 @@ namespace LIMS.Extensions
         {
             services.AddHttpContextAccessor();
 
+            services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+                });
+
             services.AddSingleton(TimeProvider.System);
 
             services.AddScoped<IAuthService, AuthService>();

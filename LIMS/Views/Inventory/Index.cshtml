@@ -4,7 +4,7 @@
 @{
     ViewData["Title"] = "Inventory Stock";
 }
-<input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory")" />
+<input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new { isCritical = ViewBag.IsCritical })" />
 
 <div class="container-fluid h-100 pt-3">
     <div class="card card-primary card-outline">
@@ -26,6 +26,8 @@
 
 
 @section Scripts {
+    <script>
+        urlInventoryTransaction = '@Url.Action("Index", "InventoryTransaction")';
+    </script>
     <script src="~/js/inventory/inventory-list.js"></script>
 }
-

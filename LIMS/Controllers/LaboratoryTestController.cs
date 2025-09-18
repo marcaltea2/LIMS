@@ -93,7 +93,7 @@ namespace LIMS.Controllers
             return View(vm);
         }
 
-        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
         [Authorize(Roles = RoleNames.Admin)]
         [HttpPost]
         public async Task<IActionResult> Archive(int labTestId)

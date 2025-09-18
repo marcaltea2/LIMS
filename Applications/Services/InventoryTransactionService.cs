@@ -35,9 +35,15 @@ namespace Applications.Services
         {
             var transaction = _mapper.Map<InventoryTransaction>(dto);
 
+            transaction.CreatedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            transaction.CreatedDate = DateTime.UtcNow;
+
             await _unitOfWork.InventoryTransaction.SaveTransaction(transaction);
 
             await _unitOfWork.Save();
+
+            transaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId))!;
+            transaction.LabLocation = (await _unitOfWork.LabLocation.Get(l => l.LabLocationId == transaction.LabLocationId))!;
 
             await _activityLoggerService.LogInfoAsync("InventoryTransaction/Save", $"Inventory transaction has been created.");
 
@@ -54,6 +60,9 @@ namespace Applications.Services
             await _unitOfWork.InventoryTransaction.UpdateTransaction(transaction);
 
             await _unitOfWork.Save();
+
+            transaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId))!;
+            transaction.LabLocation = (await _unitOfWork.LabLocation.Get(l => l.LabLocationId == transaction.LabLocationId))!;
 
             await _activityLoggerService.LogInfoAsync("InventoryTransaction/Update", $"Inventory Transaction has been updated.");
 

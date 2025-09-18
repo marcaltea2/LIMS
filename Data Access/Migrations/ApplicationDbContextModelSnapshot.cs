@@ -340,7 +340,7 @@ namespace Data_Access.Migrations
                     b.Property<int>("LabLocationId")
                         .HasColumnType("int");
 
-                    b.Property<int>("ModifiedById")
+                    b.Property<int?>("ModifiedById")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("ModifiedDate")
@@ -682,7 +682,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "d1e2a316-e492-4eef-a94f-6f843da06d6f",
+                            ConcurrencyStamp = "b561b8d4-7a7b-4b2d-acbf-7d2911b9327b",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -690,7 +690,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "10311c72-269d-47cc-859c-82c096cf120b",
+                            ConcurrencyStamp = "5eff58ce-b16a-4a13-805c-46d65ff3ac7b",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -698,7 +698,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "9fbecba8-cbfe-4783-99f4-5d6f2111b47a",
+                            ConcurrencyStamp = "9b4a7761-7dcc-4add-aec4-c2c911a71d15",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -706,7 +706,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "8ec10dde-1822-4ffd-a92e-2df74c921ffb",
+                            ConcurrencyStamp = "84f6d389-422c-4782-8ea4-dd0f74403922",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -714,7 +714,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "8aa6dbba-8194-466c-83db-31a7d355592e",
+                            ConcurrencyStamp = "1dc2a157-35c1-492d-ae32-2dd37ca0b796",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1165,7 +1165,7 @@ namespace Data_Access.Migrations
                         .IsRequired();
 
                     b.HasOne("Domain.Entities.InventoryItem", "InventoryItem")
-                        .WithMany()
+                        .WithMany("InventoryTransactions")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -1390,6 +1390,11 @@ namespace Data_Access.Migrations
             modelBuilder.Entity("Domain.Entities.ChainOfCustody", b =>
                 {
                     b.Navigation("Samples");
+                });
+
+            modelBuilder.Entity("Domain.Entities.InventoryItem", b =>
+                {
+                    b.Navigation("InventoryTransactions");
                 });
 
             modelBuilder.Entity("Domain.Entities.LaboratoryTest", b =>
