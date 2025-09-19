@@ -22,9 +22,10 @@ namespace Domain.Interfaces
 
         Task<bool> ArchiveLabTests(List<int> ids, int userId);
 
-        Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter);
+        Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false);
 
-        Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null);
+        Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
+        Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
 
         Task<string> GenerateLTRNumber();
     }

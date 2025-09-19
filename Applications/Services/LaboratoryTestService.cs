@@ -34,7 +34,7 @@ namespace Applications.Services
             var laboratoryTest = _mapper.Map<LaboratoryTest>(dto);
 
             laboratoryTest.LTRNumber = await _unitOfWork.LaboratoryTest.GenerateLTRNumber();
-            laboratoryTest.Sample = null;
+            laboratoryTest.Sample = null!;
             laboratoryTest.TestedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedDate = DateTime.UtcNow;
@@ -148,9 +148,9 @@ namespace Applications.Services
             return true;
         }
 
-        public async Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter)
+        public async Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false)
         {
-            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(filter);
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(filter, isArchived);
 
             if (laboratoryTest == null)
             {
@@ -161,9 +161,9 @@ namespace Applications.Services
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
 
-        public async Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null)
+        public async Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
         {
-            var laboratoryTests = await _unitOfWork.LaboratoryTest.GetLaboratoryTests(filter);
+            var laboratoryTests = await _unitOfWork.LaboratoryTest.GetLaboratoryTests(filter, isArchived);
 
             if (laboratoryTests == null || !laboratoryTests.Any())
             {
@@ -171,6 +171,11 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<LaboratoryTestDto>>(laboratoryTests);
+        }
+
+        public async Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
+        {
+            return await _unitOfWork.LaboratoryTest.GetLaboratoryTestsCount(filter, isArchived);
         }
     }
 }

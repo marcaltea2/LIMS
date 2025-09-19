@@ -24,7 +24,9 @@
 function updateLabTest(action, labTestId, $btn) {
     // Save original text
     var originalText = $btn.html();
+    var returnUrl = $("#returnUrl").val() || "/Dashboard";
 
+    console.log(returnUrl);
     // Show spinner + disable button
     $btn.prop("disabled", true).html(`
         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
@@ -43,7 +45,7 @@ function updateLabTest(action, labTestId, $btn) {
                     icon: "success",
                     confirmButtonText: "OK"
                 }).then(() => {
-                    window.location.href = '/Dashboard/Index';
+                    window.location.href = returnUrl;
                 });
             } else {
                 Swal.fire({

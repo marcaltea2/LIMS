@@ -1,0 +1,23 @@
+﻿@model IEnumerable<SampleListVM>
+
+
+<div class="content p-4 pt-1">
+    <div class="mb-1 ml-3 mt-2">
+        <a href="javascript:history.back()" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
+
+    @await Html.PartialAsync("_Samples", Model)
+
+</div>
+
+@section Scripts {
+    <script>
+        urls = {
+            labTestUpsertUrl: '@Url.Action("Upsert", "LaboratoryTest")',
+            labTestDetailsUrl: '@Url.Action("Details", "LaboratoryTest")'
+        };
+    </script>
+    <script src="~/js/sample/samples-table.js" asp-append-version="true"></script>
+}

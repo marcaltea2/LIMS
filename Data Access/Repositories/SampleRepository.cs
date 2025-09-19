@@ -35,15 +35,15 @@ namespace Data_Access.Repositories
             return existingSample;
         }
 
-        public async Task<Sample?> GetSample(Expression<Func<Sample, bool>> filter)
+        public async Task<Sample?> GetSample(Expression<Func<Sample, bool>> filter, bool isArchived = false)
         {
-            return await BuildIncludes()
+            return await BuildIncludes(isArchived)
                .FirstOrDefaultAsync(filter);
         }
 
-        public async Task<IEnumerable<Sample>> GetSamples(Expression<Func<Sample, bool>>? filter = null)
+        public async Task<IEnumerable<Sample>> GetSamples(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
         {
-            var query = BuildIncludes();
+            var query = BuildIncludes(isArchived);
 
             if (filter != null)
             {
@@ -53,17 +53,35 @@ namespace Data_Access.Repositories
             return await query.OrderBy(s => s.SampledDate).ToListAsync();
         }
 
-        private IQueryable<Sample> BuildIncludes()
+        public async Task<int> GetSamplesCount(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
+        {
+            var query = BuildIncludes(isArchived);
+
+            if (query == null)
+            {
+                return 0;
+            }
+
+            if (filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            return await query.CountAsync();
+        }
+
+        private IQueryable<Sample> BuildIncludes(bool isArchived)
         {
             return _db.Samples
-                    .Where(s => s.LaboratoryTest == null || s.LaboratoryTest.IsActive || !s.LaboratoryTest.IsArchived)
                     .Include(s => s.ChainOfCustody)
                         .ThenInclude(c => c.CreatedByUser)
                     .Include(s => s.ChainOfCustody)
                         .ThenInclude(c => c.Client)
                     .Include(s => s.Product)
                     .Include(s => s.SampleStatus)
-                    .Include(s => s.LaboratoryTest);
+                    .Include(s => s.LaboratoryTest)
+                        .ThenInclude(l => l.TestedBy)
+                    .Where(s => s.LaboratoryTest == null || (s.LaboratoryTest.IsActive && s.LaboratoryTest.IsArchived==isArchived));
         }
     }
 }

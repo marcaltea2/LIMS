@@ -23,9 +23,9 @@ namespace Applications.Services
             _mapper = mapper;
         }
 
-        public async Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter)
+        public async Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter, bool isArchived = false)
         {
-            var sample = await _unitOfWork.Sample.GetSample(filter);
+            var sample = await _unitOfWork.Sample.GetSample(filter, isArchived);
 
             if (sample == null)
             {
@@ -35,9 +35,9 @@ namespace Applications.Services
             return _mapper.Map<SampleDto>(sample);
         }
 
-        public async Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null)
+        public async Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
         {
-            var samples = await _unitOfWork.Sample.GetSamples(filter);
+            var samples = await _unitOfWork.Sample.GetSamples(filter, isArchived);
 
             if(samples == null)
             {
@@ -45,6 +45,11 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<SampleDto>>(samples);
+        }
+
+        public async Task<int> GetSamplesCount(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
+        {
+            return await _unitOfWork.Sample.GetSamplesCount(filter, isArchived);
         }
     }
 }

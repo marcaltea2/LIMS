@@ -8,6 +8,10 @@
         public int InventoryItems { get; set; }
         public int CriticalItems { get; set; }
         public int Equipments { get; set; }
+        public int ArchivedReports { get; set; }
+        public int ApprovedReports { get; set; }
+        public int CertifiedReports { get; set; }
+        public int TestedSamples { get; set; }
         public List<SampleListVM> SampleList { get; set; }
     }
 }

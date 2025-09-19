@@ -76,10 +76,12 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
-        public async Task<IActionResult> Details(int labTestId)
+        public async Task<IActionResult> Details(int labTestId, bool archived = false)
         {
+            ViewBag.ReturnUrl = Request.Headers["Referer"].ToString();
+
             var role = User.GetUserRole();
-            var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
+            var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId, archived);
 
             if (labTest == null)
                 return NotFound();

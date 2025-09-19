@@ -7,8 +7,8 @@
 <div id="main-dashboard-container" class="content p-4 pb-0">
     <div class="row">
 
-        <div class="col-xl-3" asp-authorize-roles="Client, Tester">
-            <div class="bg-info small-box">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
+            <div class="bg-primary small-box">
                 <div class="inner">
                     <h3>@Model.SamplesForTesting</h3>
                     <p>Samples for Testing</p>
@@ -16,10 +16,26 @@
                 <div class="icon">
                     <i class="fas fa-vials"></i>
                 </div>
-               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Tester">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="SamplesForTesting" asp-route-title="Samples for Testing"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
-        <div class="col-xl-3" asp-authorize-roles="Client, Certifier">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Tester">
+            <div class="bg-success small-box">
+                <div class="inner">
+                    <h3>@Model.TestedSamples</h3>
+                    <p>Tested Samples</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="TestedSamples" asp-route-title="Tested Samples"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Tester">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Certifier">
             <div class="bg-primary small-box">
                 <div class="inner">
                     <h3>@Model.ReportsForCertification</h3>
@@ -28,33 +44,67 @@
                 <div class="icon">
                     <i class="fas fa-certificate"></i>
                 </div>
-               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Certifier">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="ReportsForCertification" asp-route-title="Reports for Certify"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Client, @RoleNames.Certifier">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
-        <div class="col-xl-3" asp-authorize-roles="Client, Approver">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Certifier">
             <div class="bg-success small-box">
+                <div class="inner">
+                    <h3>@Model.CertifiedReports</h3>
+                    <p>Certified Reports</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-thumbs-up"></i>
+                </div>
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="CertifiedReports" asp-route-title="Certified Reports"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Certifier">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Approver">
+            <div class="bg-primary small-box">
                 <div class="inner">
                     <h3>@Model.ReportsForApproval</h3>
                     <p>Reports for Approval</p>
                 </div>
                 <div class="icon">
-                    <i class="fas fa-thumbs-up"></i>
+                    <i class="fas fa-check-double"></i>
                 </div>
-               @*  <a asp-controller="" asp-action="" class="small-box-footer" asp-authorize-roles="Approver">MORE INFO <i class="fas fa-arrow-circle-right"></i></a> *@
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="ReportsForApproval" asp-route-title="Reports for Approval"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Approver, @RoleNames.Client">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
-        @* <div class="col-xl-3">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Approver, @RoleNames.Client">
+            <div class="bg-success small-box">
+                <div class="inner">
+                    <h3>@Model.ApprovedReports</h3>
+                    <p>Approved Reports</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-thumbs-up"></i>
+                </div>
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="ApprovedReports" asp-route-title="Approved Reports"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Approver, @RoleNames.Client">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin">
             <div class="bg-secondary small-box">
                 <div class="inner">
-                    <h3>0</h3>
-                    <p>Reports in Archived</p>
+                    <h3>@Model.ArchivedReports</h3>
+                    <p>Archived Reports</p>
                 </div>
                 <div class="icon">
                     <i class="fas fa-folder"></i>
                 </div>
-                <a asp-controller="" asp-action="" class="small-box-footer">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
+                <a asp-controller="Samples" asp-action="Index" asp-route-category="ArchivedReports" asp-route-title="Archived Reports"
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
-        </div> *@
+        </div>
     </div>
 </div>
 
@@ -100,19 +150,3 @@
         </div>
     </div>
 </div>
-
-<div class="content p-4 pt-1">
-     @* <h5>&nbsp&nbsp Samples</h5> *@
-    @await Html.PartialAsync("_Samples", Model.SampleList)
-
-</div>
-
-@section Scripts {
-    <script>
-        urls = {
-            labTestUpsertUrl: '@Url.Action("Upsert", "LaboratoryTest")',
-            labTestDetailsUrl: '@Url.Action("Details", "LaboratoryTest")'
-        };
-    </script>
-    <script src="~/js/dashboard/dashboard.js"></script>
-}

@@ -2,11 +2,8 @@
 
 <div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">
     <div class="card card-primary card-outline">
-        <div class="card-header bg-gray-dark d-flex justify-content-between align-items-center">
-            <h3 class="card-title">@ViewBag.TableTitle</h3>
-
-            <!-- Action Buttons -->
-           @*  <div class="header-actions d-flex align-items-center">
+        @* <div class="card-header bg-gray-dark d-flex justify-content-between align-items-center">
+            <div class="header-actions d-flex align-items-center">
                 <div id="selectedCount" class="text-light me-3 small" style="display: none;">
                     <span id="countText">0 items selected</span>
                 </div>
@@ -20,8 +17,8 @@
                         Approve Selected
                     </button>
                 </div>
-            </div> *@
-        </div>
+            </div>
+        </div> *@
         <div class="card-body">
             <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
                 <thead class="bg-gray">
@@ -34,6 +31,7 @@
                         <th>Sample Date</th>
                         <th>LTR No.</th>
                         <th>Qty.</th>
+                        <th>Tested by</th>
                         <th>Requested By</th>
                         <th>Status</th>
                     </tr>
@@ -47,9 +45,10 @@
                             <td>@item.ClientName</td>
                             <td>@item.ProductName</td>
                             <td>@item.SampleSource</td>
-                            <td>@item.SampledDate.ToString("dd-MMM-yy")</td>
+                            <td data-order="@item.SampledDate.ToString("yyyy-MM-dd")">@item.SampledDate.ToString("dd-MMM-yy")</td>
                             <td>@item.LabTestNumber</td>
                             <td>@item.Quantity</td>
+                            <td>@item.TestedBy</td>
                             <td>@item.RequestedBy</td>
                             <td>@item.Status</td>
                         </tr>

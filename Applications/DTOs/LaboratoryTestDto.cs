@@ -21,11 +21,6 @@ namespace Applications.DTOs
         [Display(Name = "LTR Number")]
         public string LTRNumber { get; set; }
 
-        [Required(ErrorMessage = "Test Date is required.")]
-        [DataType(DataType.Date)]
-        [Display(Name = "Test Date")]
-        public DateTime TestDate { get; set; }
-
         [Required(ErrorMessage = "Date Received is required.")]
         [DataType(DataType.Date)]
         [Display(Name = "Date Received")]

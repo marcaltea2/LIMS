@@ -7,6 +7,8 @@
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
 
+<input type="hidden" id="returnUrl" value="@ViewBag.ReturnUrl" />
+
 <div class="container">
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LaboratoryTest.LabTestId" />
@@ -118,41 +120,76 @@
                 <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.TestedBy?.FullName ?? string.Empty)" readonly />
                 <label asp-for="LaboratoryTest.DateTested" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateTested, "{0:dd/MM/yyyy}")" readonly />
+                <label asp-for="LaboratoryTest.TestedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
+                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.TestedBy?.PRCLicenseNo ?? string.Empty)" readonly />
             </div>
             <div class="col-md-4">
                 <label asp-for="LaboratoryTest.CertifiedById" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.FullName ?? string.Empty)" readonly />
                 <label asp-for="LaboratoryTest.DateCertified" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateCertified, "{0:dd/MM/yyyy}")" readonly />
+                <label asp-for="LaboratoryTest.CertifiedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
+                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.PRCLicenseNo ?? string.Empty)" readonly />
             </div>
             <div class="col-md-4">
                 <label asp-for="LaboratoryTest.ApprovedById" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.FullName ?? string.Empty)" readonly />
                 <label asp-for="LaboratoryTest.DateApproved" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateApproved, "{0:dd/MM/yyyy}")" readonly />
+                <label asp-for="LaboratoryTest.ApprovedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
+                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.PRCLicenseNo ?? string.Empty)" readonly />
             </div>
         </div>
+
         <div class="text-end">
-            <button id="detailsBtn"
-                    class="btn btn-primary"
-                    data-role="@Model.UserRole"
-                    data-labtestid="@Model.LaboratoryTest.LabTestId">
-                @(
-                    Model.UserRole switch
+            @if(Model.LaboratoryTest.IsArchived)
+            {
+                <div class="row mb-2">
+                    <div class="col-md-12">
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fas fa-archive me-2"></i>
+                            This laboratory test report has been archived.
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                var role = Model.UserRole;
+                var test = Model.LaboratoryTest;
+
+                bool canShowButton =
+                (role == RoleNames.Certifier && !test.IsCertified) ||
+                (role == RoleNames.Approver && !test.IsApproved) ||
+                (role == RoleNames.Client && test.IsApproved) ||
+                (role == RoleNames.Admin);
+
+                if (canShowButton)
+                {
+                    string buttonText = role switch
                     {
                         RoleNames.Admin => "Archive",
                         RoleNames.Client => "Print",
                         RoleNames.Certifier => "Certify",
                         RoleNames.Approver => "Approve",
-                        _ => ""
-                    }
-                 )
-            </button>
-            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Back</a>
+                        _ => string.Empty
+                    };
+
+                    <button id="detailsBtn"
+                            class="btn btn-primary"
+                            data-role="@role"
+                            data-labtestid="@test.LabTestId">
+                        @buttonText
+                    </button>
+                }
+                
+            }
+            <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
         </div>
+        
     </form>
 </div>
 
 @section Scripts {
-    <script src="~/js/labtest/details.js"></script>
+    <script src="~/js/labtest/details.js" asp-append-version="true"></script>
 }

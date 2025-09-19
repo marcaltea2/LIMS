@@ -41,7 +41,6 @@ namespace Data_Access.Repositories
             }
 
             // Update scalar properties of LaboratoryTest
-            existingLabTest.TestDate = entity.TestDate;
             existingLabTest.DateReceived = entity.DateReceived;
             existingLabTest.DateTested = entity.DateTested;
             existingLabTest.BargeNumber = entity.BargeNumber;
@@ -124,15 +123,15 @@ namespace Data_Access.Repositories
             return true;
         }
 
-        public async Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter)
+        public async Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false)
         {
-            return await BuildIncludes()
+            return await BuildIncludes(isArchived)
                 .FirstOrDefaultAsync(filter);
         }
 
-        public async Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null)
+        public async Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
         {
-            var query = BuildIncludes();
+            var query = BuildIncludes(isArchived);
 
             if (filter != null)
             {
@@ -142,13 +141,28 @@ namespace Data_Access.Repositories
             return await query.ToListAsync();
         }
 
+        public async Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
+        {
+            var query = BuildIncludes(isArchived);
+
+            if (query == null)
+                return 0;
+
+            if (filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            return await query.CountAsync();
+        }
+
         public async Task<string> GenerateLTRNumber()
         {
             var year = DateTime.UtcNow.Year;
 
             // Get the latest record for the current year
             var lastLTR = await _db.LaboratoryTests
-                .Where(t => t.TestDate.Year == year)
+                .Where(t => t.DateTested.Year == year)
                 .OrderByDescending(t => t.LabTestId)
                 .Select(t => t.LTRNumber)
                 .FirstOrDefaultAsync();
@@ -169,10 +183,10 @@ namespace Data_Access.Repositories
             return $"H-{year}-L-{nextSeq:D5}";
         }
 
-        private IQueryable<LaboratoryTest> BuildIncludes()
+        private IQueryable<LaboratoryTest> BuildIncludes(bool isArchived)
         {
             return _db.LaboratoryTests
-                .Where(l => l.IsActive && !l.IsArchived) // View only active
+                .Where(l => l.IsActive && l.IsArchived == isArchived)
                 .Include(l => l.Sample)
                     .ThenInclude(s => s.Product)
                 .Include(l => l.Sample)

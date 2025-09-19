@@ -13,7 +13,6 @@ namespace Domain.Entities
         public int LabTestId { get; set; }
         public Guid SampleId { get; set; }
         public string LTRNumber { get; set; }
-        public DateTime TestDate { get; set; }
         public DateTime DateReceived { get; set; }
         public DateTime DateTested { get; set; }
         public string? BargeNumber { get; set; }

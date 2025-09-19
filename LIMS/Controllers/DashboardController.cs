@@ -17,23 +17,22 @@ namespace LIMS.Controllers
     {
         private readonly ISampleService _sampleService;
         private readonly IInventoryTransactionService _inventoryTransactionService;
+        private readonly ILaboratoryTestService _laboratoryTestService;
 
-        public DashboardController(ISampleService sampleService, IInventoryTransactionService inventoryTransactionService)
+        public DashboardController(ISampleService sampleService, IInventoryTransactionService inventoryTransactionService, ILaboratoryTestService laboratoryTestService)
         {
             _sampleService = sampleService;
             _inventoryTransactionService = inventoryTransactionService;
+            _laboratoryTestService = laboratoryTestService;
         }
 
         public async Task<IActionResult> Index()
         {
+            var userId = int.Parse(User.GetUserId() ?? "0");
             var clientId = User.GetClientId();
             var role = User.GetUserRole();
             
-            var sampleListVM = await GetSamples(clientId, role);
-            var dashboardCounts = await GetCounts(clientId, role);
-
-            ViewBag.TableTitle = GetTableTitleByRole(role);
-            ViewBag.UserRole = role;
+            var dashboardCounts = await GetCounts(userId, clientId, role!);
 
             var model = new DashboardViewModel
             {
@@ -43,7 +42,10 @@ namespace LIMS.Controllers
                 InventoryItems = dashboardCounts.NoOfStocks,
                 CriticalItems = dashboardCounts.NoOfCriticalStocks,
                 Equipments = dashboardCounts.NoOfEquipments,
-                SampleList = sampleListVM!
+                ArchivedReports = dashboardCounts.ArchivedReports,
+                ApprovedReports = dashboardCounts.ApprovedReports,
+                CertifiedReports = dashboardCounts.CertifiedReports,
+                TestedSamples = dashboardCounts.TestedSamples,
             };
 
             return View(model);
@@ -60,90 +62,41 @@ namespace LIMS.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
-        private async Task<List<SampleListVM>?> GetSamples(int? clientId, string role)
-        {
-            IEnumerable<SampleDto>? samples = new List<SampleDto>();
-
-            samples = role switch
-            {
-                RoleNames.Admin => await _sampleService.GetAll(s =>
-                    s.LaboratoryTest != null && s.LaboratoryTest.IsApproved && !s.LaboratoryTest.IsArchived),
-
-                RoleNames.Client => await _sampleService.GetAll(s =>
-                    s.ChainOfCustody.ClientId == clientId &&
-                    (s.LaboratoryTest == null || !s.LaboratoryTest.IsArchived)),
-
-                RoleNames.Tester => await _sampleService.GetAll(s =>
-                    s.LaboratoryTest == null || !s.LaboratoryTest.IsCertified),
-
-                RoleNames.Certifier => await _sampleService.GetAll(s =>
-                    s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
-
-                RoleNames.Approver => await _sampleService.GetAll(s =>
-                    s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
-
-                _ => samples
-            };
-
-            var result = samples?.Select(c => new SampleListVM
-            {
-                SampleId = c.SampleId,
-                LabTestId = c.LaboratoryTest?.LabTestId ?? 0,
-                ClientName = c.ChainOfCustody?.Client?.ClientName ?? "",
-                ProductName = c.Product.ProductName,
-                SampleSource = c.SampleSource ?? "",
-                SampledDate = c.SampledDate,
-                Quantity = c.Quantity,
-                RequestedBy = c.ChainOfCustody?.CreatedByUser?.Username ?? "",
-                StatusId = c.StatusId,
-                Status = c.SampleStatus.StatusName,
-                LabTestNumber = c.LaboratoryTest?.LTRNumber ?? ""
-            }).ToList();
-            
-            return result ?? new List<SampleListVM>();
-        }
-
-        private async Task<DashboardCounts> GetCounts(int? clientId, string role)
+        
+        private async Task<DashboardCounts> GetCounts(int userId, int? clientId, string role)
         {
             var counts = new DashboardCounts();
             switch (role)
             {
                 case RoleNames.Admin:
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsApproved);
+                    counts.ArchivedReports = await _laboratoryTestService.GetLaboratoryTestsCount(isArchived: true);
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
                     counts.NoOfEquipments = 0; // To be implemented
                     break;
                 case RoleNames.Client:
-                    counts.SamplesForTesting = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest == null)))?.Count() ?? 0;
-                    counts.ReportsForCertification = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified)))?.Count() ?? 0;
-                    counts.ReportsForApproval = (await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && (s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved)))?.Count() ?? 0;
+                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null);
+                    counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && !l.IsCertified);
+                    counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && l.IsCertified && !l.IsApproved);
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && l.IsApproved);
                     break;
                 case RoleNames.Tester:
-                    counts.SamplesForTesting = (await _sampleService.GetAll(s => s.LaboratoryTest == null))?.Count() ?? 0;
+                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null);
+                    counts.TestedSamples = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
                     break;
                 case RoleNames.Certifier:
-                    counts.ReportsForCertification = (await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified))?.Count() ?? 0;
+                    counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
+                    counts.CertifiedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.CertifiedById == userId && l.IsCertified && !l.IsApproved);
                     break;
                 case RoleNames.Approver:
-                    counts.ReportsForApproval = (await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved))?.Count() ?? 0;
+                    counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsCertified && !l.IsApproved);
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.ApprovedById == userId && l.IsApproved);
                     break;
                 default:
                     break;
             }
             return counts;
-        }
-
-        private string GetTableTitleByRole(string role)
-        {
-            return role switch
-            {
-                RoleNames.Admin => "Approved Laboratory Reports",
-                RoleNames.Client => "Sample Requests",
-                RoleNames.Tester => "Samples Pending for Testing",
-                RoleNames.Certifier => "Reports Pending for Certification",
-                RoleNames.Approver => "Reports Pending for Approval",
-                _ => "Sample List"
-            };
         }
     }
 }

@@ -25,8 +25,10 @@ namespace Applications.Interfaces
 
         Task<bool> Delete(int id);
 
-        Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter);
+        Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false);
 
-        Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null);
+        Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
+
+        Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
     }
 }

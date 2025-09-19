@@ -4,9 +4,17 @@
 @{
     ViewData["Title"] = "Inventory Stock";
 }
+
+
+
 <input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new { isCritical = ViewBag.IsCritical })" />
 
 <div class="container-fluid h-100 pt-3">
+    <div class="mb-2 ml-1">
+        <a href="javascript:history.back()" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
     <div class="card card-primary card-outline">
         <div class="card-body">
             <table id="inventory-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
@@ -29,5 +37,5 @@
     <script>
         urlInventoryTransaction = '@Url.Action("Index", "InventoryTransaction")';
     </script>
-    <script src="~/js/inventory/inventory-list.js"></script>
+    <script src="~/js/inventory/inventory-list.js" asp-append-version="true"></script>
 }
