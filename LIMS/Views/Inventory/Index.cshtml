@@ -2,7 +2,9 @@
 @model IEnumerable<ItemStock>
 
 @{
-    ViewData["Title"] = "Inventory Stock";
+    ViewData["Title"] = (ViewBag.IsCritical == true)
+        ? "Inventory Critical Stocks"
+        : "Inventory Stocks";
 }
 
 <input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new { isCritical = ViewBag.IsCritical })" />

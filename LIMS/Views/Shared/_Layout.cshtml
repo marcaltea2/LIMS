@@ -132,7 +132,7 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Client">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Client" asp-controllers="COC">
                                 <a asp-controller="COC" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-vials"></i>
                                     <p>
@@ -140,7 +140,7 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Inventory,InventoryItem">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Inventory,InventoryItem,InventoryTransaction">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-warehouse"></i>
                                     <p>
@@ -168,7 +168,7 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Equipment,EquipmentCalibration">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Equipment,EquipmentCalibration,Calibration">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-microscope"></i>
                                     <p>
@@ -187,7 +187,7 @@
                                     <li class="nav-item">
                                         <a asp-controller="EquipmentCalibration" asp-action="Index" asp-active class="nav-link">
                                             <i class="nav-icon fas fa-hammer"></i>
-                                            <p>Equipment Calibrations</p>
+                                            <p>Equip. Calibrations</p>
                                         </a>
                                     </li>
 
