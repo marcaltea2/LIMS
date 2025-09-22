@@ -25,6 +25,7 @@ namespace Domain.Interfaces
         IEquipmentStatusRepository EquipmentStatus { get; }
         IEquipmentRepository Equipment { get; }
         IInventoryTransactionRepository InventoryTransaction { get; }
+        ICalibrationRepository Calibration { get; }
 
         Task Save();
     }

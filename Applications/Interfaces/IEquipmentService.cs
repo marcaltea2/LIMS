@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Common.Helpers.Models;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -20,5 +21,7 @@ namespace Applications.Interfaces
         Task<EquipmentDto?> Get(Expression<Func<Equipment, bool>> filter, string? includeProperties = null);
 
         Task<IEnumerable<EquipmentDto>?> GetAll(Expression<Func<Equipment, bool>>? filter = null, string? includeProperties = null);
+        Task<int> GetEquipmentCount(Expression<Func<Equipment, bool>>? filter = null, string? includeProperties = null);
+        Task<IEnumerable<EquipmentCalibration>> GetEquipmentsLatestCalibration();
     }
 }

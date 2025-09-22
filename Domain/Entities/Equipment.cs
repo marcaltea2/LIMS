@@ -19,5 +19,6 @@ namespace Domain.Entities
 
         public virtual EquipmentStatus EquipmentStatus { get; set; }
         public virtual LabLocation? LabLocation { get; set; }
+        public virtual ICollection<Calibration> Calibrations { get; set; } = new List<Calibration>();
     }
 }

@@ -2,6 +2,8 @@
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
+using Common.Helpers.Models;
+using Data_Access.Repositories;
 using Domain.Entities;
 using Domain.Interfaces;
 using System;
@@ -107,6 +109,20 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<EquipmentDto>>(equipments);
+        }
+
+        public async Task<int> GetEquipmentCount(Expression<Func<Equipment, bool>>? filter = null, string? includeProperties = null)
+        {
+            var equipments = await _unitOfWork.Equipment.GetAll(filter, includeProperties);
+
+            return equipments?.Count() ?? 0;
+        }
+
+        public async Task<IEnumerable<EquipmentCalibration>> GetEquipmentsLatestCalibration()
+        {
+            var equipments = await _unitOfWork.Equipment.GetEquipmentsLatestCalibration();
+
+            return equipments;
         }
     }
 }

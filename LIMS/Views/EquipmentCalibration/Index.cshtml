@@ -1,0 +1,39 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Equipment Calibrations";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetEquipmentsCalibration", "EquipmentCalibration")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="mb-2 ml-1">
+        <a href="@Url.Action("Index", "Dashboard")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+    <div class="card card-primary card-outline">
+        <div class="card-body">
+            <table id="equipmentscalibration-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Equipment</th>
+                        <th>Model</th>
+                        <th>Status</th>
+                        <th>Calibration Date</th>
+                        <th>Next Calibration</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        urlCalibration = '@Url.Action("Index", "Calibration")';
+    </script>
+    <script src="~/js/calibration/equipmentscalibration-list.js" asp-append-version="true"></script>
+}
+
+

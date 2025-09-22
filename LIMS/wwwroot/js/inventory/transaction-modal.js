@@ -123,7 +123,7 @@
             type: "POST",
             data: formData,
             success: function (response) {
-                console.log("Server response:", response);
+
                 if (response.success) {
                     Swal.fire({
                         title: "Success!",

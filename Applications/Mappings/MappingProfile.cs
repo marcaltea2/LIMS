@@ -31,6 +31,7 @@ namespace Applications.Mappings
             CreateMap<InventoryTransaction, InventoryTransactionDto>().ReverseMap();
             CreateMap<EquipmentStatus, EquipmentStatusDto>().ReverseMap();
             CreateMap<Equipment, EquipmentDto>().ReverseMap();
+            CreateMap<Calibration, CalibrationDto>().ReverseMap();
         }
     }
 }

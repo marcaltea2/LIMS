@@ -18,12 +18,17 @@ namespace LIMS.Controllers
         private readonly ISampleService _sampleService;
         private readonly IInventoryTransactionService _inventoryTransactionService;
         private readonly ILaboratoryTestService _laboratoryTestService;
+        private readonly IEquipmentService _equipmentService;
 
-        public DashboardController(ISampleService sampleService, IInventoryTransactionService inventoryTransactionService, ILaboratoryTestService laboratoryTestService)
+        public DashboardController(ISampleService sampleService, 
+                                   IInventoryTransactionService inventoryTransactionService, 
+                                   ILaboratoryTestService laboratoryTestService, 
+                                   IEquipmentService equipmentService)
         {
             _sampleService = sampleService;
             _inventoryTransactionService = inventoryTransactionService;
             _laboratoryTestService = laboratoryTestService;
+            _equipmentService = equipmentService;
         }
 
         public async Task<IActionResult> Index()
@@ -73,7 +78,7 @@ namespace LIMS.Controllers
                     counts.ArchivedReports = await _laboratoryTestService.GetLaboratoryTestsCount(isArchived: true);
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
-                    counts.NoOfEquipments = 0; // To be implemented
+                    counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
                     break;
                 case RoleNames.Client:
                     counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null);

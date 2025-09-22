@@ -48,22 +48,24 @@ namespace Data_Access.Migrations
                     b.Property<int>("EquipmentId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("EquipmentId1")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
                         .HasDefaultValue(true);
 
-                    b.Property<int>("ModifiedById")
+                    b.Property<int?>("ModifiedById")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("ModifiedDate")
+                    b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("NextCalibrationDate")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Remarks")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("CalibrationId");
@@ -71,6 +73,8 @@ namespace Data_Access.Migrations
                     b.HasIndex("CreatedById");
 
                     b.HasIndex("EquipmentId");
+
+                    b.HasIndex("EquipmentId1");
 
                     b.HasIndex("ModifiedById");
 
@@ -679,7 +683,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "97b35f47-a0ed-4613-8f6b-c4ed39b041f6",
+                            ConcurrencyStamp = "f17c1241-15fd-4a7f-ae77-76fd436b059e",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -687,7 +691,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "144a9106-f2ab-43b5-9fcc-fdab804d14f7",
+                            ConcurrencyStamp = "0d287c34-0cfe-4743-9875-0feefa629870",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -695,7 +699,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "98d5edc2-0a86-4cad-97bc-6ae02aac167c",
+                            ConcurrencyStamp = "45ed2a1d-e9b9-4da6-9588-f1d381d68f53",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -703,7 +707,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "60f00c17-60c7-4a42-be50-24d139b43d47",
+                            ConcurrencyStamp = "a14cc3e9-41ae-4b9a-be91-8c760500ddde",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -711,7 +715,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "5c53524d-277e-49d1-a9d8-89097628aa4a",
+                            ConcurrencyStamp = "4cf9e8be-6aa2-4f80-b631-bdc8c684ae5f",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1086,6 +1090,10 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.Equipment", null)
+                        .WithMany("Calibrations")
+                        .HasForeignKey("EquipmentId1");
+
                     b.HasOne("Domain.Entities.User", "ModifiedfBy")
                         .WithMany()
                         .HasForeignKey("ModifiedById")
@@ -1387,6 +1395,11 @@ namespace Data_Access.Migrations
             modelBuilder.Entity("Domain.Entities.ChainOfCustody", b =>
                 {
                     b.Navigation("Samples");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Equipment", b =>
+                {
+                    b.Navigation("Calibrations");
                 });
 
             modelBuilder.Entity("Domain.Entities.InventoryItem", b =>

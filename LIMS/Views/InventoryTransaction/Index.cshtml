@@ -1,7 +1,7 @@
 ﻿@using Applications.DTOs
 @model InventoryTransactionDto
 @{
-    ViewData["Title"] = "Inventory Transactions";
+    ViewData["Title"] = $"Inventory Transactions ({ViewBag.ItemName})";
 }
 <input type="hidden" id="list-id-url" value="@Url.Action("GetItemStocks", "InventoryTransaction", new { itemId = ViewBag.ItemId })" />
 

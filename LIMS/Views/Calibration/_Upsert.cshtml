@@ -1,0 +1,65 @@
+﻿@using Applications.DTOs
+@model CalibrationDto
+
+<div class="modal fade" id="calibrationModal" data-backdrop="static" data-keyboard="false" aria-labelledby="calibrationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="calibrationModalLabel">"Add Calibration"</h5>
+                <button type="button" id="close-modal-calibration" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="calibrationForm" method="post">
+                <div class="modal-body">
+
+                    <input type="hidden" name="CalibrationId" asp-for="CalibrationId" />
+                    <input type="hidden" name="EquipmentId" asp-for="EquipmentId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="EquipmentId" class="font-weight-normal small-label"></label>
+                            <input class="form-control form-control-sm" value="@ViewBag.EquipmentName" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CalibratedBy" class="font-weight-normal small-label"></label>
+                            <input asp-for="CalibratedBy" class="form-control form-control-sm" />
+                            <span asp-validation-for="CalibratedBy" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="CalibrationDate" class="font-weight-normal small-label"></label>
+                            <input asp-for="CalibrationDate" class="form-control form-control-sm" />
+                            <span asp-validation-for="CalibrationDate" class="text-danger small-label"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="NextCalibrationDate" class="font-weight-normal small-label"></label>
+                            <input asp-for="NextCalibrationDate" class="form-control form-control-sm" />
+                            <span asp-validation-for="NextCalibrationDate" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="Remarks" class="font-weight-normal small-label"></label>
+                            <input asp-for="Remarks" class="form-control form-control-sm" />
+                            <span asp-validation-for="Remarks" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="deleteCalibrationBtn" class="btn btn-danger btn-sm me-auto">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

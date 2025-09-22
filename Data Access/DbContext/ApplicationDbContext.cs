@@ -307,6 +307,11 @@ namespace Data_Access.DbContext
                     .HasForeignKey(e => e.LabLocationId)
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired(false);
+
+                entity.HasMany(e => e.Calibrations)
+                    .WithOne(c => c.Equipment)
+                    .HasForeignKey(c => c.EquipmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 

@@ -5,14 +5,12 @@
     ViewData["Title"] = "Inventory Stock";
 }
 
-
-
 <input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new { isCritical = ViewBag.IsCritical })" />
 
 <div class="container-fluid h-100 pt-3">
     <div class="mb-2 ml-1">
-        <a href="javascript:history.back()" class="btn btn-secondary btn-sm">
-            <i class="fas fa-arrow-left me-1"></i> Back
+        <a href="@Url.Action("Index", "Dashboard")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
         </a>
     </div>
     <div class="card card-primary card-outline">

@@ -28,7 +28,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> GetClients()
         {
             var clients = await _clientService.GetAll();
-            return Json(clients);
+            return Json(clients.OrderBy(c => c.ClientName));
         }
 
         [Authorize(Policy = Permissions.Client.View)]
