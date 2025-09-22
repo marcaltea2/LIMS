@@ -57,7 +57,7 @@
    
     <link href="~/css/mod.css" rel="stylesheet" />
     @* <link href="~/css/custom-elements.css" rel="stylesheet" /> *@
-    @* <link href="~/css/custom.css" rel="stylesheet" /> *@
+    <link href="~/css/custom.css" rel="stylesheet" />
 </head> 
 <body class="sidebar-mini layout-fixed">
     <div class="wrapper">
@@ -101,7 +101,7 @@
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a asp-controller="Dashboard" asp-action="Index" class="nav-link">
+                                <a asp-controller="Dashboard" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-chart-bar"></i>
                                     <p>
                                         Dashboard
@@ -109,7 +109,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
-                                <a asp-controller="User" asp-action="Index" class="nav-link">
+                                <a asp-controller="User" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-users"></i>
                                     <p>
                                         Users
@@ -117,7 +117,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
-                                <a asp-controller="Client" asp-action="Index" class="nav-link">
+                                <a asp-controller="Client" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-handshake"></i>
                                     <p>
                                         Organization
@@ -125,7 +125,7 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
-                                <a asp-controller="Product" asp-action="Index" class="nav-link">
+                                <a asp-controller="Product" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-wine-bottle"></i>
                                     <p>
                                         Products
@@ -133,14 +133,14 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Client">
-                                <a asp-controller="COC" asp-action="Index" class="nav-link">
+                                <a asp-controller="COC" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-vials"></i>
                                     <p>
                                         Chain of Custody
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Inventory,InventoryItem">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-warehouse"></i>
                                     <p>
@@ -151,13 +151,13 @@
 
                                 <ul class="nav nav-treeview">
                                     <li class="nav-item">
-                                        <a asp-controller="InventoryItem" asp-action="Index" class="nav-link">
+                                        <a asp-controller="InventoryItem" asp-action="Index" asp-active class="nav-link">
                                             <i class="nav-icon fas fa-cash-register"></i>
                                             <p>Items</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a asp-controller="Inventory" asp-action="Index" class="nav-link">
+                                        <a asp-controller="Inventory" asp-action="Index" asp-active class="nav-link">
                                             <i class="fas fa-boxes"></i>
                                             <p> Stocks</p>
                                         </a>
@@ -168,7 +168,7 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Equipment,EquipmentCalibration">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-microscope"></i>
                                     <p>
@@ -179,13 +179,13 @@
 
                                 <ul class="nav nav-treeview">
                                     <li class="nav-item">
-                                        <a asp-controller="Equipment" asp-action="Index" class="nav-link">
+                                        <a asp-controller="Equipment" asp-action="Index" asp-active class="nav-link">
                                             <i class="nav-icon fas fa-wrench"></i>
                                             <p>Equipment Items</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a asp-controller="EquipmentCalibration" asp-action="Index" class="nav-link">
+                                        <a asp-controller="EquipmentCalibration" asp-action="Index" asp-active class="nav-link">
                                             <i class="nav-icon fas fa-hammer"></i>
                                             <p>Equipment Calibrations</p>
                                         </a>

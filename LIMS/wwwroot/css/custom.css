@@ -1,225 +1,132 @@
-﻿/* Modern AdminLTE Sidebar Navigation Styles */
+﻿/* ================== Custom AdminLTE Sidebar (Brand Blue, No Curve) ================== */
+:root {
+    --brand-blue: #3469a6;
+    --sidebar-bg: var(--brand-blue);
+    --sidebar-text: #fff;
+    --sidebar-hover-bg: #f4f6f9; /* matches AdminLTE content-wrapper background */
+    --sidebar-hover-text: var(--brand-blue);
+}
 
-/* Main sidebar container */
+/* Sidebar base */
 .main-sidebar {
-    background: #2596be !important;
-    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    background: var(--sidebar-bg) !important;
+    transition: all 0.3s ease-in-out;
 }
 
-/* Brand logo area */
-.brand-link {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-    padding: 15px 20px;
-    backdrop-filter: blur(10px);
-    text-decoration: none;
+    .main-sidebar .brand-link {
+        background: var(--sidebar-bg);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+        .main-sidebar .brand-link .brand-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--sidebar-text) !important;
+        }
+
+    .main-sidebar .user-panel .info span {
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--sidebar-text);
+    }
+
+    /* ================= Brand Link ================= */
+    .main-sidebar .brand-link {
+        text-decoration: none !important;
+    }
+
+        .main-sidebar .brand-link:hover {
+            text-decoration: none !important;
+        }
+
+        /* ================= Logo Border ================= */
+        .main-sidebar .brand-link .brand-image-xl {
+            border: 1px solid #fff; 
+            border-radius: 5px; 
+            padding: 1px; 
+            background-color: #fff; 
+        }
+
+        /* ================= Brand Text (LIMS) ================= */
+        .main-sidebar .brand-link .brand-text {
+            font-family: 'Arial Black', sans-serif !important;
+            font-size: 28px !important;
+            font-weight: bold !important;
+            line-height: 0.7 !important;
+            text-transform: uppercase !important;
+            color: #fff !important;
+            text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.4);
+        }
+
+/* ================= Nav Items ================= */
+.nav-sidebar > .nav-item {
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    margin: 6px 8px;
 }
 
-.brand-text {
-    color: white !important;
+    /* Base nav-link */
+    .nav-sidebar > .nav-item > .nav-link {
+        color: var(--sidebar-text) !important;
+        border-radius: inherit;
+        transition: 0.3s;
+    }
+
+        /* Hover/Active state */
+        .nav-sidebar > .nav-item:hover > .nav-link,
+        .nav-sidebar > .nav-item > .nav-link.active {
+            background: var(--sidebar-hover-bg) !important;
+            color: var(--sidebar-hover-text) !important;
+        }
+
+        /* Icons */
+        .nav-sidebar > .nav-item > .nav-link .nav-icon {
+            font-size: 1.2rem;
+        }
+
+/* ================= Submenu (Treeview) ================= */
+.nav-treeview > .nav-item > .nav-link {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    margin-left: 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+    .nav-treeview > .nav-item > .nav-link:hover,
+    .nav-treeview > .nav-item > .nav-link.active {
+        background: var(--sidebar-hover-bg) !important;
+        color: var(--sidebar-hover-text) !important;
+    }
+
+/* Divider inside submenu */
+.nav-treeview hr.dropdown-divider {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ================= Sidebar Footer ================= */
+.sidebar-custom {
+    background: var(--sidebar-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 8px;
+}
+
+    .sidebar-custom .nav-link {
+        color: var(--sidebar-text) !important;
+        font-weight: 500;
+        border-radius: 20px;
+    }
+
+        .sidebar-custom .nav-link:hover {
+            background: var(--sidebar-hover-bg) !important;
+            color: var(--sidebar-hover-text) !important;
+        }
+
+/* ================= DataTables Header ================= */
+table.dataTable thead th {
+    background-color: #3469a6 !important; /* same as sidebar */
+    color: #fff !important; /* white text for contrast */
     font-weight: 600;
-    font-size: 16px;
+    text-align: center;
 }
-
-/* Sidebar menu container */
-.sidebar {
-    padding: 20px 15px;
-}
-
-/* Navigation menu */
-.nav-sidebar {
-    padding: 0;
-}
-
-    .nav-sidebar > .nav-item {
-        margin-bottom: 8px;
-    }
-
-    /* Menu items styling */
-    .nav-sidebar .nav-item .nav-link {
-        background: transparent;
-        color: rgba(255, 255, 255, 0.9) !important;
-        border-radius: 12px;
-        padding: 12px 18px;
-        margin: 0 5px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        font-weight: 500;
-        font-size: 14px;
-        position: relative;
-        overflow: hidden;
-    }
-
-        /* Icon styling */
-        .nav-sidebar .nav-item .nav-link i {
-            color: rgba(255, 255, 255, 0.8);
-            margin-right: 12px;
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        /* Hover effects */
-        .nav-sidebar .nav-item .nav-link:hover {
-            background: rgba(255, 255, 255, 0.15) !important;
-            color: white !important;
-            transform: translateX(5px);
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
-        }
-
-            .nav-sidebar .nav-item .nav-link:hover i {
-                color: white;
-                transform: scale(1.1);
-            }
-
-        /* Active menu item */
-        .nav-sidebar .nav-item.menu-open > .nav-link,
-        .nav-sidebar .nav-item .nav-link.active {
-            background: rgba(255, 255, 255, 0.15) !important;
-            color: white !important;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-            transform: translateX(3px);
-        }
-
-            .nav-sidebar .nav-item.menu-open > .nav-link i,
-            .nav-sidebar .nav-item .nav-link.active i {
-                color: white;
-            }
-
-            /* Active indicator */
-            .nav-sidebar .nav-item .nav-link.active::before {
-                content: '';
-                position: absolute;
-                left: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 4px;
-                height: 60%;
-                background: white;
-                border-radius: 0 4px 4px 0;
-            }
-
-/* Submenu styling */
-.nav-treeview {
-    padding-left: 0;
-    margin-top: 8px;
-}
-
-    .nav-treeview .nav-item .nav-link {
-        color: rgba(255, 255, 255, 0.7) !important;
-        padding: 8px 18px 8px 45px;
-        font-size: 13px;
-        margin: 2px 5px;
-        border-radius: 8px;
-    }
-
-        .nav-treeview .nav-item .nav-link:hover {
-            background: rgba(255, 255, 255, 0.1) !important;
-            color: rgba(255, 255, 255, 0.9) !important;
-            transform: translateX(3px);
-        }
-
-        .nav-treeview .nav-item .nav-link.active {
-            background: rgba(255, 255, 255, 0.15) !important;
-            color: white !important;
-        }
-
-/* Dropdown arrow */
-.nav-sidebar .nav-item .nav-link .right {
-    transition: transform 0.3s ease;
-}
-
-.nav-sidebar .nav-item.menu-open > .nav-link .right {
-    transform: rotate(-90deg);
-}
-
-/* Scrollbar styling */
-.sidebar::-webkit-scrollbar {
-    width: 4px;
-}
-
-.sidebar::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 2px;
-}
-
-.sidebar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 2px;
-}
-
-    .sidebar::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.5);
-    }
-
-/* User panel styling (if present) */
-.user-panel {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 20px;
-    backdrop-filter: blur(10px);
-}
-
-    .user-panel .info a {
-        color: white !important;
-        font-weight: 500;
-    }
-
-/* Responsive adjustments */
-@media (max-width: 767.98px) {
-    .main-sidebar {
-        margin-left: -250px;
-    }
-
-    .sidebar-open .main-sidebar {
-        margin-left: 0;
-    }
-}
-
-/* Animation for menu items */
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.nav-sidebar .nav-item {
-    animation: slideInLeft 0.3s ease forwards;
-}
-
-    .nav-sidebar .nav-item:nth-child(1) {
-        animation-delay: 0.1s;
-    }
-
-    .nav-sidebar .nav-item:nth-child(2) {
-        animation-delay: 0.2s;
-    }
-
-    .nav-sidebar .nav-item:nth-child(3) {
-        animation-delay: 0.3s;
-    }
-
-    .nav-sidebar .nav-item:nth-child(4) {
-        animation-delay: 0.4s;
-    }
-
-    .nav-sidebar .nav-item:nth-child(5) {
-        animation-delay: 0.5s;
-    }
-
-    .nav-sidebar .nav-item:nth-child(6) {
-        animation-delay: 0.6s;
-    }
-
-    /* Focus states for accessibility */
-    .nav-sidebar .nav-item .nav-link:focus {
-        outline: 2px solid rgba(255, 255, 255, 0.5);
-        outline-offset: 2px;
-    }
