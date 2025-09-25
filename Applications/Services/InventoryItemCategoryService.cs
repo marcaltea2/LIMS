@@ -1,6 +1,7 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using AutoMapper;
+using Common.Helpers.Models;
 using Domain.Entities;
 using Domain.Interfaces;
 using System;
@@ -33,6 +34,11 @@ namespace Applications.Services
             }
 
             return _mapper.Map<IEnumerable<InventoryItemCategoryDto>>(categories);
+        }
+
+        public async Task<List<InventoryCategorySummary>> GetCategorySummaries()
+        {
+            return await _unitOfWork.InventoryItemCategory.GetCategorySummaries();
         }
     }
 }

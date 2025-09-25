@@ -47,6 +47,8 @@ namespace LIMS.Extensions
             services.AddScoped<IEquipmentStatusService, EquipmentStatusService>();
             services.AddScoped<IEquipmentService, EquipmentService>();
             services.AddScoped<ICalibrationService, CalibrationService>();
+            services.AddScoped<ITestPropertyService, TestPropertyService>();
+            services.AddScoped<IProductTypeTemplateService, ProductTypeTemplateService>();
 
             services.AddScoped<IReportService, ReportService>();
             services.AddTransient<IEmailService, EmailService>();

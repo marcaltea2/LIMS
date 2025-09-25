@@ -61,9 +61,16 @@ namespace Data_Access.Repositories
             return existing;
         }
 
-        public async Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks()
+        public async Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks(int? categoryId = null)
         {
-            return await _db.InventoryItems
+            var query = _db.InventoryItems.AsQueryable();
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(i => i.CategoryId == categoryId.Value);
+            }
+
+            return await query
                 .Select(item => new
                 {
                     item.ItemId,

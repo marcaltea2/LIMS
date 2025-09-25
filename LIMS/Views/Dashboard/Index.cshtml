@@ -1,5 +1,5 @@
 ﻿@using Common.Helpers.Models
-@model LIMS.Models.DashboardViewModel
+@* @model LIMS.Models.DashboardViewModel *@
 @{
     ViewData["Title"] = "Dashboard";
 }
@@ -10,7 +10,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
             <div class="bg-primary small-box">
                 <div class="inner">
-                    <h3>@Model.SamplesForTesting</h3>
+                    <h3 id="samplesForTesting"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Samples for Testing</p>
                 </div>
                 <div class="icon">
@@ -24,7 +24,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Tester">
             <div class="bg-success small-box">
                 <div class="inner">
-                    <h3>@Model.TestedSamples</h3>
+                    <h3 id="testedSamples"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Tested Samples</p>
                 </div>
                 <div class="icon">
@@ -38,7 +38,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Certifier">
             <div class="bg-primary small-box">
                 <div class="inner">
-                    <h3>@Model.ReportsForCertification</h3>
+                    <h3 id="reportsForCertification"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Reports for Certify</p>
                 </div>
                 <div class="icon">
@@ -52,7 +52,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Certifier">
             <div class="bg-success small-box">
                 <div class="inner">
-                    <h3>@Model.CertifiedReports</h3>
+                    <h3 id="certifiedReports"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Certified Reports</p>
                 </div>
                 <div class="icon">
@@ -66,7 +66,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Approver">
             <div class="bg-primary small-box">
                 <div class="inner">
-                    <h3>@Model.ReportsForApproval</h3>
+                    <h3 id="reportsForApproval"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Reports for Approval</p>
                 </div>
                 <div class="icon">
@@ -80,7 +80,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Approver, @RoleNames.Client">
             <div class="bg-success small-box">
                 <div class="inner">
-                    <h3>@Model.ApprovedReports</h3>
+                    <h3 id="approvedReports"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Approved Reports</p>
                 </div>
                 <div class="icon">
@@ -94,7 +94,7 @@
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin">
             <div class="bg-secondary small-box">
                 <div class="inner">
-                    <h3>@Model.ArchivedReports</h3>
+                    <h3 id="archivedReports"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Archived Reports</p>
                 </div>
                 <div class="icon">
@@ -108,14 +108,13 @@
     </div>
 </div>
 
-
-<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin">
-   @*  <h4>&nbsp&nbsp Admin Dashboard</h4> *@
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+     <h5>&nbsp&nbsp Inventory</h5>
     <div class="row">
         <div class="col-xl-3">
             <div class="bg-info small-box">
                 <div class="inner">
-                    <h3>@Model.InventoryItems</h3>
+                    <h3 id="inventoryItems"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Items in Inventory</p>
                 </div>
                 <div class="icon">
@@ -127,7 +126,7 @@
         <div class="col-xl-3">
             <div class="bg-danger small-box">
                 <div class="inner">
-                    <h3>@Model.CriticalItems</h3>
+                    <h3 id="criticalItems"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Critical Items</p>
                 </div>
                 <div class="icon">
@@ -136,10 +135,18 @@
                 <a asp-controller="Inventory" asp-action="Index" asp-route-isCritical="true" class="small-box-footer" asp-authorize-roles="@RoleNames.Admin">MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
+    </div>
+    <div class="row" id="inventoryCategories">
+    </div>
+</div>
+
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+    <h5>&nbsp&nbsp Equipment</h5>
+    <div class="row">
         <div class="col-xl-3">
-            <div class="bg-primary small-box">
+            <div class="bg-warning small-box">
                 <div class="inner">
-                    <h3>@Model.Equipments</h3>
+                    <h3 id="equipments"><i class="fas fa-spinner fa-spin"></i></h3>
                     <p>Equipments</p>
                 </div>
                 <div class="icon">
@@ -150,3 +157,8 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+
+    <script src="~/js//dashboard/dashboard.js" asp-append-version="true"></script>
+}

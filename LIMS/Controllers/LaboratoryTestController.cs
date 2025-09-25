@@ -1,12 +1,9 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
-using Applications.Services;
-using Common.Constants;
 using Common.Helpers;
 using Common.Helpers.Models;
 using Domain.Constants;
 using LIMS.Models;
-using LIMS.TestReportTemplates;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,11 +14,13 @@ namespace LIMS.Controllers
     {
         private readonly ILaboratoryTestService _laboratoryTestService;
         private readonly ISampleService _sampleService;
+        private readonly IProductTypeTemplateService _productTypeTemplateService;
 
-        public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, ISampleService sampleService)
+        public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, ISampleService sampleService, IProductTypeTemplateService productTypeTemplateService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
+            _productTypeTemplateService = productTypeTemplateService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -39,7 +38,7 @@ namespace LIMS.Controllers
             if (sample == null)
                 return NotFound("Sample not found.");
 
-            var testResults = GetTemplateByProductType(sample.Product?.ProductTypeId);
+            var testResults = await GetTemplateByProductType(sample.Product?.ProductTypeId);
 
             var labTestDto = new LaboratoryTestDto
             {
@@ -122,19 +121,26 @@ namespace LIMS.Controllers
             return Json(new { success = result, message = "Laboratory Test approved successfully." });
         }
 
-        private static List<TestResultDto> GetTemplateByProductType(int? productTypeId)
+        private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
-            return (productTypeId switch
+            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties:"ProductType,TestProperty");
+
+            if (properties != null)
             {
-                1 => TestProperties.OilTemplate(),
-                2 => TestProperties.GasTemplate(),
-                3 => TestProperties.LubricantsTemplate(),
-                4 => TestProperties.AshpaltTemplate(),
-                5 => TestProperties.SpecialtyProductsTemplate(),
-                _ => new List<TestResultDto>()
-            })
-            .OrderBy(p => p.RowNumber)
-            .ToList();
+                return properties
+                    .Select(p => new TestResultDto
+                    {
+                        RowNumber = p.RowNumber,
+                        TestProperty = p.TestProperty.PropertyName,
+                        TestMethod = p.TestProperty.TestMethod,
+                        TestSpecification = string.Empty,
+                        Result = string.Empty
+                    })
+                    .OrderBy(p => p.RowNumber)
+                    .ToList();
+            }
+
+            return new List<TestResultDto>();
         }
     }
 }

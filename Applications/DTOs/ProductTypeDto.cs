@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,5 +11,7 @@ namespace Applications.DTOs
     {
         public int ProductTypeId { get; set; }
         public string ProductTypeName { get; set; }
+
+        public ICollection<ProductTypeTemplateDto> ProductTypeTemplates { get; set; }
     }
 }

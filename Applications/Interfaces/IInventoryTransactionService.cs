@@ -17,7 +17,7 @@ namespace Applications.Interfaces
         Task<bool> Delete(int id);
         Task<InventoryTransactionDto?> Get(Expression<Func<InventoryTransaction, bool>> filter, string? includeProperties = null);
         Task<IEnumerable<InventoryTransactionDto>?> GetAll(Expression<Func<InventoryTransaction, bool>>? filter = null, string? includeProperties = null);
-        Task<List<ItemStock>?> GetAllItemStocks();
+        Task<List<ItemStock>?> GetAllItemStocks(int? categoryId = null);
         Task<int> GetTotalStockCount();
         Task<List<ItemStock>?> GetCriticalItemStocks();
         Task<int> GetCriticalItemCount();

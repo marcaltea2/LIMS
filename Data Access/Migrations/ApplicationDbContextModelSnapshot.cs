@@ -622,28 +622,239 @@ namespace Data_Access.Migrations
                         new
                         {
                             ProductTypeId = 1,
-                            ProductTypeName = "Oil"
+                            ProductTypeName = "Fuels - Diesel"
                         },
                         new
                         {
                             ProductTypeId = 2,
-                            ProductTypeName = "Gas"
+                            ProductTypeName = "Fuels - Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 3,
-                            ProductTypeName = "Lubricants"
+                            ProductTypeName = "Fuels - Kerosene"
                         },
                         new
                         {
                             ProductTypeId = 4,
-                            ProductTypeName = "Asphalt"
+                            ProductTypeName = "Fuels - Jet A-1"
                         },
                         new
                         {
                             ProductTypeId = 5,
+                            ProductTypeName = "Fuels - Aviation Gasoline"
+                        },
+                        new
+                        {
+                            ProductTypeId = 6,
+                            ProductTypeName = "Fuels - Black Products"
+                        },
+                        new
+                        {
+                            ProductTypeId = 7,
+                            ProductTypeName = "Fuels - E10 Gasoline"
+                        },
+                        new
+                        {
+                            ProductTypeId = 8,
+                            ProductTypeName = "Fuels - Biodiesel"
+                        },
+                        new
+                        {
+                            ProductTypeId = 9,
+                            ProductTypeName = "Fuels - Bioethanol"
+                        },
+                        new
+                        {
+                            ProductTypeId = 10,
+                            ProductTypeName = "Lubricants"
+                        },
+                        new
+                        {
+                            ProductTypeId = 11,
+                            ProductTypeName = "Lubricants - Aftermarket Products"
+                        },
+                        new
+                        {
+                            ProductTypeId = 12,
+                            ProductTypeName = "Lubricants - Base Oils"
+                        },
+                        new
+                        {
+                            ProductTypeId = 13,
+                            ProductTypeName = "Lubricants - Insulating Oils"
+                        },
+                        new
+                        {
+                            ProductTypeId = 14,
+                            ProductTypeName = "Lubricants - Solvents"
+                        },
+                        new
+                        {
+                            ProductTypeId = 15,
+                            ProductTypeName = "Lubricant Additives"
+                        },
+                        new
+                        {
+                            ProductTypeId = 16,
+                            ProductTypeName = "Lubricant Additives - Refined Coco Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 17,
+                            ProductTypeName = "Fuel Additives"
+                        },
+                        new
+                        {
+                            ProductTypeId = 18,
+                            ProductTypeName = "Fuel Dyes"
+                        },
+                        new
+                        {
+                            ProductTypeId = 19,
+                            ProductTypeName = "Grease"
+                        },
+                        new
+                        {
+                            ProductTypeId = 20,
+                            ProductTypeName = "Grease Additives"
+                        },
+                        new
+                        {
+                            ProductTypeId = 21,
+                            ProductTypeName = "Brake Fluid"
+                        },
+                        new
+                        {
+                            ProductTypeId = 22,
+                            ProductTypeName = "Asphalt"
+                        },
+                        new
+                        {
+                            ProductTypeId = 23,
+                            ProductTypeName = "LPG"
+                        },
+                        new
+                        {
+                            ProductTypeId = 24,
+                            ProductTypeName = "Process Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 25,
+                            ProductTypeName = "Gear Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 26,
+                            ProductTypeName = "Hydraulic Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 27,
+                            ProductTypeName = "Industrial Oils"
+                        },
+                        new
+                        {
+                            ProductTypeId = 28,
+                            ProductTypeName = "Marine Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 29,
+                            ProductTypeName = "Automotive Oil"
+                        },
+                        new
+                        {
+                            ProductTypeId = 30,
                             ProductTypeName = "Specialty Products"
+                        },
+                        new
+                        {
+                            ProductTypeId = 31,
+                            ProductTypeName = "Pbase Product"
+                        },
+                        new
+                        {
+                            ProductTypeId = 32,
+                            ProductTypeName = "Asphalt-based"
+                        },
+                        new
+                        {
+                            ProductTypeId = 33,
+                            ProductTypeName = "PAAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 34,
+                            ProductTypeName = "PFAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 35,
+                            ProductTypeName = "PGAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 36,
+                            ProductTypeName = "PSAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 37,
+                            ProductTypeName = "PMAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 38,
+                            ProductTypeName = "PIAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 39,
+                            ProductTypeName = "PHAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 40,
+                            ProductTypeName = "PGRA"
+                        },
+                        new
+                        {
+                            ProductTypeId = 41,
+                            ProductTypeName = "PBAD"
+                        },
+                        new
+                        {
+                            ProductTypeId = 42,
+                            ProductTypeName = "JXTG"
                         });
+                });
+
+            modelBuilder.Entity("Domain.Entities.ProductTypeTemplate", b =>
+                {
+                    b.Property<int>("ProductTypeTemplateId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductTypeTemplateId"));
+
+                    b.Property<int>("ProductTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RowNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TestPropertyId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductTypeTemplateId");
+
+                    b.HasIndex("ProductTypeId");
+
+                    b.HasIndex("TestPropertyId");
+
+                    b.ToTable("ProductTypeTemplates");
                 });
 
             modelBuilder.Entity("Domain.Entities.Role", b =>
@@ -683,7 +894,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "f17c1241-15fd-4a7f-ae77-76fd436b059e",
+                            ConcurrencyStamp = "1cf26de2-8720-4e7f-bd3d-420a0dc0ed78",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -691,7 +902,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "0d287c34-0cfe-4743-9875-0feefa629870",
+                            ConcurrencyStamp = "21b3ee89-be1f-4dee-9ce9-17ea8c9d725e",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -699,7 +910,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "45ed2a1d-e9b9-4da6-9588-f1d381d68f53",
+                            ConcurrencyStamp = "0c2bd2af-6518-4c7e-820a-e7d7da41a0f0",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -707,7 +918,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "a14cc3e9-41ae-4b9a-be91-8c760500ddde",
+                            ConcurrencyStamp = "5b0c8dd1-d412-49b8-8fe2-47909f959990",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -715,7 +926,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "4cf9e8be-6aa2-4f80-b631-bdc8c684ae5f",
+                            ConcurrencyStamp = "510d22f8-9f60-4577-8cd8-c68cc7ba261a",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -831,6 +1042,1295 @@ namespace Data_Access.Migrations
                         {
                             StatusId = 5,
                             StatusName = "Archived"
+                        });
+                });
+
+            modelBuilder.Entity("Domain.Entities.TestProperty", b =>
+                {
+                    b.Property<int>("TestPropertyId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TestPropertyId"));
+
+                    b.Property<string>("PropertyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TestMethod")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TestPropertyId");
+
+                    b.ToTable("TestProperties");
+
+                    b.HasData(
+                        new
+                        {
+                            TestPropertyId = 1,
+                            PropertyName = "Appearance",
+                            TestMethod = "Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 2,
+                            PropertyName = "Color, ASTM Color",
+                            TestMethod = "ASTM D1500"
+                        },
+                        new
+                        {
+                            TestPropertyId = 3,
+                            PropertyName = "Density at 15°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 4,
+                            PropertyName = "Flash Point, PMCC, °C",
+                            TestMethod = "ASTM D93 Proc. A"
+                        },
+                        new
+                        {
+                            TestPropertyId = 5,
+                            PropertyName = "Kinematic Viscosity at 40°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 6,
+                            PropertyName = "Kinematic Viscosity at 37.8°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 7,
+                            PropertyName = "Viscosity at 100°F, SSU",
+                            TestMethod = "ASTM D2161"
+                        },
+                        new
+                        {
+                            TestPropertyId = 8,
+                            PropertyName = "Sediments and Water",
+                            TestMethod = "ASTM D2709"
+                        },
+                        new
+                        {
+                            TestPropertyId = 9,
+                            PropertyName = "Sulfur, ppm or wt. %",
+                            TestMethod = "ASTM D2622 or ASTM D5453"
+                        },
+                        new
+                        {
+                            TestPropertyId = 10,
+                            PropertyName = "Lubricity, HFRR",
+                            TestMethod = "ASTM D6079"
+                        },
+                        new
+                        {
+                            TestPropertyId = 11,
+                            PropertyName = "FAME, %vol.",
+                            TestMethod = "EN 14078 or Irox"
+                        },
+                        new
+                        {
+                            TestPropertyId = 12,
+                            PropertyName = "Methyl Laurate, C12",
+                            TestMethod = "Calculated"
+                        },
+                        new
+                        {
+                            TestPropertyId = 13,
+                            PropertyName = "Moisture Content, %vol.",
+                            TestMethod = "ASTM D6304 / ASTM E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 14,
+                            PropertyName = "Calorific Value",
+                            TestMethod = "ASTM D4868"
+                        },
+                        new
+                        {
+                            TestPropertyId = 15,
+                            PropertyName = "Copper Corrosion at 50°C",
+                            TestMethod = "ASTM D130"
+                        },
+                        new
+                        {
+                            TestPropertyId = 16,
+                            PropertyName = "Derived Cetane Number",
+                            TestMethod = "ASTM D6890"
+                        },
+                        new
+                        {
+                            TestPropertyId = 17,
+                            PropertyName = "Ash, % mass",
+                            TestMethod = "ASTM D482"
+                        },
+                        new
+                        {
+                            TestPropertyId = 18,
+                            PropertyName = "Cloud Point, °C",
+                            TestMethod = "ASTM D2500"
+                        },
+                        new
+                        {
+                            TestPropertyId = 19,
+                            PropertyName = "Pour Point, °C",
+                            TestMethod = "ASTM D97"
+                        },
+                        new
+                        {
+                            TestPropertyId = 20,
+                            PropertyName = "Water By Distillation, %vol.",
+                            TestMethod = "ASTM D95"
+                        },
+                        new
+                        {
+                            TestPropertyId = 21,
+                            PropertyName = "Cellular Adenosine Triphosphate",
+                            TestMethod = "ASTM D7687"
+                        },
+                        new
+                        {
+                            TestPropertyId = 22,
+                            PropertyName = "Flash Point at Room Temperature, °C",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 23,
+                            PropertyName = "Color",
+                            TestMethod = "Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 24,
+                            PropertyName = "Distillation, °C",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 25,
+                            PropertyName = "Vapor Pressure at 37.8°C, kPa",
+                            TestMethod = "ASTM D5191"
+                        },
+                        new
+                        {
+                            TestPropertyId = 26,
+                            PropertyName = "Research Octane Number",
+                            TestMethod = "ASTM D2699"
+                        },
+                        new
+                        {
+                            TestPropertyId = 27,
+                            PropertyName = "Motor Octane Number",
+                            TestMethod = "ASTM D2700"
+                        },
+                        new
+                        {
+                            TestPropertyId = 28,
+                            PropertyName = "Existent Gum",
+                            TestMethod = "ASTM D381"
+                        },
+                        new
+                        {
+                            TestPropertyId = 29,
+                            PropertyName = "Color, Saybolt Color",
+                            TestMethod = "ASTM D156 / ASTM D6045 / ASTM D6045"
+                        },
+                        new
+                        {
+                            TestPropertyId = 30,
+                            PropertyName = "Flash Point, TCC, °C, °C",
+                            TestMethod = "ASTM D56"
+                        },
+                        new
+                        {
+                            TestPropertyId = 31,
+                            PropertyName = "Color, Saybolt Color",
+                            TestMethod = "ASTM D156 / ASTM D6045"
+                        },
+                        new
+                        {
+                            TestPropertyId = 32,
+                            PropertyName = "Electrical Conductivity, pS/m",
+                            TestMethod = "ASTM D2624"
+                        },
+                        new
+                        {
+                            TestPropertyId = 33,
+                            PropertyName = "Freezing Point, °C",
+                            TestMethod = "ASTM D2386"
+                        },
+                        new
+                        {
+                            TestPropertyId = 34,
+                            PropertyName = "Existent Gum",
+                            TestMethod = "ASTM D381 or IP 540"
+                        },
+                        new
+                        {
+                            TestPropertyId = 35,
+                            PropertyName = "Copper Corrosion at 100°C",
+                            TestMethod = "ASTM D130"
+                        },
+                        new
+                        {
+                            TestPropertyId = 36,
+                            PropertyName = "MSEP Rating",
+                            TestMethod = "ASTM D7224"
+                        },
+                        new
+                        {
+                            TestPropertyId = 37,
+                            PropertyName = "Lead Content, ppm",
+                            TestMethod = "AAS"
+                        },
+                        new
+                        {
+                            TestPropertyId = 38,
+                            PropertyName = "Vapor Pressure at 37.8°C, kPa",
+                            TestMethod = "ASTM D323 or ASTM D5191"
+                        },
+                        new
+                        {
+                            TestPropertyId = 39,
+                            PropertyName = "Water Reaction Interface Rating",
+                            TestMethod = "ASTM D1094"
+                        },
+                        new
+                        {
+                            TestPropertyId = 40,
+                            PropertyName = "Density at 15°C, kg/L",
+                            TestMethod = "ASTM D1298"
+                        },
+                        new
+                        {
+                            TestPropertyId = 41,
+                            PropertyName = "Flash Point, PMCC, °CCC, °C",
+                            TestMethod = "ASTM D93"
+                        },
+                        new
+                        {
+                            TestPropertyId = 42,
+                            PropertyName = "Kinematic Viscosity at 50°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 43,
+                            PropertyName = "Sediments and Water",
+                            TestMethod = "ASTM D1796"
+                        },
+                        new
+                        {
+                            TestPropertyId = 44,
+                            PropertyName = "Sulfur, ppm or wt. %",
+                            TestMethod = "ASTM D2622 or ASTM D4294"
+                        },
+                        new
+                        {
+                            TestPropertyId = 45,
+                            PropertyName = "Sodium",
+                            TestMethod = "AAS"
+                        },
+                        new
+                        {
+                            TestPropertyId = 46,
+                            PropertyName = "Vanadium",
+                            TestMethod = "AAS"
+                        },
+                        new
+                        {
+                            TestPropertyId = 47,
+                            PropertyName = "Cleanliness Rating",
+                            TestMethod = "ASTM D4740"
+                        },
+                        new
+                        {
+                            TestPropertyId = 48,
+                            PropertyName = "Compatibility Test",
+                            TestMethod = "ASTM D4740"
+                        },
+                        new
+                        {
+                            TestPropertyId = 49,
+                            PropertyName = "Ethanol, %vol.",
+                            TestMethod = "In-House or ASTM D5845"
+                        },
+                        new
+                        {
+                            TestPropertyId = 50,
+                            PropertyName = "Methanol, %vol.",
+                            TestMethod = "ASTM D5845"
+                        },
+                        new
+                        {
+                            TestPropertyId = 51,
+                            PropertyName = "Water Content, %vol.",
+                            TestMethod = "ASTM E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 52,
+                            PropertyName = "Oxygenates, %vol.",
+                            TestMethod = "ASTM D5845 or ASTM D4815"
+                        },
+                        new
+                        {
+                            TestPropertyId = 53,
+                            PropertyName = "Total Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974 or ASTM D664"
+                        },
+                        new
+                        {
+                            TestPropertyId = 54,
+                            PropertyName = "Microcarbon Residue Test",
+                            TestMethod = "ASTM D4530"
+                        },
+                        new
+                        {
+                            TestPropertyId = 55,
+                            PropertyName = "FAME Content, %vol.",
+                            TestMethod = "EN 14103 (Modified)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 56,
+                            PropertyName = "Group Metals:",
+                            TestMethod = "ICP"
+                        },
+                        new
+                        {
+                            TestPropertyId = 57,
+                            PropertyName = "(Na + K) and (Ca + Mg)",
+                            TestMethod = ""
+                        },
+                        new
+                        {
+                            TestPropertyId = 58,
+                            PropertyName = "Methyl Laurate",
+                            TestMethod = "EN 14103 (Modified) or EN 14331 (Modified)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 59,
+                            PropertyName = "Oxidation Stability at 110°C",
+                            TestMethod = "EN 14112"
+                        },
+                        new
+                        {
+                            TestPropertyId = 60,
+                            PropertyName = "Sulfated Ash, % mass",
+                            TestMethod = "ASTM D874"
+                        },
+                        new
+                        {
+                            TestPropertyId = 61,
+                            PropertyName = "Moisture Content, %vol.",
+                            TestMethod = "ASTM E203 / ASTM D6304"
+                        },
+                        new
+                        {
+                            TestPropertyId = 62,
+                            PropertyName = "Filter Blocking Tendency",
+                            TestMethod = "ASTM D2068"
+                        },
+                        new
+                        {
+                            TestPropertyId = 63,
+                            PropertyName = "Cold Soak Filterability Test",
+                            TestMethod = "ASTM D7501"
+                        },
+                        new
+                        {
+                            TestPropertyId = 64,
+                            PropertyName = "Density at 20°C, kg/L",
+                            TestMethod = "ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 65,
+                            PropertyName = "Density at 15°C, kg/L",
+                            TestMethod = "ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 66,
+                            PropertyName = "pH",
+                            TestMethod = "ASTM D6423"
+                        },
+                        new
+                        {
+                            TestPropertyId = 67,
+                            PropertyName = "API Gravity",
+                            TestMethod = "ASTM D287"
+                        },
+                        new
+                        {
+                            TestPropertyId = 68,
+                            PropertyName = "Specific Gravity at 60°F, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 69,
+                            PropertyName = "Density at 86°F, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 70,
+                            PropertyName = "Kinematic Viscosity at 100°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 71,
+                            PropertyName = "Viscosity Index",
+                            TestMethod = "ASTM D2270"
+                        },
+                        new
+                        {
+                            TestPropertyId = 72,
+                            PropertyName = "Viscosity at 210°F, SSU",
+                            TestMethod = "ASTM D2161"
+                        },
+                        new
+                        {
+                            TestPropertyId = 73,
+                            PropertyName = "Viscosity Gravity Constant",
+                            TestMethod = "ASTM D2501"
+                        },
+                        new
+                        {
+                            TestPropertyId = 74,
+                            PropertyName = "Sediments",
+                            TestMethod = "Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 75,
+                            PropertyName = "Free Water",
+                            TestMethod = "Crackle Test"
+                        },
+                        new
+                        {
+                            TestPropertyId = 76,
+                            PropertyName = "Scent/ Odor",
+                            TestMethod = "Olfactory"
+                        },
+                        new
+                        {
+                            TestPropertyId = 77,
+                            PropertyName = "Flash Point, COC, °C",
+                            TestMethod = "ASTM D92"
+                        },
+                        new
+                        {
+                            TestPropertyId = 78,
+                            PropertyName = "Flash Point, PMCC, °CCC, °C",
+                            TestMethod = "ASTM D93 Proc. A"
+                        },
+                        new
+                        {
+                            TestPropertyId = 79,
+                            PropertyName = "Foam Tendency, mL",
+                            TestMethod = "ASTM D892"
+                        },
+                        new
+                        {
+                            TestPropertyId = 80,
+                            PropertyName = "Foam Stability, mL",
+                            TestMethod = "ASTM D892"
+                        },
+                        new
+                        {
+                            TestPropertyId = 81,
+                            PropertyName = "Zn, ppm or %wt.",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 82,
+                            PropertyName = "Ca, ppm or %wt.",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 83,
+                            PropertyName = "Mg, ppm or %wt.",
+                            TestMethod = "ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 84,
+                            PropertyName = "P, ppm or %wt.",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 85,
+                            PropertyName = "S, ppm or %wt.",
+                            TestMethod = "ASTM D2622 / ASTM D4927 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 86,
+                            PropertyName = "B, ppm or %wt.",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 87,
+                            PropertyName = "Mo, ppm or %wt.",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 88,
+                            PropertyName = "Cu, ppm or %wt.",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 89,
+                            PropertyName = "Ba, ppm or %wt.",
+                            TestMethod = "ASTM D4927 / ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 90,
+                            PropertyName = "Total Base Number, mg KOH/g",
+                            TestMethod = "ASTM D2896"
+                        },
+                        new
+                        {
+                            TestPropertyId = 91,
+                            PropertyName = "Total Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974 or ASTM 664"
+                        },
+                        new
+                        {
+                            TestPropertyId = 92,
+                            PropertyName = "Cranking Viscosity",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 93,
+                            PropertyName = "Demulsibility at 82.2°C",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 94,
+                            PropertyName = "Emulsion Test at 82.2°C",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 95,
+                            PropertyName = "Emulsion Test at 54.4°C",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 96,
+                            PropertyName = "Refractive Index at 20°C",
+                            TestMethod = "ASTM D1218"
+                        },
+                        new
+                        {
+                            TestPropertyId = 97,
+                            PropertyName = "Refractive Intercept",
+                            TestMethod = "Calculated"
+                        },
+                        new
+                        {
+                            TestPropertyId = 98,
+                            PropertyName = "Pour Point, °C",
+                            TestMethod = "ASTM D97 or ASTM D5950"
+                        },
+                        new
+                        {
+                            TestPropertyId = 99,
+                            PropertyName = "pH",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 100,
+                            PropertyName = "Saponification Number",
+                            TestMethod = "ASTM D94"
+                        },
+                        new
+                        {
+                            TestPropertyId = 101,
+                            PropertyName = "Dielectric Strength",
+                            TestMethod = "ASTM D877"
+                        },
+                        new
+                        {
+                            TestPropertyId = 102,
+                            PropertyName = "Moisture Content, %vol.",
+                            TestMethod = "ASTM D6304 or ASTM E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 103,
+                            PropertyName = "Pentane Insolubles",
+                            TestMethod = "ASTM D893"
+                        },
+                        new
+                        {
+                            TestPropertyId = 104,
+                            PropertyName = "Toluene Insolubles",
+                            TestMethod = "ASTM D893"
+                        },
+                        new
+                        {
+                            TestPropertyId = 105,
+                            PropertyName = "Particle Count",
+                            TestMethod = "ISO 4406"
+                        },
+                        new
+                        {
+                            TestPropertyId = 106,
+                            PropertyName = "Specific Gravity at 60°F",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 107,
+                            PropertyName = "Total Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974 / ASTM D664"
+                        },
+                        new
+                        {
+                            TestPropertyId = 108,
+                            PropertyName = "Scent",
+                            TestMethod = "Olfactory"
+                        },
+                        new
+                        {
+                            TestPropertyId = 109,
+                            PropertyName = "pH",
+                            TestMethod = "ASTM D1287"
+                        },
+                        new
+                        {
+                            TestPropertyId = 110,
+                            PropertyName = "Emulsion Test, mL",
+                            TestMethod = "In-house"
+                        },
+                        new
+                        {
+                            TestPropertyId = 111,
+                            PropertyName = "Total Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974/ASTM D664"
+                        },
+                        new
+                        {
+                            TestPropertyId = 112,
+                            PropertyName = "Water Content, %vol.",
+                            TestMethod = "ASTM D95"
+                        },
+                        new
+                        {
+                            TestPropertyId = 113,
+                            PropertyName = "Pour Point, °C",
+                            TestMethod = "ASTM D97 / ASTM D5950"
+                        },
+                        new
+                        {
+                            TestPropertyId = 114,
+                            PropertyName = "Sulfur, ppm or wt.%",
+                            TestMethod = "ASTM D2622 / ASTM D4927 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 115,
+                            PropertyName = "Noack Volatility, % mass",
+                            TestMethod = "ASTM D5800, Proc. B"
+                        },
+                        new
+                        {
+                            TestPropertyId = 116,
+                            PropertyName = "Particle Count",
+                            TestMethod = "ISO 4006"
+                        },
+                        new
+                        {
+                            TestPropertyId = 117,
+                            PropertyName = "Moisture Content, %vol.",
+                            TestMethod = "ASTM D6304 or ASTM E203 or ASTM D1533"
+                        },
+                        new
+                        {
+                            TestPropertyId = 118,
+                            PropertyName = "Odor",
+                            TestMethod = "Olfactory"
+                        },
+                        new
+                        {
+                            TestPropertyId = 119,
+                            PropertyName = "Odor/Scent",
+                            TestMethod = "Olfactory"
+                        },
+                        new
+                        {
+                            TestPropertyId = 120,
+                            PropertyName = "Flash Point, TCC, °C",
+                            TestMethod = "ASTM D56"
+                        },
+                        new
+                        {
+                            TestPropertyId = 121,
+                            PropertyName = "Si, ppm or %wt.",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 122,
+                            PropertyName = "Solubility in Water",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 123,
+                            PropertyName = "Saponification Value",
+                            TestMethod = "AOCS Cd 3-25"
+                        },
+                        new
+                        {
+                            TestPropertyId = 124,
+                            PropertyName = "Moisture Content",
+                            TestMethod = "ASTM D6304 / ASTM E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 125,
+                            PropertyName = "Color",
+                            TestMethod = "ASTM D1500"
+                        },
+                        new
+                        {
+                            TestPropertyId = 126,
+                            PropertyName = "Fe, ppm or wt.%",
+                            TestMethod = "AAS or ASTM D5185 or ASTM D4951 or ASTM D4927"
+                        },
+                        new
+                        {
+                            TestPropertyId = 127,
+                            PropertyName = "Mg, ppm or wt.%",
+                            TestMethod = "AAS or ASTM D5185 or ASTM D4951 or ASTM D4927"
+                        },
+                        new
+                        {
+                            TestPropertyId = 128,
+                            PropertyName = "Ca, ppm or wt.%",
+                            TestMethod = "AAS or ASTM D5185 or ASTM D4951 or ASTM D4927"
+                        },
+                        new
+                        {
+                            TestPropertyId = 129,
+                            PropertyName = "K, ppm or wt.%",
+                            TestMethod = "AAS or ASTM D5185 or ASTM D4951 or ASTM D4927"
+                        },
+                        new
+                        {
+                            TestPropertyId = 130,
+                            PropertyName = "Mn, ppm or wt.%",
+                            TestMethod = "AAS or ASTM D5185 or ASTM D4951 or ASTM D4927"
+                        },
+                        new
+                        {
+                            TestPropertyId = 131,
+                            PropertyName = "Solubility in petroleum products",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 132,
+                            PropertyName = "Color upon doping in base gasoline at acceptable treat rate",
+                            TestMethod = "ASTM D1500 / Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 133,
+                            PropertyName = "Texture",
+                            TestMethod = "Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 134,
+                            PropertyName = "Penetration at 25°C, 60X,",
+                            TestMethod = "ASTM D217"
+                        },
+                        new
+                        {
+                            TestPropertyId = 135,
+                            PropertyName = "Penetration at 25°C, 10kX,",
+                            TestMethod = "ASTM D217"
+                        },
+                        new
+                        {
+                            TestPropertyId = 136,
+                            PropertyName = "Penetration at 25°C, 100kX",
+                            TestMethod = "ASTM D217"
+                        },
+                        new
+                        {
+                            TestPropertyId = 137,
+                            PropertyName = "Dropping Point, °C",
+                            TestMethod = "ASTM D2265"
+                        },
+                        new
+                        {
+                            TestPropertyId = 138,
+                            PropertyName = "Copper Corrosion at 100°C",
+                            TestMethod = "ASTM D4048"
+                        },
+                        new
+                        {
+                            TestPropertyId = 139,
+                            PropertyName = "Moisture Content, %vol.",
+                            TestMethod = "ASTM E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 140,
+                            PropertyName = "pH",
+                            TestMethod = "FMVSS 116 S6.4"
+                        },
+                        new
+                        {
+                            TestPropertyId = 141,
+                            PropertyName = "Penetration at 25°C",
+                            TestMethod = "ASTM D5"
+                        },
+                        new
+                        {
+                            TestPropertyId = 142,
+                            PropertyName = "R & B Softening Point",
+                            TestMethod = "ASTM D36"
+                        },
+                        new
+                        {
+                            TestPropertyId = 143,
+                            PropertyName = "Density at 15°C, kg/L",
+                            TestMethod = "ASTM D70"
+                        },
+                        new
+                        {
+                            TestPropertyId = 144,
+                            PropertyName = "% Butane Composition",
+                            TestMethod = "ASTM D2163"
+                        },
+                        new
+                        {
+                            TestPropertyId = 145,
+                            PropertyName = "% Pentane Composition",
+                            TestMethod = "ASTM D2163"
+                        },
+                        new
+                        {
+                            TestPropertyId = 146,
+                            PropertyName = "% Unsaturates",
+                            TestMethod = "ASTM D2163"
+                        },
+                        new
+                        {
+                            TestPropertyId = 147,
+                            PropertyName = "Color, ASTM",
+                            TestMethod = "ASTM D1500"
+                        },
+                        new
+                        {
+                            TestPropertyId = 148,
+                            PropertyName = "Density at 30°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 149,
+                            PropertyName = "KV at 100˚C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 150,
+                            PropertyName = "Free Water",
+                            TestMethod = "Crackle"
+                        },
+                        new
+                        {
+                            TestPropertyId = 151,
+                            PropertyName = "KV at 100°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 152,
+                            PropertyName = "S, ppm or %wt.",
+                            TestMethod = "ASTM D2262 / ASTM D4927 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 153,
+                            PropertyName = "KV at 40°C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 154,
+                            PropertyName = "Foaming Tendency, mL",
+                            TestMethod = "ASTM D892"
+                        },
+                        new
+                        {
+                            TestPropertyId = 155,
+                            PropertyName = "Foaming Stability, mL",
+                            TestMethod = "ASTM D892"
+                        },
+                        new
+                        {
+                            TestPropertyId = 156,
+                            PropertyName = "Particulate Contamination",
+                            TestMethod = "ISO 11500/4406"
+                        },
+                        new
+                        {
+                            TestPropertyId = 157,
+                            PropertyName = "KV at 40˚C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 158,
+                            PropertyName = "Water, % vol.",
+                            TestMethod = "ASTM D95"
+                        },
+                        new
+                        {
+                            TestPropertyId = 159,
+                            PropertyName = "Cranking Viscosity at -15°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 160,
+                            PropertyName = "Free Water",
+                            TestMethod = "Visual"
+                        },
+                        new
+                        {
+                            TestPropertyId = 161,
+                            PropertyName = "Copper Corrosion at 100˚C",
+                            TestMethod = "ASTM D130"
+                        },
+                        new
+                        {
+                            TestPropertyId = 162,
+                            PropertyName = "Copper Corrosion at 50˚C",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 163,
+                            PropertyName = "Emulsion Test, mL",
+                            TestMethod = "In-House"
+                        },
+                        new
+                        {
+                            TestPropertyId = 164,
+                            PropertyName = "Specific Gravity at 15.6°C, kg/L",
+                            TestMethod = "ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 165,
+                            PropertyName = "Color, Saybolt",
+                            TestMethod = "ASTM D165 / ASTM D6045"
+                        },
+                        new
+                        {
+                            TestPropertyId = 166,
+                            PropertyName = "Density at 15.6°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 167,
+                            PropertyName = "Specific Gravity at 15°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 168,
+                            PropertyName = "Specific Gravity at 15.6°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 169,
+                            PropertyName = "Density at 20°C, kg/L",
+                            TestMethod = "ASTM D1298 / ASTM D4052"
+                        },
+                        new
+                        {
+                            TestPropertyId = 170,
+                            PropertyName = "KV at 40°C, cSt",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 171,
+                            PropertyName = "KV at 100°C, cSt",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 172,
+                            PropertyName = "Total Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974"
+                        },
+                        new
+                        {
+                            TestPropertyId = 173,
+                            PropertyName = "Emulsion Test at 54.4°C, 30 mins, oil-water-lacy cuff, mL",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 174,
+                            PropertyName = "Water Separability at 54°C, 30 mins, oil-water-emulsion, mL",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 175,
+                            PropertyName = "Water Separability at 82°C, 60 mins, oil-water-emulsion, mL",
+                            TestMethod = "ASTM D1401"
+                        },
+                        new
+                        {
+                            TestPropertyId = 176,
+                            PropertyName = "Water content, % vol.",
+                            TestMethod = "ASTM D95"
+                        },
+                        new
+                        {
+                            TestPropertyId = 177,
+                            PropertyName = "Cranking Viscosity at -20°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 178,
+                            PropertyName = "Copper Corrosion at 100°C, 3hrs",
+                            TestMethod = "ASTM D130"
+                        },
+                        new
+                        {
+                            TestPropertyId = 179,
+                            PropertyName = "Distillation Temp., °C",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 180,
+                            PropertyName = "IBP",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 181,
+                            PropertyName = "10% vol. recovered",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 182,
+                            PropertyName = "50% vol. recovered",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 183,
+                            PropertyName = "90% vol. recovered",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 184,
+                            PropertyName = "Dry Point",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 185,
+                            PropertyName = "FBP",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 186,
+                            PropertyName = "Residue, %vol.",
+                            TestMethod = "ASTM D86 (Automatic)"
+                        },
+                        new
+                        {
+                            TestPropertyId = 187,
+                            PropertyName = "Dielectric Breakdown Voltage (DES)",
+                            TestMethod = "ASTM D877"
+                        },
+                        new
+                        {
+                            TestPropertyId = 188,
+                            PropertyName = "Cranking Viscosity at -10°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 189,
+                            PropertyName = "Cranking Viscosity at -25°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 190,
+                            PropertyName = "Cranking Viscosity at -30°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 191,
+                            PropertyName = "Cranking Viscosity at -35°C, cP",
+                            TestMethod = "ASTM D5293"
+                        },
+                        new
+                        {
+                            TestPropertyId = 192,
+                            PropertyName = "Emulsion Test",
+                            TestMethod = "In-house"
+                        },
+                        new
+                        {
+                            TestPropertyId = 193,
+                            PropertyName = "Kinematic Viscosity at 40⁰C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 194,
+                            PropertyName = "Kinematic Viscosity at 100⁰C, cSt.",
+                            TestMethod = "ASTM D445"
+                        },
+                        new
+                        {
+                            TestPropertyId = 195,
+                            PropertyName = "B, ppm or wt. %",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 196,
+                            PropertyName = "Ba, ppm or wt. %",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 197,
+                            PropertyName = "Ca, ppm or wt. %",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 198,
+                            PropertyName = "Fe, ppm or wt. %",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 199,
+                            PropertyName = "S, ppm or wt. %",
+                            TestMethod = "ASTM D2622 / ASTM D4927 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 200,
+                            PropertyName = "Mg, ppm or wt. %",
+                            TestMethod = "ASTM D4927 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 201,
+                            PropertyName = "Mo, ppm or wt. %",
+                            TestMethod = "ASTM D5185"
+                        },
+                        new
+                        {
+                            TestPropertyId = 202,
+                            PropertyName = "N, ppm or wt. %",
+                            TestMethod = "3rd party"
+                        },
+                        new
+                        {
+                            TestPropertyId = 203,
+                            PropertyName = "P, ppm or wt. %",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 204,
+                            PropertyName = "Zn, ppm or wt. %",
+                            TestMethod = "ASTM D4927 / ASTM D5185 / ASTM D6443"
+                        },
+                        new
+                        {
+                            TestPropertyId = 205,
+                            PropertyName = "Moisture Content, % vol.",
+                            TestMethod = "ASTM D6304 / E203"
+                        },
+                        new
+                        {
+                            TestPropertyId = 206,
+                            PropertyName = "Acid Number, mg KOH/g",
+                            TestMethod = "ASTM D974"
+                        },
+                        new
+                        {
+                            TestPropertyId = 207,
+                            PropertyName = "pH",
+                            TestMethod = "In-house"
+                        },
+                        new
+                        {
+                            TestPropertyId = 208,
+                            PropertyName = "Refractive Index at 25°C",
+                            TestMethod = "ASTM D1218"
+                        },
+                        new
+                        {
+                            TestPropertyId = 209,
+                            PropertyName = "Refractive Index at 30°C",
+                            TestMethod = "ASTM D1218"
+                        },
+                        new
+                        {
+                            TestPropertyId = 210,
+                            PropertyName = "Saponification Number, mg KOH/g",
+                            TestMethod = "AOCS Cd 3-25"
+                        },
+                        new
+                        {
+                            TestPropertyId = 211,
+                            PropertyName = "Saponification Number, mg KOH/g",
+                            TestMethod = "ASTM D94"
                         });
                 });
 
@@ -1263,6 +2763,25 @@ namespace Data_Access.Migrations
                     b.Navigation("ProductType");
                 });
 
+            modelBuilder.Entity("Domain.Entities.ProductTypeTemplate", b =>
+                {
+                    b.HasOne("Domain.Entities.ProductType", "ProductType")
+                        .WithMany("ProductTypeTemplates")
+                        .HasForeignKey("ProductTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.TestProperty", "TestProperty")
+                        .WithMany()
+                        .HasForeignKey("TestPropertyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ProductType");
+
+                    b.Navigation("TestProperty");
+                });
+
             modelBuilder.Entity("Domain.Entities.RoleModuleAccess", b =>
                 {
                     b.HasOne("Domain.Entities.Module", "Module")
@@ -1415,6 +2934,11 @@ namespace Data_Access.Migrations
             modelBuilder.Entity("Domain.Entities.Module", b =>
                 {
                     b.Navigation("RoleModulesAccess");
+                });
+
+            modelBuilder.Entity("Domain.Entities.ProductType", b =>
+                {
+                    b.Navigation("ProductTypeTemplates");
                 });
 
             modelBuilder.Entity("Domain.Entities.Role", b =>

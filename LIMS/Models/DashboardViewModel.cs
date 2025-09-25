@@ -1,4 +1,6 @@
-﻿namespace LIMS.Models
+﻿using Common.Helpers.Models;
+
+namespace LIMS.Models
 {
     public class DashboardViewModel
     {
@@ -13,5 +15,6 @@
         public int CertifiedReports { get; set; }
         public int TestedSamples { get; set; }
         public List<SampleListVM> SampleList { get; set; }
+        public List<InventoryCategorySummary> InventoryCategorySummaries { get; set; }
     }
 }

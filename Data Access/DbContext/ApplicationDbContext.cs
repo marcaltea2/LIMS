@@ -38,7 +38,8 @@ namespace Data_Access.DbContext
         public DbSet<EquipmentStatus> EquipmentStatuses { get; set; }
         public DbSet<Equipment> Equipments { get; set; }
         public DbSet<Calibration> Calibrations { get; set; }
-
+        public DbSet<TestProperty> TestProperties { get; set; }
+        public DbSet<ProductTypeTemplate> ProductTypeTemplates { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -51,6 +52,7 @@ namespace Data_Access.DbContext
             InventoryItemCategorySeeder.SeedInventoryItemCategories(builder);
             LabLocationsSeeder.SeedLabLocations(builder);
             EquipmentStatusSeeder.SeedEquipmentStatus(builder);
+            TestPropertySeeder.SeedTestProperty(builder);
             #endregion
 
             #region Identity
@@ -106,6 +108,19 @@ namespace Data_Access.DbContext
                     .WithMany()
                     .HasForeignKey(p => p.ProductTypeId)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+            #endregion
+
+            #region ProductType
+            builder.Entity<ProductType>(entity =>
+            {
+                entity.Property(p => p.ProductTypeId)
+                    .ValueGeneratedOnAdd();
+
+                entity.HasMany(e => e.ProductTypeTemplates)
+                      .WithOne(e => e.ProductType)
+                      .HasForeignKey(e => e.ProductTypeId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
             #endregion
 
@@ -343,7 +358,38 @@ namespace Data_Access.DbContext
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired(false);
             });
+            #endregion
 
+            #region TestProperty
+            builder.Entity<TestProperty>(entity =>
+            {
+                entity.Property(e => e.TestPropertyId)
+                    .ValueGeneratedOnAdd();
+
+                entity.HasMany<ProductTypeTemplate>()
+                      .WithOne(e => e.TestProperty)
+                      .HasForeignKey(e => e.TestPropertyId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+            #endregion
+
+            #region ProductTypeTemplate
+            builder.Entity<ProductTypeTemplate>(entity =>
+            {
+                entity.Property(e => e.ProductTypeTemplateId)
+                    .ValueGeneratedOnAdd();
+
+                entity.Property(e => e.RowNumber)
+                      .IsRequired();
+
+                entity.HasOne(e => e.ProductType)
+                      .WithMany(e => e.ProductTypeTemplates)
+                      .HasForeignKey(e => e.ProductTypeId);
+
+                entity.HasOne(e => e.TestProperty)
+                      .WithMany()
+                      .HasForeignKey(e => e.TestPropertyId);
+            });
             #endregion
         }
     }

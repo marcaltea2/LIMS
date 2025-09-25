@@ -46,7 +46,7 @@ namespace Applications.Services
             _unitOfWork.ChainOfCustody.Add(chainOfCustody);
             await _unitOfWork.Save();
 
-            //await SendEmailToTesters(chainOfCustody.COCId);
+            await SendEmailToTesters(chainOfCustody.COCId);
 
             await _activityLoggerService.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
 

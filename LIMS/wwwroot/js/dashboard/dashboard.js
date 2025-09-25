@@ -1,62 +1,41 @@
 ﻿$(document).ready(function () {
-    let samplesTable = $('#samples-table').DataTable({
-        ordering : false,
-        columnDefs: [
-            { className: 'text-center', targets: '_all' },
-            { visible: false, targets: [0, 1] }
-        ],
-        responsive: false,
-        pageLength: 10,
-        language: {
-            emptyTable: "No data available in table"
-        }
+    $.getJSON("/Dashboard/GetDashboardData", function (data) {
+        console.log(data);
+        // Fill counts
+        $("#samplesForTesting").text(data.counts.samplesForTesting);
+        $("#testedSamples").text(data.counts.testedSamples);
+        $("#reportsForCertification").text(data.counts.reportsForCertification);
+        $("#reportsForApproval").text(data.counts.reportsForApproval);
+        $("#approvedReports").text(data.counts.approvedReports);
+        $("#archivedReports").text(data.counts.archivedReports);
+        $("#certifiedReports").text(data.counts.certifiedReports);
+        $("#inventoryItems").text(data.counts.noOfStocks);
+        $("#criticalItems").text(data.counts.noOfCriticalStocks);
+        $("#equipments").text(data.counts.noOfEquipments);
+
+        // Fill categories dynamically
+        var $container = $("#inventoryCategories");
+        $container.empty();
+        $.each(data.categories, function (i, cat) {
+            var box = `
+                <div class="col-xl-3">
+                    <div class="bg-primary small-box">
+                        <div class="inner">
+                            <h3>${cat.totalItems}</h3>
+                            <p>${cat.categoryName}</p>
+                            <small>Critical: ${cat.criticalItems}</small>
+                        </div>
+                        <div class="icon"><i class="fas fa-pallet"></i></div>
+                        <a href="/Inventory/Index?categoryId=${cat.categoryId}" 
+                           class="small-box-footer">
+                           MORE INFO <i class="fas fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>`;
+            $container.append(box);
+        });
+    }).fail(function () {
+        // In case of error
+        $(".small-box h3").html("<span class='text-danger'>Error</span>");
     });
-
-    $("#samples-table").on("click", "tr", function () {
-        let rowData = samplesTable.row(this).data();
-
-        if (!rowData) return; // Clicked on an empty row)
-
-        let sampleId = rowData[0];
-        let labTestId = rowData[1];
-        let status = rowData[9];
-        let userRole = $(".container-fluid").data("user-role");
-
-        switch (userRole)
-        {
-            case Roles.Admin:
-                if (labTestId != 0 && status === "Approved") {
-                    DetailsLabTest(labTestId);
-                }
-                break;
-            case Roles.Client:
-                if (labTestId != 0 && status==="Approved") {
-                    DetailsLabTest(labTestId);
-                }
-                break;
-            case Roles.Tester:
-                CreateEditLabTest(sampleId, labTestId);
-                break;
-            case Roles.Certifier:
-                DetailsLabTest(labTestId);
-                break;
-            case Roles.Approver:
-                DetailsLabTest(labTestId);
-                break;
-            default:
-                break;
-        }
-    });
-
-    function CreateEditLabTest(sampleId, labTestId)
-    {
-        const params = new URLSearchParams({ sampleId, labTestId });
-        window.location.href = `${urls.labTestUpsertUrl}?${params}`;
-    }
-
-    function DetailsLabTest(labTestId)
-    {
-        const params = new URLSearchParams({ labTestId });
-        window.location.href = `${urls.labTestDetailsUrl}?${params}`;
-    }
 });

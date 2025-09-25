@@ -26,6 +26,8 @@ namespace Domain.Interfaces
         IEquipmentRepository Equipment { get; }
         IInventoryTransactionRepository InventoryTransaction { get; }
         ICalibrationRepository Calibration { get; }
+        ITestPropertyRepository TestProperty { get; }
+        IProductTypeTemplateRepository ProductTypeTemplate { get; }
 
         Task Save();
     }

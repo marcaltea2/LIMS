@@ -111,9 +111,9 @@ namespace Applications.Services
             return _mapper.Map<IEnumerable<InventoryTransactionDto>>(transactions);
         }
 
-        public async Task<List<ItemStock>?> GetAllItemStocks()
+        public async Task<List<ItemStock>?> GetAllItemStocks(int? categoryId = null)
         {
-            var stocks = await _unitOfWork.InventoryTransaction.GetAllItemStocks();
+            var stocks = await _unitOfWork.InventoryTransaction.GetAllItemStocks(categoryId);
 
             return stocks.Select(x => new ItemStock
             {

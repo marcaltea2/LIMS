@@ -11,7 +11,7 @@ namespace Domain.Interfaces
     {
         Task<InventoryTransaction> SaveTransaction(InventoryTransaction transaction);
         Task<InventoryTransaction> UpdateTransaction(InventoryTransaction transaction);
-        Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks();
+        Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks(int? categoryId = null);
         Task<int> GetTotalStockCount();
         void SoftRemove(InventoryTransaction entity);
         Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetCriticalItemStocks();

@@ -1,0 +1,55 @@
+﻿@model LIMS.Models.ProductTypeTemplateVM
+@{
+    ViewData["Title"] = "Product Type Template Assignment";
+}
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<link href="~/css/templateassign.css" rel="stylesheet" />
+
+<div class="container mt-3 small-container">
+    <div class="row mb-2">
+        <div class="col-md-4">
+            <label class="form-label small-label">Product Type</label>
+            @Html.DropDownListFor(
+            m => m.ProductTypeId,
+                        Model.ProductTypes,
+                        "-- Select Product Type --",
+                        new { @class = "form-control form-control-sm", @id = "ddlProductType" })
+        </div>
+        <div class="col-md-8 text-end align-self-end">
+            <button type="button" class="btn btn-success btn-sm" id="btnSave">Save Template</button>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="col-md-6">
+            <label class="form-label small-label">Test Property</label>
+            @Html.DropDownListFor(
+                        m => m.TestPropertyId,
+                        Model.Properties,
+                        "-- Select Test Property --",
+                        new { @class = "form-control form-control-sm", @id = "ddlTestProperty" })
+        </div>
+        <div class="col-md-4 align-self-end">
+            <button type="button" class="btn btn-primary btn-sm" id="btnAdd">Add Property</button>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped table-sm text-sm" id="tblProperties">
+        <thead class="table-light text-center">
+            <tr>
+                <th style="width: 50px;"></th>
+                <th>Property</th>
+                <th>Test Method</th>
+                <th style="width: 90px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="~/js/template/template-assign.js" asp-append-version="true"></script>
+}

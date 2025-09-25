@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
     public class EquipmentController : BaseController
     {
         private readonly IEquipmentService _equipmentService;

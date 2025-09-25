@@ -32,6 +32,8 @@ namespace Applications.Mappings
             CreateMap<EquipmentStatus, EquipmentStatusDto>().ReverseMap();
             CreateMap<Equipment, EquipmentDto>().ReverseMap();
             CreateMap<Calibration, CalibrationDto>().ReverseMap();
+            CreateMap<TestProperty, TestPropertyDto>().ReverseMap();
+            CreateMap<ProductTypeTemplate, ProductTypeTemplateDto>().ReverseMap();
         }
     }
 }

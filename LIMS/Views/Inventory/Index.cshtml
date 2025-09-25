@@ -7,7 +7,7 @@
         : "Inventory Stocks";
 }
 
-<input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new { isCritical = ViewBag.IsCritical })" />
+<input type="hidden" id="list-id-url" value="@Url.Action("GetStocks", "Inventory", new {  categoryId = ViewBag.CategoryId, isCritical = ViewBag.IsCritical })" />
 
 <div class="container-fluid h-100 pt-3">
     <div class="mb-2 ml-1">

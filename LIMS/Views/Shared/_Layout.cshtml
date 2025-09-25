@@ -196,6 +196,14 @@
                                     </li>
                                 </ul>
                             </li>
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
+                                <a asp-controller="ProductTypeTemplate" asp-action="Index" asp-active class="nav-link">
+                                    <i class="fas fa-list-ol"></i>
+                                    <p>
+                                        Report Templates
+                                    </p>
+                                </a>
+                            </li>
                         }
                     </ul>
                 </nav>

@@ -22,6 +22,8 @@ namespace Data_Access.Seeder
                         Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
+                        Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.ProductTypeTemplate.View, Permissions.ProductTypeTemplate.Add, Permissions.ProductTypeTemplate.Edit, Permissions.ProductTypeTemplate.Delete,
                     }
                 },
                 { RoleNames.Client, new List<string>
@@ -38,16 +40,28 @@ namespace Data_Access.Seeder
                         Permissions.ChainOfCustody.View,
                         Permissions.Sample.View,
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Add, Permissions.LaboratoryTest.Edit, Permissions.LaboratoryTest.Delete,
+                        Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
+                        Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
+                        Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
+                        Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
                     }
                 },
                 { RoleNames.Certifier, new List<string>
                     {
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
+                        Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
+                        Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
+                        Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
+                        Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
                     }
                 },
                 { RoleNames.Approver, new List<string>
                     {
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
+                        Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
+                        Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
+                        Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
+                        Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
                     }
                 }
             };

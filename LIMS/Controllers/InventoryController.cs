@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
     public class InventoryController : Controller
     {
         private readonly IInventoryTransactionService _inventoryTransactionService;
@@ -17,18 +17,19 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.InventoryTransaction.View)]
-        public IActionResult Index(bool isCritical=false)
+        public IActionResult Index(int? categoryId, bool isCritical=false)
         {
             ViewBag.IsCritical = isCritical;
+            ViewBag.CategoryId = categoryId;
             return View();
         }
 
         [Authorize(Policy = Permissions.InventoryTransaction.View)]
-        public async Task<IActionResult> GetStocks(bool isCritical)
+        public async Task<IActionResult> GetStocks(int? categoryId, bool isCritical)
         {
             var stocks = isCritical ?
                          await _inventoryTransactionService.GetCriticalItemStocks() :
-                         await _inventoryTransactionService.GetAllItemStocks();
+                         await _inventoryTransactionService.GetAllItemStocks(categoryId);
 
             return Json(stocks?.OrderByDescending(s => s.IsCritical).ToList() ?? new List<ItemStock>());
         }

@@ -12,5 +12,7 @@ namespace Domain.Entities
         [Key]
         public int ProductTypeId { get; set; }
         public string ProductTypeName { get; set; }
+
+        public ICollection<ProductTypeTemplate> ProductTypeTemplates { get; set; }
     }
 }

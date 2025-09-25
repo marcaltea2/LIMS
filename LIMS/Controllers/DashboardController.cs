@@ -19,41 +19,46 @@ namespace LIMS.Controllers
         private readonly IInventoryTransactionService _inventoryTransactionService;
         private readonly ILaboratoryTestService _laboratoryTestService;
         private readonly IEquipmentService _equipmentService;
+        private readonly IInventoryItemCategoryService _inventoryItemCategoryService;
 
         public DashboardController(ISampleService sampleService, 
                                    IInventoryTransactionService inventoryTransactionService, 
                                    ILaboratoryTestService laboratoryTestService, 
-                                   IEquipmentService equipmentService)
+                                   IEquipmentService equipmentService,
+                                   IInventoryItemCategoryService inventoryItemCategoryService)
         {
             _sampleService = sampleService;
             _inventoryTransactionService = inventoryTransactionService;
             _laboratoryTestService = laboratoryTestService;
             _equipmentService = equipmentService;
+            _inventoryItemCategoryService = inventoryItemCategoryService;
         }
 
         public async Task<IActionResult> Index()
         {
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetDashboardData()
+        {
             var userId = int.Parse(User.GetUserId() ?? "0");
             var clientId = User.GetClientId();
-            var role = User.GetUserRole();
-            
-            var dashboardCounts = await GetCounts(userId, clientId, role!);
+            var role = User.GetUserRole() ?? string.Empty;
 
-            var model = new DashboardViewModel
+            var counts = await GetCounts(userId, clientId, role);
+
+            object categories = Array.Empty<object>();
+            if (!role.Equals(RoleNames.Client, StringComparison.OrdinalIgnoreCase))
             {
-                SamplesForTesting = dashboardCounts.SamplesForTesting,
-                ReportsForCertification = dashboardCounts.ReportsForCertification,
-                ReportsForApproval = dashboardCounts.ReportsForApproval,
-                InventoryItems = dashboardCounts.NoOfStocks,
-                CriticalItems = dashboardCounts.NoOfCriticalStocks,
-                Equipments = dashboardCounts.NoOfEquipments,
-                ArchivedReports = dashboardCounts.ArchivedReports,
-                ApprovedReports = dashboardCounts.ApprovedReports,
-                CertifiedReports = dashboardCounts.CertifiedReports,
-                TestedSamples = dashboardCounts.TestedSamples,
-            };
+                categories = await _inventoryItemCategoryService.GetCategorySummaries();
+            }
 
-            return View(model);
+            return Json(new
+            {
+                Counts = counts,
+                Categories = categories
+            });
         }
 
         public IActionResult Privacy()

@@ -97,6 +97,26 @@ namespace LIMS.Extensions
                     policy => policy.RequireClaim("Permission", Permissions.Equipment.Edit));
                 options.AddPolicy(Permissions.Equipment.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.Equipment.Delete));
+
+                // Calibration Permissions
+                options.AddPolicy(Permissions.Calibration.View,
+                    policy => policy.RequireClaim("Permission", Permissions.Calibration.View));
+                options.AddPolicy(Permissions.Calibration.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.Calibration.Add));
+                options.AddPolicy(Permissions.Calibration.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.Calibration.Edit));
+                options.AddPolicy(Permissions.Calibration.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.Calibration.Delete));
+
+                // Product Type Template Permissions
+                options.AddPolicy(Permissions.ProductTypeTemplate.View,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductTypeTemplate.View));
+                options.AddPolicy(Permissions.ProductTypeTemplate.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductTypeTemplate.Add));
+                options.AddPolicy(Permissions.ProductTypeTemplate.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductTypeTemplate.Edit));
+                options.AddPolicy(Permissions.ProductTypeTemplate.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductTypeTemplate.Delete));
             });
 
             return services;

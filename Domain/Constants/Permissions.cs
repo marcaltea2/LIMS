@@ -79,5 +79,21 @@ namespace Domain.Constants
             public const string Edit = "Permissions.Equipment.Edit";
             public const string Delete = "Permissions.Equipment.Delete";
         }
+
+        public static class Calibration
+        {
+            public const string View = "Permissions.Calibration.View";
+            public const string Add = "Permissions.Calibration.Add";
+            public const string Edit = "Permissions.Calibration.Edit";
+            public const string Delete = "Permissions.Calibration.Delete";
+        }
+
+        public static class ProductTypeTemplate
+        {
+            public const string View = "Permissions.ProductTypeTemplate.View";
+            public const string Add = "Permissions.ProductTypeTemplate.Add";
+            public const string Edit = "Permissions.ProductTypeTemplate.Edit";
+            public const string Delete = "Permissions.ProductTypeTemplate.Delete";
+        }
     }
 }

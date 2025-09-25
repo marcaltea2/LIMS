@@ -2,12 +2,13 @@
 using Applications.Interfaces;
 using Applications.Services;
 using Common.Helpers.Models;
+using Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
     public class CalibrationController : BaseController
     {
         private readonly ICalibrationService _calibrationService;
@@ -17,6 +18,7 @@ namespace LIMS.Controllers
             _calibrationService = calibrationService;
         }
 
+        [Authorize(Policy = Permissions.Calibration.View)]
         public IActionResult Index(int? equipmentId, string equipmentName)
         {
             ViewBag.EquipmentId = equipmentId;
@@ -31,12 +33,14 @@ namespace LIMS.Controllers
             return View(calibration);
         }
 
+        [Authorize(Policy = Permissions.Calibration.View)]
         public async Task<IActionResult> GetCalibrations(int equipmentId)
         {
             var calibrations = await _calibrationService.GetAll(c => c.EquipmentId == equipmentId, includeProperties:"Equipment");
             return Json(calibrations?.OrderByDescending(c => c.CalibrationDate).ToList() ?? new List<CalibrationDto>());
         }
 
+        [Authorize(Policy = Permissions.Calibration.View)]
         public async Task<IActionResult> Edit(int id)
         {
             var calibration = await _calibrationService.Get(c => c.CalibrationId == id, includeProperties: "Equipment");
@@ -47,6 +51,8 @@ namespace LIMS.Controllers
             return Json(calibration);
         }
 
+        [Authorize(Policy = Permissions.Calibration.Add)]
+        [Authorize(Policy = Permissions.Calibration.Edit)]
         [HttpPost]
         public async Task<IActionResult> Save(CalibrationDto dto)
         {
@@ -88,6 +94,7 @@ namespace LIMS.Controllers
             }
         }
 
+        [Authorize(Policy = Permissions.Calibration.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {
