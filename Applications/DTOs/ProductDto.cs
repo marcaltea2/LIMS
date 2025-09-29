@@ -13,10 +13,9 @@ namespace Applications.DTOs
     {
         public int ProductId { get; set; }
 
-        [Required(ErrorMessage = "Product code is required.")]
         [StringLength(50, ErrorMessage = "Product code cannot exceed 50 characters.")]
         [Display(Name = "Product Code")]
-        public string ProductCode { get; set; }
+        public string? ProductCode { get; set; }
 
         [Required(ErrorMessage = "Product name is required.")]
         [StringLength(200, ErrorMessage = "Product name cannot exceed 200 characters.")]

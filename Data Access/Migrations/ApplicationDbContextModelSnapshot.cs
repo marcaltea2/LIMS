@@ -585,7 +585,6 @@ namespace Data_Access.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("ProductCode")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ProductName")
@@ -857,6 +856,50 @@ namespace Data_Access.Migrations
                     b.ToTable("ProductTypeTemplates");
                 });
 
+            modelBuilder.Entity("Domain.Entities.RequiredTest", b =>
+                {
+                    b.Property<int>("TestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TestId"));
+
+                    b.Property<string>("TestName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("TestId");
+
+                    b.ToTable("RequiredTests");
+
+                    b.HasData(
+                        new
+                        {
+                            TestId = 1,
+                            TestName = "Density / API Gravity"
+                        },
+                        new
+                        {
+                            TestId = 2,
+                            TestName = "Viscosity"
+                        },
+                        new
+                        {
+                            TestId = 3,
+                            TestName = "Flash Point"
+                        },
+                        new
+                        {
+                            TestId = 4,
+                            TestName = "Pour Point / Cloud Point"
+                        },
+                        new
+                        {
+                            TestId = 5,
+                            TestName = "Distillation Range (boiling characteristics)"
+                        });
+                });
+
             modelBuilder.Entity("Domain.Entities.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -894,7 +937,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "1cf26de2-8720-4e7f-bd3d-420a0dc0ed78",
+                            ConcurrencyStamp = "5555333d-2b20-42a8-ad10-bc47b79781dd",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -902,7 +945,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "21b3ee89-be1f-4dee-9ce9-17ea8c9d725e",
+                            ConcurrencyStamp = "589a8459-e2a3-4a98-8fd6-396920a65eab",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -910,7 +953,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "0c2bd2af-6518-4c7e-820a-e7d7da41a0f0",
+                            ConcurrencyStamp = "0df51428-afa0-4c63-8458-3cbe0345d4fb",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -918,7 +961,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "5b0c8dd1-d412-49b8-8fe2-47909f959990",
+                            ConcurrencyStamp = "66e25b60-a158-4b25-9e77-b6df86b73831",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -926,7 +969,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "510d22f8-9f60-4577-8cd8-c68cc7ba261a",
+                            ConcurrencyStamp = "517886b1-ca40-42a9-b956-a8854cb46dd5",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -966,7 +1009,20 @@ namespace Data_Access.Migrations
                     b.Property<int>("COCId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("DateReceived")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateReturned")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsReceived")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsReturned")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Notes")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ProductId")
@@ -978,7 +1034,20 @@ namespace Data_Access.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ReceivedById")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RequiredTestId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ReturnedById")
+                        .HasColumnType("int");
+
                     b.Property<string>("SampleSource")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("SampledDate")
@@ -987,14 +1056,17 @@ namespace Data_Access.Migrations
                     b.Property<int>("StatusId")
                         .HasColumnType("int");
 
-                    b.Property<string>("TestRequired")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("SampleId");
 
                     b.HasIndex("COCId");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("ReceivedById");
+
+                    b.HasIndex("RequiredTestId");
+
+                    b.HasIndex("ReturnedById");
 
                     b.HasIndex("StatusId");
 
@@ -2815,6 +2887,22 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.User", "ReceivedBy")
+                        .WithMany()
+                        .HasForeignKey("ReceivedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Domain.Entities.RequiredTest", "RequiredTest")
+                        .WithMany()
+                        .HasForeignKey("RequiredTestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.User", "ReturnedBy")
+                        .WithMany()
+                        .HasForeignKey("ReturnedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Entities.SampleStatus", "SampleStatus")
                         .WithMany()
                         .HasForeignKey("StatusId")
@@ -2824,6 +2912,12 @@ namespace Data_Access.Migrations
                     b.Navigation("ChainOfCustody");
 
                     b.Navigation("Product");
+
+                    b.Navigation("ReceivedBy");
+
+                    b.Navigation("RequiredTest");
+
+                    b.Navigation("ReturnedBy");
 
                     b.Navigation("SampleStatus");
                 });

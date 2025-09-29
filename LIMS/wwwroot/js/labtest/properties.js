@@ -130,7 +130,7 @@
                         timer: 1500,
                         showConfirmButton: false
                     }).then(() => {
-                        window.location.href = '/Dashboard/Index';
+                        window.history.back();
                     });
                 } else {
                     Swal.fire({

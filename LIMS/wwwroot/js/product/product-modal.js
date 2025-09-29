@@ -120,7 +120,7 @@
 
                         row.data({
                             productId: response.data.productId,
-                            productCode: response.data.productCode,
+                            productCode: response.data.productCode ?? "",
                             productName: response.data.productName,
                             productType: response.data.productType
                         }).draw(false);
@@ -131,7 +131,7 @@
                         // Add new row
                         productsTable.row.add({
                             productId: response.data.productId,
-                            productCode: response.data.productCode,
+                            productCode: response.data.productCode ?? "",
                             productName: response.data.productName,
                             productType: response.data.productType
                         }).draw(false);

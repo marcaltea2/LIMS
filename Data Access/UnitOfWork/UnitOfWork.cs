@@ -40,6 +40,7 @@ namespace Data_Access.UnitOfWork
         public ICalibrationRepository Calibration { get; set; }
         public ITestPropertyRepository TestProperty { get; set; }
         public IProductTypeTemplateRepository ProductTypeTemplate { get; set; }
+        public IRequiredTestRepository RequiredTest { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
                               RoleManager<Role> roleManager, SignInManager<User> signInManager, IActivityLoggerRepository activityLogger)
@@ -68,6 +69,7 @@ namespace Data_Access.UnitOfWork
             Calibration = new CalibrationRepository(_db);
             TestProperty = new TestPropertyRepository(_db);
             ProductTypeTemplate = new ProductTypeTemplateRepository(_db);
+            RequiredTest = new RequiredTestRepository(_db);
 
             ActivityLogger = activityLogger;
 

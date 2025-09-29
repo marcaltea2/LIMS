@@ -40,6 +40,7 @@ namespace Data_Access.DbContext
         public DbSet<Calibration> Calibrations { get; set; }
         public DbSet<TestProperty> TestProperties { get; set; }
         public DbSet<ProductTypeTemplate> ProductTypeTemplates { get; set; }
+        public DbSet<RequiredTest> RequiredTests { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -53,6 +54,7 @@ namespace Data_Access.DbContext
             LabLocationsSeeder.SeedLabLocations(builder);
             EquipmentStatusSeeder.SeedEquipmentStatus(builder);
             TestPropertySeeder.SeedTestProperty(builder);
+            RequiredTestSeeder.SeedRequiredTest(builder);
             #endregion
 
             #region Identity
@@ -188,6 +190,21 @@ namespace Data_Access.DbContext
                     .WithOne(l => l.Sample)
                     .HasForeignKey<LaboratoryTest>(l => l.SampleId)
                     .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(s => s.RequiredTest)
+                    .WithMany()
+                    .HasForeignKey(s => s.RequiredTestId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.ReturnedBy)
+                    .WithMany()
+                    .HasForeignKey(s => s.ReturnedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.ReceivedBy)
+                    .WithMany()
+                    .HasForeignKey(s => s.ReceivedById)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 
@@ -390,6 +407,10 @@ namespace Data_Access.DbContext
                       .WithMany()
                       .HasForeignKey(e => e.TestPropertyId);
             });
+            #endregion
+
+            #region RequiredTest
+            builder.Entity<RequiredTest>().Property(t => t.TestId).ValueGeneratedOnAdd();
             #endregion
         }
     }

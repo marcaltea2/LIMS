@@ -5,6 +5,9 @@
     ViewData["Title"] = (Model.LabTestId == 0)
      ? "Add Laboratory Test"
      : "Edit Laboratory Test";
+
+    var certifiers = ViewBag.Certifiers as List<UserDto>;
+    var approvers = ViewBag.Approvers as List<UserDto>;
 }
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
@@ -62,10 +65,48 @@
 
         <hr />
 
-        <div class="row mb-3">
+        <div class="row mb-1">
             <div class="col-md-12">
                 <label asp-for="Remarks" class="form-label font-weight-normal small-label"></label>
                 <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2"></textarea>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label asp-for="CertifiedById" class="font-weight-normal small-label">Assign Certifier</label>
+                <select asp-for="CertifiedById" id="CertifiedById" class="form-control form-control-sm">
+                    <option value="">-- Select Certifier --</option>
+                    @if (certifiers != null && certifiers.Any())
+                    {
+                        foreach (var certifier in certifiers)
+                        {
+                            <option value="@certifier.id">@certifier.FullName</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No certifiers available</option>
+                    }
+                </select>
+                <span asp-validation-for="CertifiedById" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="ApprovedById" class="font-weight-normal small-label">Assign Approver</label>
+                <select asp-for="ApprovedById" id="ApprovedById" class="form-control form-control-sm">
+                    <option value="">-- Select Approver --</option>
+                    @if (approvers != null && approvers.Any())
+                    {
+                        foreach (var approver in approvers)
+                        {
+                            <option value="@approver.id">@approver.FullName</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No approvers available</option>
+                    }
+                </select>
+                <span asp-validation-for="ApprovedById" class="text-danger small-label"></span>
             </div>
         </div>
         <div class="text-end">

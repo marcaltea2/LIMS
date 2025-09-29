@@ -79,6 +79,8 @@ namespace Data_Access.Repositories
                     .ThenInclude(s => s.SampleStatus)
                 .Include(c => c.Samples)
                     .ThenInclude(s => s.LaboratoryTest)
+                .Include(c => c.Samples)
+                    .ThenInclude(s => s.RequiredTest)
                 .Include(c => c.CreatedByUser)
                 .Include(c => c.ModifiedByUser);
         }
@@ -107,7 +109,7 @@ namespace Data_Access.Repositories
                 existingSample.SampleSource = updatedSample.SampleSource;
                 existingSample.SampledDate = updatedSample.SampledDate;
                 existingSample.Quantity = updatedSample.Quantity;
-                existingSample.TestRequired = updatedSample.TestRequired;
+                existingSample.RequiredTestId = updatedSample.RequiredTestId;
                 existingSample.Notes = updatedSample.Notes;
             }
 

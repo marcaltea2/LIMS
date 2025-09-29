@@ -25,7 +25,7 @@ namespace Applications.Factories
                     SampleSource = s.SampleSource,
                     SampledDate = s.SampledDate,
                     Quantity = s.Quantity,
-                    TestRequired = s.TestRequired,
+                    TestRequired = s.RequiredTest.TestName,
                     Notes = s.Notes,
                     QRCode = s.QRCode
                 }).ToList()

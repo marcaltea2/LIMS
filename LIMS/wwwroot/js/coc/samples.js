@@ -6,6 +6,7 @@
         
     let rowIndex = $("#samplesTable tbody tr").length;
     let productOptions = $("#samplesTable select.product-select:first").html();
+    let testOptions = $("#samplesTable select.test-select:first").html();
 
     function addRow(index = 0) {
         const today = new Date().toISOString().split('T')[0];
@@ -16,7 +17,7 @@
                     <select name="ChainOfCustody.Samples[${index}].ProductId" class="form-select form-select-sm product-select" data-required="true">${productOptions}</select>
                 </td>
                 <td>
-                    <input name="ChainOfCustody.Samples[${index}].SampleSource" class="form-control form-control-sm" />
+                    <input name="ChainOfCustody.Samples[${index}].SampleSource" class="form-control form-control-sm" data-required="true" />
                 </td>
                 <td>
                     <input name="ChainOfCustody.Samples[${index}].SampledDate" type="date" class="form-control form-control-sm" data-required="true" value="${today}" />
@@ -25,10 +26,10 @@
                     <input name="ChainOfCustody.Samples[${index}].Quantity" class="form-control form-control-sm quantity-input text-center" type="number" min="1" value="1" data-required="true" />
                 </td>
                 <td>
-                    <input name="ChainOfCustody.Samples[${index}].TestRequired" class="form-control form-control-sm" />
+                    <select name="ChainOfCustody.Samples[${index}].RequiredTestId" class="form-select form-select-sm test-select" data-required="true">${testOptions}</select>
                 </td>
                 <td>
-                    <input name="ChainOfCustody.Samples[${index}].Notes" class="form-control form-control-sm" />
+                    <input name="ChainOfCustody.Samples[${index}].Notes" class="form-control form-control-sm" data-required="true"/>
                 </td>
                 <td>
                     <button type="button" class="btn btn-danger btn-sm remove-row">

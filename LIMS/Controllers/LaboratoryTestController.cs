@@ -15,18 +15,31 @@ namespace LIMS.Controllers
         private readonly ILaboratoryTestService _laboratoryTestService;
         private readonly ISampleService _sampleService;
         private readonly IProductTypeTemplateService _productTypeTemplateService;
+        private readonly IUserService _userService;
 
-        public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, ISampleService sampleService, IProductTypeTemplateService productTypeTemplateService)
+        public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
+                                        ISampleService sampleService, 
+                                        IProductTypeTemplateService productTypeTemplateService, 
+                                        IUserService userService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
             _productTypeTemplateService = productTypeTemplateService;
+            _userService = userService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
         public async Task<IActionResult> Upsert(Guid sampleId, int? labTestId = null)
         {
+            var users = await _userService.GetUsers();
+
+            if (users != null)
+            {
+                ViewBag.Certifiers = users.Where(u => u.Role!.RoleName == "Certifier").OrderBy(u => u.FullName).ToList();
+                ViewBag.Approvers = users.Where(u => u.Role!.RoleName == "Approver").OrderBy(u => u.FullName).ToList();
+            }
+            
             if (labTestId.HasValue && labTestId.Value != 0)
             {
                 var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);

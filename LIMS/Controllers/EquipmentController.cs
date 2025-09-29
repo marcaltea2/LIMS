@@ -27,8 +27,8 @@ namespace LIMS.Controllers
         {
             var statuses = await _equipmentStatusService.GetAll();
             var labLocations = await _labLocationService.GetAll();
-            ViewBag.LabLocations = labLocations?.OrderBy(l => l.Name).ToList() ?? null;
-            ViewBag.Statuses = statuses?.OrderBy(s => s.StatusName).ToList() ?? null;
+            ViewBag.LabLocations = labLocations?.OrderBy(l => l.Name).ToList() ?? new List<LabLocationDto>();
+            ViewBag.Statuses = statuses?.OrderBy(s => s.StatusName).ToList() ?? new List<EquipmentStatusDto>();
 
             return View();
         }

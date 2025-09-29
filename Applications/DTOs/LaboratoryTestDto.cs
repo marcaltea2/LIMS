@@ -22,7 +22,7 @@ namespace Applications.DTOs
         public string LTRNumber { get; set; }
 
         [Required(ErrorMessage = "Date Received is required.")]
-        [DataType(DataType.Date)]
+        [DataType(DataType.DateTime)]
         [Display(Name = "Date Received")]
         public DateTime DateReceived { get; set; } = DateTime.Today;
 
@@ -41,15 +41,17 @@ namespace Applications.DTOs
         [Display(Name = "Tested By")]
         public int? TestedById { get; set; }
 
+        [Required(ErrorMessage = "Certifier is required.")]
         [Display(Name = "Certified By")]
-        public int? CertifiedById { get; set; }
+        public int CertifiedById { get; set; }
 
         [DataType(DataType.Date)]
         [Display(Name = "Date Certified")]
         public DateTime? DateCertified { get; set; }
 
+        [Required(ErrorMessage = "Approver is required.")]
         [Display(Name = "Approved By")]
-        public int? ApprovedById { get; set; }
+        public int ApprovedById { get; set; }
 
         [DataType(DataType.Date)]
         [Display(Name = "Date Approved")]
@@ -72,6 +74,7 @@ namespace Applications.DTOs
         public DateTime? ModifiedDate { get; set; }
 
         // 🔗 Navigation properties
+        [ValidateNever]
         public virtual SampleDto Sample { get; set; }
         [ValidateNever]
         public virtual UserDto? TestedBy { get; set; }

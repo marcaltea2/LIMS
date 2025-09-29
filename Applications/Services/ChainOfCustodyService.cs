@@ -46,7 +46,7 @@ namespace Applications.Services
             _unitOfWork.ChainOfCustody.Add(chainOfCustody);
             await _unitOfWork.Save();
 
-            await SendEmailToTesters(chainOfCustody.COCId);
+            //await SendEmailToTesters(chainOfCustody.COCId);
 
             await _activityLoggerService.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
 
@@ -156,7 +156,7 @@ namespace Applications.Services
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
-                sb.AppendLine($"<td>{sample.TestRequired}</td>");
+                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
                 sb.AppendLine($"<td>{sample.Notes}</td>");
                 sb.AppendLine("</tr>");
             }

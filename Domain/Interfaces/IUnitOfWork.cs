@@ -28,6 +28,7 @@ namespace Domain.Interfaces
         ICalibrationRepository Calibration { get; }
         ITestPropertyRepository TestProperty { get; }
         IProductTypeTemplateRepository ProductTypeTemplate { get; }
+        IRequiredTestRepository RequiredTest { get; }
 
         Task Save();
     }

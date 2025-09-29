@@ -67,7 +67,7 @@ namespace LIMS.Controllers
                     await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
 
                 ("ReportsForCertification", RoleNames.Certifier) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
+                    await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified && s.LaboratoryTest.CertifiedById == userId),
                 ("ReportsForCertification", RoleNames.Client) =>
                     await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
 
@@ -75,7 +75,7 @@ namespace LIMS.Controllers
                     await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved && s.LaboratoryTest.CertifiedById == userId),
 
                 ("ReportsForApproval", RoleNames.Approver) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
+                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved && s.LaboratoryTest.ApprovedById == userId),
                 ("ReportsForApproval", RoleNames.Client) =>
                     await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
 

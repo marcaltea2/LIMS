@@ -51,7 +51,7 @@
         <div class="row mb-2">
             <div class="col-md-4">
                 <label asp-for="LaboratoryTest.DateReceived" class="form-label font-weight-normal small-label mb-1"></label>
-                <input value="@Html.DisplayFor(m => m.LaboratoryTest.DateReceived, "{0:dd/MM/yyyy}")" class="form-control form-control-sm" readonly />
+                <input value="@Model.LaboratoryTest.DateReceived.ToString("MM/dd/yyyy hh:mm tt")" class="form-control form-control-sm" readonly />
             </div>
             <div class="col-md-4">
                 <label asp-for="LaboratoryTest.DateTested" class="form-label font-weight-normal small-label mb-1"></label>
@@ -123,22 +123,29 @@
                 <label asp-for="LaboratoryTest.TestedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
                 <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.TestedBy?.PRCLicenseNo ?? string.Empty)" readonly />
             </div>
-            <div class="col-md-4">
-                <label asp-for="LaboratoryTest.CertifiedById" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.FullName ?? string.Empty)" readonly />
-                <label asp-for="LaboratoryTest.DateCertified" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateCertified, "{0:dd/MM/yyyy}")" readonly />
-                <label asp-for="LaboratoryTest.CertifiedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.PRCLicenseNo ?? string.Empty)" readonly />
-            </div>
-            <div class="col-md-4">
-                <label asp-for="LaboratoryTest.ApprovedById" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.FullName ?? string.Empty)" readonly />
-                <label asp-for="LaboratoryTest.DateApproved" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateApproved, "{0:dd/MM/yyyy}")" readonly />
-                <label asp-for="LaboratoryTest.ApprovedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
-                <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.PRCLicenseNo ?? string.Empty)" readonly />
-            </div>
+            @if (Model.LaboratoryTest.IsCertified)
+            {
+                <div class="col-md-4">
+                    <label asp-for="LaboratoryTest.CertifiedById" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.FullName ?? string.Empty)" readonly />
+                    <label asp-for="LaboratoryTest.DateCertified" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateCertified, "{0:dd/MM/yyyy}")" readonly />
+                    <label asp-for="LaboratoryTest.CertifiedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.CertifiedBy?.PRCLicenseNo ?? string.Empty)" readonly />
+                </div>
+            }
+            
+            @if (Model.LaboratoryTest.IsApproved)
+            {
+                <div class="col-md-4">
+                    <label asp-for="LaboratoryTest.ApprovedById" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.FullName ?? string.Empty)" readonly />
+                    <label asp-for="LaboratoryTest.DateApproved" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@Html.DisplayFor(m => m.LaboratoryTest.DateApproved, "{0:dd/MM/yyyy}")" readonly />
+                    <label asp-for="LaboratoryTest.ApprovedBy.PRCLicenseNo" class="form-label font-weight-normal small-label"></label>
+                    <input type="text" class="form-control form-control-sm" value="@(Model.LaboratoryTest.ApprovedBy?.PRCLicenseNo ?? string.Empty)" readonly />
+                </div>
+            }
         </div>
 
         <div class="text-end">

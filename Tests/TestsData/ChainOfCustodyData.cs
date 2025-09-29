@@ -27,7 +27,7 @@ namespace Tests.TestsData
                     SampleSource = "Tank 1",
                     SampledDate = DateTime.UtcNow.AddDays(-1),
                     Quantity = 10,
-                    TestRequired = "Sulfur Content"
+                    //TestRequired = "Sulfur Content"
                 }
             }
             };

@@ -18,13 +18,15 @@ namespace LIMS.Controllers
         private readonly IChainOfCustodyService _chainOfCustodyService;
         private readonly IClientService _clientService;
         private readonly IProductService _productService;
+        private readonly IRequiredTestService _requiredTestService;
         private ChainOfCustodyVM _model = new ChainOfCustodyVM();
 
-        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService)
+        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService)
         {
             _chainOfCustodyService = chainOfCustodyService;
             _clientService = clientService;
             _productService = productService;
+            _requiredTestService = requiredTestService;
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
@@ -57,6 +59,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Upsert(int? id)
         {
             var products = await _productService.GetAll();
+            var requiredTests = await _requiredTestService.GetAll();
 
             if(products != null)
             {
@@ -64,6 +67,15 @@ namespace LIMS.Controllers
                 {
                     Value = p.ProductId.ToString(),
                     Text = p.ProductName
+                });
+            }
+
+            if (requiredTests != null)
+            {
+                _model.RequiredTestList = requiredTests.OrderBy(t => t.TestName).Select(t => new SelectListItem
+                {
+                    Value = t.TestId.ToString(),
+                    Text = t.TestName
                 });
             }
 

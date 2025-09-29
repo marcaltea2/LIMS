@@ -24,7 +24,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Index()
         {
             var categories = await _inventoryItemCategoryService.GetAll();
-            ViewBag.Categories = categories?.OrderBy(c => c.CategoryName).ToList() ?? null;
+            ViewBag.Categories = categories?.OrderBy(c => c.CategoryName).ToList() ?? new List<InventoryItemCategoryDto>();
 
             return View();
         }

@@ -9,7 +9,7 @@
         },
         columns: [
             { data: 'productId', visible: false, searchable: false },
-            { data: 'productCode', width: "20%" },
+            { data: 'productCode', width: "20%", defaultContent: "" },
             { data: "productName", width: "65%" },
             {
                 data: 'productType',

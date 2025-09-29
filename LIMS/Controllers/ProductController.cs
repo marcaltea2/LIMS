@@ -2,6 +2,7 @@
 using Applications.Interfaces;
 using Common.Helpers.Models;
 using Domain.Constants;
+using Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,7 +23,8 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.Product.View)]
         public async Task<IActionResult> Index()
         {
-            ViewBag.ProductTypes = await _productTypeService.GetAll();
+            var productTypes = await _productTypeService.GetAll();
+            ViewBag.ProductTypes = productTypes?.OrderBy(t => t.ProductTypeName).ToList() ?? new List<ProductTypeDto>();
 
             return View();
         }

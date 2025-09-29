@@ -9,7 +9,7 @@
             <th style="width: 120px">Sample Source</th>
             <th style="width: 100px">Sampled Date</th>
             <th style="width: 60px">Qty</th>
-            <th>Test Required</th>
+            <th>Required Test</th>
             <th>Notes</th>
             <th></th>
         </tr>
@@ -26,7 +26,7 @@
                         </select>
                     </td>
                     <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].SampleSource" class="form-control form-control-sm" />
+                        <input asp-for="ChainOfCustody.Samples[@i].SampleSource" class="form-control form-control-sm" data-required="true" />
                     </td>
                     <td>
                         <input asp-for="ChainOfCustody.Samples[@i].SampledDate" type="date" class="form-control form-control-sm" data-required="true" />
@@ -35,10 +35,12 @@
                         <input asp-for="ChainOfCustody.Samples[@i].Quantity" class="form-control form-control-sm quanity-input text-center" type="number" min="1" data-required="true" />
                     </td>
                     <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].TestRequired" class="form-control form-control-sm" />
+                        <select asp-for="ChainOfCustody.Samples[@i].RequiredTestId" class="form-select form-select-sm test-select" asp-items="Model.RequiredTestList" data-required="true">
+                            <option value="">-- Select Required Test --</option>
+                        </select>
                     </td>
                     <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].Notes" class="form-control form-control-sm" />
+                        <input asp-for="ChainOfCustody.Samples[@i].Notes" class="form-control form-control-sm" data-required="true" />
                     </td>
                     <td>
                         <button type="button" class="btn btn-danger btn-sm remove-row"><i class="fas fa-minus"></i></button>

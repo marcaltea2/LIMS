@@ -20,9 +20,10 @@ namespace Applications.DTOs
         [Display(Name = "Product")]
         public int ProductId { get; set; }
 
+        [Required(ErrorMessage = "Sample Source is required")]
         [StringLength(200, ErrorMessage = "Sample source cannot exceed 200 characters.")]
         [Display(Name = "Sample Source")]
-        public string? SampleSource { get; set; }
+        public string SampleSource { get; set; }
 
         [Required(ErrorMessage = "Sampled Date is required")]
         [DataType(DataType.Date)]
@@ -33,17 +34,28 @@ namespace Applications.DTOs
         [Range(1, int.MaxValue, ErrorMessage = "Quantity must be greater than 0.")]
         public int Quantity { get; set; }
 
-        [StringLength(200, ErrorMessage = "Test required cannot exceed 200 characters.")]
+        [Required(ErrorMessage = "Test Required is required")]
         [Display(Name = "Test Required")]
-        public string? TestRequired { get; set; }
+        public int RequiredTestId { get; set; }
 
+        [Required(ErrorMessage = "Notes is required")]
         [StringLength(500, ErrorMessage = "Notes cannot exceed 500 characters.")]
-        public string? Notes { get; set; }
+        public string Notes { get; set; }
 
         [Display(Name = "Status")]
         public int StatusId { get; set; } = 1;
 
         public string? QRCode { get; set; }
+
+        public bool IsReturned { get; set; }
+        public DateTime? DateReturned { get; set; }
+        public int? ReturnedById { get; set; }
+        public string? Remarks { get; set; }
+
+        public bool IsReceived { get; set; }
+        public DateTime? DateReceived { get; set; }
+        public int? ReceivedById { get; set; }
+
 
         // Navigation properties
         [ValidateNever]
@@ -54,5 +66,11 @@ namespace Applications.DTOs
         public virtual ChainOfCustodyDto ChainOfCustody { get; set; }
         [ValidateNever]
         public virtual LaboratoryTestDto? LaboratoryTest { get; set; }
+        [ValidateNever]
+        public virtual RequiredTest RequiredTest { get; set; }
+        [ValidateNever]
+        public virtual UserDto? ReturnedBy { get; set; }
+        [ValidateNever]
+        public virtual UserDto? ReceivedBy { get; set; }
     }
 }

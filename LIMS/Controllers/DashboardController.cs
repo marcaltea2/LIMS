@@ -94,14 +94,23 @@ namespace LIMS.Controllers
                 case RoleNames.Tester:
                     counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null);
                     counts.TestedSamples = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
+                    counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
+                    counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
+                    counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
                     break;
                 case RoleNames.Certifier:
-                    counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
-                    counts.CertifiedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.CertifiedById == userId && l.IsCertified && !l.IsApproved);
+                    counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified && l.CertifiedById==userId);
+                    counts.CertifiedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.CertifiedById == userId && l.IsCertified && !l.IsApproved && l.CertifiedById == userId);
+                    counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
+                    counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
+                    counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
                     break;
                 case RoleNames.Approver:
-                    counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsCertified && !l.IsApproved);
-                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.ApprovedById == userId && l.IsApproved);
+                    counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsCertified && !l.IsApproved && l.ApprovedById == userId);
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.ApprovedById == userId && l.IsApproved && l.ApprovedById == userId);
+                    counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
+                    counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
+                    counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
                     break;
                 default:
                     break;
