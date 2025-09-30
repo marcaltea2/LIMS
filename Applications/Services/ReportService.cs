@@ -1,20 +1,20 @@
 ﻿using Applications.Interfaces;
+using Microsoft.Reporting.NETCore;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Reporting.NETCore;
 
 namespace Applications.Services
 {
     public class ReportService : IReportService
     {
-        public async Task<byte[]> GenerateReportAsync<T>(
-                    string reportPath,
-                    string dataSourceName,
-                    IEnumerable<T> data,
-                    string format = "PDF")
+        public async Task<byte[]> GenerateReportAsync(
+            string reportPath,
+            DataSet dataSet,
+            string format = "PDF")
         {
             if (string.IsNullOrWhiteSpace(reportPath))
                 throw new ArgumentException("Report path cannot be null or empty.", nameof(reportPath));
@@ -24,17 +24,19 @@ namespace Applications.Services
 
             using var localReport = new LocalReport();
 
-            // Safely load report definition
             using (var stream = File.OpenRead(reportPath))
             {
                 localReport.LoadReportDefinition(stream);
             }
 
-            // Clear old datasources (safety if reused)
             localReport.DataSources.Clear();
-            localReport.DataSources.Add(new ReportDataSource(dataSourceName, data));
 
-            // Render report
+            // Add each DataTable in the DataSet as a separate data source
+            foreach (DataTable table in dataSet.Tables)
+            {
+                localReport.DataSources.Add(new ReportDataSource(table.TableName, table));
+            }
+
             var result = localReport.Render(
                 format,
                 null,

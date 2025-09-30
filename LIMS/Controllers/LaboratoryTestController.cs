@@ -3,9 +3,11 @@ using Applications.Interfaces;
 using Common.Helpers;
 using Common.Helpers.Models;
 using Domain.Constants;
+using LIMS.Datasets;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Data;
 
 namespace LIMS.Controllers
 {
@@ -16,16 +18,23 @@ namespace LIMS.Controllers
         private readonly ISampleService _sampleService;
         private readonly IProductTypeTemplateService _productTypeTemplateService;
         private readonly IUserService _userService;
+        private readonly IEmailService _emailService;
+        private readonly IWebHostEnvironment _env;
+        private readonly IReportService _reportService;
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
                                         IProductTypeTemplateService productTypeTemplateService, 
-                                        IUserService userService)
+                                        IUserService userService,
+                                        IWebHostEnvironment env,
+                                        IReportService reportService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
             _productTypeTemplateService = productTypeTemplateService;
             _userService = userService;
+            _env = env;
+            _reportService = reportService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -134,6 +143,25 @@ namespace LIMS.Controllers
             return Json(new { success = result, message = "Laboratory Test approved successfully." });
         }
 
+        public async Task<IActionResult> Print(int labTestId)
+        {
+            string reportPath = Path.Combine(_env.WebRootPath, "Reports", "LabTestReport.rdlc");
+
+            var labTest = await _laboratoryTestService.Get(l => l.LabTestId == labTestId);
+
+            if (labTest == null)
+            {
+                return NotFound($"Lab Test with ID {labTestId} was not found.");
+            }
+
+            var ds = BuildLabReportDataSet(labTest);
+
+            var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
+
+            //Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
+            return File(pdfBytes, "application/pdf");
+
+        }
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
             var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties:"ProductType,TestProperty");
@@ -154,6 +182,87 @@ namespace LIMS.Controllers
             }
 
             return new List<TestResultDto>();
+        }
+
+        private DataSet BuildLabReportDataSet(LaboratoryTestDto labTest)
+        {
+            var ds = new LaboratoryTestDs();
+
+            // Laboratory Tests
+            var labTestTable = ds.LaboratoryTest.NewLaboratoryTestRow();
+            labTestTable.LTRNumber = labTest.LTRNumber;
+            labTestTable.DateReceived = labTest.DateReceived;
+            labTestTable.DateTested = labTest.DateTested;
+            labTestTable.BargeNumber = labTest.BargeNumber;
+            labTestTable.Remarks = labTest.Remarks;
+            labTestTable.DateCertified = labTest.DateCertified ?? DateTime.MinValue;
+            labTestTable.DateApproved = labTest.DateApproved ?? DateTime.MinValue;
+            ds.LaboratoryTest.AddLaboratoryTestRow(labTestTable);
+
+            // Sample
+            var sampleTable = ds.Sample.NewSampleRow();
+            sampleTable.SampleSource = labTest.Sample.SampleSource;
+            sampleTable.SampledDate = labTest.Sample.SampledDate;
+            sampleTable.Quantity = labTest.Sample.Quantity;
+            sampleTable.Notes = labTest.Sample.Notes;
+            ds.Sample.AddSampleRow(sampleTable);
+
+            // Product
+            var productTable = ds.Product.NewProductRow();
+            productTable.ProductCode = labTest.Sample.Product.ProductCode;
+            productTable.ProductName = labTest.Sample.Product.ProductName;
+            ds.Product.AddProductRow(productTable);
+
+            //Client
+            var clientTable = ds.Client.NewClientRow();
+            clientTable.ClientName = labTest.Sample.ChainOfCustody?.Client?.ClientName ?? string.Empty;
+            clientTable.ClientAddress = labTest.Sample.ChainOfCustody?.Client?.ClientAddress ?? string.Empty;
+            clientTable.ContactPerson = labTest.Sample.ChainOfCustody?.Client?.ContactPerson ?? string.Empty;
+            clientTable.ClientType = labTest.Sample.ChainOfCustody?.Client?.ClientType ?? string.Empty;
+            clientTable.PhoneNo = labTest.Sample.ChainOfCustody?.Client?.PhoneNo ?? string.Empty;
+            clientTable.FaxNo = labTest.Sample.ChainOfCustody?.Client?.FaxNo ?? string.Empty;
+            ds.Client.AddClientRow(clientTable);
+
+            // TestedBy
+            var testedByTable = ds.TestedBy.NewTestedByRow();
+            testedByTable.FirstName = labTest.TestedBy?.FirstName ?? string.Empty;
+            testedByTable.MiddleInitial = labTest.TestedBy?.MiddleInitial ?? string.Empty;
+            testedByTable.LastName = labTest.TestedBy?.LastName ?? string.Empty;
+            testedByTable.PRCLicenseNo = labTest.TestedBy?.PRCLicenseNo ?? string.Empty;
+            testedByTable.FullName = labTest.TestedBy?.FullName ?? string.Empty;
+            ds.TestedBy.AddTestedByRow(testedByTable);
+
+            // CertifiedBy
+            var certifiedByTable = ds.CertifiedBy.NewCertifiedByRow();
+            certifiedByTable.FirstName = labTest.CertifiedBy?.FirstName ?? string.Empty;
+            certifiedByTable.MiddleInitial = labTest.CertifiedBy?.MiddleInitial ?? string.Empty;
+            certifiedByTable.LastName = labTest.CertifiedBy?.LastName ?? string.Empty;
+            certifiedByTable.PRCLicenseNo = labTest.CertifiedBy?.PRCLicenseNo ?? string.Empty;
+            certifiedByTable.FullName = labTest.CertifiedBy?.FullName ?? string.Empty;
+            ds.CertifiedBy.AddCertifiedByRow(certifiedByTable);
+
+            // ApprovedBy
+            var approvedByTable = ds.ApprovedBy.NewApprovedByRow();
+            approvedByTable.FirstName = labTest.ApprovedBy?.FirstName ?? string.Empty;
+            approvedByTable.MiddleInitial = labTest.ApprovedBy?.MiddleInitial ?? string.Empty;
+            approvedByTable.LastName = labTest.ApprovedBy?.LastName ?? string.Empty;
+            approvedByTable.PRCLicenseNo = labTest.ApprovedBy?.PRCLicenseNo ?? string.Empty;
+            approvedByTable.FullName = labTest.ApprovedBy?.FullName ?? string.Empty;
+            ds.ApprovedBy.AddApprovedByRow(approvedByTable);
+
+            // TestResults
+            foreach (var result in labTest.TestResults)
+            {
+                var resultTable = ds.TestResults.NewTestResultsRow();
+                resultTable.RowNumber = result.RowNumber;
+                resultTable.TestProperty = result.TestProperty;
+                resultTable.TestMethod = result.TestMethod;
+                resultTable.TestSpecification = result.TestSpecification;
+                resultTable.Result = result.Result;
+                ds.TestResults.AddTestResultsRow(resultTable);
+            }
+
+            return ds;
         }
     }
 }

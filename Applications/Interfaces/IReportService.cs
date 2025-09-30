@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,10 +9,9 @@ namespace Applications.Interfaces
 {
     public interface IReportService
     {
-        Task<byte[]> GenerateReportAsync<T>(
+        Task<byte[]> GenerateReportAsync(
             string reportPath,
-            string dataSourceName,
-            IEnumerable<T> data,
+            DataSet dataSet,
             string format = "PDF");
     }
 }
