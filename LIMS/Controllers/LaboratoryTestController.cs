@@ -19,21 +19,18 @@ namespace LIMS.Controllers
         private readonly IProductTypeTemplateService _productTypeTemplateService;
         private readonly IUserService _userService;
         private readonly IEmailService _emailService;
-        private readonly IWebHostEnvironment _env;
         private readonly IReportService _reportService;
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
                                         IProductTypeTemplateService productTypeTemplateService, 
                                         IUserService userService,
-                                        IWebHostEnvironment env,
                                         IReportService reportService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
             _productTypeTemplateService = productTypeTemplateService;
             _userService = userService;
-            _env = env;
             _reportService = reportService;
         }
 
@@ -145,22 +142,40 @@ namespace LIMS.Controllers
 
         public async Task<IActionResult> Print(int labTestId)
         {
-            string reportPath = Path.Combine(_env.WebRootPath, "Reports", "LabTestReport.rdlc");
+            if (labTestId <= 0)
+                return BadRequest("Invalid Lab Test ID.");
+
+            string reportPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "LabTestReport.rdlc");
+
+            if (!System.IO.File.Exists(reportPath))
+                return NotFound("Report template not found.");
 
             var labTest = await _laboratoryTestService.Get(l => l.LabTestId == labTestId);
 
             if (labTest == null)
-            {
                 return NotFound($"Lab Test with ID {labTestId} was not found.");
+
+            if (labTest.IsArchived)
+                return BadRequest("This laboratory test report has been archived and cannot be printed.");
+
+            if (!labTest.IsApproved)
+                return BadRequest("This laboratory test report has not been approved yet and cannot be printed.");
+
+            try
+            {
+                var ds = BuildLabReportDataSet(labTest);
+
+                var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
+
+                // Set Content-Disposition header for inline display in new tab
+                Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
+
+                return File(pdfBytes, "application/pdf");
             }
-
-            var ds = BuildLabReportDataSet(labTest);
-
-            var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
-
-            //Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
-            return File(pdfBytes, "application/pdf");
-
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Failed to generate report: {ex.Message}");
+            }
         }
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
@@ -261,6 +276,14 @@ namespace LIMS.Controllers
                 resultTable.Result = result.Result;
                 ds.TestResults.AddTestResultsRow(resultTable);
             }
+
+            var nothingTable = ds.TestResults.NewTestResultsRow();
+            nothingTable.RowNumber = 100;
+            nothingTable.TestProperty = "--------- Nothing Follows ----------";
+            nothingTable.TestMethod = string.Empty;
+            nothingTable.TestSpecification = string.Empty;
+            nothingTable.Result = string.Empty;
+            ds.TestResults.AddTestResultsRow(nothingTable);
 
             return ds;
         }

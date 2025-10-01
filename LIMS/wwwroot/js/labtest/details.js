@@ -14,10 +14,26 @@
             case Roles.Approver:
                 updateLabTest("Approve", labTestId, $btn);
                 break;
-            case Roles.Client:
-                window.location.href = `/LaboratoryTest/Print?labTestId=${labTestId}`;
-                break;
+            //case Roles.Client:
+            //    window.location.href = `/LaboratoryTest/Print?labTestId=${labTestId}`;
+            //    break;
         }
+    });
+
+    $("#printBtn").on("click", function () {
+        const button = $(this);
+        const labTestId = button.data('labtestid');
+
+        if (!labTestId) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Missing Data',
+                text: 'Lab Test ID is missing.'
+            });
+            return;
+        }
+
+        printLabTestReport(labTestId, button);
     });
 });
 
@@ -69,3 +85,36 @@ function updateLabTest(action, labTestId, $btn) {
         }
     });
 }
+
+function printLabTestReport(labTestId, button) {
+    button.prop('disabled', true);
+    button.find('.btn-text').text('Printing...');
+    button.find('.spinner-border').removeClass('d-none');
+
+    $.ajax({
+        url: `/LaboratoryTest/Print?labTestId=${labTestId}`,
+        method: 'GET',
+        xhrFields: {
+            responseType: 'blob'
+        },
+        success: function (data) {
+            const blob = new Blob([data], { type: 'application/pdf' });
+            const url = window.URL.createObjectURL(blob);
+
+            window.open(url, '_blank');
+        },
+        error: function (xhr) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Printing Failed',
+                text: xhr.responseText || 'An unexpected error occurred while generating the report.'
+            });
+        },
+        complete: function () {
+            button.prop('disabled', false);
+            button.find('.btn-text').text('Print');
+            button.find('.spinner-border').addClass('d-none');
+        }
+    });
+}
+
