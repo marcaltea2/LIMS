@@ -47,12 +47,16 @@ namespace Applications.DTOs
 
         public string? QRCode { get; set; }
 
+        [Display(Name = "Return")]
         public bool IsReturned { get; set; }
+        [Display(Name = "Date Returned")]
         public DateTime? DateReturned { get; set; }
         public int? ReturnedById { get; set; }
         public string? Remarks { get; set; }
 
+        [Display(Name = "Received")]
         public bool IsReceived { get; set; }
+        [Display(Name = "Date Received")]
         public DateTime? DateReceived { get; set; }
         public int? ReceivedById { get; set; }
 

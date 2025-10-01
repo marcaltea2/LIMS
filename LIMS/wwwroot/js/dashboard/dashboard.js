@@ -2,6 +2,7 @@
     $.getJSON("/Dashboard/GetDashboardData", function (data) {
         console.log(data);
         // Fill counts
+        $("#requestForTesting").text(data.counts.requestForTesting);
         $("#samplesForTesting").text(data.counts.samplesForTesting);
         $("#testedSamples").text(data.counts.testedSamples);
         $("#reportsForCertification").text(data.counts.reportsForCertification);

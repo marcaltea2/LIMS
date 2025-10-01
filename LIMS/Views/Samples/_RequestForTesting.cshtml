@@ -1,0 +1,46 @@
+﻿@model IEnumerable<SampleListVM>
+
+<div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">
+    <div class="card card-primary card-outline">
+        <div class="card-body">
+            <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th hidden>SampleId</th>
+                        <th hidden>COCId</th>
+                        <th>Client</th>
+                        <th>Sample</th>
+                        <th>Source</th>
+                        <th>Sample Date</th>
+                        <th>Qty.</th>
+                        <th>Requested By</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderBy(s => s.StatusId).ThenBy(s => s.SampledDate))
+                    {
+                        <tr class="text-center">
+                            <td hidden>@item.SampleId</td>
+                            <td hidden>@item.COCId</td>
+                            <td>@item.ClientName</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.SampleSource</td>
+                            <td data-order="@item.SampledDate.ToString("yyyy-MM-dd")">@item.SampledDate.ToString("dd-MMM-yy")</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.RequestedBy</td>
+                            <td>@item.RequestStatus</td>
+                            <td>@item.Remarks</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+
+

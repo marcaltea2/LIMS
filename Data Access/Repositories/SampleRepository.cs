@@ -35,6 +35,27 @@ namespace Data_Access.Repositories
             return existingSample;
         }
 
+        public async Task<Sample?> UpdateStatus(Sample sample)
+        {
+            var existingSample = await BuildIncludes(false)
+                    .FirstOrDefaultAsync(s => s.SampleId == sample.SampleId);
+
+            if (existingSample == null)
+            {
+                return null;
+            }
+
+            existingSample.IsReceived = sample.IsReceived;
+            existingSample.DateReceived = sample.DateReceived;
+            existingSample.ReceivedById = sample.ReceivedById;
+            existingSample.IsReturned = sample.IsReturned;
+            existingSample.DateReturned = sample.DateReturned;
+            existingSample.ReturnedById = sample.ReturnedById;
+            existingSample.Remarks = sample.Remarks;
+
+            return existingSample;
+        }
+
         public async Task<Sample?> GetSample(Expression<Func<Sample, bool>> filter, bool isArchived = false)
         {
             return await BuildIncludes(isArchived)

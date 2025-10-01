@@ -4,6 +4,7 @@
     {
         public Guid SampleId { get; set; }
         public int LabTestId { get; set; }
+        public int COCId { get; set; }
         public string ClientName { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
         public string SampleSource { get; set; } = string.Empty;
@@ -14,5 +15,7 @@
         public int StatusId { get; set; }
         public string Status { get; set; } = string.Empty;
         public string LabTestNumber { get; set; } = string.Empty;
+        public string RequestStatus { get; set; }
+        public string Remarks { get; set; }
     }
 }

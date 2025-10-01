@@ -86,13 +86,15 @@ namespace LIMS.Controllers
                     counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
                     break;
                 case RoleNames.Client:
-                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null);
+                    counts.RequestForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && !s.IsReceived);
+                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && s.IsReceived);
                     counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && !l.IsCertified);
                     counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && l.IsCertified && !l.IsApproved);
                     counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && l.IsApproved);
                     break;
                 case RoleNames.Tester:
-                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null);
+                    counts.RequestForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null && !s.IsReceived);
+                    counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null && s.IsReceived);
                     counts.TestedSamples = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();

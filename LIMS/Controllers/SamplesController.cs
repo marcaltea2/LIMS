@@ -1,7 +1,9 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Applications.Services;
 using Common.Helpers;
 using Common.Helpers.Models;
+using Domain.Constants;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +11,8 @@ using System.Linq.Expressions;
 
 namespace LIMS.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = $"{RoleNames.Tester},{RoleNames.Client}")]
+
     public class SamplesController : Controller
     {
         private readonly ISampleService _sampleService;
@@ -19,7 +22,62 @@ namespace LIMS.Controllers
             _sampleService = sampleService;
         }
 
+        [Authorize(Policy = Permissions.Sample.View)]
         public async Task<IActionResult> Index(string category, string title)
+        {
+            return await RenderSamplesView(category, title, nameof(Index));
+        }
+
+        [Authorize(Policy = Permissions.Sample.View)]
+        public async Task<IActionResult> GetForTesting(string category, string title)
+        {
+            return await RenderSamplesView(category, title, nameof(GetForTesting));
+        }
+
+        [Authorize(Policy = Permissions.Sample.View)]
+        public async Task<IActionResult> Get(Guid id)
+        {
+            var sample = await _sampleService.Get(s => s.SampleId == id);
+
+            if (sample == null) return NotFound();
+
+            return Json(sample);
+        }
+
+        [Authorize(Policy = Permissions.Sample.Edit)]
+        [HttpPost]
+        public async Task<IActionResult> UpdateStatus(SampleDto sample)
+        {
+            try
+            {
+                var updatedSample = await _sampleService.UpdateStatus(sample);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Sample submitted has been updated.",
+                    data = updatedSample
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while updating the sample."
+                });
+            }
+        }
+
+        private async Task<IActionResult> RenderSamplesView(string category, string title, string viewName)
         {
             var userId = int.Parse(User.GetUserId() ?? "0");
             var clientId = User.GetClientId();
@@ -30,7 +88,7 @@ namespace LIMS.Controllers
 
             var samples = await GetSamples(userId, clientId, role!, category);
 
-            return View(samples);
+            return View(viewName, samples);
         }
 
         private async Task<List<SampleListVM>> GetSamples(int userId, int? clientId, string role, string category)
@@ -41,6 +99,7 @@ namespace LIMS.Controllers
             {
                 SampleId = c.SampleId,
                 LabTestId = c.LaboratoryTest?.LabTestId ?? 0,
+                COCId = c.COCId,
                 ClientName = c.ChainOfCustody?.Client?.ClientName ?? "",
                 ProductName = c.Product.ProductName,
                 SampleSource = c.SampleSource ?? "",
@@ -50,7 +109,9 @@ namespace LIMS.Controllers
                 TestedBy = c.LaboratoryTest?.TestedBy?.Username ?? "",
                 StatusId = c.StatusId,
                 Status = c.SampleStatus.StatusName,
-                LabTestNumber = c.LaboratoryTest?.LTRNumber ?? ""
+                LabTestNumber = c.LaboratoryTest?.LTRNumber ?? "",
+                RequestStatus = c.IsReceived ? "Recevied" : c.IsReturned ? "Returned" : string.Empty,
+                Remarks = c.Remarks ?? string.Empty
             }).ToList() ?? new List<SampleListVM>();
         }
 
@@ -58,10 +119,15 @@ namespace LIMS.Controllers
         {
             return (category, role) switch
             {
+                ("RequestForTesting", RoleNames.Client) =>
+                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && !s.IsReceived),
+                ("RequestForTesting", RoleNames.Tester) =>
+                    await _sampleService.GetAll(s => s.LaboratoryTest == null && !s.IsReceived),
+
                 ("SamplesForTesting", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null),
+                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && s.IsReceived),
                 ("SamplesForTesting", RoleNames.Tester) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest == null),
+                    await _sampleService.GetAll(s => s.LaboratoryTest == null && s.IsReceived),
 
                 ("TestedSamples", RoleNames.Tester) =>
                     await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),

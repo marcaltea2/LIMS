@@ -1,0 +1,78 @@
+﻿@model Applications.DTOs.SampleDto
+
+<div class="modal fade" id="sampleModal" data-backdrop="static" data-keyboard="false" aria-labelledby="sampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="sampleModalLabel">Sample Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form id="sampleForm" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="SampleId" />
+
+                <div class="modal-body">
+                    <!-- Sample Info -->
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <label asp-for="Product" class="font-weight-normal small-label">Product</label>
+                            <input type="text" asp-for="Product.ProductName" class="form-control form-control-sm" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <label asp-for="SampleSource" class="font-weight-normal small-label"></label>
+                            <input asp-for="SampleSource" class="form-control form-control-sm" readonly />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SampledDate" class="font-weight-normal small-label"></label>
+                            <input asp-for="SampledDate" class="form-control form-control-sm" readonly />
+                        </div>
+                    </div>
+
+                    <!-- Received & Returned -->
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <div class="form-check form-switch small-switch mb-1">
+                                <input class="form-check-input" type="checkbox" asp-for="IsReceived" id="IsReceived" />
+                                <label class="form-check-label font-weight-normal small-label" asp-for="IsReceived"></label>
+                            </div>
+                            <label class="font-weight-normal small-label">Date Received</label>
+                            <input class="form-control form-control-sm" id="DateReceived"
+                                   asp-for="DateReceived" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check form-switch small-switch mb-1">
+                                <input class="form-check-input" type="checkbox" asp-for="IsReturned" id="IsReturned" />
+                                <label class="form-check-label font-weight-normal small-label" asp-for="IsReturned"></label>
+                            </div>
+                            <label class="font-weight-normal small-label">Date Returned</label>
+                            <input class="form-control form-control-sm" id="DateReturned"
+                                   asp-for="DateReturned" />
+                        </div>
+                    </div>
+
+                    <!-- Remarks -->
+                    <div class="row mb-2">
+                        <div class="col-md-12">
+                            <label asp-for="Remarks" class="font-weight-normal small-label"></label>
+                            <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

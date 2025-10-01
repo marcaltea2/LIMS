@@ -24,6 +24,7 @@ namespace Data_Access.Seeder
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
                         Permissions.ProductTypeTemplate.View, Permissions.ProductTypeTemplate.Add, Permissions.ProductTypeTemplate.Edit, Permissions.ProductTypeTemplate.Delete,
+                        
                     }
                 },
                 { RoleNames.Client, new List<string>
@@ -38,7 +39,7 @@ namespace Data_Access.Seeder
                 { RoleNames.Tester, new List<string>
                     {
                         Permissions.ChainOfCustody.View,
-                        Permissions.Sample.View,
+                        Permissions.Sample.View, Permissions.Sample.Edit,
                         Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Add, Permissions.LaboratoryTest.Edit, Permissions.LaboratoryTest.Delete,
                         Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,

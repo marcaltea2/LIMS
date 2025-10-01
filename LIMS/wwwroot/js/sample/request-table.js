@@ -1,0 +1,209 @@
+﻿$(document).ready(function () {
+    let samplesTable = $('#samples-table').DataTable({
+        ordering: false,
+        columnDefs: [
+            { className: 'text-center', targets: '_all' },
+            { visible: false, targets: [0, 1] },
+            {
+                targets: 5,
+                type: 'date',
+                render: function (data, type, row) {
+                    if (type === 'display') {
+                        return new Date(data).toLocaleDateString('en-US');
+                    }
+                    return data;
+                }
+            }
+        ],
+        responsive: false,
+        pageLength: 10,
+        language: {
+            emptyTable: "No data available in table"
+        }
+    });
+
+    $("#samples-table").on("click", "tr", function () {
+        let data = samplesTable.row(this).data();
+        if (!data) return;
+
+        let userRole = $(".container-fluid").data("user-role");
+
+        if (userRole === Roles.Client) {
+            let cocId = data[1]; 
+
+            window.location.href = `/COC/Upsert/${cocId}`;
+            return;
+        }
+
+        // Show modal only for Tester role
+        if (userRole !== Roles.Tester) return;
+
+        let sampleId = data[0]; 
+
+        $.ajax({
+            url: `/Samples/Get/${sampleId}`,
+            type: "GET",
+            success: function (sample) {
+                if (sample) {
+                    $('input[name="SampleId"]').val(sample.sampleId);
+                    $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
+
+                    // Product Name
+                    $('input[name="Product.ProductName"]').val(sample.product?.productName ?? sample.productName ?? '');
+
+                    // Sampled Date
+                    if (sample.sampledDate) {
+                        const date = new Date(sample.sampledDate);
+                        $('input[name="SampledDate"]').val(date.toISOString().split('T')[0]);
+                    } else {
+                        $('input[name="SampledDate"]').val('');
+                    }
+
+                    // Received Section
+                    $('#IsReceived').prop('checked', sample.isReceived).trigger('change');
+                    if (sample.dateReceived) {
+                        const date = new Date(sample.dateReceived);
+                        $('#DateReceived').val(date.toISOString().slice(0, 16));
+                    } else {
+                        $('#DateReceived').val('');
+                    }
+
+                    // Returned Section
+                    $('#IsReturned').prop('checked', sample.isReturned).trigger('change');
+                    if (sample.dateReturned) {
+                        const date = new Date(sample.dateReturned);
+                        $('#DateReturned').val(date.toISOString().slice(0, 16));
+                    } else {
+                        $('#DateReturned').val('');
+                    }
+
+                    // Remarks
+                    $('textarea[name="Remarks"]').val(sample.remarks ?? '');
+
+                    $("#sampleModalLabel").text("Sample Details");
+                    $("#sampleModal").modal("show");
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: "Unable to load sample details.",
+                        icon: "error"
+                    });
+                }
+            },
+            error: function () {
+                Swal.fire({
+                    title: "Error",
+                    text: "An unexpected error occurred.",
+                    icon: "error"
+                });
+            }
+        });
+    });
+
+    $(document).on('change', '#IsReceived', function () {
+        const $dateReceived = $('#DateReceived');
+        if (this.checked) {
+            $dateReceived.val(new Date().toLocaleString());
+            $dateReceived.prop('disabled', false);
+        } else {
+            $dateReceived.val('');
+            $dateReceived.prop('disabled', true);
+        }
+    });
+
+    $(document).on('change', '#IsReturned', function () {
+        const $dateReturned = $('#DateReturned');
+        if (this.checked) {
+            $dateReturned.val(new Date().toLocaleString());
+            $dateReturned.prop('disabled', false);
+        } else {
+            $dateReturned.val('');
+            $dateReturned.prop('disabled', true);
+        }
+    });
+
+    // Save
+    $("#sampleForm").on("submit", function (e) {
+        e.preventDefault();
+
+        let form = $(this);
+        let submitButton = form.find('[type="submit"]');
+
+        if (form.data('submitting')) {
+            return;
+        }
+
+        form.data('submitting', true);
+        let originalButtonText = submitButton.html();
+        submitButton.prop('disabled', true);
+        submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
+
+        let formData = $(this).serialize();
+
+        $.ajax({
+            url: "/Samples/UpdateStatus",
+            type: "POST",
+            data: formData,
+            success: function (response) {
+                if (response.success) {
+                    $('#sampleModal').modal('hide');
+                    $("#sampleForm")[0].reset();
+
+                    Swal.fire({
+                        title: "Success!",
+                        text: response.message,
+                        icon: "success",
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+
+                    let rowIndex = samplesTable.rows().indexes().filter(function (index) {
+                        return samplesTable.cell(index, 0).data() == response.data.sampleId;
+                    });
+
+                    if (rowIndex.length > 0) {
+                        let row = samplesTable.row(rowIndex[0]);
+
+                        // Format the date for display
+                        let sampledDate = new Date(response.data.sampledDate);
+                        let formattedDate = sampledDate.toLocaleDateString('en-US', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: '2-digit'
+                        });
+
+                        // Update each cell individually
+                        row.cell(rowIndex[0], 2).data(response.data.clientName);
+                        row.cell(rowIndex[0], 3).data(response.data.product.productName);
+                        row.cell(rowIndex[0], 4).data(response.data.sampleSource);
+                        row.cell(rowIndex[0], 5).data(response.data.sampledDate); // Keep ISO format for sorting
+                        row.cell(rowIndex[0], 6).data(response.data.quantity);
+                        row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
+                        row.cell(rowIndex[0], 8).data(
+                            response.data.isReceived ? "Received" :
+                                response.data.isReturned ? "Returned" : ""
+                        );
+                        row.cell(rowIndex[0], 9).data(response.data.remarks);
+
+                        // Redraw the table to reflect changes
+                        samplesTable.draw(false);
+                    }
+
+                    //sampleModal.hide();
+                    //$("#sampleForm")[0].reset();
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: response.message,
+                        icon: "error"
+                    });
+                }
+            },
+            complete: function () {
+                form.data('submitting', false);
+                submitButton.prop('disabled', false);
+                submitButton.html(originalButtonText);
+            }
+        });
+    });
+});

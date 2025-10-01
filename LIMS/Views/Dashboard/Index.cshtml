@@ -6,7 +6,21 @@
 
 <div id="main-dashboard-container" class="content p-4 pb-0">
     <div class="row">
-
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
+            <div class="bg-primary small-box">
+                <div class="inner">
+                    <h3 id="requestForTesting"><i class="fas fa-spinner fa-spin"></i></h3>
+                    <p>Request for Testing</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-hand-holding-water"></i>
+                </div>
+                <a asp-controller="Samples" asp-action="GetForTesting" asp-route-category="RequestForTesting" asp-route-title="Request for Testing"
+                   class="small-box-footer" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
+                    MORE INFO <i class="fas fa-arrow-circle-right"></i>
+                </a>
+            </div>
+        </div>
         <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester">
             <div class="bg-primary small-box">
                 <div class="inner">
