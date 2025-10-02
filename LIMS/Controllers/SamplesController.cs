@@ -11,7 +11,7 @@ using System.Linq.Expressions;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = $"{RoleNames.Tester},{RoleNames.Client}")]
+    [Authorize]
 
     public class SamplesController : Controller
     {
@@ -146,10 +146,14 @@ namespace LIMS.Controllers
                     await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
 
                 ("ApprovedReports", RoleNames.Approver) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved && s.LaboratoryTest.ApprovedById == userId),
+                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
                 ("ApprovedReports", RoleNames.Client) =>
                     await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
                 ("ApprovedReports", RoleNames.Admin) =>
+                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
+                ("ApprovedReports", RoleNames.Tester) =>
+                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
+                ("ApprovedReports", RoleNames.Certifier) =>
                     await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
 
                 ("ArchivedReports", RoleNames.Admin) =>

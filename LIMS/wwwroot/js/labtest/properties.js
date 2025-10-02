@@ -130,7 +130,7 @@
                         timer: 1500,
                         showConfirmButton: false
                     }).then(() => {
-                        window.history.back();
+                        window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
                     });
                 } else {
                     Swal.fire({

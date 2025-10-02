@@ -24,7 +24,7 @@ namespace Data_Access.Seeder
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
                         Permissions.ProductTypeTemplate.View, Permissions.ProductTypeTemplate.Add, Permissions.ProductTypeTemplate.Edit, Permissions.ProductTypeTemplate.Delete,
-                        
+                        Permissions.Sample.View,
                     }
                 },
                 { RoleNames.Client, new List<string>
@@ -54,6 +54,7 @@ namespace Data_Access.Seeder
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.Sample.View,
                     }
                 },
                 { RoleNames.Approver, new List<string>
@@ -63,6 +64,7 @@ namespace Data_Access.Seeder
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.Sample.View,
                     }
                 }
             };

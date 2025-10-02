@@ -99,6 +99,7 @@ namespace LIMS.Controllers
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
                     counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsApproved);
                     break;
                 case RoleNames.Certifier:
                     counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified && l.CertifiedById==userId);
@@ -106,10 +107,11 @@ namespace LIMS.Controllers
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
                     counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsApproved);
                     break;
                 case RoleNames.Approver:
                     counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsCertified && !l.IsApproved && l.ApprovedById == userId);
-                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.ApprovedById == userId && l.IsApproved && l.ApprovedById == userId);
+                    counts.ApprovedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsApproved);
                     counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
                     counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
                     counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();

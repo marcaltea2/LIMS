@@ -6,6 +6,8 @@
      ? "Add Laboratory Test"
      : "Edit Laboratory Test";
 
+    var category = Model.LabTestId == 0 ? "SamplesForTesting" : "TestedSamples";
+    var title = Model.LabTestId == 0 ? "Samples for Testing" : "Tested Samples";
     var certifiers = ViewBag.Certifiers as List<UserDto>;
     var approvers = ViewBag.Approvers as List<UserDto>;
 }
@@ -111,8 +113,11 @@
         </div>
         <div class="text-end">
             <button type="submit" class="btn btn-primary">Save</button>
-            @* <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Back</a> *@
-            <a href="javascript:history.back()" class="btn btn-secondary">
+            <a asp-controller="Samples"
+               asp-action="Index"
+               asp-route-category="@category"
+               asp-route-title="@title"
+               class="btn btn-secondary">
                 Back
             </a>
         </div>

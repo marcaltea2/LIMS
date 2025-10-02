@@ -20,18 +20,21 @@ namespace LIMS.Controllers
         private readonly IUserService _userService;
         private readonly IEmailService _emailService;
         private readonly IReportService _reportService;
+        private readonly IActivityLoggerService _activityLoggerService;
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
                                         IProductTypeTemplateService productTypeTemplateService, 
                                         IUserService userService,
-                                        IReportService reportService)
+                                        IReportService reportService,
+                                        IActivityLoggerService activityLoggerService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
             _productTypeTemplateService = productTypeTemplateService;
             _userService = userService;
             _reportService = reportService;
+            _activityLoggerService = activityLoggerService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -98,6 +101,7 @@ namespace LIMS.Controllers
         {
             ViewBag.ReturnUrl = Request.Headers["Referer"].ToString();
 
+            var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
             var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId, archived);
 
@@ -107,7 +111,8 @@ namespace LIMS.Controllers
             var vm = new LaboratoryTestDetailsVM
             {
                 LaboratoryTest = labTest,
-                UserRole = role
+                UserRole = role,
+                isRequester = userId==labTest.Sample.ChainOfCustody.CreatedBy
             };
 
             return View(vm);
@@ -142,8 +147,13 @@ namespace LIMS.Controllers
 
         public async Task<IActionResult> Print(int labTestId)
         {
+            var userId = int.Parse(User.GetUserId() ?? "0");
+            var role = User.GetUserRole();
+
             if (labTestId <= 0)
                 return BadRequest("Invalid Lab Test ID.");
+
+           
 
             string reportPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "LabTestReport.rdlc");
 
@@ -152,8 +162,18 @@ namespace LIMS.Controllers
 
             var labTest = await _laboratoryTestService.Get(l => l.LabTestId == labTestId);
 
+            
+
             if (labTest == null)
                 return NotFound($"Lab Test with ID {labTestId} was not found.");
+
+            if (role == RoleNames.Client)
+            {
+                if (userId != labTest!.Sample.ChainOfCustody.CreatedBy)
+                {
+                    return BadRequest("You are not allowed to Print!");
+                }
+            }
 
             if (labTest.IsArchived)
                 return BadRequest("This laboratory test report has been archived and cannot be printed.");
@@ -170,6 +190,8 @@ namespace LIMS.Controllers
                 // Set Content-Disposition header for inline display in new tab
                 Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
 
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/Print", $"Print Lab Test Report Number {labTest.LTRNumber}");
+
                 return File(pdfBytes, "application/pdf");
             }
             catch (Exception ex)
@@ -177,6 +199,7 @@ namespace LIMS.Controllers
                 return StatusCode(500, $"Failed to generate report: {ex.Message}");
             }
         }
+
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
             var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties:"ProductType,TestProperty");

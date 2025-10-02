@@ -46,7 +46,12 @@
                 }
                 break;
             case Roles.Tester:
-                CreateEditLabTest(sampleId, labTestId);
+                if (status === "Approved") {
+                    DetailsLabTest(labTestId);
+                }
+                else {
+                    CreateEditLabTest(sampleId, labTestId);
+                }
                 break;
             case Roles.Certifier:
                 DetailsLabTest(labTestId);
