@@ -1,10 +1,12 @@
 ﻿using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
+using iText.Commons.Actions.Contexts;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlTypes;
 using System.Linq;
 using System.Runtime.Intrinsics.X86;
 using System.Text;
@@ -67,6 +69,8 @@ namespace Data_Access.Repositories
             user.NormalizedUserName = userDomain.UserName?.ToUpper();
             user.NormalizedEmail = userDomain.Email?.ToUpper();
             user.RoleId = userDomain.RoleId;
+            user.PRCSealImage = userDomain.PRCSealImage;
+            user.ESignature = userDomain.ESignature;
 
             // Handle password reset if external
             if (!userDomain.IsInternal && !string.IsNullOrWhiteSpace(password))
@@ -132,6 +136,20 @@ namespace Data_Access.Repositories
             entity.IsActive = false;
 
             _db.Entry(entity).Property(u => u.IsActive).IsModified = true;
+        }
+
+        public async Task UpdateUserSealSignature(int userId, byte[]? sealBytes, byte[]? signatureBytes)
+        {
+            var user = await _db.Users.FindAsync(userId);
+            if (user == null) throw new InvalidOperationException("User not found");
+
+            if (sealBytes != null)
+                user.PRCSealImage = sealBytes;
+
+            if (signatureBytes != null)
+                user.ESignature = signatureBytes;
+
+            _db.Users.Update(user);
         }
     }
 }

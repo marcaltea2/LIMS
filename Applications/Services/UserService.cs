@@ -4,6 +4,7 @@ using AutoMapper;
 using Common.Constants;
 using Domain.Entities;
 using Domain.Interfaces;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -127,6 +128,29 @@ namespace Applications.Services
                 return null;
             }
             return _mapper.Map<UserDto>(user);
+        }
+
+        public async Task UpdateUserSealSignature(int userId, IFormFile? PRCSeal, IFormFile? ESignature)
+        {
+            byte[]? sealBytes = null;
+            byte[]? signatureBytes = null;
+
+            if (PRCSeal != null && PRCSeal.Length > 0)
+            {
+                using var ms = new MemoryStream();
+                await PRCSeal.CopyToAsync(ms);
+                sealBytes = ms.ToArray();
+            }
+
+            if (ESignature != null && ESignature.Length > 0)
+            {
+                using var ms = new MemoryStream();
+                await ESignature.CopyToAsync(ms);
+                signatureBytes = ms.ToArray();
+            }
+
+            await _unitOfWork.User.UpdateUserSealSignature(userId, sealBytes, signatureBytes);
+            await _unitOfWork.Save();
         }
     }
 }

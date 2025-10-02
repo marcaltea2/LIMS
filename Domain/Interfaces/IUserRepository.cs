@@ -15,5 +15,6 @@ namespace Domain.Interfaces
         Task<IEnumerable<User>> GetUsers();
         Task<User?> GetUser(int id);
         void SoftRemove(User entity);
+        Task UpdateUserSealSignature(int userId, byte[]? sealBytes, byte[]? signatureBytes);
     }
 }

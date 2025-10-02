@@ -56,9 +56,22 @@ namespace Applications.DTOs
         public bool IsInternal { get; set; }
         public bool IsActive { get; set; } = true;
 
+        public byte[]? PRCSealImage { get; set; }
+        public byte[]? ESignature { get; set; }
+
         public ClientDto? Client { get; set; }
         public RoleDto? Role { get; set; }
         public LabLocationDto? LabLocation { get; set; }
+
+        public string? PRCSealDataUrl =>
+        PRCSealImage != null && PRCSealImage.Length > 0
+            ? $"data:image/png;base64,{Convert.ToBase64String(PRCSealImage)}"
+            : null;
+
+        public string? ESignatureDataUrl =>
+            ESignature != null && ESignature.Length > 0
+                ? $"data:image/png;base64,{Convert.ToBase64String(ESignature)}"
+                : null;
 
         [Display(Name = "Full Name")]
         public string FullName

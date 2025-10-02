@@ -937,7 +937,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "5555333d-2b20-42a8-ad10-bc47b79781dd",
+                            ConcurrencyStamp = "4d8d8ae8-5ab4-456d-bba8-cf1b8c8f1b56",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -945,7 +945,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "589a8459-e2a3-4a98-8fd6-396920a65eab",
+                            ConcurrencyStamp = "a25c616b-24ab-4986-9c3e-63a5c528fcdf",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -953,7 +953,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "0df51428-afa0-4c63-8458-3cbe0345d4fb",
+                            ConcurrencyStamp = "843dadf2-1b63-4ab3-a0c7-7e9c698f791e",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -961,7 +961,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "66e25b60-a158-4b25-9e77-b6df86b73831",
+                            ConcurrencyStamp = "53ec1385-0f66-40a8-8c96-4b0afff8a618",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -969,7 +969,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "517886b1-ca40-42a9-b956-a8854cb46dd5",
+                            ConcurrencyStamp = "5118616c-956d-4815-a79f-80513281d801",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -2458,6 +2458,9 @@ namespace Data_Access.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<byte[]>("ESignature")
+                        .HasColumnType("varbinary(max)");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(256)
@@ -2503,6 +2506,9 @@ namespace Data_Access.Migrations
 
                     b.Property<string>("PRCLicenseNo")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte[]>("PRCSealImage")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("PasswordHash")
                         .HasColumnType("nvarchar(max)");

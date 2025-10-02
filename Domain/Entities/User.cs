@@ -21,6 +21,9 @@ namespace Domain.Entities
         public bool IsInternal { get; set; }
         public bool IsActive { get; set; } = true;
 
+        public byte[]? PRCSealImage { get; set; }
+        public byte[]? ESignature { get; set; }
+
         public virtual Role Role { get; set; }
         public virtual Client Client { get; set; }
         public virtual LabLocation LabLocation { get; set; }

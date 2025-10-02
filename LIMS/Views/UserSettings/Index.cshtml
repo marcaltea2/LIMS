@@ -1,0 +1,114 @@
+﻿@using Applications.DTOs
+@using Common.Helpers.Models
+@model UserDto
+
+@{
+    ViewData["Title"] = "User Settings";
+}
+
+<div class="container mt-4">
+    <form id="userForm" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="id" />
+        <input type="hidden" asp-for="IsInternal" id="isInternal" />
+        <input type="hidden" asp-for="LabLocationId" />
+        <input type="hidden" asp-for="RoleId" />
+        <input type="hidden" asp-for="PRCSealImage" />
+        <input type="hidden" asp-for="ESignature" />
+        <input type="hidden" id="clearSignatureFlag" name="clearSignature" value="false" />
+        <input type="hidden" id="clearPRCSealFlag" name="clearPRCSeal" value="false" />
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Username" class="font-weight-normal small-label"></label>
+                <div class="input-group input-group-sm">
+                    <input asp-for="Username" id="usernameField" class="form-control form-control-sm" id="Username" />
+                    <span class="input-group-text d-none" id="usernameSuffix">@ViewBag.PetronDomain</span>
+                </div>
+                <span asp-validation-for="Username" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Password" class="font-weight-normal small-label"></label>
+                <input asp-for="Password" id="passwordField" type="password" class="form-control form-control-sm" />
+                <span asp-validation-for="Password" class="text-danger small-label"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-5">
+                <label asp-for="FirstName" class="font-weight-normal small-label"></label>
+                <input asp-for="FirstName" class="form-control form-control-sm" />
+                <span asp-validation-for="FirstName" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-1">
+                <label asp-for="MiddleInitial" class="font-weight-normal small-label"></label>
+                <input asp-for="MiddleInitial" class="form-control form-control-sm" />
+                <span asp-validation-for="MiddleInitial" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LastName" class="font-weight-normal small-label"></label>
+                <input asp-for="LastName" class="form-control form-control-sm" />
+                <span asp-validation-for="LastName" class="text-danger small-label"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Email" class="font-weight-normal small-label"></label>
+                <input asp-for="Email" class="form-control form-control-sm" />
+                <span asp-validation-for="Email" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PRCLicenseNo" class="font-weight-normal small-label"></label>
+                <input asp-for="PRCLicenseNo" class="form-control form-control-sm" />
+                <span asp-validation-for="PRCLicenseNo" class="text-danger small-label"></span>
+            </div>
+        </div>
+
+        <div class="row mb-4" asp-authorize-roles="@RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+            <div class="col-md-6">
+                <label class="font-weight-normal small-label">PRC Seal</label>
+                <div class="mb-2">
+                    <img id="prcSealPreview"
+                         data-default="@Url.Content("~/images/no-image.png")"
+                         src="@(Model.PRCSealDataUrl ?? Url.Content("~/images/no-image.png"))"
+                         alt="PRC Seal"
+                         style="max-height: 100px;"
+                         class="border rounded"
+                         onerror="this.onerror=null; this.src='@Url.Content("~/images/no-image.png")';" />
+
+                    
+                </div>
+                <button type="button" id="clearPrcSeal" class="btn btn-sm btn-secondary mb-2">Clear</button>
+                <input type="file" id="prcSealInput" name="PRCSealFile" accept="image/*" class="form-control form-control-sm" />
+            </div>
+            <div class="col-md-6">
+                <label class="font-weight-normal small-label">E-Signature</label>
+                <div class="mb-2">
+                    <canvas id="signaturePad"
+                            class="border rounded"
+                            width="300"
+                            height="100"
+                            data-signature="@Model.ESignatureDataUrl">
+                    </canvas>
+                </div>
+                <button type="button" id="clearSignature" class="btn btn-secondary btn-sm">Clear</button>
+
+                @if (Model.ESignature!=null)
+                {
+                    <script>
+                        window._existingSignature = "data:image/png;base64,@Model.ESignature";
+                    </script>
+                }
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="~/js/user-settings/user-edit.js" asp-append-version="true"></script>
+    <script src="~/js/user-settings/e-signature.js" asp-append-version="true"></script>
+}

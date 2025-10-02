@@ -1,5 +1,6 @@
 ﻿using Applications.DTOs;
 using Domain.Entities;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,5 +21,7 @@ namespace Applications.Interfaces
         Task<IEnumerable<UserDto>?> GetUsers();
 
         Task<UserDto?> GetUser(int id);
+
+        Task UpdateUserSealSignature(int userId, IFormFile? PRCSeal, IFormFile? ESignature);
     }
 }
