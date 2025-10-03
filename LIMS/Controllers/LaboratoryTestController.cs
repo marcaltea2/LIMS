@@ -268,6 +268,8 @@ namespace LIMS.Controllers
             testedByTable.LastName = labTest.TestedBy?.LastName ?? string.Empty;
             testedByTable.PRCLicenseNo = labTest.TestedBy?.PRCLicenseNo ?? string.Empty;
             testedByTable.FullName = labTest.TestedBy?.FullName ?? string.Empty;
+            testedByTable.PRCSeal = labTest.TestedBy.PRCSealImage;
+            testedByTable.ESignature = labTest.TestedBy?.ESignature;
             ds.TestedBy.AddTestedByRow(testedByTable);
 
             // CertifiedBy
@@ -277,6 +279,8 @@ namespace LIMS.Controllers
             certifiedByTable.LastName = labTest.CertifiedBy?.LastName ?? string.Empty;
             certifiedByTable.PRCLicenseNo = labTest.CertifiedBy?.PRCLicenseNo ?? string.Empty;
             certifiedByTable.FullName = labTest.CertifiedBy?.FullName ?? string.Empty;
+            certifiedByTable.PRCSeal = labTest.CertifiedBy?.PRCSealImage;
+            certifiedByTable.ESignature = labTest.CertifiedBy?.ESignature;
             ds.CertifiedBy.AddCertifiedByRow(certifiedByTable);
 
             // ApprovedBy
@@ -286,6 +290,8 @@ namespace LIMS.Controllers
             approvedByTable.LastName = labTest.ApprovedBy?.LastName ?? string.Empty;
             approvedByTable.PRCLicenseNo = labTest.ApprovedBy?.PRCLicenseNo ?? string.Empty;
             approvedByTable.FullName = labTest.ApprovedBy?.FullName ?? string.Empty;
+            approvedByTable.PRCSeal = labTest.ApprovedBy?.PRCSealImage;
+            approvedByTable.ESignature = labTest.ApprovedBy?.ESignature;
             ds.ApprovedBy.AddApprovedByRow(approvedByTable);
 
             // TestResults

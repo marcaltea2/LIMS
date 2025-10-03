@@ -32,7 +32,7 @@ namespace LIMS.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UpdateUser(UserDto user, IFormFile? PRCSealFile, string? SignatureData, bool clearPRCSeal = false, bool clearSignature = false)
+        public async Task<IActionResult> UpdateUser(UserDto user, IFormFile? PRCSealFile, IFormFile? SignatureFile, string? SignatureData, bool clearPRCSeal = false, bool clearSignature = false)
         {
             try
             {
@@ -70,6 +70,12 @@ namespace LIMS.Controllers
                 if (clearSignature)
                 {
                     user.ESignature = null;
+                }
+                else if (SignatureFile != null && SignatureFile.Length > 0)
+                {
+                    using var ms = new MemoryStream();
+                    await SignatureFile.CopyToAsync(ms);
+                    user.ESignature = ms.ToArray();
                 }
                 else if (!string.IsNullOrEmpty(SignatureData))
                 {

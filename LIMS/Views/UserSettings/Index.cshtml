@@ -10,6 +10,7 @@
     <form id="userForm" method="post" enctype="multipart/form-data">
         <input type="hidden" asp-for="id" />
         <input type="hidden" asp-for="IsInternal" id="isInternal" />
+        <input type="hidden" asp-for="ClientId" />
         <input type="hidden" asp-for="LabLocationId" />
         <input type="hidden" asp-for="RoleId" />
         <input type="hidden" asp-for="PRCSealImage" />
@@ -79,10 +80,13 @@
                     
                 </div>
                 <button type="button" id="clearPrcSeal" class="btn btn-sm btn-secondary mb-2">Clear</button>
-                <input type="file" id="prcSealInput" name="PRCSealFile" accept="image/*" class="form-control form-control-sm" />
+                <input type="file" id="prcSealInput" name="PRCSealFile" accept="image/png" class="form-control form-control-sm" />
             </div>
             <div class="col-md-6">
                 <label class="font-weight-normal small-label">E-Signature</label>
+                <div class="mb-1">
+                    <small class="text-muted">Draw your signature here or upload a PNG image.</small>
+                </div>
                 <div class="mb-2">
                     <canvas id="signaturePad"
                             class="border rounded"
@@ -91,6 +95,7 @@
                             data-signature="@Model.ESignatureDataUrl">
                     </canvas>
                 </div>
+                <input type="file" id="signatureUpload" name="SignatureFile" accept="image/png" class="form-control form-control-sm mb-2" />
                 <button type="button" id="clearSignature" class="btn btn-secondary btn-sm">Clear</button>
 
                 @if (Model.ESignature!=null)

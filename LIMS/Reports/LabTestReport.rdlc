@@ -68,7 +68,6 @@
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -439,7 +438,7 @@
           </SortExpression>
         </SortExpressions>
         <Height>0.61458in</Height>
-        <Width>7.78264in</Width>
+        <Width>7.78263in</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -1420,7 +1419,7 @@
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>3.20833in</Height>
+      <Height>4.44791in</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -1596,7 +1595,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.14062in</Top>
+          <Top>2.64062in</Top>
           <Left>0.23958in</Left>
           <Height>0.25in</Height>
           <Width>1in</Width>
@@ -1628,7 +1627,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.40451in</Top>
+          <Top>2.90451in</Top>
           <Left>0.23958in</Left>
           <Height>0.25in</Height>
           <Width>1in</Width>
@@ -1692,7 +1691,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.14062in</Top>
+          <Top>2.64062in</Top>
           <Left>2.98241in</Left>
           <Height>0.25in</Height>
           <Width>1.41667in</Width>
@@ -1724,7 +1723,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.40452in</Top>
+          <Top>2.90452in</Top>
           <Left>2.98241in</Left>
           <Height>0.25in</Height>
           <Width>1in</Width>
@@ -1788,7 +1787,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.14062in</Top>
+          <Top>2.64062in</Top>
           <Left>5.64907in</Left>
           <Height>0.25in</Height>
           <Width>1in</Width>
@@ -1820,7 +1819,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.40452in</Top>
+          <Top>2.90452in</Top>
           <Left>5.64907in</Left>
           <Height>0.25in</Height>
           <Width>1in</Width>
@@ -1853,7 +1852,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PageNumber</rd:DefaultName>
-          <Top>2.8782in</Top>
+          <Top>4.10416in</Top>
           <Left>6.77407in</Left>
           <Height>0.21875in</Height>
           <Width>0.39583in</Width>
@@ -1886,7 +1885,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>Textbox38</rd:DefaultName>
-          <Top>2.8782in</Top>
+          <Top>4.10416in</Top>
           <Left>7.16991in</Left>
           <Height>0.21875in</Height>
           <Width>0.22835in</Width>
@@ -1921,7 +1920,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>TotalPages</rd:DefaultName>
-          <Top>2.8782in</Top>
+          <Top>4.10416in</Top>
           <Left>7.39189in</Left>
           <Height>0.21875in</Height>
           <Width>0.38218in</Width>
@@ -1956,7 +1955,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>FullName</rd:DefaultName>
-          <Top>1.89062in</Top>
+          <Top>2.39062in</Top>
           <Left>0.23958in</Left>
           <Height>0.25in</Height>
           <Width>2.6595in</Width>
@@ -1991,7 +1990,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo</rd:DefaultName>
-          <Top>2.4184in</Top>
+          <Top>2.9184in</Top>
           <Left>1.23958in</Left>
           <Height>0.23611in</Height>
           <Width>1.6595in</Width>
@@ -2027,7 +2026,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>FullName1</rd:DefaultName>
-          <Top>1.87674in</Top>
+          <Top>2.37674in</Top>
           <Left>5.64907in</Left>
           <Height>0.25in</Height>
           <Width>2.13357in</Width>
@@ -2062,7 +2061,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo1</rd:DefaultName>
-          <Top>2.40451in</Top>
+          <Top>2.90451in</Top>
           <Left>6.64907in</Left>
           <Height>0.25in</Height>
           <Width>1.13357in</Width>
@@ -2098,7 +2097,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>FullName2</rd:DefaultName>
-          <Top>1.86285in</Top>
+          <Top>2.36285in</Top>
           <Left>2.96852in</Left>
           <Height>0.25in</Height>
           <Width>2.61111in</Width>
@@ -2133,7 +2132,7 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo2</rd:DefaultName>
-          <Top>2.40451in</Top>
+          <Top>2.90451in</Top>
           <Left>3.98241in</Left>
           <Height>0.25in</Height>
           <Width>1.59722in</Width>
@@ -2149,6 +2148,102 @@
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
+        <Image Name="Image1">
+          <Source>Database</Source>
+          <Value>=First(Fields!ESignature.Value, "TestedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>1.715in</Top>
+          <Left>0.23958in</Left>
+          <Height>0.67562in</Height>
+          <Width>2.6595in</Width>
+          <ZIndex>22</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
+        <Image Name="Image2">
+          <Source>Database</Source>
+          <Value>=First(Fields!PRCSeal.Value, "TestedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>3.15451in</Top>
+          <Left>0.23958in</Left>
+          <Height>0.91667in</Height>
+          <Width>1.29167in</Width>
+          <ZIndex>23</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
+        <Image Name="Image3">
+          <Source>Database</Source>
+          <Value>=First(Fields!ESignature.Value, "CertifiedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>1.715in</Top>
+          <Left>2.95463in</Left>
+          <Height>0.67562in</Height>
+          <Width>2.625in</Width>
+          <ZIndex>24</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
+        <Image Name="Image4">
+          <Source>Database</Source>
+          <Value>=First(Fields!ESignature.Value, "ApprovedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>1.715in</Top>
+          <Left>5.63519in</Left>
+          <Height>0.67562in</Height>
+          <Width>2.13888in</Width>
+          <ZIndex>25</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
+        <Image Name="Image5">
+          <Source>Database</Source>
+          <Value>=First(Fields!PRCSeal.Value, "CertifiedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>3.15452in</Top>
+          <Left>2.98241in</Left>
+          <Height>0.91667in</Height>
+          <Width>1.29167in</Width>
+          <ZIndex>26</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
+        <Image Name="Image6">
+          <Source>Database</Source>
+          <Value>=First(Fields!PRCSeal.Value, "ApprovedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>3.15971in</Top>
+          <Left>5.64907in</Left>
+          <Height>0.91667in</Height>
+          <Width>1.29167in</Width>
+          <ZIndex>27</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
       </ReportItems>
       <Style>
         <Border>
@@ -2387,6 +2482,14 @@
           <DataField>LabLocationId</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
+        <Field Name="PRCSeal">
+          <DataField>PRCSeal</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
+        <Field Name="ESignature">
+          <DataField>ESignature</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
@@ -2427,6 +2530,14 @@
           <DataField>FullName</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="PRCSeal">
+          <DataField>PRCSeal</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
+        <Field Name="ESignature">
+          <DataField>ESignature</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
@@ -2466,6 +2577,14 @@
         <Field Name="FullName">
           <DataField>FullName</DataField>
           <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PRCSeal">
+          <DataField>PRCSeal</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
+        <Field Name="ESignature">
+          <DataField>ESignature</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>

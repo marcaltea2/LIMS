@@ -48,6 +48,16 @@
         drawing = false;
     };
 
+    const resetCanvas = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        /*$("#clearSignatureFlag").val("true");*/
+        //$("#signatureUpload").val("");
+    };
+
+    resetCanvas();
+
     // Mouse events
     $(canvas).on("mousedown", startDraw);
     $(canvas).on("mousemove", draw);
@@ -58,11 +68,26 @@
     $(canvas).on("touchmove", draw);
     $(canvas).on("touchend touchcancel", stopDraw);
 
+    // Upload signature image
+    $("#signatureUpload").on("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                resetCanvas();
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
     // 🧹 Clear signature
     $("#clearSignature").on("click", function () {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "white";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
         $("#clearSignatureFlag").val("true");
+        $("#signatureUpload").val("");
+        resetCanvas();
     });
 });

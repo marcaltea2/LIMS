@@ -1,9 +1,26 @@
 ﻿$(document).ready(function () {
+    const listUrl = $('#list-id-url').val();
+
     let samplesTable = $('#samples-table').DataTable({
-        ordering: false,
+        ajax: {
+            url: listUrl,
+            type: 'GET',
+            dataSrc: ''
+        },
+        columns: [
+            { data: 'sampleId', visible: false, searchable: false },
+            { data: 'cocId', visible: false, searchable: false },
+            { data: 'clientName' },
+            { data: "productName" },
+            { data: 'sampleSource' },
+            { data: 'sampledDate' },
+            { data: 'quantity' },
+            { data: 'requestedBy' },
+            { data: 'requestStatus' },
+            { data: 'remarks' }
+        ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
-            { visible: false, targets: [0, 1] },
             {
                 targets: 5,
                 type: 'date',
@@ -29,7 +46,7 @@
         let userRole = $(".container-fluid").data("user-role");
 
         if (userRole === Roles.Client) {
-            let cocId = data[1]; 
+            let cocId = data.cocId; 
 
             window.location.href = `/COC/Upsert/${cocId}`;
             return;
@@ -38,7 +55,7 @@
         // Show modal only for Tester role
         if (userRole !== Roles.Tester) return;
 
-        let sampleId = data[0]; 
+        let sampleId = data.sampleId; 
 
         $.ajax({
             url: `/Samples/Get/${sampleId}`,

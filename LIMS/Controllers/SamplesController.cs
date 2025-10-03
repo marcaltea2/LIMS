@@ -23,15 +23,49 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
-        public async Task<IActionResult> Index(string category, string title)
+        public IActionResult Index(string category, string title)
         {
-            return await RenderSamplesView(category, title, nameof(Index));
+            var role = User.GetUserRole();
+
+            ViewData["Title"] = title;
+            ViewBag.Category = category;
+            ViewBag.UserRole = role;
+
+            return View();
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
-        public async Task<IActionResult> GetForTesting(string category, string title)
+        public async Task<IActionResult> GetSamples(string category, string? role)
         {
-            return await RenderSamplesView(category, title, nameof(GetForTesting));
+            var userId = int.Parse(User.GetUserId() ?? "0");
+            var clientId = User.GetClientId();
+
+            var samples = await GetSamples(userId, clientId, role!, category);
+
+            return Json(samples.OrderByDescending(c => c.SampledDate));
+        }
+
+        [Authorize(Policy = Permissions.Sample.View)]
+        public async Task<IActionResult> ForTesting(string category, string title)
+        {
+            var role = User.GetUserRole();
+
+            ViewData["Title"] = title;
+            ViewBag.Category = category;
+            ViewBag.UserRole = role;
+
+            return View();
+        }
+
+        [Authorize(Policy = Permissions.Sample.View)]
+        public async Task<IActionResult> GetForTesting(string category, string? role)
+        {
+            var userId = int.Parse(User.GetUserId() ?? "0");
+            var clientId = User.GetClientId();
+
+            var samples = await GetSamples(userId, clientId, role!, category);
+
+            return Json(samples.OrderByDescending(c => c.SampledDate));
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
@@ -42,7 +76,7 @@ namespace LIMS.Controllers
             if (sample == null) return NotFound();
 
             return Json(sample);
-        }
+        } 
 
         [Authorize(Policy = Permissions.Sample.Edit)]
         [HttpPost]

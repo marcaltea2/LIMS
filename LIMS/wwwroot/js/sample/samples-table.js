@@ -1,11 +1,29 @@
 ﻿$(document).ready(function () {
-    let samplesTable = $('#samples-table').DataTable({
-        ordering: false,
+    const listUrl = $('#list-id-url').val();
+
+    let samplesTable =  $('#samples-table').DataTable({
+        ajax: {
+            url: listUrl,
+            type: 'GET',
+            dataSrc: ''
+        },
+        columns: [
+            { data: 'sampleId', visible: false, searchable: false },
+            { data: 'labTestId', visible: false, searchable: false },
+            { data: 'clientName' },
+            { data: "productName" },
+            { data: 'sampleSource' },
+            { data: 'sampledDate' },
+            { data: 'labTestNumber' },
+            { data: 'quantity' },
+            { data: 'testedBy' },
+            { data: 'requestedBy' },
+            { data: 'status' }
+        ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
-            { visible: false, targets: [0, 1] },
             {
-                targets: 5, 
+                targets: 5,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display') {
@@ -27,9 +45,9 @@
 
         if (!rowData) return; // Clicked on an empty row)
 
-        let sampleId = rowData[0];
-        let labTestId = rowData[1];
-        let status = rowData[10];
+        let sampleId = rowData.sampleId;
+        let labTestId = rowData.labTestId;
+        let status = rowData.status;
         let userRole = $(".container-fluid").data("user-role");
 
         switch (userRole) {

@@ -67,6 +67,8 @@ namespace LIMS.Datasets {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+            " or extended by application code.", DiagnosticId="SYSLIB0051")]
         protected LaboratoryTestDs(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                 base(info, context, false) {
             if ((this.IsBinarySerialized(info, context) == true)) {
@@ -661,6 +663,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected LaboratoryTestDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -1073,6 +1077,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected SampleDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -1409,6 +1415,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected ProductDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -1684,6 +1692,10 @@ namespace LIMS.Datasets {
             
             private global::System.Data.DataColumn columnLabLocationId;
             
+            private global::System.Data.DataColumn columnPRCSeal;
+            
+            private global::System.Data.DataColumn columnESignature;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public TestedByDataTable() {
@@ -1712,6 +1724,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected TestedByDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -1775,6 +1789,22 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PRCSealColumn {
+                get {
+                    return this.columnPRCSeal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ESignatureColumn {
+                get {
+                    return this.columnESignature;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1810,7 +1840,7 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public TestedByRow AddTestedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_TestedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName, int LabLocationId) {
+            public TestedByRow AddTestedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_TestedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName, int LabLocationId, byte[] PRCSeal, byte[] ESignature) {
                 TestedByRow rowTestedByRow = ((TestedByRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -1819,7 +1849,9 @@ namespace LIMS.Datasets {
                         LastName,
                         PRCLicenseNo,
                         FullName,
-                        LabLocationId};
+                        LabLocationId,
+                        PRCSeal,
+                        ESignature};
                 if ((parentLaboratoryTestRowByFK_LaboratoryTest_TestedBy != null)) {
                     columnValuesArray[0] = parentLaboratoryTestRowByFK_LaboratoryTest_TestedBy[8];
                 }
@@ -1852,6 +1884,8 @@ namespace LIMS.Datasets {
                 this.columnPRCLicenseNo = base.Columns["PRCLicenseNo"];
                 this.columnFullName = base.Columns["FullName"];
                 this.columnLabLocationId = base.Columns["LabLocationId"];
+                this.columnPRCSeal = base.Columns["PRCSeal"];
+                this.columnESignature = base.Columns["ESignature"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1871,6 +1905,10 @@ namespace LIMS.Datasets {
                 base.Columns.Add(this.columnFullName);
                 this.columnLabLocationId = new global::System.Data.DataColumn("LabLocationId", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnLabLocationId);
+                this.columnPRCSeal = new global::System.Data.DataColumn("PRCSeal", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPRCSeal);
+                this.columnESignature = new global::System.Data.DataColumn("ESignature", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnESignature);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnLabLocationId}, false));
                 this.columnFirstName.Caption = "Firstname";
@@ -2024,6 +2062,10 @@ namespace LIMS.Datasets {
             
             private global::System.Data.DataColumn columnFullName;
             
+            private global::System.Data.DataColumn columnPRCSeal;
+            
+            private global::System.Data.DataColumn columnESignature;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public CertifiedByDataTable() {
@@ -2052,6 +2094,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected CertifiedByDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -2107,6 +2151,22 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PRCSealColumn {
+                get {
+                    return this.columnPRCSeal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ESignatureColumn {
+                get {
+                    return this.columnESignature;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2142,7 +2202,7 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public CertifiedByRow AddCertifiedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_CertifiedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName) {
+            public CertifiedByRow AddCertifiedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_CertifiedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName, byte[] PRCSeal, byte[] ESignature) {
                 CertifiedByRow rowCertifiedByRow = ((CertifiedByRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -2150,7 +2210,9 @@ namespace LIMS.Datasets {
                         MiddleInitial,
                         LastName,
                         PRCLicenseNo,
-                        FullName};
+                        FullName,
+                        PRCSeal,
+                        ESignature};
                 if ((parentLaboratoryTestRowByFK_LaboratoryTest_CertifiedBy != null)) {
                     columnValuesArray[0] = parentLaboratoryTestRowByFK_LaboratoryTest_CertifiedBy[9];
                 }
@@ -2182,6 +2244,8 @@ namespace LIMS.Datasets {
                 this.columnLastName = base.Columns["LastName"];
                 this.columnPRCLicenseNo = base.Columns["PRCLicenseNo"];
                 this.columnFullName = base.Columns["FullName"];
+                this.columnPRCSeal = base.Columns["PRCSeal"];
+                this.columnESignature = base.Columns["ESignature"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2199,6 +2263,10 @@ namespace LIMS.Datasets {
                 base.Columns.Add(this.columnPRCLicenseNo);
                 this.columnFullName = new global::System.Data.DataColumn("FullName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFullName);
+                this.columnPRCSeal = new global::System.Data.DataColumn("PRCSeal", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPRCSeal);
+                this.columnESignature = new global::System.Data.DataColumn("ESignature", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnESignature);
                 this.columnMiddleInitial.Caption = "Middle Initial";
                 this.columnPRCLicenseNo.Caption = "PRC License No.";
             }
@@ -2346,6 +2414,10 @@ namespace LIMS.Datasets {
             
             private global::System.Data.DataColumn columnFullName;
             
+            private global::System.Data.DataColumn columnPRCSeal;
+            
+            private global::System.Data.DataColumn columnESignature;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public ApprovedByDataTable() {
@@ -2374,6 +2446,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected ApprovedByDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -2429,6 +2503,22 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PRCSealColumn {
+                get {
+                    return this.columnPRCSeal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ESignatureColumn {
+                get {
+                    return this.columnESignature;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2464,7 +2554,7 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public ApprovedByRow AddApprovedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_ApprovedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName) {
+            public ApprovedByRow AddApprovedByRow(LaboratoryTestRow parentLaboratoryTestRowByFK_LaboratoryTest_ApprovedBy, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName, byte[] PRCSeal, byte[] ESignature) {
                 ApprovedByRow rowApprovedByRow = ((ApprovedByRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         null,
@@ -2472,7 +2562,9 @@ namespace LIMS.Datasets {
                         MiddleInitial,
                         LastName,
                         PRCLicenseNo,
-                        FullName};
+                        FullName,
+                        PRCSeal,
+                        ESignature};
                 if ((parentLaboratoryTestRowByFK_LaboratoryTest_ApprovedBy != null)) {
                     columnValuesArray[0] = parentLaboratoryTestRowByFK_LaboratoryTest_ApprovedBy[10];
                 }
@@ -2504,6 +2596,8 @@ namespace LIMS.Datasets {
                 this.columnLastName = base.Columns["LastName"];
                 this.columnPRCLicenseNo = base.Columns["PRCLicenseNo"];
                 this.columnFullName = base.Columns["FullName"];
+                this.columnPRCSeal = base.Columns["PRCSeal"];
+                this.columnESignature = base.Columns["ESignature"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2521,6 +2615,10 @@ namespace LIMS.Datasets {
                 base.Columns.Add(this.columnPRCLicenseNo);
                 this.columnFullName = new global::System.Data.DataColumn("FullName", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFullName);
+                this.columnPRCSeal = new global::System.Data.DataColumn("PRCSeal", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPRCSeal);
+                this.columnESignature = new global::System.Data.DataColumn("ESignature", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnESignature);
                 this.columnMiddleInitial.Caption = "Middle Initial";
                 this.columnPRCLicenseNo.Caption = "PRC License No.";
             }
@@ -2696,6 +2794,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected TestResultsDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -3021,6 +3121,8 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
             protected ClientDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
@@ -4208,6 +4310,38 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] PRCSeal {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableTestedBy.PRCSealColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PRCSeal\' in table \'TestedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTestedBy.PRCSealColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] ESignature {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableTestedBy.ESignatureColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ESignature\' in table \'TestedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableTestedBy.ESignatureColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public LaboratoryTestRow LaboratoryTestRow {
                 get {
                     return ((LaboratoryTestRow)(this.GetParentRow(this.Table.ParentRelations["FK_LaboratoryTest_TestedBy"])));
@@ -4299,6 +4433,30 @@ namespace LIMS.Datasets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetLabLocationIdNull() {
                 this[this.tableTestedBy.LabLocationIdColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPRCSealNull() {
+                return this.IsNull(this.tableTestedBy.PRCSealColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPRCSealNull() {
+                this[this.tableTestedBy.PRCSealColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsESignatureNull() {
+                return this.IsNull(this.tableTestedBy.ESignatureColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetESignatureNull() {
+                this[this.tableTestedBy.ESignatureColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -4414,6 +4572,38 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] PRCSeal {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableCertifiedBy.PRCSealColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PRCSeal\' in table \'CertifiedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertifiedBy.PRCSealColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] ESignature {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableCertifiedBy.ESignatureColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ESignature\' in table \'CertifiedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableCertifiedBy.ESignatureColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public LaboratoryTestRow LaboratoryTestRow {
                 get {
                     return ((LaboratoryTestRow)(this.GetParentRow(this.Table.ParentRelations["FK_LaboratoryTest_CertifiedBy"])));
@@ -4493,6 +4683,30 @@ namespace LIMS.Datasets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetFullNameNull() {
                 this[this.tableCertifiedBy.FullNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPRCSealNull() {
+                return this.IsNull(this.tableCertifiedBy.PRCSealColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPRCSealNull() {
+                this[this.tableCertifiedBy.PRCSealColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsESignatureNull() {
+                return this.IsNull(this.tableCertifiedBy.ESignatureColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetESignatureNull() {
+                this[this.tableCertifiedBy.ESignatureColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -4608,6 +4822,38 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] PRCSeal {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableApprovedBy.PRCSealColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PRCSeal\' in table \'ApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableApprovedBy.PRCSealColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] ESignature {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableApprovedBy.ESignatureColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ESignature\' in table \'ApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableApprovedBy.ESignatureColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public LaboratoryTestRow LaboratoryTestRow {
                 get {
                     return ((LaboratoryTestRow)(this.GetParentRow(this.Table.ParentRelations["FK_LaboratoryTest_ApprovedBy"])));
@@ -4687,6 +4933,30 @@ namespace LIMS.Datasets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetFullNameNull() {
                 this[this.tableApprovedBy.FullNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPRCSealNull() {
+                return this.IsNull(this.tableApprovedBy.PRCSealColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPRCSealNull() {
+                this[this.tableApprovedBy.PRCSealColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsESignatureNull() {
+                return this.IsNull(this.tableApprovedBy.ESignatureColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetESignatureNull() {
+                this[this.tableApprovedBy.ESignatureColumn] = global::System.Convert.DBNull;
             }
         }
         
