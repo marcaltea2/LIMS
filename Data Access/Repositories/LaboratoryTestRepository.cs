@@ -1,26 +1,36 @@
-﻿using Data_Access.DbContext;
+﻿using Common.Helpers;
+using Common.Helpers.Models;
+using Dapper;
+using Data_Access.DbContext;
+using Data_Access.Migrations;
 using Domain.Entities;
 using Domain.Interfaces;
+using iText.Kernel.Pdf.Canvas.Parser.ClipperLib;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
-using Common.Helpers;
-using iText.Kernel.Pdf.Canvas.Parser.ClipperLib;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace Data_Access.Repositories
 {
     public class LaboratoryTestRepository : Repository<LaboratoryTest>, ILaboratoryTestRepository
     {
         private readonly ApplicationDbContext _db;
+        private readonly string _connectionString;
 
-        public LaboratoryTestRepository(ApplicationDbContext db) : base(db)
+        public LaboratoryTestRepository(ApplicationDbContext db, IConfiguration config) : base(db)
         {
             _db = db;
+            _connectionString = config.GetConnectionString("ConnString")
+                ?? throw new InvalidOperationException("Connection string 'Default Connection' not found.");
         }
 
         public void SoftRemove(LaboratoryTest entity)
@@ -123,37 +133,60 @@ namespace Data_Access.Repositories
             return true;
         }
 
-        public async Task<LaboratoryTest?> GetLaboratoryTest(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false)
+        public async Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived = false)
         {
-            return await BuildIncludes(isArchived)
-                .FirstOrDefaultAsync(filter);
-        }
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
 
-        public async Task<IEnumerable<LaboratoryTest>> GetLaboratoryTests(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
-        {
-            var query = BuildIncludes(isArchived);
+            using var multi = await conn.QueryMultipleAsync(
+                "dbo.GetLaboratoryTest",
+                new { Id = id, IsArchived = isArchived },
+                commandType: CommandType.StoredProcedure
+            );
 
-            if (filter != null)
+            var labTest = await multi.ReadFirstOrDefaultAsync<LaboratoryTest>();
+            var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
+            var product = await multi.ReadFirstOrDefaultAsync<Product>();
+            var client = await multi.ReadFirstOrDefaultAsync<Client>();
+            var users = (await multi.ReadAsync<User>()).ToList();
+            var testResults = (await multi.ReadAsync<TestResult>()).ToList();
+
+            if (labTest == null) return null;
+
+            if (sample != null)
             {
-                query = query.Where(filter);
+                sample.Product = product!;
+
+                if (client != null)
+                {
+                    sample.ChainOfCustody = new ChainOfCustody
+                    {
+                        Client = client
+                    };
+                }
+
+                labTest.Sample = sample;
             }
 
-            return await query.ToListAsync();
+            labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);
+            labTest.ApprovedBy = users.FirstOrDefault(u => labTest.ApprovedById.HasValue && u.Id == labTest.ApprovedById.Value);
+            labTest.TestedBy = users.FirstOrDefault(u => labTest.TestedById.HasValue && u.Id == labTest.TestedById.Value);
+            labTest.TestResults = testResults;
+
+            return labTest;
         }
 
-        public async Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
+        public async Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role)
         {
-            var query = BuildIncludes(isArchived);
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
 
-            if (query == null)
-                return 0;
+            var result = await conn.QuerySingleAsync<DashboardCounts>(
+                "dbo.GetDashboardCounts",
+                new { ClientId = clientId, UserId = userId, UserRole = role },
+                commandType: CommandType.StoredProcedure);
 
-            if (filter != null)
-            {
-                query = query.Where(filter);
-            }
-
-            return await query.CountAsync();
+            return result;
         }
 
         public async Task<string> GenerateLTRNumber()
@@ -181,24 +214,6 @@ namespace Data_Access.Repositories
 
             // Format: H-2025-L-00001
             return $"H-{year}-L-{nextSeq:D5}";
-        }
-
-        private IQueryable<LaboratoryTest> BuildIncludes(bool isArchived)
-        {
-            return _db.LaboratoryTests
-                .Where(l => l.IsActive && l.IsArchived == isArchived)
-                .Include(l => l.Sample)
-                    .ThenInclude(s => s.Product)
-                .Include(l => l.Sample)
-                    .ThenInclude(s => s.SampleStatus)
-                .Include(l => l.Sample)
-                    .ThenInclude(s => s.ChainOfCustody)
-                        .ThenInclude(c => c.Client)
-                .Include(l => l.CertifiedBy)
-                .Include(l => l.ApprovedBy)
-                .Include(l => l.TestResults)
-                .Include(c => c.CreatedByUser)
-                .Include(c => c.ModifiedByUser);
         }
 
         private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)

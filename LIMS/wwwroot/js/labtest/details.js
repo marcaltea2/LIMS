@@ -1,4 +1,45 @@
 ﻿$(document).ready(function () {
+    var labTestId = $('#content').data('labtestid');
+    var archived = $('#content').data('archived');
+    let cachedLabTestData = null;
+
+    $.ajax({
+        url: '/LaboratoryTest/GetLabTestData',
+        type: 'GET',
+        data: {
+            labTestId: labTestId,
+            archived: archived
+        },
+        success: function (data) {
+            $('#loading').hide();
+            $('#content').show();
+            renderLabTestDetails(data);
+            cachedLabTestData = data.laboratoryTest;
+        },
+        error: function (xhr, status, error) {
+            $('#loading').hide();
+            if (xhr.status === 404) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Not Found',
+                    text: 'Laboratory test not found.'
+                }).then(() => {
+                    var returnUrl = $('#returnUrl').val() || '/Dashboard';
+                    window.location.href = returnUrl;
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Error loading data. Please try again.'
+                }).then(() => {
+                    var returnUrl = $('#returnUrl').val() || '/Dashboard';
+                    window.location.href = returnUrl;
+                });
+            }
+        }
+    });
+
     $("#detailsBtn").on("click", function () {
         var $btn = $(this);
         var role = $(this).data("role");
@@ -22,9 +63,9 @@
 
     $("#printBtn").on("click", function () {
         const button = $(this);
-        const labTestId = button.data('labtestid');
+        //const labTestId = button.data('labtestid');
 
-        if (!labTestId) {
+        if (!cachedLabTestData) {
             Swal.fire({
                 icon: 'warning',
                 title: 'Missing Data',
@@ -33,16 +74,170 @@
             return;
         }
 
-        printLabTestReport(labTestId, button);
+        printLabTestReport(cachedLabTestData, button);
     });
 });
 
+function renderLabTestDetails(vm) {
+    var labTest = vm.laboratoryTest;
+    var userRole = vm.userRole;
+    var isRequester = vm.isRequester;
+
+    // Populate basic fields
+    $('#labTestId').val(labTest.labTestId);
+    $('#sampleId').val(labTest.sampleId);
+    $('#ltrNumber').val(labTest.ltrNumber || '');
+    $('#bargeNumber').val(labTest.bargeNumber || '');
+    $('#remarks').val(labTest.remarks || '');
+
+    // Format and populate dates
+    $('#dateReceived').val(formatDateTime(labTest.dateReceived));
+    $('#dateTested').val(formatDate(labTest.dateTested));
+
+    // Populate sample information
+    if (labTest.sample) {
+        $('#sampleSource').val(labTest.sample.sampleSource || '');
+        $('#sampledDate').val(formatDate(labTest.sample.sampledDate));
+        $('#quantity').val(labTest.sample.quantity || '');
+
+        // Product
+        if (labTest.sample.product) {
+            $('#productName').val(labTest.sample.product.productName || '');
+        }
+
+        // Client
+        if (labTest.sample.chainOfCustody && labTest.sample.chainOfCustody.client) {
+            $('#clientName').val(labTest.sample.chainOfCustody.client.clientName || '');
+            $('#clientAddress').val(labTest.sample.chainOfCustody.client.clientAddress || '');
+        }
+    }
+
+    // Populate test results table
+    var testResultsHtml = '';
+    if (labTest.testResults && labTest.testResults.length > 0) {
+        labTest.testResults.forEach(function (item) {
+            testResultsHtml += `
+                <tr>
+                    <td hidden>${item.rowNumber}</td>
+                    <td>${item.testProperty || ''}</td>
+                    <td class="text-center">${item.testMethod || ''}</td>
+                    <td class="text-center">${item.testSpecification || ''}</td>
+                    <td>${item.result || ''}</td>
+                </tr>
+            `;
+        });
+    } else {
+        testResultsHtml = '<tr><td colspan="5" class="text-center">No test results available</td></tr>';
+    }
+    $('#testResultsBody').html(testResultsHtml);
+
+    // Populate personnel information
+    var personnelHtml = '';
+
+    // Tested By
+    if (labTest.testedBy) {
+        $('#testedByName').val(labTest.testedBy.fullName || '');
+        $('#testedByDate').val(formatDate(labTest.dateTested));
+        $('#testedByPRC').val(labTest.testedBy.prcLicenseNo || '');
+    } else {
+        $('#testedByName, #testedByDate, #testedByPRC').val('');
+    }
+
+    // Certified By
+    if (labTest.isCertified && labTest.certifiedBy) {
+        $('#certifiedByName').val(labTest.certifiedBy.fullName || '');
+        $('#certifiedByDate').val(formatDate(labTest.dateCertified));
+        $('#certifiedByPRC').val(labTest.certifiedBy.prcLicenseNo || '');
+        $('#certifiedBySection').show();
+    } else {
+        $('#certifiedBySection').hide();
+    }
+
+    // Approved By
+    if (labTest.isApproved && labTest.approvedBy) {
+        $('#approvedByName').val(labTest.approvedBy.fullName || '');
+        $('#approvedByDate').val(formatDate(labTest.dateApproved));
+        $('#approvedByPRC').val(labTest.approvedBy.prcLicenseNo || '');
+        $('#approvedBySection').show();
+    } else {
+        $('#approvedBySection').hide();
+    }
+
+    $('#personnelInfo').html(personnelHtml).show();
+
+    // Show archived alert if archived
+    if (labTest.isArchived) {
+        $('#archivedAlert').show();
+    }
+
+    // Handle button visibility and configuration
+    var isClient = userRole === 'Client';
+
+    // Details button (Certify/Approve/Archive)
+    if (!labTest.isArchived) {
+        var canShowButton =
+            (userRole === 'Certifier' && !labTest.isCertified) ||
+            (userRole === 'Approver' && !labTest.isApproved) ||
+            (userRole === 'Admin');
+
+        if (canShowButton) {
+            var buttonText = '';
+            switch (userRole) {
+                case 'Admin':
+                    buttonText = 'Archive';
+                    break;
+                case 'Certifier':
+                    buttonText = 'Certify';
+                    break;
+                case 'Approver':
+                    buttonText = 'Approve';
+                    break;
+            }
+
+            $('#detailsBtn')
+                .text(buttonText)
+                .data('role', userRole)
+                .data('labtestid', labTest.labTestId)
+                .show();
+        }
+    }
+
+    // Print button
+    if (labTest.isApproved && !labTest.isArchived && (!isClient || isRequester)) {
+        $('#printBtn')
+            .data('labtestid', labTest.labTestId)
+            .show();
+    }
+}
+
+function formatDate(dateString) {
+    if (!dateString) return '';
+    var date = new Date(dateString);
+    var day = String(date.getDate()).padStart(2, '0');
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
+// Helper function to format datetime
+function formatDateTime(dateString) {
+    if (!dateString) return '';
+    var date = new Date(dateString);
+    var day = String(date.getDate()).padStart(2, '0');
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var year = date.getFullYear();
+    var hours = date.getHours();
+    var minutes = String(date.getMinutes()).padStart(2, '0');
+    var ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    hours = String(hours).padStart(2, '0');
+    return `${month}/${day}/${year} ${hours}:${minutes} ${ampm}`;
+}
 function updateLabTest(action, labTestId, $btn) {
-    // Save original text
     var originalText = $btn.html();
     var returnUrl = $("#returnUrl").val() || "/Dashboard";
 
-    console.log(returnUrl);
     // Show spinner + disable button
     $btn.prop("disabled", true).html(`
         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
@@ -86,14 +281,16 @@ function updateLabTest(action, labTestId, $btn) {
     });
 }
 
-function printLabTestReport(labTestId, button) {
+function printLabTestReport(labTestData, button) {
     button.prop('disabled', true);
     button.find('.btn-text').text('Printing...');
     button.find('.spinner-border').removeClass('d-none');
 
     $.ajax({
-        url: `/LaboratoryTest/Print?labTestId=${labTestId}`,
-        method: 'GET',
+        url: `/LaboratoryTest/Print`,
+        method: 'POST',
+        data: JSON.stringify(labTestData),
+        contentType: 'application/json; charset=utf-8',
         xhrFields: {
             responseType: 'blob'
         },

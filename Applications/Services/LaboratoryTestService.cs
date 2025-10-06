@@ -2,6 +2,7 @@
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
+using Common.Helpers.Models;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -148,9 +149,9 @@ namespace Applications.Services
             return true;
         }
 
-        public async Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false)
+        public async Task<LaboratoryTestDto?> Get(int id, bool isArchived = false)
         {
-            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(filter, isArchived);
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, isArchived);
 
             if (laboratoryTest == null)
             {
@@ -161,21 +162,9 @@ namespace Applications.Services
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
 
-        public async Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
+        public async Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role)
         {
-            var laboratoryTests = await _unitOfWork.LaboratoryTest.GetLaboratoryTests(filter, isArchived);
-
-            if (laboratoryTests == null || !laboratoryTests.Any())
-            {
-                return null;
-            }
-
-            return _mapper.Map<IEnumerable<LaboratoryTestDto>>(laboratoryTests);
-        }
-
-        public async Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false)
-        {
-            return await _unitOfWork.LaboratoryTest.GetLaboratoryTestsCount(filter, isArchived);
+            return await _unitOfWork.LaboratoryTest.GetDashboardCount(userId, clientId, role);
         }
     }
 }

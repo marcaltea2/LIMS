@@ -4,6 +4,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,7 @@ namespace Data_Access.UnitOfWork
     public class UnitOfWork : IUnitOfWork
     {
         private readonly ApplicationDbContext _db;
+        private readonly IConfiguration _config;
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
         private readonly SignInManager<User> _signInManager;
@@ -42,10 +44,16 @@ namespace Data_Access.UnitOfWork
         public IProductTypeTemplateRepository ProductTypeTemplate { get; set; }
         public IRequiredTestRepository RequiredTest { get; set; }
 
-        public UnitOfWork(ApplicationDbContext db, UserManager<User> userManager,
-                              RoleManager<Role> roleManager, SignInManager<User> signInManager, IActivityLoggerRepository activityLogger)
+        public UnitOfWork(ApplicationDbContext db, 
+                          IConfiguration config, 
+                          UserManager<User> userManager,
+                          RoleManager<Role> roleManager, 
+                          SignInManager<User> signInManager, 
+                          IActivityLoggerRepository activityLogger)
         {
             _db = db;
+            _config = config;
+
             _userManager = userManager;
             _roleManager = roleManager;
             _signInManager = signInManager;
@@ -60,8 +68,8 @@ namespace Data_Access.UnitOfWork
             Role = new RoleRepository(_db);
             LabLocation = new LabLocationRepository(_db);
             Sample = new SampleRepository(_db);
-            LaboratoryTest = new LaboratoryTestRepository(_db);
-            InventoryItemCategory = new InventoryItemCategoryRepository(_db);
+            LaboratoryTest = new LaboratoryTestRepository(_db, _config);
+            InventoryItemCategory = new InventoryItemCategoryRepository(_db, _config);
             InventoryItem = new InventoryItemRepository(_db);
             EquipmentStatus = new EquipmentStatusRepository(_db);
             Equipment = new EquipmentRepository(_db);

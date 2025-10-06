@@ -1,6 +1,5 @@
 ﻿$(document).ready(function () {
     $.getJSON("/Dashboard/GetDashboardData", function (data) {
-        console.log(data);
         // Fill counts
         $("#requestForTesting").text(data.counts.requestForTesting);
         $("#samplesForTesting").text(data.counts.samplesForTesting);

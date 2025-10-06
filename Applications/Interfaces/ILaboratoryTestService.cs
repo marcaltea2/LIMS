@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Common.Helpers.Models;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -25,10 +26,8 @@ namespace Applications.Interfaces
 
         Task<bool> Delete(int id);
 
-        Task<LaboratoryTestDto?> Get(Expression<Func<LaboratoryTest, bool>> filter, bool isArchived = false);
+        Task<LaboratoryTestDto?> Get(int id, bool isArchived = false);
 
-        Task<IEnumerable<LaboratoryTestDto>?> GetAll(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
-
-        Task<int> GetLaboratoryTestsCount(Expression<Func<LaboratoryTest, bool>>? filter = null, bool isArchived = false);
+        Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
     }
 }

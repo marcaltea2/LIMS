@@ -1,12 +1,16 @@
 ﻿using Common.Constants;
 using Common.Helpers.Models;
+using Dapper;
 using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
 using iText.Commons.Actions.Contexts;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,45 +20,28 @@ namespace Data_Access.Repositories
     public class InventoryItemCategoryRepository : Repository<InventoryItemCategory>, IInventoryItemCategoryRepository
     {
         private readonly ApplicationDbContext _db;
+        private readonly string _connectionString;
 
-        public InventoryItemCategoryRepository(ApplicationDbContext db) : base(db)
+        public InventoryItemCategoryRepository(ApplicationDbContext db, IConfiguration config) : base(db)
         {
             _db = db;
+            _connectionString = config.GetConnectionString("ConnString") 
+                ?? throw new InvalidOperationException("Connection string 'Default Connection' not found.");
         }
 
         public async Task<List<InventoryCategorySummary>> GetCategorySummaries()
         {
-            // Step 1: compute stock per item safely
-            var itemsWithStock = await _db.InventoryItems
-                .Where(i => i.IsActive)
-                .Select(i => new
-                {
-                    i.CategoryId,
-                    CategoryName = i.InventoryItemCategory.CategoryName,
-                    Stock = i.InventoryTransactions
-                        .Where(t => t.TransactionType == TransactionType.In)
-                        .Sum(t => (int?)t.Quantity)    // nullable prevents errors if empty
-                        -
-                        i.InventoryTransactions
-                        .Where(t => t.TransactionType == TransactionType.Out)
-                        .Sum(t => (int?)t.Quantity) ?? 0,
-                    i.CriticalLevel
-                })
-                .ToListAsync();
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
 
-            // Step 2: group in memory
-            var summaries = itemsWithStock
-                .GroupBy(i => new { i.CategoryId, i.CategoryName })
-                .Select(g => new InventoryCategorySummary
-                {
-                    CategoryId = g.Key.CategoryId,
-                    CategoryName = g.Key.CategoryName,
-                    TotalItems = g.Count(),
-                    CriticalItems = g.Count(i => i.Stock <= i.CriticalLevel)
-                })
-                .ToList();
+            if (conn.State == ConnectionState.Closed)
+                await conn.OpenAsync();
 
-            return summaries;
+            var result = await conn.QueryAsync<InventoryCategorySummary>(
+                "dbo.GetInventoryCategorySummaries",
+                commandType: CommandType.StoredProcedure
+            );
+            return result.ToList();
         }
     }
 }

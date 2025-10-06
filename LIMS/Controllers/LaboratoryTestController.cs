@@ -8,6 +8,7 @@ using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Data;
+using System.Text.Json;
 
 namespace LIMS.Controllers
 {
@@ -51,7 +52,8 @@ namespace LIMS.Controllers
             
             if (labTestId.HasValue && labTestId.Value != 0)
             {
-                var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
+                //var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
+                var labTest = await _laboratoryTestService.Get((int)labTestId);
                 return View(labTest);
             }
 
@@ -98,13 +100,21 @@ namespace LIMS.Controllers
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
         public async Task<IActionResult> Details(int labTestId, bool archived = false)
-        {
+        {            
             ViewBag.ReturnUrl = Request.Headers["Referer"].ToString();
+            ViewBag.LabTestId = labTestId;
+            ViewBag.Archived = archived;
 
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetLabTestData(int labTestId, bool archived = false)
+        {
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
-            var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId, archived);
 
+            var labTest = await _laboratoryTestService.Get(labTestId, archived);
             if (labTest == null)
                 return NotFound();
 
@@ -112,10 +122,13 @@ namespace LIMS.Controllers
             {
                 LaboratoryTest = labTest,
                 UserRole = role,
-                isRequester = userId==labTest.Sample.ChainOfCustody.CreatedBy
+                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy
             };
 
-            return View(vm);
+            // Cache the data for Print action
+            //TempData[$"LabTest_{labTestId}"] = JsonSerializer.Serialize(labTest);
+
+            return Json(vm);
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
@@ -145,31 +158,72 @@ namespace LIMS.Controllers
             return Json(new { success = result, message = "Laboratory Test approved successfully." });
         }
 
-        public async Task<IActionResult> Print(int labTestId)
+        [HttpPost]
+        public async Task<IActionResult> Print([FromBody] LaboratoryTestDto? labTest)
         {
+            //var userId = int.Parse(User.GetUserId() ?? "0");
+            //var role = User.GetUserRole();
+
+            //if (labTestId <= 0)
+            //    return BadRequest("Invalid Lab Test ID.");
+
+
+
+            //string reportPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "LabTestReport.rdlc");
+
+            //if (!System.IO.File.Exists(reportPath))
+            //    return NotFound("Report template not found.");
+
+            //var labTest = await _laboratoryTestService.Get(labTestId);
+
+            //if (labTest == null)
+            //    return NotFound($"Lab Test with ID {labTestId} was not found.");
+
+            //if (role == RoleNames.Client)
+            //{
+            //    if (userId != labTest!.Sample.ChainOfCustody.CreatedBy)
+            //    {
+            //        return BadRequest("You are not allowed to Print!");
+            //    }
+            //}
+
+            //if (labTest.IsArchived)
+            //    return BadRequest("This laboratory test report has been archived and cannot be printed.");
+
+            //if (!labTest.IsApproved)
+            //    return BadRequest("This laboratory test report has not been approved yet and cannot be printed.");
+
+            //try
+            //{
+            //    var ds = BuildLabReportDataSet(labTest);
+
+            //    var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
+
+            //    // Set Content-Disposition header for inline display in new tab
+            //    Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
+
+            //    await _activityLoggerService.LogInfoAsync("LaboratoryTest/Print", $"Print Lab Test Report Number {labTest.LTRNumber}");
+
+            //    return File(pdfBytes, "application/pdf");
+            //}
+            //catch (Exception ex)
+            //{
+            //    return StatusCode(500, $"Failed to generate report: {ex.Message}");
+            //}
+
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
 
-            if (labTestId <= 0)
-                return BadRequest("Invalid Lab Test ID.");
-
-           
+            if (labTest == null)
+                return BadRequest("No data received for printing.");
 
             string reportPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "LabTestReport.rdlc");
-
             if (!System.IO.File.Exists(reportPath))
                 return NotFound("Report template not found.");
 
-            var labTest = await _laboratoryTestService.Get(l => l.LabTestId == labTestId);
-
-            
-
-            if (labTest == null)
-                return NotFound($"Lab Test with ID {labTestId} was not found.");
-
             if (role == RoleNames.Client)
             {
-                if (userId != labTest!.Sample.ChainOfCustody.CreatedBy)
+                if (userId != labTest.Sample.ChainOfCustody.CreatedBy)
                 {
                     return BadRequest("You are not allowed to Print!");
                 }
@@ -184,12 +238,9 @@ namespace LIMS.Controllers
             try
             {
                 var ds = BuildLabReportDataSet(labTest);
-
                 var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
 
-                // Set Content-Disposition header for inline display in new tab
-                Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
-
+                Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTest.LabTestId}.pdf");
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/Print", $"Print Lab Test Report Number {labTest.LTRNumber}");
 
                 return File(pdfBytes, "application/pdf");
@@ -268,7 +319,7 @@ namespace LIMS.Controllers
             testedByTable.LastName = labTest.TestedBy?.LastName ?? string.Empty;
             testedByTable.PRCLicenseNo = labTest.TestedBy?.PRCLicenseNo ?? string.Empty;
             testedByTable.FullName = labTest.TestedBy?.FullName ?? string.Empty;
-            testedByTable.PRCSeal = labTest.TestedBy.PRCSealImage;
+            testedByTable.PRCSeal = labTest.TestedBy?.PRCSealImage;
             testedByTable.ESignature = labTest.TestedBy?.ESignature;
             ds.TestedBy.AddTestedByRow(testedByTable);
 
