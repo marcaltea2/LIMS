@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Common.Helpers.Models;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -12,8 +13,7 @@ namespace Applications.Interfaces
     public interface ISampleService
     {
         Task<Sample?> UpdateStatus(SampleDto sampleDto);
-        Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter, bool isArchived = false);
-        Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false);
-        Task<int> GetSamplesCount(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false);
+        Task<SampleDto?> Get(Guid sampleId);
+        Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId);
     }
 }

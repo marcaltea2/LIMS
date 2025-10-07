@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Common.Helpers.Models;
+using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,8 +13,6 @@ namespace Domain.Interfaces
     {
         Task<Sample?> UpdateStatus(Guid sampleId, int statusId);
         Task<Sample?> UpdateStatus(Sample sample);
-        Task<Sample?> GetSample(Expression<Func<Sample, bool>> filter, bool isArchived = false);
-        Task<IEnumerable<Sample>> GetSamples(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false);
-        Task<int> GetSamplesCount(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false);
+        Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId);
     }
 }

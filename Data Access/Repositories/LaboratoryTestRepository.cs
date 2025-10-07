@@ -139,7 +139,7 @@ namespace Data_Access.Repositories
             await conn.OpenAsync();
 
             using var multi = await conn.QueryMultipleAsync(
-                "dbo.GetLaboratoryTest",
+                "dbo.sp_GetLaboratoryTest",
                 new { Id = id, IsArchived = isArchived },
                 commandType: CommandType.StoredProcedure
             );
@@ -182,7 +182,7 @@ namespace Data_Access.Repositories
             await conn.OpenAsync();
 
             var result = await conn.QuerySingleAsync<DashboardCounts>(
-                "dbo.GetDashboardCounts",
+                "dbo.sp_GetDashboardCounts",
                 new { ClientId = clientId, UserId = userId, UserRole = role },
                 commandType: CommandType.StoredProcedure);
 

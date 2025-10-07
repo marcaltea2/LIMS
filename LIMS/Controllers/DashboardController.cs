@@ -81,49 +81,7 @@ namespace LIMS.Controllers
                 clientId = null;
 
             var counts = await _laboratoryTestService.GetDashboardCount(userId, clientId, role);
-            //switch (role)
-            //{
-            //    case RoleNames.Admin:
-            //        counts.ApprovedReports = await _laboratoryTestService.GetApprovedLaboratoryTestsCount();
-            //        counts.ArchivedReports = await _laboratoryTestService.GetLaboratoryTestsCount(isArchived: true);
-            //        counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
-            //        counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
-            //        counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
-            //        break;
-            //    case RoleNames.Client:
-            //        counts.RequestForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && !s.IsReceived);
-            //        counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && s.IsReceived);
-            //        counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && !l.IsCertified);
-            //        counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.Sample.ChainOfCustody.ClientId == clientId && l.IsCertified && !l.IsApproved);
-            //        counts.ApprovedReports = await _laboratoryTestService.GetApprovedLaboratoryTestsCount(clientId);
-            //        break;
-            //    case RoleNames.Tester:
-            //        counts.RequestForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null && !s.IsReceived);
-            //        counts.SamplesForTesting = await _sampleService.GetSamplesCount(s => s.LaboratoryTest == null && s.IsReceived);
-            //        counts.TestedSamples = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified);
-            //        counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
-            //        counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
-            //        counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
-            //        counts.ApprovedReports = await _laboratoryTestService.GetApprovedLaboratoryTestsCount();
-            //        break;
-            //    case RoleNames.Certifier:
-            //        counts.ReportsForCertification = await _laboratoryTestService.GetLaboratoryTestsCount(l => !l.IsCertified && l.CertifiedById==userId);
-            //        counts.CertifiedReports = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.CertifiedById == userId && l.IsCertified && !l.IsApproved && l.CertifiedById == userId);
-            //        counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
-            //        counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
-            //        counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
-            //        counts.ApprovedReports = await _laboratoryTestService.GetApprovedLaboratoryTestsCount();
-            //        break;
-            //    case RoleNames.Approver:
-            //        counts.ReportsForApproval = await _laboratoryTestService.GetLaboratoryTestsCount(l => l.IsCertified && !l.IsApproved && l.ApprovedById == userId);
-            //        counts.ApprovedReports = await _laboratoryTestService.GetApprovedLaboratoryTestsCount();
-            //        counts.NoOfStocks = await _inventoryTransactionService.GetTotalStockCount();
-            //        counts.NoOfCriticalStocks = await _inventoryTransactionService.GetCriticalItemCount();
-            //        counts.NoOfEquipments = await _equipmentService.GetEquipmentCount();
-            //        break;
-            //    default:
-            //        break;
-            //}
+            
             return counts;
         }
     }

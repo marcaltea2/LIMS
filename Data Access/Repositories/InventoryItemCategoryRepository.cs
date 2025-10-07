@@ -38,7 +38,7 @@ namespace Data_Access.Repositories
                 await conn.OpenAsync();
 
             var result = await conn.QueryAsync<InventoryCategorySummary>(
-                "dbo.GetInventoryCategorySummaries",
+                "dbo.sp_GetInventoryCategorySummaries",
                 commandType: CommandType.StoredProcedure
             );
             return result.ToList();

@@ -67,7 +67,7 @@ namespace Data_Access.UnitOfWork
             SampleStatus = new SampleStatusRepository(_db);
             Role = new RoleRepository(_db);
             LabLocation = new LabLocationRepository(_db);
-            Sample = new SampleRepository(_db);
+            Sample = new SampleRepository(_db, _config);
             LaboratoryTest = new LaboratoryTestRepository(_db, _config);
             InventoryItemCategory = new InventoryItemCategoryRepository(_db, _config);
             InventoryItem = new InventoryItemRepository(_db);

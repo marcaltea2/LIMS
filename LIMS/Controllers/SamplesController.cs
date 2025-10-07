@@ -25,53 +25,31 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.Sample.View)]
         public IActionResult Index(string category, string title)
         {
-            var role = User.GetUserRole();
-
-            ViewData["Title"] = title;
-            ViewBag.Category = category;
-            ViewBag.UserRole = role;
-
-            return View();
+            return LoadSampleView(category, title, "Index");
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
         public async Task<IActionResult> GetSamples(string category, string? role)
         {
-            var userId = int.Parse(User.GetUserId() ?? "0");
-            var clientId = User.GetClientId();
-
-            var samples = await GetSamples(userId, clientId, role!, category);
-
-            return Json(samples.OrderByDescending(c => c.SampledDate));
+            return await LoadSamples(category, role);
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
-        public async Task<IActionResult> ForTesting(string category, string title)
+        public IActionResult ForTesting(string category, string title)
         {
-            var role = User.GetUserRole();
-
-            ViewData["Title"] = title;
-            ViewBag.Category = category;
-            ViewBag.UserRole = role;
-
-            return View();
+            return LoadSampleView(category, title, "ForTesting");
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
         public async Task<IActionResult> GetForTesting(string category, string? role)
         {
-            var userId = int.Parse(User.GetUserId() ?? "0");
-            var clientId = User.GetClientId();
-
-            var samples = await GetSamples(userId, clientId, role!, category);
-
-            return Json(samples.OrderByDescending(c => c.SampledDate));
+            return await LoadSamples(category, role);
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
         public async Task<IActionResult> Get(Guid id)
         {
-            var sample = await _sampleService.Get(s => s.SampleId == id);
+            var sample = await _sampleService.Get(id);
 
             if (sample == null) return NotFound();
 
@@ -111,90 +89,25 @@ namespace LIMS.Controllers
             }
         }
 
-        private async Task<IActionResult> RenderSamplesView(string category, string title, string viewName)
+        private IActionResult LoadSampleView(string category, string title, string viewName)
         {
-            var userId = int.Parse(User.GetUserId() ?? "0");
-            var clientId = User.GetClientId();
             var role = User.GetUserRole();
 
             ViewData["Title"] = title;
+            ViewBag.Category = category;
             ViewBag.UserRole = role;
 
-            var samples = await GetSamples(userId, clientId, role!, category);
-
-            return View(viewName, samples);
+            return View(viewName);
         }
 
-        private async Task<List<SampleListVM>> GetSamples(int userId, int? clientId, string role, string category)
+        private async Task<IActionResult> LoadSamples(string category, string? role)
         {
-            var samples = await GetSampleQuery(userId, clientId, role, category);
+            var userId = int.TryParse(User.GetUserId(), out var id) ? id : 0;
+            var clientId = User.GetClientId();
 
-            return samples?.Select(c => new SampleListVM
-            {
-                SampleId = c.SampleId,
-                LabTestId = c.LaboratoryTest?.LabTestId ?? 0,
-                COCId = c.COCId,
-                ClientName = c.ChainOfCustody?.Client?.ClientName ?? "",
-                ProductName = c.Product.ProductName,
-                SampleSource = c.SampleSource ?? "",
-                SampledDate = c.SampledDate,
-                Quantity = c.Quantity,
-                RequestedBy = c.ChainOfCustody?.CreatedByUser?.Username ?? "",
-                TestedBy = c.LaboratoryTest?.TestedBy?.Username ?? "",
-                StatusId = c.StatusId,
-                Status = c.SampleStatus.StatusName,
-                LabTestNumber = c.LaboratoryTest?.LTRNumber ?? "",
-                RequestStatus = c.IsReceived ? "Recevied" : c.IsReturned ? "Returned" : string.Empty,
-                Remarks = c.Remarks ?? string.Empty
-            }).ToList() ?? new List<SampleListVM>();
-        }
+            var samples = await _sampleService.GetSamples(category, role!, clientId, userId);
 
-        private async Task<IEnumerable<SampleDto>?> GetSampleQuery(int userId, int? clientId, string role, string category)
-        {
-            return (category, role) switch
-            {
-                ("RequestForTesting", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && !s.IsReceived),
-                ("RequestForTesting", RoleNames.Tester) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest == null && !s.IsReceived),
-
-                ("SamplesForTesting", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest == null && s.IsReceived),
-                ("SamplesForTesting", RoleNames.Tester) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest == null && s.IsReceived),
-
-                ("TestedSamples", RoleNames.Tester) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
-
-                ("ReportsForCertification", RoleNames.Certifier) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified && s.LaboratoryTest.CertifiedById == userId),
-                ("ReportsForCertification", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && !s.LaboratoryTest.IsCertified),
-
-                ("CertifiedReports", RoleNames.Certifier) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved && s.LaboratoryTest.CertifiedById == userId),
-
-                ("ReportsForApproval", RoleNames.Approver) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved && s.LaboratoryTest.ApprovedById == userId),
-                ("ReportsForApproval", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && s.LaboratoryTest.IsCertified && !s.LaboratoryTest.IsApproved),
-
-                ("ApprovedReports", RoleNames.Approver) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
-                ("ApprovedReports", RoleNames.Client) =>
-                    await _sampleService.GetAll(s => s.ChainOfCustody.ClientId == clientId && s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
-                ("ApprovedReports", RoleNames.Admin) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
-                ("ApprovedReports", RoleNames.Tester) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
-                ("ApprovedReports", RoleNames.Certifier) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null && s.LaboratoryTest.IsApproved),
-
-                ("ArchivedReports", RoleNames.Admin) =>
-                    await _sampleService.GetAll(s => s.LaboratoryTest != null, true),
-
-                _ => Enumerable.Empty<SampleDto>()
-            };
+            return Json(samples.OrderByDescending(c => c.SampledDate));
         }
     }
 }

@@ -58,7 +58,7 @@ namespace LIMS.Controllers
             }
 
             // Creating new lab test
-            var sample = await _sampleService.Get(s => s.SampleId == sampleId);
+            var sample = await _sampleService.Get(sampleId);
             if (sample == null)
                 return NotFound("Sample not found.");
 

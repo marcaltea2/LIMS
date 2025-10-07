@@ -2,6 +2,7 @@
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
+using Common.Helpers.Models;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -46,9 +47,9 @@ namespace Applications.Services
             return updatedSample;
         }
 
-        public async Task<SampleDto?> Get(Expression<Func<Sample, bool>> filter, bool isArchived = false)
+        public async Task<SampleDto?> Get(Guid sampleId)
         {
-            var sample = await _unitOfWork.Sample.GetSample(filter, isArchived);
+            var sample = await _unitOfWork.Sample.Get(s => s.SampleId == sampleId, includeProperties:"Product");
 
             if (sample == null)
             {
@@ -58,21 +59,9 @@ namespace Applications.Services
             return _mapper.Map<SampleDto>(sample);
         }
 
-        public async Task<IEnumerable<SampleDto>?> GetAll(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
+        public async Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId)
         {
-            var samples = await _unitOfWork.Sample.GetSamples(filter, isArchived);
-
-            if(samples == null)
-            {
-                return null;
-            }
-
-            return _mapper.Map<IEnumerable<SampleDto>>(samples);
-        }
-
-        public async Task<int> GetSamplesCount(Expression<Func<Sample, bool>>? filter = null, bool isArchived = false)
-        {
-            return await _unitOfWork.Sample.GetSamplesCount(filter, isArchived);
+            return await _unitOfWork.Sample.GetSamples(category, role, clientId, userId);
         }
     }
 }
