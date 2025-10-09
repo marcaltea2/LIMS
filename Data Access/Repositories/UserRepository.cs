@@ -1,11 +1,16 @@
-﻿using Data_Access.DbContext;
+﻿using Common.Helpers.Models;
+using Dapper;
+using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
 using iText.Commons.Actions.Contexts;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlTypes;
 using System.Linq;
 using System.Runtime.Intrinsics.X86;
@@ -20,14 +25,18 @@ namespace Data_Access.Repositories
 
         private readonly UserManager<User> _userManager;
         private readonly RoleManager<Role> _roleManager;
+        private readonly string _connectionString;
 
         public UserRepository(ApplicationDbContext db, 
                               UserManager<User> userManager,
-                              RoleManager<Role> roleManager) : base(db)
+                              RoleManager<Role> roleManager,
+                              IConfiguration config) : base(db)
         {
             _db = db;
             _userManager = userManager;
             _roleManager = roleManager;
+            _connectionString = config.GetConnectionString("ConnString")
+               ?? throw new InvalidOperationException("Connection string 'Default Connection' not found.");
         }
 
         public async Task<IdentityResult> SaveUser(User user, string password)
@@ -117,10 +126,23 @@ namespace Data_Access.Repositories
 
         public async Task<IEnumerable<User>> GetUsers()
         {
-            return await _userManager.Users.Where(u => u.IsActive)
-                .Include("Role")
-                .Include("LabLocation")
-                .Include("Client").ToListAsync();
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                var users = await connection.QueryAsync<User, Client, Role, LabLocation, User>(
+                    "sp_GetActiveUsers",
+                    (user, client, role, lab) =>
+                    {
+                        user.Client = client;
+                        user.Role = role;
+                        user.LabLocation = lab;
+                        return user;
+                    },
+                    commandType: CommandType.StoredProcedure,
+                    splitOn: "ClientId,RoleId,LabLocationId"
+                );
+
+                return users;
+            }
         }
 
         public async Task<User?> GetUser(int id)

@@ -41,7 +41,27 @@ namespace Data_Access.Identity
             identity.AddClaim(new Claim("RoleId", user.RoleId.ToString()));
             identity.AddClaim(new Claim("ClientId", user.ClientId?.ToString() ?? ""));
             identity.AddClaim(new Claim("LabLocationId", user.LabLocationId?.ToString() ?? ""));
-            
+            identity.AddClaim(new Claim("IsInternal", user.IsInternal.ToString()));
+
+            if (user.IsInternal)
+            {
+                identity.AddClaim(new Claim("Email", user.Email ?? string.Empty));
+            }
+            else
+            {
+                var adminUsers = await UserManager.GetUsersInRoleAsync("Admin");
+                var adminUser = adminUsers.FirstOrDefault();
+
+                if (adminUser != null)
+                {
+                    identity.AddClaim(new Claim("Email", adminUser.Email ?? string.Empty));
+                }
+                else
+                {
+                    identity.AddClaim(new Claim("Email", string.Empty));
+                }
+            }
+
             return identity;
         }
     }

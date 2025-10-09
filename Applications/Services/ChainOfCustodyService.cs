@@ -46,7 +46,7 @@ namespace Applications.Services
             _unitOfWork.ChainOfCustody.Add(chainOfCustody);
             await _unitOfWork.Save();
 
-            //await SendEmailToTesters(chainOfCustody.COCId);
+            await SendEmailCOCCreated(chainOfCustody.COCId);
 
             await _activityLoggerService.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
 
@@ -126,7 +126,7 @@ namespace Applications.Services
             return _mapper.Map<IEnumerable<ChainOfCustodyDto>>(chainOfCustodies);
         }
 
-        private async Task SendEmailToTesters(int id)
+        private async Task SendEmailCOCCreated(int id)
         {
             var coc = await _unitOfWork.ChainOfCustody.GetChainOfCustody(c => c.COCId == id);
 
@@ -163,11 +163,51 @@ namespace Applications.Services
 
             sb.AppendLine("</table>");
 
-            var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == RoleNames.Tester && u.IsActive);
-            foreach (var tester in testers)
+            //var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == RoleNames.Tester && u.IsActive);
+            //foreach (var tester in testers)
+            //{
+            //    //await _emailService.SendEmailAsync(tester.Email, subject, sb.ToString(), true);
+            //    await _emailService.SendEmail(new List<string> { tester.Email }, new List<string>(), new List<string>(), subject, sb.ToString(), string.Empty, null);
+            //}
+
+            var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+
+            var testerEmails = testers
+                .Where(u => !string.IsNullOrWhiteSpace(u.Email))
+                .Select(u => u.Email!.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (testerEmails.Count == 0)
             {
-                await _emailService.SendEmailAsync(tester.Email, subject, sb.ToString(), true);
+                await _activityLoggerService.LogInfoAsync("COC Create/Email", "No active tester emails found. Email notification skipped.");
+                return;
             }
+
+            EmailRequest email = new EmailRequest
+            {
+                Subject = subject,
+                Body = sb.ToString(),
+                To = testerEmails,
+                Cc = new List<string>(),
+                Bcc = new List<string>(),
+                UrlPath = string.Empty,
+                Attachments = null
+            };
+
+            //await _emailService.SendEmail(email);
+
+            await _emailService.SendEmail(
+                toEmail: testerEmails,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("COC Create/Email", "Notification email sent to testers.");
         }
     }
 }

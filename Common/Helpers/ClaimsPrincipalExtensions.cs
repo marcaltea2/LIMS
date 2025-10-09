@@ -36,6 +36,9 @@ namespace Common.Helpers
         public static int? GetLabLocationId(this ClaimsPrincipal user) =>
             TryParseInt(user?.FindFirst("LabLocationId")?.Value);
 
+        public static string? GetEmail(this ClaimsPrincipal user) =>
+            user?.FindFirst("Email")?.Value;
+
         public static string? GetIpAddress(this ClaimsPrincipal user, HttpContext? context)
         {
             if (context == null) return null;

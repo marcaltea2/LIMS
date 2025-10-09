@@ -28,6 +28,9 @@ namespace LIMS.Extensions
 
             services.AddScoped<IUserClaimsPrincipalFactory<User>, ApplicationClaimsPrincipalFactory>();
 
+            services.AddScoped<IAzureADService, AzureADService>();
+            services.AddScoped<ITokenService, TokenService>();
+
             services.AddScoped<IUserService, UserService>();
 
             services.AddScoped<IActivityLoggerRepository, ActivityLoggerRepository>();

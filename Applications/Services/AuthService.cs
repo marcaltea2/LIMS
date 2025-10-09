@@ -12,11 +12,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IActivityLoggerService _activityLoggerService;
+        private readonly IAzureADService _azureADService;
 
-        public AuthService(IUnitOfWork unitOfWork, IActivityLoggerService activityLoggerService)
+        public AuthService(IUnitOfWork unitOfWork, IActivityLoggerService activityLoggerService, IAzureADService azureADService)
         {
             _unitOfWork = unitOfWork;
             _activityLoggerService = activityLoggerService;
+            _azureADService = azureADService;
         }
 
         public async Task<SignInResult> Login(string username, string password) 
