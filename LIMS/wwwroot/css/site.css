@@ -136,9 +136,6 @@ article {
     padding: 4px;
 }
 
-
-
-
 @keyframes shimmer {
     from {
         transform: translateX(-200%);

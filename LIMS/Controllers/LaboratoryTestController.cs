@@ -114,7 +114,7 @@ namespace LIMS.Controllers
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
 
-            var labTest = await _laboratoryTestService.Get(labTestId, archived);
+            var labTest = await _laboratoryTestService.Get(labTestId, archived, true);
             if (labTest == null)
                 return NotFound();
 
@@ -161,56 +161,6 @@ namespace LIMS.Controllers
         [HttpPost]
         public async Task<IActionResult> Print([FromBody] LaboratoryTestDto? labTest)
         {
-            //var userId = int.Parse(User.GetUserId() ?? "0");
-            //var role = User.GetUserRole();
-
-            //if (labTestId <= 0)
-            //    return BadRequest("Invalid Lab Test ID.");
-
-
-
-            //string reportPath = Path.Combine(Directory.GetCurrentDirectory(), "Reports", "LabTestReport.rdlc");
-
-            //if (!System.IO.File.Exists(reportPath))
-            //    return NotFound("Report template not found.");
-
-            //var labTest = await _laboratoryTestService.Get(labTestId);
-
-            //if (labTest == null)
-            //    return NotFound($"Lab Test with ID {labTestId} was not found.");
-
-            //if (role == RoleNames.Client)
-            //{
-            //    if (userId != labTest!.Sample.ChainOfCustody.CreatedBy)
-            //    {
-            //        return BadRequest("You are not allowed to Print!");
-            //    }
-            //}
-
-            //if (labTest.IsArchived)
-            //    return BadRequest("This laboratory test report has been archived and cannot be printed.");
-
-            //if (!labTest.IsApproved)
-            //    return BadRequest("This laboratory test report has not been approved yet and cannot be printed.");
-
-            //try
-            //{
-            //    var ds = BuildLabReportDataSet(labTest);
-
-            //    var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
-
-            //    // Set Content-Disposition header for inline display in new tab
-            //    Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTestId}.pdf");
-
-            //    await _activityLoggerService.LogInfoAsync("LaboratoryTest/Print", $"Print Lab Test Report Number {labTest.LTRNumber}");
-
-            //    return File(pdfBytes, "application/pdf");
-            //}
-            //catch (Exception ex)
-            //{
-            //    return StatusCode(500, $"Failed to generate report: {ex.Message}");
-            //}
-
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
 

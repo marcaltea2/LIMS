@@ -149,9 +149,9 @@ namespace Applications.Services
             return true;
         }
 
-        public async Task<LaboratoryTestDto?> Get(int id, bool isArchived = false)
+        public async Task<LaboratoryTestDto?> Get(int id, bool isArchived = false, bool includeUserImages = false)
         {
-            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, isArchived);
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, isArchived, includeUserImages);
 
             if (laboratoryTest == null)
             {

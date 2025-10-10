@@ -13,6 +13,7 @@ using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -133,25 +134,26 @@ namespace Data_Access.Repositories
             return true;
         }
 
-        public async Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived = false)
+        public async Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages)
         {
             using var conn = new SqlConnection(_connectionString);
             await conn.OpenAsync();
 
             using var multi = await conn.QueryMultipleAsync(
                 "dbo.sp_GetLaboratoryTest",
-                new { Id = id, IsArchived = isArchived },
+                new { Id = id, IsArchived = isArchived, IncludeUserImages = includeUserImages },
                 commandType: CommandType.StoredProcedure
             );
 
             var labTest = await multi.ReadFirstOrDefaultAsync<LaboratoryTest>();
+
+            if (labTest == null) return null;
+
             var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
             var product = await multi.ReadFirstOrDefaultAsync<Product>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
             var testResults = (await multi.ReadAsync<TestResult>()).ToList();
-
-            if (labTest == null) return null;
 
             if (sample != null)
             {

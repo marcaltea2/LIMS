@@ -195,17 +195,17 @@ namespace Applications.Services
                 Attachments = null
             };
 
-            //await _emailService.SendEmail(email);
+            await _emailService.SendEmail(email);
 
-            await _emailService.SendEmail(
-                toEmail: testerEmails,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            //await _emailService.SendEmail(
+            //    toEmail: testerEmails,
+            //    ccEmail: new List<string>(),
+            //    bccEmail: new List<string>(),
+            //    subject: subject,
+            //    body: sb.ToString(),
+            //    urlPath: string.Empty,
+            //    attachments: null
+            //);
 
             await _activityLoggerService.LogInfoAsync("COC Create/Email", "Notification email sent to testers.");
         }

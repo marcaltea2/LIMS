@@ -23,7 +23,7 @@ namespace Domain.Interfaces
 
         Task<bool> ArchiveLabTests(List<int> ids, int userId);
 
-        Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived = false);
+        Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
 

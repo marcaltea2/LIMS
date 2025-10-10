@@ -282,6 +282,8 @@ function updateLabTest(action, labTestId, $btn) {
 }
 
 function printLabTestReport(labTestData, button) {
+    const newTab = window.open('/pages/pdf-viewer.html', '_blank');
+
     button.prop('disabled', true);
     button.find('.btn-text').text('Printing...');
     button.find('.spinner-border').removeClass('d-none');
@@ -298,7 +300,9 @@ function printLabTestReport(labTestData, button) {
             const blob = new Blob([data], { type: 'application/pdf' });
             const url = window.URL.createObjectURL(blob);
 
-            window.open(url, '_blank');
+            /*window.open(url, '_blank');*/
+            /*newTab.location.href = url;*/
+            newTab.location.href = `/pages/pdf-viewer.html?pdf=${encodeURIComponent(url)}`;
         },
         error: function (xhr) {
             Swal.fire({
