@@ -1,9 +1,13 @@
-﻿using Data_Access.DbContext;
+﻿using Dapper;
+using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -14,10 +18,13 @@ namespace Data_Access.Repositories
     public class ChainOfCustodyRepository : Repository<ChainOfCustody>, IChainOfCustodyRepository
     {
         private readonly ApplicationDbContext _db;
+        private readonly string _connectionString;
 
-        public ChainOfCustodyRepository(ApplicationDbContext db) : base(db)
+        public ChainOfCustodyRepository(ApplicationDbContext db, IConfiguration config) : base(db)
         {
             _db = db;
+            _connectionString = config.GetConnectionString("ConnString")
+                ?? throw new InvalidOperationException("Connection string 'Default Connection' not found.");
         }
          
         public void SoftRemove(ChainOfCustody entity)
@@ -49,40 +56,119 @@ namespace Data_Access.Repositories
             return existingCOC;
         }
 
-        public async Task<ChainOfCustody?> GetChainOfCustody(Expression<Func<ChainOfCustody, bool>> filter)
+        public async Task<ChainOfCustody> GetChainOfCustody(int cocId)
         {
-            return await BuildIncludes()
-                .FirstOrDefaultAsync(filter);
-        }
-
-        public async Task<IEnumerable<ChainOfCustody>> GetChainOfCustodies(Expression<Func<ChainOfCustody, bool>>? filter = null)
-        {
-            var query = BuildIncludes();
-
-            if (filter != null)
+            using (var connection = new SqlConnection(_connectionString))
             {
-                query = query.Where(filter);
-            }
+                using (var multi = await connection.QueryMultipleAsync(
+                    "sp_GetChainOfCustody",
+                    new { COCId = cocId },
+                    commandType: CommandType.StoredProcedure))
+                {
+                    var cocRow = (await multi.ReadAsync<dynamic>()).FirstOrDefault();
+                    if (cocRow == null) return null;
 
-            return await query.ToListAsync();
+                    var coc = new ChainOfCustody
+                    {
+                        COCId = cocRow.COCId,
+                        ClientId = cocRow.ClientId,
+                        IsRegularTAT = cocRow.IsRegularTAT,
+                        ORNumber = cocRow.ORNumber,
+                        Comments = cocRow.Comments,
+                        IsActive = cocRow.IsActive,
+                        CreatedBy = cocRow.CreatedBy,
+                        CreatedDate = cocRow.CreatedDate,
+                        ModifiedBy = cocRow.ModifiedBy,
+                        ModifiedDate = cocRow.ModifiedDate,
+                        Client = new Client { ClientId = cocRow.ClientId, ClientName = cocRow.ClientName, ContactPerson = cocRow.ContactPerson, ClientType = cocRow.ClientType, PhoneNo = cocRow.PhoneNo, FaxNo = cocRow.FaxNo },
+                        CreatedByUser = new User { Id = cocRow.CreatedUserId, UserName = cocRow.CreatedByUserName, FirstName = cocRow.CreatedByFirstName, MiddleInitial = cocRow.CreatedByMiddleInitial, LastName = cocRow.CreatedByLastName },
+                        ModifiedByUser = cocRow.ModifiedUserId != null ? new User { Id = cocRow.ModifiedUserId, UserName = cocRow.ModifiedByUserName, FirstName = cocRow.ModifiedByFirstName, MiddleInitial = cocRow.ModifiedByMiddleInitial, LastName = cocRow.ModifiedByLastName } : null,
+                        Samples = (await multi.ReadAsync<dynamic>()).Select(s => new Sample
+                        {
+                            SampleId = s.SampleId,
+                            COCId = s.COCId,
+                            ProductId = s.ProductId,
+                            SampleSource = s.SampleSource,
+                            SampledDate = s.SampledDate,
+                            Quantity = s.Quantity,
+                            Remarks = s.Remarks,
+                            Notes = s.Notes,
+                            StatusId = s.StatusId,
+                            DateReceived = s.DateReceived,
+                            DateReturned = s.DateReturned,
+                            IsReceived = s.IsReceived,
+                            IsReturned = s.IsReturned,
+                            ReceivedById = s.ReceivedById,
+                            RequiredTestId = s.RequiredTestId,
+                            ReturnedById = s.ReturnedById,
+                            Product = new Product { ProductId = s.ProductId, ProductCode = s.ProductCode, ProductName = s.ProductName, ProductTypeId = s.ProductTypeId, ProductType = new ProductType { ProductTypeId = s.ProductTypeId, ProductTypeName = s.ProductTypeName } },
+                            SampleStatus = new SampleStatus { StatusId = s.StatusId, StatusName = s.StatusName },
+                            RequiredTest = s.TestId != null ? new RequiredTest { TestId = s.TestId, TestName = s.TestName } : null
+                        }).ToList()
+                    };
+
+                    return coc;
+                }
+            }
         }
-         
-        private IQueryable<ChainOfCustody> BuildIncludes()
+
+        public async Task<IEnumerable<ChainOfCustody>> GetChainOfCustodies(int clientId)
         {
-            return _db.ChainOfCustodies
-                .Where(c => c.IsActive) // View only active COCs
-                .Include(c => c.Client)
-                .Include(c => c.Samples)
-                    .ThenInclude(s => s.Product)
-                        .ThenInclude(p => p.ProductType)
-                .Include(c => c.Samples)
-                    .ThenInclude(s => s.SampleStatus)
-                .Include(c => c.Samples)
-                    .ThenInclude(s => s.LaboratoryTest)
-                .Include(c => c.Samples)
-                    .ThenInclude(s => s.RequiredTest)
-                .Include(c => c.CreatedByUser)
-                .Include(c => c.ModifiedByUser);
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                var result = new List<ChainOfCustody>();
+
+                using (var multi = await connection.QueryMultipleAsync(
+                    "sp_GetChainOfCustodiesWithPendingLabTest",
+                    new { ClientId = clientId },
+                    commandType: CommandType.StoredProcedure))
+                {
+                    var rows = await multi.ReadAsync();
+
+                    foreach (var row in rows)
+                    {
+                        var coc = new ChainOfCustody
+                        {
+                            COCId = row.COCId,
+                            ClientId = row.ClientId,
+                            IsRegularTAT = row.IsRegularTAT,
+                            ORNumber = row.ORNumber,
+                            Comments = row.Comments,
+                            IsActive = row.IsActive,
+                            CreatedBy = row.CreatedBy,
+                            CreatedDate = row.CreatedDate,
+                            ModifiedBy = row.ModifiedBy,
+                            ModifiedDate = row.ModifiedDate,
+
+                            Client = new Client
+                            {
+                                ClientId = row.ClientId,
+                                ClientName = row.ClientName,
+                                ContactPerson = row.ContactPerson,
+                                ClientType = row.ClientType,
+                                PhoneNo = row.PhoneNo,
+                                FaxNo = row.FaxNo
+                            },
+
+                            CreatedByUser = new User
+                            {
+                                Id = row.Id,
+                                UserName = row.CreatedByUserName
+                            },
+
+                            ModifiedByUser = row.ModifiedUserId != null ? new User
+                            {
+                                Id = row.ModifiedUserId,
+                                UserName = row.ModifyByUserName ?? string.Empty
+                            } : null
+                        };
+
+                        result.Add(coc);
+                    }
+                }
+
+                return result;
+            }
         }
 
         private async Task UpdateSamplesAsync(ChainOfCustody existingCOC, List<Sample> newSamples)

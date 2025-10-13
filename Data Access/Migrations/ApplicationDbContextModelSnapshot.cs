@@ -937,7 +937,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "135604bb-1acc-4c04-b7de-24047eeeb5ab",
+                            ConcurrencyStamp = "597323b1-4bcf-49a7-beff-091972dcfcd4",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -945,7 +945,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "1eb2ca75-be65-4570-a2b4-0856aa65a2e2",
+                            ConcurrencyStamp = "ad8c98d2-c5de-43f0-ac47-6d6d2f8f643b",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -953,7 +953,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "45d595be-c1ae-48e6-a66c-d1df32078599",
+                            ConcurrencyStamp = "d485e826-e36d-4c27-9ebf-18f4651f5010",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -961,7 +961,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "b050ad20-b4a9-4892-b624-efab2373a375",
+                            ConcurrencyStamp = "5d2f7d04-3b66-4451-8fea-539aadedcf34",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -969,7 +969,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "530b33b0-fa01-404a-865f-6d40c0368b24",
+                            ConcurrencyStamp = "ff56f55f-973d-4e90-8af7-49c28c85186d",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"

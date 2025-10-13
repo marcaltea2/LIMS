@@ -101,22 +101,20 @@ namespace Applications.Services
             return true;
         }
 
-        public async Task<ChainOfCustodyDto?> Get(Expression<Func<ChainOfCustody, bool>> filter)
+        public async Task<ChainOfCustodyDto?> Get(int cocId)
         {
-            var chainOfCustody = await _unitOfWork.ChainOfCustody.GetChainOfCustody(filter);
-
-            if (chainOfCustody==null)
+            var chainOfCustody = await _unitOfWork.ChainOfCustody.GetChainOfCustody(cocId);
+            if (chainOfCustody == null)
             {
                 return null;
             }
-
             chainOfCustody.Samples = chainOfCustody.Samples.OrderBy(s => s.SampledDate).ThenBy(s => s.Product.ProductName).ToList();
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
         }
 
-        public async Task<IEnumerable<ChainOfCustodyDto>?> GetAll(Expression<Func<ChainOfCustody, bool>>? filter = null)
+        public async Task<IEnumerable<ChainOfCustodyDto>?> GetAll(int clientId)
         {
-            var chainOfCustodies = await _unitOfWork.ChainOfCustody.GetChainOfCustodies(filter);
+            var chainOfCustodies = await _unitOfWork.ChainOfCustody.GetChainOfCustodies(clientId);
 
             if (chainOfCustodies == null || !chainOfCustodies.Any())
             {
@@ -128,7 +126,7 @@ namespace Applications.Services
 
         private async Task SendEmailCOCCreated(int id)
         {
-            var coc = await _unitOfWork.ChainOfCustody.GetChainOfCustody(c => c.COCId == id);
+            var coc = await _unitOfWork.ChainOfCustody.GetChainOfCustody(id);
 
             var subject = $"Chain Of Custody Created - {coc?.Client?.ClientName ?? ""}";
 

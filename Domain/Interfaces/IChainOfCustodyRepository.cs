@@ -13,8 +13,8 @@ namespace Domain.Interfaces
         void SoftRemove(ChainOfCustody entity);
         Task<ChainOfCustody?> UpdateCOC(ChainOfCustody entity);
 
-        Task<ChainOfCustody?> GetChainOfCustody(Expression<Func<ChainOfCustody, bool>> filter);
+        Task<ChainOfCustody> GetChainOfCustody(int cocId);
 
-        Task<IEnumerable<ChainOfCustody>> GetChainOfCustodies(Expression<Func<ChainOfCustody, bool>>? filter = null);
+        Task<IEnumerable<ChainOfCustody>> GetChainOfCustodies(int clientId);
     }
 }

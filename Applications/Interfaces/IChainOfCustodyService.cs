@@ -17,8 +17,8 @@ namespace Applications.Interfaces
 
         Task<bool> Delete(int id);
 
-        Task<ChainOfCustodyDto?> Get(Expression<Func<ChainOfCustody, bool>> filter);
+        Task<ChainOfCustodyDto?> Get(int cocId);
 
-        Task<IEnumerable<ChainOfCustodyDto>?> GetAll(Expression<Func<ChainOfCustody, bool>>? filter = null);
+        Task<IEnumerable<ChainOfCustodyDto>?> GetAll(int clientId);
     }
 }

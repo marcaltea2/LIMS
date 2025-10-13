@@ -63,7 +63,7 @@ namespace Data_Access.UnitOfWork
             Client = new ClientRepository(_db);
             Product = new ProductRepository(_db);
             ProductType = new ProductTypeRepository(_db);
-            ChainOfCustody = new ChainOfCustodyRepository(_db);
+            ChainOfCustody = new ChainOfCustodyRepository(_db, _config);
             SampleStatus = new SampleStatusRepository(_db);
             Role = new RoleRepository(_db);
             LabLocation = new LabLocationRepository(_db);

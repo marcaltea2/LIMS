@@ -40,9 +40,7 @@ namespace LIMS.Controllers
         public async Task<IActionResult> GetCOCs()
         {
             var clientId = User.GetClientId();
-            var chainOfCustodies = await _chainOfCustodyService.GetAll(c => c.ClientId == clientId && 
-                                                                       c.Samples.Any() && 
-                                                                       c.Samples.Any(s => s.LaboratoryTest == null));
+            var chainOfCustodies = await _chainOfCustodyService.GetAll((int)clientId!);
 
             var result = chainOfCustodies?.Select(c => new ChainOfCustodyListVM
             {
@@ -104,7 +102,7 @@ namespace LIMS.Controllers
                 return View(_model);
             }
 
-            _model.ChainOfCustody = await _chainOfCustodyService.Get(c => c.COCId == id);
+            _model.ChainOfCustody = await _chainOfCustodyService.Get((int)id);
 
             if (_model.ChainOfCustody == null)
                 return NotFound();
