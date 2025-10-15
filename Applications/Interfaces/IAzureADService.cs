@@ -8,7 +8,8 @@ namespace Applications.Interfaces
 {
     public interface IAzureADService
     {
-        Task<string> GetAzureAdToken();
+        Task<string?> GetAzureAdToken();
         Task<bool> IsAzureAdUser();
+        Task<string?> GetAzureAdExternalToken();
     }
 }

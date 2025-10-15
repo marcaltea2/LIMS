@@ -36,6 +36,7 @@ namespace Data_Access.Identity
                 }
             }
 
+            identity.AddClaim(new Claim("username", user.UserName!));
             identity.AddClaim(new Claim("FullName", $"{user.LastName}, {user.FirstName} {user.MiddleInitial?.ToUpper()}"));
             identity.AddClaim(new Claim("PRCLicenseNo", user.PRCLicenseNo ?? ""));
             identity.AddClaim(new Claim("RoleId", user.RoleId.ToString()));

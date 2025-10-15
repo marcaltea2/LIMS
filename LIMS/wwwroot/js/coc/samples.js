@@ -104,7 +104,6 @@
     // Save/Edit
     $("#cocForm").on("submit", function (e) {
         e.preventDefault();
-
         const form = $(this);
         const submitButton = form.find('[type="submit"]');
 
@@ -119,43 +118,95 @@
         // Mark as submitting
         form.data('submitting', true);
         const originalButtonText = submitButton.html();
-        submitButton.prop('disabled', true);
-        submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         const formData = form.serialize();
 
+        const resetButton = () => {
+            form.data('submitting', false);
+            submitButton.prop('disabled', false);
+            submitButton.html(originalButtonText);
+        };
+
+        const resetForm = () => {
+            form[0].reset();
+            initSelect2();
+            initTooltips();
+            $("#samplesTable tbody").empty();
+            addRow(0);
+        };
+
+        const sendEmail = (cocId, isEdit) => {
+            submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
+
+            const messages = {
+                success: isEdit
+                    ? 'Chain of Custody updated and email sent successfully.'
+                    : 'Chain of Custody saved and email sent successfully.',
+                warning: isEdit
+                    ? 'COC updated successfully, but '
+                    : 'COC saved successfully, but '
+            };
+
+            const handlePostEmail = (alertConfig) => {
+                Swal.fire(alertConfig).then(() => {
+                    if (isEdit) {
+                        window.location.href = '/COC/Index';
+                    } else {
+                        resetForm();
+                    }
+                });
+                resetButton();
+            };
+
+            $.ajax({
+                url: '/COC/SendEmailCOC',
+                type: 'POST',
+                data: { cocId, isEdit },
+                success: function (emailResponse) {
+                    if (emailResponse.success) {
+                        handlePostEmail({
+                            title: 'Success!',
+                            text: messages.success,
+                            icon: 'success',
+                            timer: 1800,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        handlePostEmail({
+                            title: 'Warning',
+                            text: messages.warning + emailResponse.message,
+                            icon: 'warning'
+                        });
+                    }
+                },
+                error: function () {
+                    handlePostEmail({
+                        title: 'Warning',
+                        text: messages.warning + 'failed to send email.',
+                        icon: 'warning'
+                    });
+                }
+            });
+        };
+
         $.ajax({
-            url: '/COC/Save', 
+            url: '/COC/Save',
             type: 'POST',
             data: formData,
+            beforeSend: function () {
+                submitButton.prop('disabled', true);
+                submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
+            },
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({
-                        title: 'Success!',
-                        text: response.message,
-                        icon: 'success',
-                        timer: 1500,
-                        showConfirmButton: false
-                    }).then(() => {
-                        /* if (response.pdfUrl) window.open(response.pdfUrl, '_blank');*/
-
-                        // If editing, update row in table
-                        if (response.isEdit) {
-                            window.location.href = '/COC/Index';
-                        } else {
-                            form[0].reset();
-                            initSelect2();
-                            initTooltips();
-                            $("#samplesTable tbody").empty();
-                            addRow(0);
-                        }
-                    });
+                    sendEmail(response.cocId, response.isEdit);
                 } else {
                     Swal.fire({
                         title: 'Error',
                         text: response.message,
                         icon: 'error'
                     });
+                    resetButton();
                 }
             },
             error: function () {
@@ -164,11 +215,7 @@
                     text: 'Something went wrong while saving.',
                     icon: 'error'
                 });
-            },
-            complete: function () {
-                form.data('submitting', false);
-                submitButton.prop('disabled', false);
-                submitButton.html(originalButtonText);
+                resetButton();
             }
         });
     });

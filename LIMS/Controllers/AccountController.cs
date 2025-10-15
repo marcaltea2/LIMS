@@ -3,6 +3,7 @@ using Applications.Interfaces;
 using Common.Helpers;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -53,6 +54,7 @@ namespace LIMS.Controllers
                 redirectUrl = Url.Action("Index", "Dashboard")
             });
         }
+
 
         [HttpPost]
         public IActionResult AzureLogin(string returnUrl = "/")

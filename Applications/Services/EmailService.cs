@@ -8,6 +8,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.Identity.Client;
 using Microsoft.Identity.Web;
 using MimeKit;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -87,41 +88,31 @@ namespace Applications.Services
                 // Check if user is Azure AD user
                 var isAzureAdUser = await _azureADService.IsAzureAdUser();
 
-                string azureToken;
+                string? azureToken;
                 string accessToken;
 
                 if (isAzureAdUser)
                 {
-                    try
-                    {
-                        // Try to get Azure AD token for user
-                        //azureToken = await _azureADService.GetAzureAdToken();
-                        azureToken = await GetAppOnlyToken();
-                        accessToken = await _tokenService.GetToken(azureToken);
-                    }
-                    catch (MicrosoftIdentityWebChallengeUserException)
-                    {
-                        // User needs to consent - redirect or use app token
-                        azureToken = await GetAppOnlyToken();
-                        accessToken = await _tokenService.GetToken(azureToken);
-                    }
+                    azureToken = await _azureADService.GetAzureAdToken();
+                   
                 }
                 else
                 {
-                    // Local user - use app-only token
-                    azureToken = await GetAppOnlyToken();
-                    accessToken = await _tokenService.GetToken(azureToken);
+                    azureToken = await _azureADService.GetAzureAdExternalToken();
                 }
 
-                await SendEmailWithTemplate(request, accessToken);
+                accessToken = await _tokenService.GetToken(azureToken!);
+                var tokenResponse = JsonConvert.DeserializeObject<TokenResponse>(accessToken);
+                await SendEmailWithTemplate(request, tokenResponse!.token!);
+                //await SendEmailWithTemplate(request, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJqZGJlbGFub0BwZXRyb24uY29tIiwianRpIjoiNzQ3ZWU1ZTItMjkxZS00MjE4LWI4YjctMGJiYzc1NmNhNDQ3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlBCTy1BRE1JTklTVFJBVE9SIiwiR0xPQkFMLVVTRVIiLCJQUUlELUFTU0lHTi1URVJNSU5BTCJdLCJleHAiOjE3OTY0MjU5NzMsImlzcyI6IlBldHJvbkJhY2tlbmRBUEkiLCJhdWQiOiJQZXRyb25DbGllbnRzIn0.wRrox7HvU_NSZzAl_L0zlQzstrBEOL3yQIBtdyqsA7o");
             }
             catch (Exception ex)
             {
-                throw new Exception($"Failed to send email: {ex.Message}", ex);
+                 throw new Exception($"Failed to send email: {ex.Message}", ex);
             }
         }
 
-        public async Task<int> SendEmailWithTemplate(EmailRequest request, string token)
+        private async Task<int> SendEmailWithTemplate(EmailRequest request, string token)
         {
             var httpClient = _httpClient.CreateClient();
 
@@ -155,176 +146,18 @@ namespace Applications.Services
                     emailBccIndex++;
                 }
 
-            dataDictionary.Add("UrlPath", request.UrlPath);
+            //dataDictionary.Add("UrlPath", request.UrlPath);
+            dataDictionary.Add("UrlPath", "https://www.petron.com/");
 
             var data = new FormUrlEncodedContent(dataDictionary);
 
             var response = await httpClient.PostAsync(_configuration["API_URL:BAPI"] +
-                                                                      "api/Email/sendemail", data);
+                                                                      "api/Email/sendemailwithtemplateLIMS", data);
 
             if ((int)response.StatusCode == 200)
                 return 1;
-            else
+            else 
                 return 0;
-        }
-
-        public async Task<bool> SendEmail(EmailRequest email)
-        {
-            try
-            {
-                using (var emailMessage = new MimeMessage())
-                {
-                    #region Sender and Recipients
-                    emailMessage.From.Add(new MailboxAddress("Petron - LIMS",
-                                                             _configuration["EmailSettings:SenderEmail"]
-                                         ));
-
-                    AddRecipients(email, emailMessage);
-                    #endregion
-
-                    #region Subject and Body
-                    emailMessage.Subject = email.Subject;
-
-                    var emailBodyBuilder = new BodyBuilder
-                    {
-                        HtmlBody = email.Body
-                    };
-
-                    //emailBodyBuilder.TextBody = email.Body;
-
-                    if (email.Attachments != null)
-                    {
-                        foreach (var attachment in email.Attachments!)
-                        {
-                            emailBodyBuilder.Attachments.Add(attachment.FileName, attachment.OpenReadStream());
-                        }
-                    }
-
-                    emailMessage.Body = emailBodyBuilder.ToMessageBody();
-                    #endregion
-
-                    using (var smtp = new SmtpClient())
-                    {
-                        await smtp.ConnectAsync(_configuration["EmailSettings:SmtpServer"],
-                                                Convert.ToInt32(_configuration["EmailSettings:Port"]),
-                                                MailKit.Security.SecureSocketOptions.Auto);
-                        //await smtp.AuthenticateAsync(_configuration["EmailConfig:UserName"], 
-                        //                             _configuration["EmailConfig:Password"]);
-                        await smtp.SendAsync(emailMessage);
-                        await smtp.DisconnectAsync(true);
-                    }
-                }
-
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        public void AddRecipients(EmailRequest template, MimeMessage emailMessage)
-        {
-            foreach (var emailTo in template.To)
-            {
-                var trimmedEmail = emailTo?.Trim();
-
-                if (string.IsNullOrEmpty(trimmedEmail))
-                    continue;
-
-                if (!IsValidEmail(trimmedEmail))
-                    throw new Exception($"{trimmedEmail} is not a valid email (to)");
-
-                emailMessage.To.Add(new MailboxAddress("Email Receiver", trimmedEmail));
-            }
-
-            foreach (var emailTo in template.To)
-            {
-                var trimmed = emailTo?.Trim();
-
-                if (string.IsNullOrEmpty(trimmed))
-                    continue;
-
-                if (!IsValidEmail(trimmed))
-                    throw new Exception($"{trimmed} is not a valid email (to)");
-
-                emailMessage.To.Add(new MailboxAddress("Email Receiver", trimmed));
-            }
-
-            foreach (var ccTo in template.Cc)
-            {
-                var trimmed = ccTo?.Trim();
-
-                if (string.IsNullOrEmpty(trimmed))
-                    continue;
-
-                if (!IsValidEmail(trimmed))
-                    throw new Exception($"{trimmed} is not a valid email (cc)");
-
-                emailMessage.Cc.Add(new MailboxAddress("Cc Receiver", trimmed));
-            }
-
-            foreach (var bccTo in template.Bcc)
-            {
-                var trimmed = bccTo?.Trim();
-
-                if (string.IsNullOrEmpty(trimmed))
-                    continue;
-
-                if (!IsValidEmail(trimmed))
-                    throw new Exception($"{trimmed} is not a valid email (bcc)");
-
-                emailMessage.Bcc.Add(new MailboxAddress("Bcc Receiver", trimmed));
-            }
-
-        }
-
-        public bool IsValidEmail(string email)
-        {
-            try
-            {
-                var addr = new System.Net.Mail.MailAddress(email);
-                return addr.Address == email;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        private async Task<string> GetAppOnlyToken()
-        {
-            var clientId = _configuration["AzureAd:ClientId"];
-            var clientSecret = _configuration["AzureAd:ClientSecret"];
-            var tenantId = _configuration["AzureAd:TenantId"];
-
-            var app = Microsoft.Identity.Client.ConfidentialClientApplicationBuilder
-                .Create(clientId)
-                .WithClientSecret(clientSecret)
-                .WithAuthority(new Uri($"https://login.microsoftonline.com/{tenantId}"))
-                .Build();
-
-            var scopes = new[] { "https://graph.microsoft.com/.default" };
-            var result = await app.AcquireTokenForClient(scopes).ExecuteAsync();
-
-            return result.AccessToken;
-
-            //var clientId = _configuration["AzureAd:ClientId"];
-            //var tenantId = _configuration["AzureAd:TenantId"];
-
-            //var pca = PublicClientApplicationBuilder.Create(clientId)
-            //    .WithAuthority(AzureCloudInstance.AzurePublic, tenantId)
-            //    .Build();
-
-            //var scopes = new[] { "api://99f3bd5c-a0d2-4017-a610-898ebf55dd90/.default" };
-
-            //var result = await pca.AcquireTokenWithDeviceCode(scopes, callback =>
-            //{
-            //    //Console.WriteLine(callback.Message);
-            //    return Task.CompletedTask;
-            //}).ExecuteAsync();
-
-            //return result.AccessToken;
         }
     }
 }

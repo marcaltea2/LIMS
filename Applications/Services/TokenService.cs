@@ -43,7 +43,7 @@ namespace Applications.Services
 
                 var payload = new
                 {
-                    system = "dapws"
+                    system = "lims"
                 };
 
                 var content = new StringContent(

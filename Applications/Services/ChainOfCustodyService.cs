@@ -46,8 +46,6 @@ namespace Applications.Services
             _unitOfWork.ChainOfCustody.Add(chainOfCustody);
             await _unitOfWork.Save();
 
-            await SendEmailCOCCreated(chainOfCustody.COCId);
-
             await _activityLoggerService.LogInfoAsync("COC/Save", "Chain Of Custody has been created.");
 
             return _mapper.Map<ChainOfCustodyDto>(chainOfCustody);
@@ -124,10 +122,8 @@ namespace Applications.Services
             return _mapper.Map<IEnumerable<ChainOfCustodyDto>>(chainOfCustodies);
         }
 
-        private async Task SendEmailCOCCreated(int id)
+        public async Task SendEmailCOCCreated(ChainOfCustodyDto coc)
         {
-            var coc = await _unitOfWork.ChainOfCustody.GetChainOfCustody(id);
-
             var subject = $"Chain Of Custody Created - {coc?.Client?.ClientName ?? ""}";
 
             var sb = new StringBuilder();
@@ -146,11 +142,11 @@ namespace Applications.Services
 
             sb.AppendLine("</tr>");
 
-            foreach (var sample in coc.Samples)
+            foreach (var sample in coc!.Samples)
             {
                 sb.AppendLine("<tr>");
                 sb.AppendLine($"<td>{sample.Product.ProductName}</td>");
-                sb.AppendLine($"<td>{sample.Product.ProductType.ProductTypeName}</td>");
+                sb.AppendLine($"<td>{sample.Product.ProductType?.ProductTypeName}</td>");
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
@@ -160,13 +156,6 @@ namespace Applications.Services
             }
 
             sb.AppendLine("</table>");
-
-            //var testers = await _unitOfWork.User.GetAll(u => u.Role.RoleName == RoleNames.Tester && u.IsActive);
-            //foreach (var tester in testers)
-            //{
-            //    //await _emailService.SendEmailAsync(tester.Email, subject, sb.ToString(), true);
-            //    await _emailService.SendEmail(new List<string> { tester.Email }, new List<string>(), new List<string>(), subject, sb.ToString(), string.Empty, null);
-            //}
 
             var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
 
@@ -193,19 +182,91 @@ namespace Applications.Services
                 Attachments = null
             };
 
-            await _emailService.SendEmail(email);
-
-            //await _emailService.SendEmail(
-            //    toEmail: testerEmails,
-            //    ccEmail: new List<string>(),
-            //    bccEmail: new List<string>(),
-            //    subject: subject,
-            //    body: sb.ToString(),
-            //    urlPath: string.Empty,
-            //    attachments: null
-            //);
+            await _emailService.SendEmail(
+                toEmail: testerEmails,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
 
             await _activityLoggerService.LogInfoAsync("COC Create/Email", "Notification email sent to testers.");
+        }
+
+        public async Task SendEmailCOCUpdated(ChainOfCustodyDto coc)
+        {
+            var subject = $"Chain Of Custody Updated - {coc?.Client?.ClientName ?? ""}";
+
+            var sb = new StringBuilder();
+            sb.AppendLine("<p>Dear Laboratory Tester,</p>");
+            sb.AppendLine($"<p>Please be informed that the Chain of Custody has been <strong>updated</strong> by <strong>{coc?.ModifiedByUser?.LastName ?? ""}, {coc?.ModifiedByUser?.FirstName ?? ""} {coc?.ModifiedByUser?.MiddleInitial ?? ""}</strong> from <strong>{coc?.Client?.ClientName ?? ""}</strong>.</p>");
+            sb.AppendLine("<p>The following samples are included for laboratory testing:</p>");
+
+            sb.AppendLine("<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>");
+            sb.AppendLine("<tr style='background-color:#f2f2f2;'>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Name</th>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Type</th>");
+            sb.AppendLine("<th style='text-align:center;'>Sample Source</th>");
+            sb.AppendLine("<th style='text-align:center;'>Date Sampled</th>");
+            sb.AppendLine("<th style='text-align:center;'>Quantity</th>");
+            sb.AppendLine("<th style='text-align:center;'>Test Required</th>");
+            sb.AppendLine("<th style='text-align:center;'>Notes</th>");
+
+            sb.AppendLine("</tr>");
+
+            foreach (var sample in coc!.Samples)
+            {
+                sb.AppendLine("<tr>");
+                sb.AppendLine($"<td>{sample.Product.ProductName}</td>");
+                sb.AppendLine($"<td>{sample.Product.ProductType!.ProductTypeName}</td>");
+                sb.AppendLine($"<td>{sample.SampleSource}</td>");
+                sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
+                sb.AppendLine($"<td>{sample.Quantity}</td>");
+                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
+                sb.AppendLine($"<td>{sample.Notes}</td>");
+                sb.AppendLine("</tr>");
+            }
+
+            sb.AppendLine("</table>");
+
+            var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+
+            var testerEmails = testers
+                .Where(u => !string.IsNullOrWhiteSpace(u.Email))
+                .Select(u => u.Email!.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (testerEmails.Count == 0)
+            {
+                await _activityLoggerService.LogInfoAsync("COC Create/Email", "No active tester emails found. Email notification skipped.");
+                return;
+            }
+
+            EmailRequest email = new EmailRequest
+            {
+                Subject = subject,
+                Body = sb.ToString(),
+                To = testerEmails,
+                Cc = new List<string>(),
+                Bcc = new List<string>(),
+                UrlPath = string.Empty,
+                Attachments = null
+            };
+
+            await _emailService.SendEmail(
+                toEmail: testerEmails,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("COC Update/Email", "Notification email sent to testers.");
         }
     }
 }

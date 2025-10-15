@@ -1,8 +1,12 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
 using AutoMapper;
+using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System.Security.Claims;
 using SignInResult = Microsoft.AspNetCore.Identity.SignInResult;
 
@@ -12,13 +16,12 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IActivityLoggerService _activityLoggerService;
-        private readonly IAzureADService _azureADService;
 
-        public AuthService(IUnitOfWork unitOfWork, IActivityLoggerService activityLoggerService, IAzureADService azureADService)
+        public AuthService(IUnitOfWork unitOfWork, 
+                           IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _activityLoggerService = activityLoggerService;
-            _azureADService = azureADService;
         }
 
         public async Task<SignInResult> Login(string username, string password) 
@@ -37,12 +40,26 @@ namespace Applications.Services
             return result;
         }
 
-        public async Task<bool> SignInAzureUser(ClaimsPrincipal azurePrincipal, HttpContext httpContext)
+        public async Task<bool> SignInAzureUser(ClaimsPrincipal azurePrincipal, HttpContext httpContext, string? accessToken = null)
         {
             var result = await _unitOfWork.Auth.SignInAzureUser(azurePrincipal, httpContext);
 
             var username = azurePrincipal?.FindFirst("preferred_username")?.Value
                                ?? azurePrincipal?.FindFirst(ClaimTypes.Email)?.Value;
+
+            if (string.IsNullOrEmpty(username))
+                return false;
+
+            if (!string.IsNullOrEmpty(accessToken))
+            {
+                var user = await _unitOfWork.User
+                    .Get(u => u.UserName == username);
+
+                if (user != null)
+                {
+                    await _unitOfWork.Auth.StoreAzureToken(user, accessToken);
+                }
+            }
 
             if (result)
             {

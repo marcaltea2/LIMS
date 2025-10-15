@@ -16,5 +16,6 @@ namespace Domain.Interfaces
         Task<SignInResult> Login(string username, string password);
         Task<bool> SignInAzureUser(ClaimsPrincipal azurePrincipal, HttpContext httpContext);
         Task Logout(HttpContext httpContext);
+        Task StoreAzureToken(User user, string token);
     }
 }

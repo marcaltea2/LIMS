@@ -20,5 +20,8 @@ namespace Applications.Interfaces
         Task<ChainOfCustodyDto?> Get(int cocId);
 
         Task<IEnumerable<ChainOfCustodyDto>?> GetAll(int clientId);
+
+        Task SendEmailCOCCreated(ChainOfCustodyDto coc);
+        Task SendEmailCOCUpdated(ChainOfCustodyDto coc);
     }
 }

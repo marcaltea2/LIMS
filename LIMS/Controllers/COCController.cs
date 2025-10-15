@@ -135,8 +135,49 @@ namespace LIMS.Controllers
                 success = true,
                 message = isEdit ? "Chain of Custody updated successfully." : "Chain of Custody added successfully.",
                 isEdit,
+                cocId = dto.COCId,
                 //pdfUrl
             });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailCOC(int cocId, bool isEdit)
+        {
+            try
+            {
+                var dto = await _chainOfCustodyService.Get(cocId);
+                if (dto == null)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Chain of Custody not found."
+                    });
+                }
+
+                if (isEdit)
+                {
+                    await _chainOfCustodyService.SendEmailCOCUpdated(dto);
+                }
+                else
+                {
+                    await _chainOfCustodyService.SendEmailCOCCreated(dto);
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = isEdit ? "Chain of Custody updated successfully." : "Chain of Custody saved and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.Delete)]

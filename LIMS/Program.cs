@@ -5,90 +5,23 @@ using Data_Access.Seeder;
 using Domain.Entities;
 using LIMS.Extensions;
 using LIMS.Middlewares;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Identity.Web;
-using Microsoft.Identity.Web.TokenCacheProviders.InMemory;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 #region Azure AD + Identity
-//builder.Services
-//    .AddAuthentication(options =>
-//    {
-//        options.DefaultScheme = "Identity.Application"; // For local login
-//        options.DefaultChallengeScheme = OpenIdConnectDefaults.AuthenticationScheme; // For Azure AD
-//    })
-//    //.AddCookie("Identity.Application") // Local Identity login
-//    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-//    .EnableTokenAcquisitionToCallDownstreamApi()
-//    .AddInMemoryTokenCaches();
 
-//// Azure AD OnTokenValidated event
-//builder.Services.Configure<OpenIdConnectOptions>(
-//    OpenIdConnectDefaults.AuthenticationScheme,
-//    options =>
-//    {
-//        // Redirect after logging out of Azure AD
-//        options.SignedOutRedirectUri = "/Account/Login";
-
-//        options.Events.OnTokenValidated = async context =>
-//        {
-//            var azureLoginService = context.HttpContext.RequestServices.GetRequiredService<IAuthService>();
-
-//            var success = await azureLoginService.SignInAzureUser(context.Principal!, context.HttpContext);
-//            if (!success)
-//            {
-//                context.Response.Redirect("/Account/Login?error=NotRegistered");
-//                context.HandleResponse();
-//            }
-//            else
-//            {
-//                context.Response.Redirect("/Dashboard/Index");
-//                context.HandleResponse();
-//            }
-//        };
-//    });
-
-
-//// Using only Azure AD for authentication
-//builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-//    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-//    .EnableTokenAcquisitionToCallDownstreamApi()
-//    .AddInMemoryTokenCaches();
-
-//// Azure AD OnTokenValidated event
-//builder.Services.Configure<OpenIdConnectOptions>(
-//    OpenIdConnectDefaults.AuthenticationScheme,
-//    options =>
-//    {
-//        options.SignedOutRedirectUri = "/Account/Login";
-
-//        options.Events.OnTokenValidated = async context =>
-//        {
-//            var azureLoginService = context.HttpContext.RequestServices.GetRequiredService<IAuthService>();
-
-//            var success = await azureLoginService.SignInAzureUser(context.Principal!, context.HttpContext);
-//            if (!success)
-//            {
-//                context.Response.Redirect("/Account/Login?error=NotRegistered");
-//                context.HandleResponse();
-//            }
-//        };
-//    });
-
-//builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
-//    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"))
-//    .EnableTokenAcquisitionToCallDownstreamApi(new[] { "user.read" })
-//    .AddInMemoryTokenCaches(); // or .AddDistributedTokenCaches() if you prefer
-
-builder.Services.AddMicrosoftIdentityWebAppAuthentication(builder.Configuration)
-                .EnableTokenAcquisitionToCallDownstreamApi(new[] { "user.read" })
-                .AddDistributedTokenCaches();
+builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+    .AddMicrosoftIdentityWebApp(builder.Configuration, "AzureAd")
+    .EnableTokenAcquisitionToCallDownstreamApi(new[] { "user.read" })
+    .AddInMemoryTokenCaches();
 
 // Configure OpenIdConnect events
 builder.Services.Configure<OpenIdConnectOptions>(
@@ -97,30 +30,53 @@ builder.Services.Configure<OpenIdConnectOptions>(
     {
         options.SignedOutRedirectUri = "/Account/Login";
 
+        options.Scope.Clear();
+        options.Scope.Add("openid");
+        options.Scope.Add("profile");
+        options.Scope.Add("email");
+        options.Scope.Add("user.read");
+        options.Scope.Add("offline_access");
+
+        options.SaveTokens = true;
+        options.ResponseType = "code";
+
         options.Events.OnTokenValidated = async context =>
         {
-            //var azureLoginService = context.HttpContext.RequestServices
-            //    .GetRequiredService<IAuthService>();
-
-            //var success = await azureLoginService.SignInAzureUser(
-            //    context.Principal!,
-            //    context.HttpContext
-            //);
-
-            //if (!success)
-            //{
-            //    context.Response.Redirect("/Account/Login?error=NotRegistered");
-            //    context.HandleResponse();
-            //}
-
-            var azureLoginService = context.HttpContext.RequestServices.GetRequiredService<IAuthService>();
-            var success = await azureLoginService.SignInAzureUser(context.Principal!, context.HttpContext);
-
-            if (!success)
+            try
             {
-                context.Response.Redirect("/Account/Login?error=NotRegistered");
+                var accessToken = context.TokenEndpointResponse?.AccessToken
+                       ?? context.Properties?.GetTokenValue("access_token");
+
+                if (string.IsNullOrEmpty(accessToken))
+                {
+                    Console.WriteLine("⚠ No access_token found!");
+                }
+
+                var azureLoginService = context.HttpContext.RequestServices
+                    .GetRequiredService<IAuthService>();
+
+                var success = await azureLoginService.SignInAzureUser(
+                    context.Principal!,
+                    context.HttpContext,
+                    accessToken
+                );
+
+                if (!success)
+                {
+                    context.Response.Redirect("/Account/Login?error=NotRegistered");
+                    context.HandleResponse();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"ERROR in OnTokenValidated: {ex.Message}");
+                Console.WriteLine($"Stack trace: {ex.StackTrace}");
+                // Don't fail authentication, just log the error
+                // Or redirect with error
+                context.Response.Redirect("/Account/Login?error=TokenStorageFailed");
                 context.HandleResponse();
             }
+            
         };
     });
 #endregion
@@ -172,6 +128,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Error/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
 });
+
 
 builder.Services.AddControllersWithViews();
 

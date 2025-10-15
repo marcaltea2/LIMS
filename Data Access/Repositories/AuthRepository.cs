@@ -58,6 +58,13 @@ namespace Data_Access.Repositories
                 return false;
             }
 
+            // Store Azure token
+            var token = azurePrincipal.FindFirst("access_token")?.Value;
+            if (!string.IsNullOrEmpty(token))
+            {
+                await _userManager.SetAuthenticationTokenAsync(user, "AzureAD", "AccessToken", token);
+            }
+
             await SignInUserAsync(user, httpContext);
 
             return true;
@@ -78,6 +85,21 @@ namespace Data_Access.Repositories
         {
             await _signInManager.SignOutAsync();
             await _signInManager.SignInAsync(user, isPersistent: false);
+        }
+
+        public async Task StoreAzureToken(User user, string token)
+        {
+            var loginProvider = "AzureAD";
+            var tokenName = "AccessToken";
+
+            await _userManager.RemoveAuthenticationTokenAsync(user, loginProvider, tokenName);
+
+            var result = await _userManager.SetAuthenticationTokenAsync(user, loginProvider, tokenName, token);
+
+            if (!result.Succeeded)
+            {
+                throw new Exception($"Failed to store token: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+            }
         }
     }
 }
