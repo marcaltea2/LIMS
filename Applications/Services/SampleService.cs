@@ -21,13 +21,19 @@ namespace Applications.Services
         private readonly IMapper _mapper;
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IEmailService _emailService;
 
-        public SampleService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService, IHttpContextAccessor httpContextAccessor)
+        public SampleService(IUnitOfWork unitOfWork, 
+                             IMapper mapper, 
+                             IActivityLoggerService activityLoggerService, 
+                             IHttpContextAccessor httpContextAccessor,
+                             IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _activityLoggerService = activityLoggerService;
             _httpContextAccessor = httpContextAccessor;
+            _emailService = emailService;
         }
 
         public async Task<Sample?> UpdateStatus(SampleDto sampleDto)
@@ -62,6 +68,105 @@ namespace Applications.Services
         public async Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId)
         {
             return await _unitOfWork.Sample.GetSamples(category, role, clientId, userId);
+        }
+
+        public async Task SendEmailSampleReturn(SampleDto sample)
+        {
+            var subject = $"Sample Returned with Remarks";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {sample.ChainOfCustody.CreatedByUser?.FullName ?? ""},</p>");
+            sb.AppendLine($"<p>Please be informed that a <strong>sample has been returned</strong> with remarks from the tester.</p>");
+
+            sb.AppendLine("<p>Below are the details of the returned sample:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>Sample Name:</strong> {sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Sample Type:</strong> {sample?.Product?.ProductType?.ProductTypeName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
+            sb.AppendLine($"<strong>Return Date:</strong> {sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Please review the remarks and take the necessary action for clarification.</p>");
+            sb.AppendLine("<p>Thank you for your attention and cooperation.</p>");
+
+            var client = await _unitOfWork.User.Get(u => u.Id == sample!.ChainOfCustody.CreatedBy) ?? new User();
+
+            if (client == null || string.IsNullOrWhiteSpace(client.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Sample Return/Email",
+                    "No active client email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var clientEmail = new List<string> { client.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: clientEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Sample Return/Email", "Notification email sent to client.");
+        }
+
+        public async Task SendEmailSampleReceived(SampleDto sample)
+        {
+            var subject = $"Sample Received for Laboratory Testing";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {sample.ChainOfCustody.CreatedByUser?.FullName ?? ""},</p>");
+            sb.AppendLine($"<p>We are pleased to inform you that your submitted sample has been <strong>officially received</strong> for laboratory testing by our team.</p>");
+            sb.AppendLine("<p>Below are the details of your submitted sample:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>Sample Name:</strong> {sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Sample Type:</strong> {sample?.Product?.ProductType?.ProductTypeName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
+            sb.AppendLine($"<strong>Received Date:</strong> {sample?.DateReceived?.ToString("MMMM dd, yyyy") ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Our laboratory team will now proceed with the testing process. You will be notified once the <strong>Laboratory Test Report (LTR)</strong> has been created and is ready for certification and approval.</p>");
+            sb.AppendLine("<p>Thank you for your continued trust and partnership with us.</p>");
+
+            var client = await _unitOfWork.User.Get(u => u.Id == sample!.ChainOfCustody.CreatedBy) ?? new User();
+
+            if (client == null || string.IsNullOrWhiteSpace(client.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Sample Received/Email",
+                    "No active client email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var clientEmail = new List<string> { client.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: clientEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Sample Received/Email", "Notification email sent to client.");
         }
     }
 }

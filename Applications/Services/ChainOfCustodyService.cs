@@ -171,17 +171,6 @@ namespace Applications.Services
                 return;
             }
 
-            EmailRequest email = new EmailRequest
-            {
-                Subject = subject,
-                Body = sb.ToString(),
-                To = testerEmails,
-                Cc = new List<string>(),
-                Bcc = new List<string>(),
-                UrlPath = string.Empty,
-                Attachments = null
-            };
-
             await _emailService.SendEmail(
                 toEmail: testerEmails,
                 ccEmail: new List<string>(),
@@ -244,17 +233,6 @@ namespace Applications.Services
                 await _activityLoggerService.LogInfoAsync("COC Create/Email", "No active tester emails found. Email notification skipped.");
                 return;
             }
-
-            EmailRequest email = new EmailRequest
-            {
-                Subject = subject,
-                Body = sb.ToString(),
-                To = testerEmails,
-                Cc = new List<string>(),
-                Bcc = new List<string>(),
-                UrlPath = string.Empty,
-                Attachments = null
-            };
 
             await _emailService.SendEmail(
                 toEmail: testerEmails,

@@ -29,5 +29,12 @@ namespace Applications.Interfaces
         Task<LaboratoryTestDto?> Get(int id, bool isArchived = false, bool includeUserImages = false);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
+
+        Task SendEmailLabTestCreated(LaboratoryTestDto labTest);
+
+        Task SendEmailLabTestToCertify(LaboratoryTestDto labTest);
+        Task SendEmailLabTestToApprove(LaboratoryTestDto labTest);
+        Task SendEmailLabTestCertified(LaboratoryTestDto labTest);
+        Task SendEmailLabTestApproved(LaboratoryTestDto labTest);
     }
 }

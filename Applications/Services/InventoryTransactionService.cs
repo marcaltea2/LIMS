@@ -22,13 +22,19 @@ namespace Applications.Services
         private readonly IMapper _mapper;
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IEmailService _emailService;
 
-        public InventoryTransactionService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService, IHttpContextAccessor httpContextAccessor)
+        public InventoryTransactionService(IUnitOfWork unitOfWork, 
+                                           IMapper mapper, 
+                                           IActivityLoggerService activityLoggerService, 
+                                           IHttpContextAccessor httpContextAccessor,
+                                           IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _activityLoggerService = activityLoggerService;
             _httpContextAccessor = httpContextAccessor;
+            _emailService = emailService;   
         }
 
         public async Task<InventoryTransactionDto> Save(InventoryTransactionDto dto)
@@ -145,6 +151,53 @@ namespace Applications.Services
         public async Task<int> GetCriticalItemCount()
         {
             return await _unitOfWork.InventoryTransaction.GetCriticalItemCount();
+        }
+
+        public async Task SendEmailInventoryCrticialLevel(InventoryItemDto item, int qty)
+        {
+            var subject = $"Critical Stock Alert = {item.Name}";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear Team,</p>");
+            sb.AppendLine("<p>This is to inform you that one of the inventory items has reached its <strong>critical stock level</strong>. Immediate action may be required to restock the item and avoid disruption of operations.</p>");
+
+            sb.AppendLine("<p>Below are the details of the inventory item:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>Item Name:</strong> {item?.Name ?? ""}<br/>");
+            sb.AppendLine($"<strong>Category:</strong> {item?.InventoryItemCategory?.CategoryName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Current Quantity:</strong> {qty.ToString()}<br/>");
+            sb.AppendLine($"<strong>Status:</strong> <span style='color:red; font-weight:bold;'>Critical</span>");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Please review this item and initiate the necessary procurement or replenishment process as soon as possible.</p>");
+            sb.AppendLine("<p>Thank you for your prompt attention to this matter.</p>");
+
+            var admins = await _unitOfWork.User.GetAll(u => u.Role!= null && u.Role.RoleName != RoleNames.Client) ?? new List<User>();
+
+            var adminEmails = admins
+                .Where(u => !string.IsNullOrWhiteSpace(u.Email))
+                .Select(u => u.Email!.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (adminEmails.Count == 0)
+            {
+                await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", "No active admins emails found. Email notification skipped.");
+                return;
+            }
+
+            await _emailService.SendEmail(
+                toEmail: adminEmails,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", "Notification email sent to admins.");
         }
     }
 }

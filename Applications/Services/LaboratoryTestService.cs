@@ -21,13 +21,19 @@ namespace Applications.Services
         private readonly IMapper _mapper;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IActivityLoggerService _activityLoggerService;
+        private readonly IEmailService _emailService;
 
-        public LaboratoryTestService(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, IActivityLoggerService activityLoggerService)
+        public LaboratoryTestService(IUnitOfWork unitOfWork, 
+                                     IMapper mapper, 
+                                     IHttpContextAccessor httpContextAccessor, 
+                                     IActivityLoggerService activityLoggerService,
+                                     IEmailService emailService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _activityLoggerService = activityLoggerService;
+            _emailService = emailService;
         }
 
         public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto)
@@ -165,6 +171,268 @@ namespace Applications.Services
         public async Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role)
         {
             return await _unitOfWork.LaboratoryTest.GetDashboardCount(userId, clientId, role);
+        }
+
+        public async Task SendEmailLabTestCreated(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Created - Subject for Certification and Approval ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""},</p>");
+            sb.AppendLine($"<p>We are pleased to inform you that the <strong>Laboratory Test Report (LTR)</strong> for your submitted sample has been successfully created and is now subject for <strong>certification and approval</strong>.</p>");
+
+            sb.AppendLine("<p>Below are the details of your submitted sample:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample.ChainOfCustody.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample.Product.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Our team will notify you once the certification and approval process has been completed.</p>");
+            sb.AppendLine("<p>Thank you for your continued trust and partnership.</p>");
+
+            var client = await _unitOfWork.User.Get(u => u.Id == labTest!.Sample.ChainOfCustody.CreatedBy) ?? new User();
+
+            if (client == null || string.IsNullOrWhiteSpace(client.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active client email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var clientEmail = new List<string> { client.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: clientEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to Client.");
+        }
+
+        public async Task SendEmailLabTestToCertify(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Assigned for Certification ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"},</p>");
+            sb.AppendLine("<p>This is to inform you that you have been assigned to <strong>certify</strong> the following <strong>Laboratory Test Report (LTR)</strong>. The report is now ready for your review and certification.</p>");
+
+            sb.AppendLine("<p>Below are the details of the laboratory test report:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Please log in to the <strong>Laboratory Information Management System (LIMS)</strong> to review and complete the certification process at your earliest convenience.</p>");
+
+            sb.AppendLine("<p>Thank you for your prompt attention.</p>");
+            sb.AppendLine("<p><strong>Laboratory Information Management System (LIMS)</strong><br/>");
+            sb.AppendLine($"Tested by: {labTest?.CreatedByUser?.FullName ?? ""}</p>");
+
+            var certifier = await _unitOfWork.User.Get(u => u.Id == labTest!.CertifiedById) ?? new User();
+
+            if (certifier == null || string.IsNullOrWhiteSpace(certifier.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active certifier email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var certifierEmail = new List<string> { certifier.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: certifierEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to Certifier.");
+        }
+
+        public async Task SendEmailLabTestToApprove(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Assigned for Approval ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.ApprovedBy?.FullName ?? "Certifier"},</p>");
+            sb.AppendLine("<p>This is to inform you that you have been assigned to <strong>approve</strong> the following <strong>Laboratory Test Report (LTR)</strong>. The report is now ready for your review and approval.</p>");
+
+            sb.AppendLine("<p>Below are the details of the laboratory test report:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Please log in to the <strong>Laboratory Information Management System (LIMS)</strong> to review and complete the approval process at your earliest convenience.</p>");
+
+            sb.AppendLine("<p>Thank you for your prompt attention.</p>");
+            sb.AppendLine("<p><strong>Laboratory Information Management System (LIMS)</strong><br/>");
+            sb.AppendLine($"Tested by: {labTest?.CreatedByUser?.FullName ?? ""}</p>");
+
+            var approver = await _unitOfWork.User.Get(u => u.Id == labTest!.ApprovedById) ?? new User();
+
+            if (approver == null || string.IsNullOrWhiteSpace(approver.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active approver email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var approverEmail = new List<string> { approver.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: approverEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Laboratory Test Certify/Email", "Notification email sent to Approver.");
+        }
+
+        public async Task SendEmailLabTestCertified(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Certified - ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""},</p>");
+            sb.AppendLine("<p>We are pleased to inform you that the <strong>Laboratory Test Report (LTR)</strong> has been <strong>successfully certified</strong>.</p>");
+
+            sb.AppendLine("<p>Below are the details of the certified laboratory test:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample.ChainOfCustody.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample.Product.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>The Laboratory Test Report is now officially certified and available for your review and record.</p>");
+            sb.AppendLine("<p>Thank you for your continued trust and partnership.</p>");
+
+            var client = await _unitOfWork.User.Get(u => u.Id == labTest!.Sample.ChainOfCustody.CreatedBy) ?? new User();
+
+            if (client == null || string.IsNullOrWhiteSpace(client.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Certified/Email",
+                    "No active client email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var clientEmail = new List<string> { client.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: clientEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Laboratory Test Certified/Email", "Notification email sent to Client.");
+        }
+
+        public async Task SendEmailLabTestApproved(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Approved - ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""},</p>");
+            sb.AppendLine("<p>We are pleased to inform you that your <strong>Laboratory Test Report (LTR)</strong> has been <strong>officially approved</strong>.</p>");
+            sb.AppendLine("<p>The report is now available and ready for printing.</p>");
+
+            sb.AppendLine("<p>Below are the details of your approved laboratory test:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample.ChainOfCustody.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample.Product.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>You may now print the approved Laboratory Test Report from the system.</p>");
+            sb.AppendLine("<p>Thank you for your continued trust and partnership.</p>");
+
+            var client = await _unitOfWork.User.Get(u => u.Id == labTest!.Sample.ChainOfCustody.CreatedBy) ?? new User();
+
+            if (client == null || string.IsNullOrWhiteSpace(client.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Approved/Email",
+                    "No active client email found. Email notification skipped."
+                );
+                return;
+            }
+
+            var clientEmail = new List<string> { client.Email.Trim() };
+
+            await _emailService.SendEmail(
+                toEmail: clientEmail,
+                ccEmail: new List<string>(),
+                bccEmail: new List<string>(),
+                subject: subject,
+                body: sb.ToString(),
+                urlPath: string.Empty,
+                attachments: null
+            );
+
+            await _activityLoggerService.LogInfoAsync("Laboratory Test Approved/Email", "Notification email sent to Client.");
         }
     }
 }
