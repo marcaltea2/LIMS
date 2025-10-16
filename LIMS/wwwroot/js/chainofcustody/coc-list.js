@@ -7,9 +7,6 @@
             url: listUrl,
             type: 'GET',
             dataSrc: function (json) {
-                //console.log("🔍 Raw response:", json);
-                //console.log("🔍 Response type:", typeof json);
-                //console.log("🔍 Response length:", json ? json.length : 'null/undefined');
                 return json;
             }
         },

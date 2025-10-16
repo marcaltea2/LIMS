@@ -94,17 +94,15 @@ namespace Applications.Services
                 if (isAzureAdUser)
                 {
                     azureToken = await _azureADService.GetAzureAdToken();
-                   
+                    accessToken = await _tokenService.GetToken(azureToken!);
+
+                    var tokenResponse = JsonConvert.DeserializeObject<TokenResponse>(accessToken);
+                    await SendEmailWithTemplate(request, tokenResponse!.token!);
                 }
                 else
                 {
-                    azureToken = await _azureADService.GetAzureAdExternalToken();
+                    await SendEmailLocal(request);
                 }
-
-                accessToken = await _tokenService.GetToken(azureToken!);
-                var tokenResponse = JsonConvert.DeserializeObject<TokenResponse>(accessToken);
-                await SendEmailWithTemplate(request, tokenResponse!.token!);
-                //await SendEmailWithTemplate(request, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJqZGJlbGFub0BwZXRyb24uY29tIiwianRpIjoiNzQ3ZWU1ZTItMjkxZS00MjE4LWI4YjctMGJiYzc1NmNhNDQ3IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIlBCTy1BRE1JTklTVFJBVE9SIiwiR0xPQkFMLVVTRVIiLCJQUUlELUFTU0lHTi1URVJNSU5BTCJdLCJleHAiOjE3OTY0MjU5NzMsImlzcyI6IlBldHJvbkJhY2tlbmRBUEkiLCJhdWQiOiJQZXRyb25DbGllbnRzIn0.wRrox7HvU_NSZzAl_L0zlQzstrBEOL3yQIBtdyqsA7o");
             }
             catch (Exception ex)
             {
@@ -158,6 +156,126 @@ namespace Applications.Services
                 return 1;
             else 
                 return 0;
+        }
+
+        private async Task<bool> SendEmailLocal(EmailRequest email)
+        {
+            try
+            {
+                using (var emailMessage = new MimeMessage())
+                {
+                    #region Sender and Recipients
+                    emailMessage.From.Add(new MailboxAddress("Petron - LIMS",
+                                                             _configuration["EmailSettings:SenderEmail"]
+                                         ));
+
+                    AddRecipients(email, emailMessage);
+                    #endregion
+
+                    #region Subject and Body
+                    emailMessage.Subject = email.Subject;
+
+                    var emailBodyBuilder = new BodyBuilder
+                    {
+                        HtmlBody = email.Body
+                    };
+
+                    if (email.Attachments != null)
+                    {
+                        foreach (var attachment in email.Attachments!)
+                        {
+                            emailBodyBuilder.Attachments.Add(attachment.FileName, attachment.OpenReadStream());
+                        }
+                    }
+
+                    emailMessage.Body = emailBodyBuilder.ToMessageBody();
+                    #endregion
+
+                    using (var smtp = new SmtpClient())
+                    {
+                        await smtp.ConnectAsync(_configuration["EmailSettings:SmtpServer"],
+                                                Convert.ToInt32(_configuration["EmailSettings:Port"]),
+                                                MailKit.Security.SecureSocketOptions.Auto);
+                        await smtp.SendAsync(emailMessage);
+                        await smtp.DisconnectAsync(true);
+                    }
+                }
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void AddRecipients(EmailRequest template, MimeMessage emailMessage)
+        {
+            foreach (var emailTo in template.To)
+            {
+                var trimmedEmail = emailTo?.Trim();
+
+                if (string.IsNullOrEmpty(trimmedEmail))
+                    continue;
+
+                if (!IsValidEmail(trimmedEmail))
+                    throw new Exception($"{trimmedEmail} is not a valid email (to)");
+
+                emailMessage.To.Add(new MailboxAddress("Email Receiver", trimmedEmail));
+            }
+
+            foreach (var emailTo in template.To)
+            {
+                var trimmed = emailTo?.Trim();
+
+                if (string.IsNullOrEmpty(trimmed))
+                    continue;
+
+                if (!IsValidEmail(trimmed))
+                    throw new Exception($"{trimmed} is not a valid email (to)");
+
+                emailMessage.To.Add(new MailboxAddress("Email Receiver", trimmed));
+            }
+
+            foreach (var ccTo in template.Cc)
+            {
+                var trimmed = ccTo?.Trim();
+
+                if (string.IsNullOrEmpty(trimmed))
+                    continue;
+
+                if (!IsValidEmail(trimmed))
+                    throw new Exception($"{trimmed} is not a valid email (cc)");
+
+                emailMessage.Cc.Add(new MailboxAddress("Cc Receiver", trimmed));
+            }
+
+            foreach (var bccTo in template.Bcc)
+            {
+                var trimmed = bccTo?.Trim();
+
+                if (string.IsNullOrEmpty(trimmed))
+                    continue;
+
+                if (!IsValidEmail(trimmed))
+                    throw new Exception($"{trimmed} is not a valid email (bcc)");
+
+                emailMessage.Bcc.Add(new MailboxAddress("Bcc Receiver", trimmed));
+            }
+
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+                return addr.Address == email;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

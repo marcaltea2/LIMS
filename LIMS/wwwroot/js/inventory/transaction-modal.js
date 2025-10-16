@@ -65,7 +65,6 @@
                             }
 
                             if (element.attr("name").toLowerCase() === "transactiontype") {
-                                console.log("TransactionType from server:", transaction.transactionType);
                                 element.val(transaction[key].toString()).trigger("change");
                             }
 

@@ -49,7 +49,7 @@ builder.Services.Configure<OpenIdConnectOptions>(
 
                 if (string.IsNullOrEmpty(accessToken))
                 {
-                    Console.WriteLine("⚠ No access_token found!");
+                    Console.WriteLine("No access_token found!");
                 }
 
                 var azureLoginService = context.HttpContext.RequestServices
