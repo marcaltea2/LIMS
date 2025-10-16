@@ -12,8 +12,8 @@ namespace Applications.Interfaces
 {
     public interface IInventoryTransactionService
     {
-        Task<InventoryTransactionDto> Save(InventoryTransactionDto dto);
-        Task<InventoryTransactionDto> Update(InventoryTransactionDto dto);
+        Task<(InventoryTransactionDto transaction, int LatestQuantity, bool IsCritical)> Save(InventoryTransactionDto dto);
+        Task<(InventoryTransactionDto transaction, int LatestQuantity, bool IsCritical)> Update(InventoryTransactionDto dto);
         Task<bool> Delete(int id);
         Task<InventoryTransactionDto?> Get(Expression<Func<InventoryTransaction, bool>> filter, string? includeProperties = null);
         Task<IEnumerable<InventoryTransactionDto>?> GetAll(Expression<Func<InventoryTransaction, bool>>? filter = null, string? includeProperties = null);

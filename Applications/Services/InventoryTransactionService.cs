@@ -37,42 +37,42 @@ namespace Applications.Services
             _emailService = emailService;   
         }
 
-        public async Task<InventoryTransactionDto> Save(InventoryTransactionDto dto)
+        public async Task<(InventoryTransactionDto transaction, int LatestQuantity, bool IsCritical)> Save(InventoryTransactionDto dto)
         {
             var transaction = _mapper.Map<InventoryTransaction>(dto);
 
             transaction.CreatedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             transaction.CreatedDate = DateTime.UtcNow;
 
-            await _unitOfWork.InventoryTransaction.SaveTransaction(transaction);
+            var (savedTransaction, latestQuantity, isCritical) = await _unitOfWork.InventoryTransaction.SaveTransaction(transaction);
 
-            await _unitOfWork.Save();
-
-            transaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId))!;
-            transaction.LabLocation = (await _unitOfWork.LabLocation.Get(l => l.LabLocationId == transaction.LabLocationId))!;
+            savedTransaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId, includeProperties:"InventoryItemCategory"))!;
+            savedTransaction.LabLocation = (await _unitOfWork.LabLocation.Get(l => l.LabLocationId == transaction.LabLocationId))!;
 
             await _activityLoggerService.LogInfoAsync("InventoryTransaction/Save", $"Inventory transaction has been created.");
 
-            return _mapper.Map<InventoryTransactionDto>(transaction);
+            var transactionDto = _mapper.Map<InventoryTransactionDto>(savedTransaction);
+
+            return (transactionDto, latestQuantity, isCritical);
         }
 
-        public async Task<InventoryTransactionDto> Update(InventoryTransactionDto dto)
+        public async Task<(InventoryTransactionDto transaction, int LatestQuantity, bool IsCritical)> Update(InventoryTransactionDto dto)
         {
             var transaction = _mapper.Map<InventoryTransaction>(dto);
 
             transaction.ModifiedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             transaction.ModifiedDate = DateTime.UtcNow;
 
-            await _unitOfWork.InventoryTransaction.UpdateTransaction(transaction);
+            var (updatedTransaction, latestQuantity, isCritical) = await _unitOfWork.InventoryTransaction.UpdateTransaction(transaction);
 
-            await _unitOfWork.Save();
-
-            transaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId))!;
+            transaction.InventoryItem = (await _unitOfWork.InventoryItem.Get(i => i.ItemId == transaction.ItemId, includeProperties:"InventoryItemCategory"))!;
             transaction.LabLocation = (await _unitOfWork.LabLocation.Get(l => l.LabLocationId == transaction.LabLocationId))!;
 
             await _activityLoggerService.LogInfoAsync("InventoryTransaction/Update", $"Inventory Transaction has been updated.");
 
-            return _mapper.Map<InventoryTransactionDto>(transaction);
+            var transactionDto = _mapper.Map<InventoryTransactionDto>(updatedTransaction);
+
+            return (transactionDto, latestQuantity, isCritical);
         }
 
         public async Task<bool> Delete(int id)

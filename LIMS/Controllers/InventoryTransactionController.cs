@@ -4,6 +4,7 @@ using Applications.Services;
 using Common.Constants;
 using Common.Helpers.Models;
 using Domain.Constants;
+using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -86,16 +87,18 @@ namespace LIMS.Controllers
 
             try
             {
-                var savedTransaction = isEdit
-                ? await _inventoryTransactionService.Update(dto)
-                : await _inventoryTransactionService.Save(dto);
+                var (transaction, latestQuantity, isCritical) = isEdit
+                                                                ? await _inventoryTransactionService.Update(dto)
+                                                                : await _inventoryTransactionService.Save(dto);
 
                 return Json(new
                 {
                     success = true,
                     message = isEdit ? "Transaction updated successfully." : "Transaction added successfully.",
                     isEdit,
-                    data = savedTransaction
+                    data = transaction,
+                    latestQuantity,
+                    isCritical
                 });
             }
             catch (InvalidOperationException ex)
@@ -137,6 +140,29 @@ namespace LIMS.Controllers
                 success = true,
                 message = "Transaction deleted successfully."
             });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailCritical([FromBody] InventoryRequest request)
+        {
+            try
+            {
+                await _inventoryTransactionService.SendEmailInventoryCrticialLevel(request.Item, request.Qty);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Inventory transaction saved and critical level email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
         }
     }
 }

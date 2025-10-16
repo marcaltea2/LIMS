@@ -19,23 +19,17 @@ namespace Data_Access.Repositories
             _db = db;
         }
 
-        public async Task<InventoryTransaction> SaveTransaction(InventoryTransaction transaction)
+        public async Task<(InventoryTransaction, int LatestQuantity, bool IsCritical)> SaveTransaction(InventoryTransaction transaction)
         {
-            int currentStock = await GetItemStock(transaction.ItemId);
-
-            // Validation for Out transaction
-            if (transaction.TransactionType == TransactionType.Out &&
-                transaction.Quantity > currentStock)
-            {
-                throw new InvalidOperationException("Not enough stock available to perform this transaction.");
-            }
+            await ValidateStock(transaction);
 
             _db.InventoryTransactions.Add(transaction);
+            await _db.SaveChangesAsync();
 
-            return transaction;
+            return await GetStockResult(transaction.ItemId, transaction);
         }
 
-        public async Task<InventoryTransaction> UpdateTransaction(InventoryTransaction transaction)
+        public async Task<(InventoryTransaction Transaction, int LatestQuantity, bool IsCritical)> UpdateTransaction(InventoryTransaction transaction)
         {
             var existing = await _db.InventoryTransactions.FindAsync(transaction.TransactionId);
             if (existing == null)
@@ -58,7 +52,9 @@ namespace Data_Access.Repositories
             existing.ModifiedById = transaction.ModifiedById;
             existing.ModifiedDate = DateTime.Now;
 
-            return existing;
+            await _db.SaveChangesAsync();
+
+            return await GetStockResult(transaction.ItemId, existing);
         }
 
         public async Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks(int? categoryId = null)
@@ -175,6 +171,33 @@ namespace Data_Access.Repositories
             return stockIn - stockOut;
         }
 
+        private async Task ValidateStock(InventoryTransaction transaction, int? excludeTransactionId = null)
+        {
+            int currentStock = await GetItemStock(transaction.ItemId, excludeTransactionId);
+
+            if (transaction.TransactionType == TransactionType.Out &&
+                transaction.Quantity > currentStock)
+            {
+                string message = excludeTransactionId == null
+                    ? "Not enough stock available to perform this transaction."
+                    : "Not enough stock available after update.";
+
+                throw new InvalidOperationException(message);
+            }
+        }
+
+        private async Task<(InventoryTransaction Transaction, int LatestQuantity, bool IsCritical)> GetStockResult(int itemId, InventoryTransaction transaction)
+        {
+            int latestStock = await GetItemStock(itemId);
+
+            var item = await _db.InventoryItems
+                .AsNoTracking()
+                .FirstOrDefaultAsync(i => i.ItemId == itemId);
+
+            bool isCritical = item != null && latestStock <= item.CriticalLevel;
+
+            return (transaction, latestStock, isCritical);
+        }
 
     }
 }

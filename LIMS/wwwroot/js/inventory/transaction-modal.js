@@ -111,27 +111,81 @@
         }
 
         let formData = form.serialize();
+        let originalButtonText = submitButton.html();
 
         // Mark as submitting and disable button
         form.data('submitting', true);
-        let originalButtonText = submitButton.html();
         submitButton.prop('disabled', true);
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
+
+        const sendEmail = (item, qty) => {
+            submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span> Sending Email...');
+
+            return $.ajax({
+                    url: `/InventoryTransaction/SendEmailCritical`,
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ item, qty }),
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: "Critical Level Alert Sent",
+                                text: response.message,
+                                icon: "success",
+                                confirmButtonText: "OK"
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: response.message,
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function (response) {
+                        Swal.fire({
+                            title: "Error",
+                            text: "An unexpected error occurred while sending the email.",
+                            icon: "error"
+                        });
+                    },
+                    complete: function () {
+                        submitButton.prop("disabled", false).html(originalButtonText);
+                    }
+                });
+        };
 
         $.ajax({
             url: "/InventoryTransaction/Save",
             type: "POST",
             data: formData,
             success: function (response) {
-
                 if (response.success) {
-                    Swal.fire({
-                        title: "Success!",
-                        text: response.message,
-                        icon: "success",
-                        timer: 1500,
-                        showConfirmButton: false
-                    });
+                    if (response.isCritical) {
+                        sendEmail(response.data.inventoryItem, response.latestQuantity)
+                            .then(() => {
+                                Swal.fire({
+                                    title: "Critical Inventory Level Reached",
+                                    text: "An email notification has been sent.",
+                                    icon: "warning",
+                                    confirmButtonText: "OK"
+                                });
+                            })
+                            .always(() => {
+                                // Reset after sending email
+                                submitButton.prop('disabled', false);
+                                submitButton.html(originalButtonText);
+                            });
+                    } else {
+                        Swal.fire({
+                            title: "Success!",
+                            text: response.message,
+                            icon: "success",
+                            confirmButtonText: "OK"
+                        });
+                        submitButton.prop('disabled', false);
+                        submitButton.html(originalButtonText);
+                    }
 
                     // If editing an existing row
                     if (response.isEdit) {
@@ -164,12 +218,15 @@
 
                         resetTransactionForm();
                     }
+                    
                 } else {
                     Swal.fire({
                         title: "Error",
                         text: response.message,
                         icon: "error"
                     });
+                    submitButton.prop('disabled', false);
+                    submitButton.html(originalButtonText);
                 }
             },
             error: function (xhr, status, error) {
@@ -179,11 +236,8 @@
                     icon: "error"
                 });
             },
-            complete: function () {
-                // Always reset state regardless of success/error
+            complete: function (response) {
                 form.data('submitting', false);
-                submitButton.prop('disabled', false);
-                submitButton.html(originalButtonText);
             }
         });
     });
