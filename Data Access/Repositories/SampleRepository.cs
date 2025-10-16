@@ -50,7 +50,6 @@ namespace Data_Access.Repositories
             {
                 await connection.OpenAsync();
 
-                // 1️⃣ Update the sample status using your stored procedure
                 var updateParams = new DynamicParameters();
                 updateParams.Add("@SampleId", sample.SampleId, DbType.Guid);
                 updateParams.Add("@IsReceived", sample.IsReceived);
@@ -62,7 +61,7 @@ namespace Data_Access.Repositories
                 updateParams.Add("@Remarks", sample.Remarks);
 
                 await connection.ExecuteAsync(
-                    "UpdateSampleStatus",
+                    "sp_UpdateSampleStatus",
                     updateParams,
                     commandType: CommandType.StoredProcedure
                 );
@@ -99,7 +98,7 @@ namespace Data_Access.Repositories
             var parameters = new DynamicParameters();
             parameters.Add("@SampleId", sampleId, DbType.Guid);
 
-            using var multi = await connection.QueryMultipleAsync("GetSampleFull", parameters, commandType: CommandType.StoredProcedure);
+            using var multi = await connection.QueryMultipleAsync("sp_GetSampleFull", parameters, commandType: CommandType.StoredProcedure);
 
             var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
             if (sample == null) return null;
