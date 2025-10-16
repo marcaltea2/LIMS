@@ -145,7 +145,13 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Certify(int labTestId)
         {
             var result = await _laboratoryTestService.CertifyLabTest(labTestId);
-            return Json(new { success = result, message = "Laboratory Test certified successfully." });
+            var data = await _laboratoryTestService.Get(labTestId);
+            return Json(new 
+            { 
+                success = result, 
+                message = "Laboratory Test certified successfully.",
+                data
+            });
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
@@ -154,7 +160,14 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Approve(int labTestId)
         {
             var result = await _laboratoryTestService.ApproveLabTest(labTestId);
-            return Json(new { success = result, message = "Laboratory Test approved successfully." });
+            var data = await _laboratoryTestService.Get(labTestId);
+
+            return Json(new 
+            { 
+                success = result, 
+                message = "Laboratory Test approved successfully.",
+                data
+            });
         }
 
         [HttpPost]
@@ -225,7 +238,7 @@ namespace LIMS.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SendEmailLabTestCertified([FromBody] LaboratoryTestDto labTest)
+        public async Task<IActionResult> SendEmailCertify([FromBody] LaboratoryTestDto labTest)
         {
             try
             {
@@ -249,7 +262,7 @@ namespace LIMS.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SendEmailLabTestApproved([FromBody] LaboratoryTestDto labTest)
+        public async Task<IActionResult> SendEmailApprove([FromBody] LaboratoryTestDto labTest)
         {
             try
             {

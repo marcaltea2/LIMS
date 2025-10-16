@@ -244,20 +244,65 @@ function updateLabTest(action, labTestId, $btn) {
         Processing...
     `);
 
+    const sendEmail = (action, data) => {
+        $btn.html('<span class="spinner-border spinner-border-sm me-2"></span> Sending Email...');
+
+        $.ajax({
+            url: `/LaboratoryTest/SendEmail${action}`,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire({
+                        title: "Success!",
+                        text: response.message,
+                        icon: "success",
+                        confirmButtonText: "OK"
+                    }).then(() => {
+                        window.location.href = returnUrl;
+                    });
+                } else {
+                    Swal.fire({
+                        title: "Error",
+                        text: response.message,
+                        icon: "error"
+                    });
+                }
+            },
+            error: function (response) {
+                Swal.fire({
+                    title: "Error",
+                    text: "An unexpected error occurred while sending the email.",
+                    icon: "error"
+                });
+            },
+            complete: function () {
+                $btn.prop("disabled", false).html(originalText);
+            }
+        });
+    };
+
     $.ajax({
         url: `/LaboratoryTest/${action}`,
         type: "POST",
         data: { labTestId: labTestId },
         success: function (response) {
             if (response.success) {
-                Swal.fire({
-                    title: "Success!",
-                    text: response.message,
-                    icon: "success",
-                    confirmButtonText: "OK"
-                }).then(() => {
-                    window.location.href = returnUrl;
-                });
+                if (action === "Certify" || action === "Approve") {
+                    sendEmail(action, response.data);
+                } else {
+                    Swal.fire({
+                        title: "Success!",
+                        text: response.message || "Operation completed successfully.",
+                        icon: "success",
+                        confirmButtonText: "OK"
+                    }).then(() => {
+                        window.location.href = returnUrl;
+                    });
+
+                    $btn.prop("disabled", false).html(originalText);
+                }
             } else {
                 Swal.fire({
                     title: "Error!",
@@ -265,6 +310,7 @@ function updateLabTest(action, labTestId, $btn) {
                     icon: "error",
                     confirmButtonText: "OK"
                 });
+                $btn.prop("disabled", false).html(originalText);
             }
         },
         error: function () {
@@ -274,8 +320,6 @@ function updateLabTest(action, labTestId, $btn) {
                 icon: "error",
                 confirmButtonText: "OK"
             });
-        },
-        complete: function () {
             $btn.prop("disabled", false).html(originalText);
         }
     });
