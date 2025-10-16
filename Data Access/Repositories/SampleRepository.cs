@@ -46,23 +46,31 @@ namespace Data_Access.Repositories
 
         public async Task<Sample?> UpdateStatus(Sample sample)
         {
-            var existingSample = await _db.Samples
-                    .FirstOrDefaultAsync(s => s.SampleId == sample.SampleId);
-
-            if (existingSample == null)
+            using (var connection = new SqlConnection(_connectionString))
             {
-                return null;
+                await connection.OpenAsync();
+
+                // 1️⃣ Update the sample status using your stored procedure
+                var updateParams = new DynamicParameters();
+                updateParams.Add("@SampleId", sample.SampleId, DbType.Guid);
+                updateParams.Add("@IsReceived", sample.IsReceived);
+                updateParams.Add("@DateReceived", sample.DateReceived);
+                updateParams.Add("@ReceivedById", sample.ReceivedById);
+                updateParams.Add("@IsReturned", sample.IsReturned);
+                updateParams.Add("@DateReturned", sample.DateReturned);
+                updateParams.Add("@ReturnedById", sample.ReturnedById);
+                updateParams.Add("@Remarks", sample.Remarks);
+
+                await connection.ExecuteAsync(
+                    "UpdateSampleStatus",
+                    updateParams,
+                    commandType: CommandType.StoredProcedure
+                );
+                
             }
 
-            existingSample.IsReceived = sample.IsReceived;
-            existingSample.DateReceived = sample.DateReceived;
-            existingSample.ReceivedById = sample.ReceivedById;
-            existingSample.IsReturned = sample.IsReturned;
-            existingSample.DateReturned = sample.DateReturned;
-            existingSample.ReturnedById = sample.ReturnedById;
-            existingSample.Remarks = sample.Remarks;
-
-            return existingSample;
+            var result = await GetSample(sample.SampleId);
+            return result;
         }
 
         public async Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId)
@@ -83,6 +91,37 @@ namespace Data_Access.Repositories
 
                 return samples;
             }
+        }
+
+        private async Task<Sample?> GetSample(Guid sampleId)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            var parameters = new DynamicParameters();
+            parameters.Add("@SampleId", sampleId, DbType.Guid);
+
+            using var multi = await connection.QueryMultipleAsync("GetSampleFull", parameters, commandType: CommandType.StoredProcedure);
+
+            var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
+            if (sample == null) return null;
+
+            sample.Product = await multi.ReadFirstOrDefaultAsync<Product>();
+            sample.Product.ProductType = await multi.ReadFirstOrDefaultAsync<ProductType>();
+            sample.SampleStatus = await multi.ReadFirstOrDefaultAsync<SampleStatus>();
+
+            sample.ChainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
+            if (sample.ChainOfCustody != null)
+            {
+                sample.ChainOfCustody.Client = await multi.ReadFirstOrDefaultAsync<Client>();
+                sample.ChainOfCustody.CreatedByUser = await multi.ReadFirstOrDefaultAsync<User>();
+                sample.ChainOfCustody.ModifiedByUser = await multi.ReadFirstOrDefaultAsync<User>();
+            }
+
+            sample.LaboratoryTest = await multi.ReadFirstOrDefaultAsync<LaboratoryTest>();
+            sample.RequiredTest = await multi.ReadFirstOrDefaultAsync<RequiredTest>();
+            sample.ReturnedBy = await multi.ReadFirstOrDefaultAsync<User>();
+            sample.ReceivedBy = await multi.ReadFirstOrDefaultAsync<User>();
+
+            return sample;
         }
     }
 }

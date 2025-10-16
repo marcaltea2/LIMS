@@ -12,7 +12,7 @@ namespace Applications.Interfaces
 {
     public interface ISampleService
     {
-        Task<Sample?> UpdateStatus(SampleDto sampleDto);
+        Task<SampleDto?> UpdateStatus(SampleDto sampleDto);
         Task<SampleDto?> Get(Guid sampleId);
         Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId);
         Task SendEmailSampleReturn(SampleDto sample);

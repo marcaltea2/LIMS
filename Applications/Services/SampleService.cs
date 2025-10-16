@@ -36,7 +36,7 @@ namespace Applications.Services
             _emailService = emailService;
         }
 
-        public async Task<Sample?> UpdateStatus(SampleDto sampleDto)
+        public async Task<SampleDto?> UpdateStatus(SampleDto sampleDto)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             var sample = _mapper.Map<Sample>(sampleDto);
@@ -50,7 +50,7 @@ namespace Applications.Services
 
             await _activityLoggerService.LogInfoAsync("Sample/UpdateStatus", "Request Sample for testing (Received/Returned) has been updated.");
 
-            return updatedSample;
+            return _mapper.Map<SampleDto>(updatedSample);
         }
 
         public async Task<SampleDto?> Get(Guid sampleId)

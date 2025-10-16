@@ -152,62 +152,103 @@
 
         form.data('submitting', true);
         let originalButtonText = submitButton.html();
-        submitButton.prop('disabled', true);
-        submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         let formData = $(this).serialize();
+
+        const sendEmail = (data) => {
+            submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
+
+            if (data.isReceived) {
+                message = 'Sample received and email sent to client successfully.';
+            } else if (data.isReturned) {
+                message = 'Sample returned and email sent to client successfully.';
+            } else {
+                message = 'Sample updated successfully.';
+            }
+
+            $.ajax({
+                url: '/Samples/SendEmailSamples',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (response) {
+                    if (response.success) {
+                        $('#sampleModal').modal('hide');
+                        $("#sampleForm")[0].reset();
+
+                        Swal.fire({
+                            title: "Success!",
+                            text: message.success,
+                            icon: "success",
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+
+                        let rowIndex = samplesTable.rows().indexes().filter(function (index) {
+                            return samplesTable.cell(index, 0).data() == response.data.sampleId;
+                        });
+
+                        if (rowIndex.length > 0) {
+                            let row = samplesTable.row(rowIndex[0]);
+
+                            // Format the date for display
+                            let sampledDate = new Date(response.data.sampledDate);
+                            let formattedDate = sampledDate.toLocaleDateString('en-US', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: '2-digit'
+                            });
+
+                            // Update each cell
+                            row.cell(rowIndex[0], 2).data(response.data.clientName);
+                            row.cell(rowIndex[0], 3).data(response.data.product.productName);
+                            row.cell(rowIndex[0], 4).data(response.data.sampleSource);
+                            row.cell(rowIndex[0], 5).data(response.data.sampledDate);
+                            row.cell(rowIndex[0], 6).data(response.data.quantity);
+                            row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
+                            row.cell(rowIndex[0], 8).data(
+                                response.data.isReceived ? "Received" :
+                                    response.data.isReturned ? "Returned" : ""
+                            );
+                            row.cell(rowIndex[0], 9).data(response.data.remarks);
+
+                            // Redraw the table to reflect changes
+                            samplesTable.draw(false);
+                        }
+                    } else {
+                        Swal.fire({
+                            title: "Error",
+                            text: messages.warning + response.message,
+                            icon: "error"
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        title: "Error",
+                        text: messages.warning + 'failed to send email.',
+                        icon: "error"
+                    });
+                },
+                complete: function () {
+                    form.data('submitting', false);
+                    submitButton.prop('disabled', false);
+                    submitButton.html(originalButtonText);
+                }
+            });
+        };
 
         $.ajax({
             url: "/Samples/UpdateStatus",
             type: "POST",
             data: formData,
+            beforeSend: function () {
+                submitButton.prop('disabled', true);
+                submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
+            },
             success: function (response) {
                 if (response.success) {
-                    $('#sampleModal').modal('hide');
-                    $("#sampleForm")[0].reset();
-
-                    Swal.fire({
-                        title: "Success!",
-                        text: response.message,
-                        icon: "success",
-                        timer: 1500,
-                        showConfirmButton: false
-                    });
-
-                    let rowIndex = samplesTable.rows().indexes().filter(function (index) {
-                        return samplesTable.cell(index, 0).data() == response.data.sampleId;
-                    });
-
-                    if (rowIndex.length > 0) {
-                        let row = samplesTable.row(rowIndex[0]);
-
-                        // Format the date for display
-                        let sampledDate = new Date(response.data.sampledDate);
-                        let formattedDate = sampledDate.toLocaleDateString('en-US', {
-                            day: '2-digit',
-                            month: 'short',
-                            year: '2-digit'
-                        });
-
-                        // Update each cell individually
-                        row.cell(rowIndex[0], 2).data(response.data.clientName);
-                        row.cell(rowIndex[0], 3).data(response.data.product.productName);
-                        row.cell(rowIndex[0], 4).data(response.data.sampleSource);
-                        row.cell(rowIndex[0], 5).data(response.data.sampledDate); // Keep ISO format for sorting
-                        row.cell(rowIndex[0], 6).data(response.data.quantity);
-                        row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
-                        row.cell(rowIndex[0], 8).data(
-                            response.data.isReceived ? "Received" :
-                                response.data.isReturned ? "Returned" : ""
-                        );
-                        row.cell(rowIndex[0], 9).data(response.data.remarks);
-
-                        // Redraw the table to reflect changes
-                        samplesTable.draw(false);
-                    }
-
-                    //sampleModal.hide();
-                    //$("#sampleForm")[0].reset();
+                    sendEmail(response.data);
                 } else {
                     Swal.fire({
                         title: "Error",
@@ -215,12 +256,7 @@
                         icon: "error"
                     });
                 }
-            },
-            complete: function () {
-                form.data('submitting', false);
-                submitButton.prop('disabled', false);
-                submitButton.html(originalButtonText);
-            }
+            }            
         });
     });
 });

@@ -89,6 +89,41 @@ namespace LIMS.Controllers
             }
         }
 
+        [HttpPost]
+        public async Task<IActionResult> SendEmailSamples([FromBody]SampleDto sample)
+        {
+            try
+            {
+                if (sample.IsReceived)
+                {
+                    await _sampleService.SendEmailSampleReceived(sample);
+                }
+                else if(sample.IsReturned)
+                {
+                    await _sampleService.SendEmailSampleReturn(sample);
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = sample.IsReceived
+                                ? "Sample received and email sent to client successfully."
+                                : sample.IsReturned
+                                    ? "Sample returned and email sent to client successfully."
+                                    : "Sample updated successfully.",
+                    data = sample
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
         private IActionResult LoadSampleView(string category, string title, string viewName)
         {
             var role = User.GetUserRole();
