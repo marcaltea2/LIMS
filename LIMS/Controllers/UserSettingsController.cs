@@ -83,7 +83,7 @@ namespace LIMS.Controllers
                     user.ESignature = Convert.FromBase64String(base64Data);
                 }
 
-                await _userService.Update(user);
+                await _userService.UpdateSettings(user);
 
                 return Json(new { success = true, message = "User settings updated successfully." });
             }

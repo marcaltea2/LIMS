@@ -151,6 +151,7 @@ namespace Data_Access.Repositories
 
             var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
             var product = await multi.ReadFirstOrDefaultAsync<Product>();
+            var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
             var testResults = (await multi.ReadAsync<TestResult>()).ToList();
@@ -161,10 +162,22 @@ namespace Data_Access.Repositories
 
                 if (client != null)
                 {
-                    sample.ChainOfCustody = new ChainOfCustody
+                    if (chainOfCustody != null)
                     {
-                        Client = client
-                    };
+                        chainOfCustody.Client = client;
+
+                        chainOfCustody.CreatedByUser = users
+                                .FirstOrDefault(u => u.Id == chainOfCustody.CreatedBy);
+
+                        sample.ChainOfCustody = chainOfCustody;
+                    }
+                    else
+                    {
+                        sample.ChainOfCustody = new ChainOfCustody
+                        {
+                            Client = client
+                        };
+                    }
                 }
 
                 labTest.Sample = sample;

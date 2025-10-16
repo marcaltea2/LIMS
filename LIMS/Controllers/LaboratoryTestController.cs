@@ -58,7 +58,7 @@ namespace LIMS.Controllers
             }
 
             // Creating new lab test
-            var sample = await _sampleService.Get(sampleId);
+            var sample = await _sampleService.GetSample(sampleId);
             if (sample == null)
                 return NotFound("Sample not found.");
 
@@ -95,6 +95,8 @@ namespace LIMS.Controllers
             {
                 success = true,
                 message = isEdit ? "Laboratory Test updated successfully." : "Laboratory Test added successfully.",
+                data = dto,
+                isEdit
             });
         }
 
@@ -124,9 +126,6 @@ namespace LIMS.Controllers
                 UserRole = role,
                 isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy
             };
-
-            // Cache the data for Print action
-            //TempData[$"LabTest_{labTestId}"] = JsonSerializer.Serialize(labTest);
 
             return Json(vm);
         }
@@ -198,6 +197,77 @@ namespace LIMS.Controllers
             catch (Exception ex)
             {
                 return StatusCode(500, $"Failed to generate report: {ex.Message}");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailLabTest([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                await _laboratoryTestService.SendEmailLabTestCreated(labTest);
+                await _laboratoryTestService.SendEmailLabTestToCertify(labTest);
+                
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test saved and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailLabTestCertified([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                await _laboratoryTestService.SendEmailLabTestCertified(labTest);
+                await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test certified and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailLabTestApproved([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                await _laboratoryTestService.SendEmailLabTestApproved(labTest);
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test approved and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
             }
         }
 

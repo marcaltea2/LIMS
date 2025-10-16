@@ -78,8 +78,6 @@ namespace Data_Access.Repositories
             user.NormalizedUserName = userDomain.UserName?.ToUpper();
             user.NormalizedEmail = userDomain.Email?.ToUpper();
             user.RoleId = userDomain.RoleId;
-            user.PRCSealImage = userDomain.PRCSealImage;
-            user.ESignature = userDomain.ESignature;
 
             // Handle password reset if external
             if (!userDomain.IsInternal && !string.IsNullOrWhiteSpace(password))
@@ -118,6 +116,46 @@ namespace Data_Access.Repositories
                 var addResult = await _userManager.AddToRoleAsync(user, newRole.Name);
                 if (!addResult.Succeeded)
                     return addResult;
+            }
+
+            // Update user fields
+            return await _userManager.UpdateAsync(user);
+        }
+
+        public async Task<IdentityResult> UpdateUserSettings(User userDomain, string? password)
+        {
+            var user = await _userManager.FindByIdAsync(userDomain.Id.ToString());
+            if (user == null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "UserNotFound",
+                    Description = "User not found."
+                });
+            }
+
+            user.FirstName = userDomain.FirstName;
+            user.MiddleInitial = userDomain.MiddleInitial;
+            user.LastName = userDomain.LastName;
+            user.Email = userDomain.Email;
+            user.PRCLicenseNo = userDomain.PRCLicenseNo;
+            user.ClientId = userDomain.ClientId;
+            user.LabLocationId = userDomain.LabLocationId;
+            user.UserName = userDomain.UserName;
+            user.NormalizedUserName = userDomain.UserName?.ToUpper();
+            user.NormalizedEmail = userDomain.Email?.ToUpper();
+            user.RoleId = userDomain.RoleId;
+            user.PRCSealImage = userDomain.PRCSealImage;
+            user.ESignature = userDomain.ESignature;
+
+            // Handle password reset if external
+            if (!userDomain.IsInternal && !string.IsNullOrWhiteSpace(password))
+            {
+                var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var passResult = await _userManager.ResetPasswordAsync(user, token, password);
+
+                if (!passResult.Succeeded)
+                    return passResult;
             }
 
             // Update user fields

@@ -92,7 +92,7 @@ namespace Data_Access.Repositories
             }
         }
 
-        private async Task<Sample?> GetSample(Guid sampleId)
+        public async Task<Sample?> GetSample(Guid sampleId)
         {
             using var connection = new SqlConnection(_connectionString);
             var parameters = new DynamicParameters();

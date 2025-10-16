@@ -65,6 +65,18 @@ namespace Applications.Services
             return _mapper.Map<SampleDto>(sample);
         }
 
+        public async Task<SampleDto?> GetSample(Guid sampleId)
+        {
+            var sample = await _unitOfWork.Sample.GetSample(sampleId);
+
+            if (sample == null)
+            {
+                return null;
+            }
+
+            return _mapper.Map<SampleDto>(sample);
+        }
+
         public async Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId)
         {
             return await _unitOfWork.Sample.GetSamples(category, role, clientId, userId);

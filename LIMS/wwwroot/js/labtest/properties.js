@@ -117,21 +117,67 @@
 
         const formData = form.serialize();
 
+        const sendEmail = (data) => {
+            submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
+
+            $.ajax({
+                url: '/LaboratoryTest/SendEmailLabTest',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message,
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
+                        });
+                    } else {
+                        Swal.fire({
+                            title: "Error",
+                            text: response.message,
+                            icon: "error"
+                        });
+                    }
+                },
+                error: function (response) {
+                    Swal.fire({
+                        title: "Error",
+                        text: response.message + 'failed to send email.',
+                        icon: "error"
+                    });
+                },
+                complete: function () {
+                    submitButton.prop('disabled', false);
+                    submitButton.html(originalButtonText);
+                }
+            });
+        };
+
         $.ajax({
             url: '/LaboratoryTest/Save',
             type: 'POST',
             data: formData,
             success: function (response) {
                 if (response.success) {
-                    Swal.fire({
-                        title: 'Success!',
-                        text: response.message,
-                        icon: 'success',
-                        timer: 1500,
-                        showConfirmButton: false
-                    }).then(() => {
-                        window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
-                    });
+                    if (!response.isEdit) {
+                        sendEmail(response.data);
+                    }
+                    else {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message,
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
+                        });
+                    }
                 } else {
                     Swal.fire({
                         title: 'Error',
@@ -147,10 +193,12 @@
                     icon: 'error'
                 });
             },
-            complete: function () {
+            complete: function (response) {
                 form.data('submitting', false);
-                submitButton.prop('disabled', false);
-                submitButton.html(originalButtonText);
+                if (response?.isEdit) {
+                    submitButton.prop('disabled', false);
+                    submitButton.html(originalButtonText);
+                }
             }
         });
     });

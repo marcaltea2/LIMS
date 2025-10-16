@@ -90,6 +90,36 @@ namespace Applications.Services
             return (true, "User has been updated successfully.", userDto);
         }
 
+        public async Task<(bool Success, string Message, UserDto? User)> UpdateSettings(UserDto dto)
+        {
+            if (dto.IsInternal)
+            {
+                dto.Username = dto.Username.EndsWith(Domains.PETRON_DOMAIN) ? dto.Username.ToLower() : dto.Username.ToLower() + Domains.PETRON_DOMAIN;
+                dto.Password = Globals.DEFAULT_PASSWORD;
+            }
+
+            var existingUser = await _unitOfWork.User.Get(u => u.UserName == dto.Username && u.IsActive);
+
+            if (existingUser != null && existingUser.Id != dto.id)
+            {
+                var status = existingUser.IsActive ? "" : ", but inactive";
+                return (false, $"Username already exists{status}. Please enter a different username", null);
+            }
+
+            var user = _mapper.Map<User>(dto);
+
+            await _unitOfWork.User.UpdateUserSettings(user, dto.Password);
+
+            await _unitOfWork.Save();
+
+            await _activityLoggerService.LogInfoAsync("User/Updated", $"User {dto.Username} has been updated.");
+
+            var updatedUser = await _unitOfWork.User.Get(u => u.Id == dto.id, includeProperties: "Role,LabLocation,Client");
+            var userDto = _mapper.Map<UserDto>(updatedUser);
+
+            return (true, "User has been updated successfully.", userDto);
+        }
+
         public async Task<(bool Success, string Message)> Delete(int id)
         {
             var existingUser = await _unitOfWork.User.Get(u => u.Id == id);

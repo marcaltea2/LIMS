@@ -23,5 +23,6 @@ namespace Applications.Interfaces
         Task<UserDto?> GetUser(int id);
 
         Task UpdateUserSealSignature(int userId, IFormFile? PRCSeal, IFormFile? ESignature);
+        Task<(bool Success, string Message, UserDto? User)> UpdateSettings(UserDto dto);
     }
 }

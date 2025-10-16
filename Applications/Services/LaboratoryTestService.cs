@@ -50,6 +50,8 @@ namespace Applications.Services
             _unitOfWork.LaboratoryTest.Add(laboratoryTest);
             await _unitOfWork.Save();
 
+            laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(laboratoryTest.LabTestId, false, false) ?? new LaboratoryTest();
+
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
@@ -250,7 +252,7 @@ namespace Applications.Services
 
             sb.AppendLine("<p>Thank you for your prompt attention.</p>");
             sb.AppendLine("<p><strong>Laboratory Information Management System (LIMS)</strong><br/>");
-            sb.AppendLine($"Tested by: {labTest?.CreatedByUser?.FullName ?? ""}</p>");
+            sb.AppendLine($"Tested by: {labTest?.TestedBy?.FullName ?? ""}</p>");
 
             var certifier = await _unitOfWork.User.Get(u => u.Id == labTest!.CertifiedById) ?? new User();
 
@@ -304,7 +306,7 @@ namespace Applications.Services
 
             sb.AppendLine("<p>Thank you for your prompt attention.</p>");
             sb.AppendLine("<p><strong>Laboratory Information Management System (LIMS)</strong><br/>");
-            sb.AppendLine($"Tested by: {labTest?.CreatedByUser?.FullName ?? ""}</p>");
+            sb.AppendLine($"Tested by: {labTest?.TestedBy?.FullName ?? ""}</p>");
 
             var approver = await _unitOfWork.User.Get(u => u.Id == labTest!.ApprovedById) ?? new User();
 
