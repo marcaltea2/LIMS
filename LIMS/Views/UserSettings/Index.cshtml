@@ -114,6 +114,10 @@
 </div>
 
 @section Scripts {
+    <script>
+        const userSettingsUpdateUserUrl = '@Url.Action("UpdateUser", "UserSettings")';
+    </script>
+
     <script src="~/js/user-settings/user-edit.js" asp-append-version="true"></script>
     <script src="~/js/user-settings/e-signature.js" asp-append-version="true"></script>
 }

@@ -40,7 +40,11 @@
 @await Html.PartialAsync("_Upsert", Model)
 
 @section Scripts {
-
+    <script>
+        const calibrationEditUrl = '@Url.Action("Edit", "Calibration")';
+        const calibrationSaveUrl = '@Url.Action("Save", "Calibration")';
+        const calibrationDeleteUrl = '@Url.Action("Delete", "Calibration")';
+    </script>
     <script src="~/js/calibration/calibrations-list.js" asp-append-version="true"></script>
     <script src="~/js//calibration/calibration-modal.js" asp-append-version="true"></script>
 }

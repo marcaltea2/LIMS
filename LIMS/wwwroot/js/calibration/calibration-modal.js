@@ -42,8 +42,10 @@
 
         resetCalibrationForm();
 
+        const url = `${calibrationEditUrl}/${data.calibrationId}`;
+
         $.ajax({
-            url: `/Calibration/Edit/${data.calibrationId}`,
+            url: url,
             type: "GET",
             success: function (calibration) {
                 if (calibration) {
@@ -107,7 +109,7 @@
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         $.ajax({
-            url: "/Calibration/Save",
+            url: calibrationSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -207,8 +209,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${calibrationDeleteUrl}/${selectedCalibrationId}`;
+
                 $.ajax({
-                    url: `/Calibration/Delete/${selectedCalibrationId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

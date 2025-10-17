@@ -43,8 +43,10 @@
 
         resetClientForm();
 
+        const url = `${clientEditUrl}/${data.clientId}`;
+
         $.ajax({
-            url: `/Client/Edit/${data.clientId}`,
+            url: url,
             type: "GET",
             success: function (client) {
                 if (client) {
@@ -99,7 +101,7 @@
         let formData = $(this).serialize();
 
         $.ajax({
-            url: "/Client/Save",
+            url: clientSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -189,8 +191,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${clientDeleteUrl}/${selectedClientId}`;
+
                 $.ajax({
-                    url: `/Client/Delete/${selectedClientId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

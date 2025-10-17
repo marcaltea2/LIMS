@@ -42,8 +42,10 @@
 
         resetProductForm();
 
+        const url = `${productEditUrl}/${data.productId}`;
+
         $.ajax({
-            url: `/Product/Edit/${data.productId}`,
+            url: url,
             type: "GET",
             success: function (product) {
                 if (product) {
@@ -98,7 +100,7 @@
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         $.ajax({
-            url: "/Product/Save",
+            url: productSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -193,8 +195,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${productDeleteUrl}/${selectedProductId}`;
+
                 $.ajax({
-                    url: `/Product/Delete/${selectedProductId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

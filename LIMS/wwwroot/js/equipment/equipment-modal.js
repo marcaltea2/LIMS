@@ -42,8 +42,10 @@
         
         resetEquipmentForm();
 
+        const url = `${equipmentEditUrl}/${data.equipmentId}`;
+
         $.ajax({
-            url: `/Equipment/Edit/${data.equipmentId}`,
+            url: url,
             type: "GET",
             success: function (equipment) {
                 if (equipment) {
@@ -98,7 +100,7 @@
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         $.ajax({
-            url: "/Equipment/Save",
+            url: equipmentSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -195,8 +197,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${equipmentDeleteUrl}/${selectedEquipmentId}`;
+
                 $.ajax({
-                    url: `/Equipment/Delete/${selectedEquipmentId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

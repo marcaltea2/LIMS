@@ -51,7 +51,7 @@
 
         if (!data) return;
 
-        window.location.href = `/COC/Upsert/${data.cocId}`;
+        window.location.href = `${cocBaseUrl}Upsert/${data.cocId}`;
     });
 });
 

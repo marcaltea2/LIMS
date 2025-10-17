@@ -6,7 +6,6 @@
 }
 
 $(document).ready(function () {
-    // ✅ enable sortable with consistent column widths + grab/grabbing cursor
     $("#tblProperties tbody").sortable({
         helper: function (e, ui) {
             ui.children().each(function () {
@@ -25,14 +24,13 @@ $(document).ready(function () {
         }
     }).disableSelection();
 
-    // ✅ Load templates when product type is selected
     $("#ddlProductType").change(function () {
         const productTypeId = $(this).val();
         $("#tblProperties tbody").empty();
 
         if (!productTypeId) return;
 
-        $.getJSON(`/ProductTypeTemplate/GetTemplates?productTypeId=${productTypeId}`, function (data) {
+        $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${productTypeId}`, function (data) {
             if (!data || data.length === 0) return;
 
             data.forEach(item => {
@@ -52,7 +50,7 @@ $(document).ready(function () {
         });
     });
 
-    // ✅ Add new property
+    // Add new property
     $("#btnAdd").click(function () {
         const ddl = $("#ddlTestProperty");
         const testPropertyId = ddl.val();
@@ -88,13 +86,13 @@ $(document).ready(function () {
         refreshRowNumbers();
     });
 
-    // ✅ Remove row
+    // Remove row
     $(document).on("click", ".btnRemove", function () {
         $(this).closest("tr").remove();
         refreshRowNumbers();
     });
 
-    // ✅ Save all templates (row numbers based on current order)
+    // Save all templates (row numbers based on current order)
     $("#btnSave").click(function () {
         const productTypeId = $("#ddlProductType").val();
         if (!productTypeId) {
@@ -120,8 +118,9 @@ $(document).ready(function () {
         let originalHtml = $btn.html();
         $btn.html(`<span class="spinner-border spinner-border-sm me-2"></span>Saving...`);
 
+
         $.ajax({
-            url: "/ProductTypeTemplate/SaveTemplates",
+            url: templateSaveUrl,
             method: "POST",
             contentType: "application/json",
             data: JSON.stringify({

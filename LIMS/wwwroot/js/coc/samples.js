@@ -150,7 +150,7 @@
             const handlePostEmail = (alertConfig) => {
                 Swal.fire(alertConfig).then(() => {
                     if (isEdit) {
-                        window.location.href = '/COC/Index';
+                        window.location.href = cocIndexUrl;
                     } else {
                         resetForm();
                     }
@@ -159,7 +159,7 @@
             };
 
             $.ajax({
-                url: '/COC/SendEmailCOC',
+                url: cocSendEmailUrl,
                 type: 'POST',
                 data: { cocId, isEdit },
                 success: function (emailResponse) {
@@ -190,7 +190,7 @@
         };
 
         $.ajax({
-            url: '/COC/Save',
+            url: cocSaveUrl,
             type: 'POST',
             data: formData,
             beforeSend: function () {
@@ -242,8 +242,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${cocDeleteUrl}/${selectedCOCId}`;
+
                 $.ajax({
-                    url: `/COC/Delete/${selectedCOCId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {
@@ -254,7 +256,7 @@
                                 timer: 1500,
                                 showConfirmButton: false
                             }).then(() => {
-                                window.location.href = '/COC/Index';
+                                window.location.href = cocIndexUrl;
                             });
                         } else {
                             Swal.fire({

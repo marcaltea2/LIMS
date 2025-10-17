@@ -161,5 +161,15 @@
 </div>
 
 @section Scripts {
+    <script>
+        const baseUrl = '@Url.Content("~/")';
+        const labTestBaseUrl = '@Url.Content("~/LaboratoryTest/")';
+        const labTestGetLabTestUrl = '@Url.Action("GetLabTestData", "LaboratoryTest")';
+        const labTestPrintUrl = '@Url.Action("Print", "LaboratoryTest")';
+        const dashboardUrl = '@Url.Action("Index", "Dashboard")';
+        // const pdfViewerUrl = '@Url.Content("~/pages/pdf-viewer.html")';
+        const pdfViewerUrl = `${baseUrl}pages/pdf-viewer.html`;
+    </script>
+
     <script src="~/js/labtest/details.js" asp-append-version="true"></script>
 }

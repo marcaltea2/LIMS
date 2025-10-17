@@ -61,7 +61,7 @@ $("#loginForm").on("submit", function (e) {
     let formData = $(this).serialize();
 
     $.ajax({
-        url: "/Account/Login",
+        url: loginUrl,
         type: "POST",
         data: formData,
         success: function (response) {

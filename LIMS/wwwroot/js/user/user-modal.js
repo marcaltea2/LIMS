@@ -64,8 +64,10 @@
         $("#Password").rules("remove", "required");
         $("#ClientId").rules("remove", "required");
 
+        const url = `${userEditUrl}/${data.id}`;
+
         $.ajax({
-            url: `/User/Edit/${data.id}`,
+            url: url,
             type: "GET",
             success: function (user) {
                 if (user) {
@@ -128,7 +130,7 @@
         let formData = $(this).serialize();
 
         $.ajax({
-            url: "/User/Save",
+            url: userSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -231,8 +233,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${userDeleteUrl}/${userId}`;
+
                 $.ajax({
-                    url: `/User/Delete/${userId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

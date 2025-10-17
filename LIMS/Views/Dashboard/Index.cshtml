@@ -173,6 +173,10 @@
 </div>
 
 @section Scripts {
+    <script>
+        const dashboardDataUrl = '@Url.Action("GetDashboardData", "Dashboard")';
+        const inventoryIndexUrl = '@Url.Action("Index", "Inventory")';
+    </script>
 
     <script src="~/js//dashboard/dashboard.js" asp-append-version="true"></script>
 }

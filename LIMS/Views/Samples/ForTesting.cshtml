@@ -15,5 +15,12 @@
 @await Html.PartialAsync("_SampleDetails", new SampleDto())
 
 @section Scripts {
+    <script>
+        const baseUrl = '@Url.Content("~/")';
+        const samplesGetUrl = '@Url.Action("Get", "Samples")';
+        const samplesSendEmailUrl = '@Url.Action("SendEmailSamples", "Samples")';
+        const samplesUpdateStatusUrl = '@Url.Action("UpdateStatus", "Samples")';
+    </script>
+
     <script src="~/js/sample/request-table.js" asp-append-version="true"></script>
 }

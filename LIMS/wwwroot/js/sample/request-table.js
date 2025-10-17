@@ -48,7 +48,7 @@
         if (userRole === Roles.Client) {
             let cocId = data.cocId; 
 
-            window.location.href = `/COC/Upsert/${cocId}`;
+            window.location.href = `${baseUrl}COC/Upsert/${cocId}`;
             return;
         }
 
@@ -57,8 +57,10 @@
 
         let sampleId = data.sampleId; 
 
+        const url = `${samplesGetUrl}/${sampleId}`;
+
         $.ajax({
-            url: `/Samples/Get/${sampleId}`,
+            url: url,
             type: "GET",
             success: function (sample) {
                 if (sample) {
@@ -167,7 +169,7 @@
             }
 
             $.ajax({
-                url: '/Samples/SendEmailSamples',
+                url: samplesSendEmailUrl,
                 type: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify(data),
@@ -239,7 +241,7 @@
         };
 
         $.ajax({
-            url: "/Samples/UpdateStatus",
+            url: samplesUpdateStatusUrl,
             type: "POST",
             data: formData,
             beforeSend: function () {

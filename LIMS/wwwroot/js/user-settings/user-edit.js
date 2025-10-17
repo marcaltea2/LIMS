@@ -6,7 +6,7 @@
     var form = $("#userForm");
     //const userId = $("input[name='Id']").val();
 
-    // 🔸 Handle internal user UI logic
+    // Handle internal user UI logic
     if (isInternal) {
         usernameField.prop("readonly", true);
         passwordField.prop("readonly", true);
@@ -31,7 +31,7 @@
         }
     });
 
-    // 🧼 Clear PRC Seal Image
+    // Clear PRC Seal Image
     $("#clearPrcSeal").on("click", function () {
         const defaultImage = $("#prcSealPreview").data("default");
         $("#prcSealPreview").attr("src", defaultImage || "/images/no-image.png");
@@ -68,7 +68,7 @@
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         $.ajax({
-            url: 'UserSettings/UpdateUser',
+            url: userSettingsUpdateUserUrl,
             type: form.attr("method"),
             data: formData,
             processData: false,

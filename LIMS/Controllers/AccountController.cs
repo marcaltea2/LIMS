@@ -57,8 +57,10 @@ namespace LIMS.Controllers
 
 
         [HttpPost]
-        public IActionResult AzureLogin(string returnUrl = "/")
+        public IActionResult AzureLogin(string? returnUrl = null)
         {
+            returnUrl ??= $"{Request.PathBase}/";
+
             return Challenge(
                 new AuthenticationProperties { RedirectUri = returnUrl },
                 OpenIdConnectDefaults.AuthenticationScheme);

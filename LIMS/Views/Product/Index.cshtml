@@ -32,7 +32,11 @@
 @await Html.PartialAsync("_Upsert", new ProductDto())
 
 @section Scripts {
-
+    <script>
+        const productEditUrl = '@Url.Action("Edit", "Product")';
+        const productSaveUrl = '@Url.Action("Save", "Product")';
+        const productDeleteUrl = '@Url.Action("Delete", "Product")';
+    </script>
     <script src="~/js/product/products-list.js" asp-append-version="true"></script>
     <script src="~/js//product/product-modal.js" asp-append-version="true"></script>
 }

@@ -33,6 +33,11 @@
 @await Html.PartialAsync("_Upsert", new EquipmentDto())
 
 @section Scripts {
+    <script>
+        const equipmentEditUrl = '@Url.Action("Edit", "Equipment")';
+        const equipmentSaveUrl = '@Url.Action("Save", "Equipment")';
+        const equipmentDeleteUrl = '@Url.Action("Delete", "Equipment")';
+    </script>
 
     <script src="~/js/equipment/equipments-list.js" asp-append-version="true"></script>
     <script src="~/js//equipment/equipment-modal.js" asp-append-version="true"></script>

@@ -37,7 +37,11 @@
 @await Html.PartialAsync("_Upsert", new ClientDto())
 
 @section Scripts {
-
+    <script>
+        const clientEditUrl = '@Url.Action("Edit", "Client")';
+        const clientSaveUrl = '@Url.Action("Save", "Client")';
+        const clientDeleteUrl = '@Url.Action("Delete", "Client")';
+    </script>
     <script src="~/js/client/clients-list.js" asp-append-version="true"></script>
     <script src="~/js//client/client-modal.js" asp-append-version="true"></script>
 }

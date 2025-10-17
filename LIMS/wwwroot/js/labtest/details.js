@@ -4,7 +4,7 @@
     let cachedLabTestData = null;
 
     $.ajax({
-        url: '/LaboratoryTest/GetLabTestData',
+        url: labTestGetLabTestUrl,
         type: 'GET',
         data: {
             labTestId: labTestId,
@@ -24,7 +24,7 @@
                     title: 'Not Found',
                     text: 'Laboratory test not found.'
                 }).then(() => {
-                    var returnUrl = $('#returnUrl').val() || '/Dashboard';
+                    var returnUrl = $('#returnUrl').val() || dashboardUrl;
                     window.location.href = returnUrl;
                 });
             } else {
@@ -33,7 +33,7 @@
                     title: 'Error',
                     text: 'Error loading data. Please try again.'
                 }).then(() => {
-                    var returnUrl = $('#returnUrl').val() || '/Dashboard';
+                    var returnUrl = $('#returnUrl').val() || dashboardUrl;
                     window.location.href = returnUrl;
                 });
             }
@@ -236,7 +236,7 @@ function formatDateTime(dateString) {
 }
 function updateLabTest(action, labTestId, $btn) {
     var originalText = $btn.html();
-    var returnUrl = $("#returnUrl").val() || "/Dashboard";
+    var returnUrl = $("#returnUrl").val() || dashboardUrl;
 
     // Show spinner + disable button
     $btn.prop("disabled", true).html(`
@@ -247,8 +247,9 @@ function updateLabTest(action, labTestId, $btn) {
     const sendEmail = (action, data) => {
         $btn.html('<span class="spinner-border spinner-border-sm me-2"></span> Sending Email...');
 
+        const url = `${labTestBaseUrl}SendEmail${action}`;
         $.ajax({
-            url: `/LaboratoryTest/SendEmail${action}`,
+            url: url,
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(data),
@@ -283,8 +284,9 @@ function updateLabTest(action, labTestId, $btn) {
         });
     };
 
+    const url = `${labTestBaseUrl}${action}`;
     $.ajax({
-        url: `/LaboratoryTest/${action}`,
+        url: url,
         type: "POST",
         data: { labTestId: labTestId },
         success: function (response) {
@@ -326,14 +328,14 @@ function updateLabTest(action, labTestId, $btn) {
 }
 
 function printLabTestReport(labTestData, button) {
-    const newTab = window.open('/pages/pdf-viewer.html', '_blank');
+    const newTab = window.open(pdfViewerUrl, '_blank');
 
     button.prop('disabled', true);
     button.find('.btn-text').text('Printing...');
     button.find('.spinner-border').removeClass('d-none');
 
     $.ajax({
-        url: `/LaboratoryTest/Print`,
+        url: labTestPrintUrl,
         method: 'POST',
         data: JSON.stringify(labTestData),
         contentType: 'application/json; charset=utf-8',
@@ -346,7 +348,8 @@ function printLabTestReport(labTestData, button) {
 
             /*window.open(url, '_blank');*/
             /*newTab.location.href = url;*/
-            newTab.location.href = `/pages/pdf-viewer.html?pdf=${encodeURIComponent(url)}`;
+            /*newTab.location.href = `${baseUrl}pages/pdf-viewer.html?pdf=${encodeURIComponent(url)}`;*/
+            newTab.location.href = `${pdfViewerUrl}?pdf=${encodeURIComponent(url)}`;
         },
         error: function (xhr) {
             Swal.fire({

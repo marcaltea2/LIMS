@@ -32,6 +32,11 @@
 @await Html.PartialAsync("_Upsert", new InventoryItemDto())
 
 @section Scripts {
+    <script>
+        const itemEditUrl = '@Url.Action("Edit", "InventoryItem")';
+        const itemSaveUrl = '@Url.Action("Save", "InventoryItem")';
+        const itemDeleteUrl = '@Url.Action("Delete", "InventoryItem")';
+    </script>
 
     <script src="~/js/inventoryItem/items-list.js" asp-append-version="true"></script>
     <script src="~/js//inventoryItem/item-modal.js" asp-append-version="true"></script>

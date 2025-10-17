@@ -40,6 +40,12 @@
 @await Html.PartialAsync("_Upsert", Model)
 
 @section Scripts {
+    <script>
+        const transactionEditUrl = '@Url.Action("Edit", "InventoryTransaction")';
+        const transactionSaveUrl = '@Url.Action("Save", "InventoryTransaction")';
+        const transactionDeleteUrl = '@Url.Action("Delete", "InventoryTransaction")';
+        const transactionSendEmailUrl = '@Url.Action("SendEmailCritical", "InventoryTransaction")';
+    </script>
 
     <script src="~/js/inventory/transactions-list.js" asp-append-version="true"></script>
     <script src="~/js//inventory/transaction-modal.js" asp-append-version="true"></script>

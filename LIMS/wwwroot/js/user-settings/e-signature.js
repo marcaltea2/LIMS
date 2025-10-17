@@ -5,11 +5,11 @@
     const ctx = canvas.getContext("2d");
     let drawing = false;
 
-    // 🟨 Set canvas background to white initially
+    // Set canvas background to white initially
     ctx.fillStyle = "white";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // 🖼 Load existing signature image if present
+    // Load existing signature image if present
     const existingSignature = canvas.dataset.signature;
     if (existingSignature) {
         const img = new Image();
@@ -21,7 +21,7 @@
         img.src = existingSignature;
     }
 
-    // 📝 Drawing logic
+    // Drawing logic
     const getPos = (e) => {
         const rect = canvas.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -84,7 +84,7 @@
         reader.readAsDataURL(file);
     });
 
-    // 🧹 Clear signature
+    // Clear signature
     $("#clearSignature").on("click", function () {
         $("#clearSignatureFlag").val("true");
         $("#signatureUpload").val("");

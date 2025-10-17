@@ -125,5 +125,12 @@
 </div>
 
 @section Scripts {
+    <script>
+        const baseUrl = '@Url.Content("~/")';
+        const labTestSendEmailUrl = '@Url.Action("SendEmailLabTest", "LaboratoryTest")';
+        const labTestSaveUrl = '@Url.Action("Save", "LaboratoryTest")';
+        const labTestDeleteUrl = '@Url.Action("Delete", "LaboratoryTest")';
+    </script>
+
     <script src="~/js/labtest/properties.js" asp-append-version="true"></script>
 }

@@ -42,8 +42,10 @@
 
         resetTransactionForm();
 
+        const url = `${transactionEditUrl}/${data.transactionId}`;
+
         $.ajax({
-            url: `/InventoryTransaction/Edit/${data.transactionId}`,
+            url: url,
             type: "GET",
             success: function (transaction) {
                 if (transaction) {
@@ -121,7 +123,7 @@
             submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span> Sending Email...');
 
             return $.ajax({
-                    url: `/InventoryTransaction/SendEmailCritical`,
+                    url: transactionSendEmailUrl,
                     type: 'POST',
                     contentType: 'application/json',
                     data: JSON.stringify({ item, qty }),
@@ -155,7 +157,7 @@
         };
 
         $.ajax({
-            url: "/InventoryTransaction/Save",
+            url: transactionSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -272,8 +274,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${transactionDeleteUrl}/${selectedTransactionId}`;
+
                 $.ajax({
-                    url: `/InventoryTransaction/Delete/${selectedTransactionId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

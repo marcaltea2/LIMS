@@ -1,5 +1,5 @@
 ﻿$(document).ready(function () {
-    $.getJSON("/Dashboard/GetDashboardData", function (data) {
+    $.getJSON(dashboardDataUrl, function (data) {
         // Fill counts
         $("#requestForTesting").text(data.counts.requestForTesting);
         $("#samplesForTesting").text(data.counts.samplesForTesting);
@@ -26,7 +26,7 @@
                             <small>Critical: ${cat.criticalItems}</small>
                         </div>
                         <div class="icon"><i class="fas fa-pallet"></i></div>
-                        <a href="/Inventory/Index?categoryId=${cat.categoryId}" 
+                        <a href="${inventoryIndexUrl}?categoryId=${cat.categoryId}" 
                            class="small-box-footer">
                            MORE INFO <i class="fas fa-arrow-circle-right"></i>
                         </a>

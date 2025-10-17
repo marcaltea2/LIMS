@@ -42,8 +42,10 @@
 
         resetItemForm();
 
+        const url = `${itemEditUrl}/${data.itemId}`;
+
         $.ajax({
-            url: `/InventoryItem/Edit/${data.itemId}`,
+            url: url,
             type: "GET",
             success: function (item) {
                 if (item) {
@@ -98,7 +100,7 @@
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
         $.ajax({
-            url: "/InventoryItem/Save",
+            url: itemSaveUrl,
             type: "POST",
             data: formData,
             success: function (response) {
@@ -193,8 +195,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${itemDeleteUrl}/${selectedItemId}`;
+
                 $.ajax({
-                    url: `/InventoryItem/Delete/${selectedItemId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {

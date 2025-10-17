@@ -41,7 +41,11 @@
 @await Html.PartialAsync("_Upsert", new UserDto())
 
 @section Scripts {
-
+    <script>
+        const userEditUrl = '@Url.Action("Edit", "User")';
+        const userSaveUrl = '@Url.Action("Save", "User")';
+        const userDeleteUrl = '@Url.Action("Delete", "User")';
+    </script>
     <script src="~/js/user/users-list.js" asp-append-version="true"></script>
     <script src="~/js//user/user-modal.js" asp-append-version="true"></script>
 }

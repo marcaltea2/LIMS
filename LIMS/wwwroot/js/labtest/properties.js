@@ -121,7 +121,7 @@
             submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
 
             $.ajax({
-                url: '/LaboratoryTest/SendEmailLabTest',
+                url: labTestSendEmailUrl,
                 type: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify(data),
@@ -134,7 +134,7 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
+                            window.location.href = `${baseUrl}Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing`;
                         });
                     } else {
                         Swal.fire({
@@ -159,7 +159,7 @@
         };
 
         $.ajax({
-            url: '/LaboratoryTest/Save',
+            url: labTestSaveUrl,
             type: 'POST',
             data: formData,
             success: function (response) {
@@ -175,7 +175,7 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = '/Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing';
+                            window.location.href = `${baseUrl}Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing`;
                         });
                     }
                 } else {
@@ -225,8 +225,10 @@
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
 
+                const url = `${labTestDeleteUrl}/${selectedLabTestId}`;
+
                 $.ajax({
-                    url: `/COC/Delete/${selectedLabTestId}`,
+                    url: url,
                     type: "DELETE",
                     success: function (response) {
                         if (response.success) {
@@ -237,7 +239,7 @@
                                 timer: 1500,
                                 showConfirmButton: false
                             }).then(() => {
-                                window.location.href = '/Dashboard/Index';
+                                window.location.href = `${baseUrl}Dashboard/Index`;
                             });
                         } else {
                             Swal.fire({
