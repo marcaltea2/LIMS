@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data Access", "Data Access\Data Access.csproj", "{EB6B3280-5544-45E3-BDA6-5D505DE056D0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{18AF9431-659E-4130-98FB-E37F5D5614DB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{EB6B3280-5544-45E3-BDA6-5D505DE056D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EB6B3280-5544-45E3-BDA6-5D505DE056D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EB6B3280-5544-45E3-BDA6-5D505DE056D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{18AF9431-659E-4130-98FB-E37F5D5614DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{18AF9431-659E-4130-98FB-E37F5D5614DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{18AF9431-659E-4130-98FB-E37F5D5614DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{18AF9431-659E-4130-98FB-E37F5D5614DB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
