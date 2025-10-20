@@ -53,6 +53,9 @@ namespace LIMS.Controllers
 
             if (sample == null) return NotFound();
 
+            sample.DateReceived ??= DateTime.Now;
+            sample.DateReturned ??= DateTime.Now;
+
             return Json(sample);
         } 
 
@@ -62,6 +65,9 @@ namespace LIMS.Controllers
         {
             try
             {
+                sample.DateReceived = sample.IsReceived ? sample.DateReceived : null;
+                sample.DateReturned = sample.IsReturned ? sample.DateReturned : null;
+
                 var updatedSample = await _sampleService.UpdateStatus(sample);
 
                 return Json(new

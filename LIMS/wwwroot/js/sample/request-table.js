@@ -121,22 +121,34 @@
 
     $(document).on('change', '#IsReceived', function () {
         const $dateReceived = $('#DateReceived');
+        const currentValue = $dateReceived.val();
+
         if (this.checked) {
-            $dateReceived.val(new Date().toLocaleString());
             $dateReceived.prop('disabled', false);
+
+            if (!currentValue) {
+                const now = new Date();
+                const formatted = now.toISOString().slice(0, 16);
+                $dateReceived.val(formatted);
+            }
         } else {
-            $dateReceived.val('');
             $dateReceived.prop('disabled', true);
         }
     });
 
     $(document).on('change', '#IsReturned', function () {
         const $dateReturned = $('#DateReturned');
+        const currentValue = $dateReturned.val();
+
         if (this.checked) {
-            $dateReturned.val(new Date().toLocaleString());
             $dateReturned.prop('disabled', false);
+
+            if (!currentValue) {
+                const now = new Date();
+                const formatted = now.toISOString().slice(0, 16);
+                $dateReturned.val(formatted);
+            }
         } else {
-            $dateReturned.val('');
             $dateReturned.prop('disabled', true);
         }
     });
@@ -202,12 +214,12 @@
                             });
 
                             // Update each cell
-                            row.cell(rowIndex[0], 2).data(response.data.clientName);
-                            row.cell(rowIndex[0], 3).data(response.data.product.productName);
-                            row.cell(rowIndex[0], 4).data(response.data.sampleSource);
-                            row.cell(rowIndex[0], 5).data(response.data.sampledDate);
-                            row.cell(rowIndex[0], 6).data(response.data.quantity);
-                            row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
+                            //row.cell(rowIndex[0], 2).data(response.data.clientName);
+                            //row.cell(rowIndex[0], 3).data(response.data.product.productName);
+                            //row.cell(rowIndex[0], 4).data(response.data.sampleSource);
+                            //row.cell(rowIndex[0], 5).data(response.data.sampledDate);
+                            //row.cell(rowIndex[0], 6).data(response.data.quantity);
+                            //row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
                             row.cell(rowIndex[0], 8).data(
                                 response.data.isReceived ? "Received" :
                                     response.data.isReturned ? "Returned" : ""

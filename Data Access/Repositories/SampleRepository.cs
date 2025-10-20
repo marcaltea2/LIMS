@@ -65,10 +65,10 @@ namespace Data_Access.Repositories
                     updateParams,
                     commandType: CommandType.StoredProcedure
                 );
-                
             }
 
             var result = await GetSample(sample.SampleId);
+
             return result;
         }
 
@@ -106,8 +106,8 @@ namespace Data_Access.Repositories
             sample.Product = await multi.ReadFirstOrDefaultAsync<Product>();
             sample.Product.ProductType = await multi.ReadFirstOrDefaultAsync<ProductType>();
             sample.SampleStatus = await multi.ReadFirstOrDefaultAsync<SampleStatus>();
-
             sample.ChainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
+
             if (sample.ChainOfCustody != null)
             {
                 sample.ChainOfCustody.Client = await multi.ReadFirstOrDefaultAsync<Client>();
