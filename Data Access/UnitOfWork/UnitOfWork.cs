@@ -58,7 +58,7 @@ namespace Data_Access.UnitOfWork
             _roleManager = roleManager;
             _signInManager = signInManager;
 
-            Auth = new AuthRepository(_signInManager, _userManager);
+            Auth = new AuthRepository(_signInManager, _userManager, _db);
             User = new UserRepository(_db, _userManager, _roleManager, _config);
             Client = new ClientRepository(_db);
             Product = new ProductRepository(_db);

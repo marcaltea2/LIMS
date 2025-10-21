@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using System.Diagnostics;
 using System.Security.Claims;
 using SignInResult = Microsoft.AspNetCore.Identity.SignInResult;
 
@@ -69,6 +70,7 @@ namespace Applications.Services
             {
                 await _activityLoggerService.LogInfoAsync("Auth/AzureLogin", $"User {username} failed to log in via Azure.");
             }
+
             return result;
         }
 
