@@ -1,5 +1,6 @@
 ﻿using Data_Access.DbContext;
 using Domain.Entities;
+using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -10,60 +11,66 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Tests.Data;
+using Tests.Seeder;
 
 namespace Tests.Base
 {
     public abstract class TestBase : IDisposable
     {
-        protected readonly DbContextOptions<ApplicationDbContext> _dbOptions;
         protected readonly ApplicationDbContext _db;
 
-        // Identity
-        protected readonly Mock<IUserStore<User>> _userStoreMock;
-        protected readonly Mock<UserManager<User>> _userManagerMock;
-        protected readonly Mock<SignInManager<User>> _signInManagerMock;
-        protected readonly Mock<IHttpContextAccessor> _httpContextAccessorMock;
-        protected readonly DefaultHttpContext _httpContext;
+        // Mocks
+        protected readonly Mock<IUnitOfWork> _mockUnitOfWork;
+        protected readonly Mock<ICalibrationRepository> _mockCalibrationRepo;
+        protected readonly Mock<IChainOfCustodyRepository> _mockChainOfCustodyRepo;
 
         protected TestBase()
         {
-            _dbOptions = new DbContextOptionsBuilder<ApplicationDbContext>()
+            var _dbOptions = new DbContextOptionsBuilder<ApplicationDbContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString())
                 .Options;
 
             _db = new ApplicationDbContext(_dbOptions);
             _db.Database.EnsureCreated();
 
-            // HttpContext for Identity
-            _httpContext = new DefaultHttpContext();
-            _httpContextAccessorMock = new Mock<IHttpContextAccessor>();
-            _httpContextAccessorMock.Setup(a => a.HttpContext).Returns(_httpContext);
+            // Setup Mocks
+            _mockUnitOfWork = new Mock<IUnitOfWork>();
+            _mockCalibrationRepo = new Mock<ICalibrationRepository>();
+            _mockChainOfCustodyRepo = new Mock<IChainOfCustodyRepository>();
 
-            // UserManager mock
-            _userStoreMock = new Mock<IUserStore<User>>();
-            _userManagerMock = new Mock<UserManager<User>>(
-                _userStoreMock.Object,
-                null, null, null, null, null, null, null, null
-            );
-
-            // SignInManager mock
-            _signInManagerMock = new Mock<SignInManager<User>>(
-                _userManagerMock.Object,
-                _httpContextAccessorMock.Object,
-                new Mock<IUserClaimsPrincipalFactory<User>>().Object,
-                null, null, null, null
-            );
-        }
-
-        protected Mock<ILogger<T>> CreateLoggerMock<T>() where T : class
-        {
-            return new Mock<ILogger<T>>();
+            // Connect UnitOfWork mock with the repo mock
+            _mockUnitOfWork.Setup(u => u.Calibration).Returns(_mockCalibrationRepo.Object);
+            _mockUnitOfWork.Setup(u => u.ChainOfCustody).Returns(_mockChainOfCustodyRepo.Object);
         }
 
         public void Dispose()
         {
             _db.Database.EnsureDeleted();
             _db.Dispose();
+        }
+
+        protected async Task SeedTestData()
+        {
+            await TestDataSeeder.SeedCalibrationsAsync(_db);
+            await TestDataSeeder.SeedChainOfCustodiesAsync(_db);
+            await TestDataSeeder.SeedClientsAsync(_db);
+            await TestDataSeeder.SeedEquipmentsAsync(_db);
+            await TestDataSeeder.SeedInventoryItemCategoriesAsync(_db);
+            await TestDataSeeder.SeedInventoryItemsAsync(_db);
+            await TestDataSeeder.SeedInventoryTransactionsAsync(_db);
+            await TestDataSeeder.SeedLabLocationsAsync(_db);
+            await TestDataSeeder.SeedLaboratoryTestsAsync(_db);
+            await TestDataSeeder.SeedProductsAsync(_db);
+            await TestDataSeeder.SeedProductTypesAsync(_db);
+            await TestDataSeeder.SeedProductTypeTemplatesAsync(_db);
+            await TestDataSeeder.SeedRequiredTestsAsync(_db);
+            await TestDataSeeder.SeedRolesAsync(_db);
+            await TestDataSeeder.SeedSamplesAsync(_db);
+            await TestDataSeeder.SeedSampleStatusesAsync(_db);
+            await TestDataSeeder.SeedTestPropertiesAsync(_db);
+            await TestDataSeeder.SeedTestResultsAsync(_db);
+            await TestDataSeeder.SeedUsersAsync(_db);
         }
     }
 }

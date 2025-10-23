@@ -32,6 +32,7 @@
                 }
             }
         ],
+        ordering: false,
         responsive: false,
         pageLength: 10,
         language: {

@@ -148,7 +148,7 @@ namespace LIMS.Controllers
 
             var samples = await _sampleService.GetSamples(category, role!, clientId, userId);
 
-            return Json(samples.OrderByDescending(c => c.SampledDate));
+            return Json(samples.OrderByDescending(s => s.ModifiedDate ?? s.CreatedDate));
         }
     }
 }
