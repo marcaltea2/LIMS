@@ -59,7 +59,9 @@ namespace Data_Access.Repositories
 
         public async Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetAllItemStocks(int? categoryId = null)
         {
-            var query = _db.InventoryItems.AsQueryable();
+            var query = _db.InventoryItems
+                        .Where(i => i.IsActive)
+                        .AsQueryable();
 
             if (categoryId.HasValue)
             {
@@ -110,6 +112,7 @@ namespace Data_Access.Repositories
         public async Task<List<(int ItemId, string ItemName, int AvailableStock, int CriticalQuantity)>> GetCriticalItemStocks()
         {
             var items = await _db.InventoryItems
+                .Where(i => i.IsActive)
                 .Select(item => new
                 {
                     item.ItemId,

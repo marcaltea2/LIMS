@@ -10,11 +10,24 @@
         columns: [
             { data: 'sampleId', visible: false, searchable: false },
             { data: 'labTestId', visible: false, searchable: false },
+            {
+                data: null,
+                render: function (data, type, row) {
+                    // Show COC No. only if no LTR No.
+                    return row.labTestNumber ? '' : row.cocNumber;
+                }
+            },
+            {
+                data: null,
+                render: function (data, type, row) {
+                    // Show LTR No. only if it exists
+                    return row.labTestNumber ? row.labTestNumber : '';
+                }
+            },
             { data: 'clientName' },
             { data: "productName" },
             { data: 'sampleSource' },
             { data: 'sampledDate' },
-            { data: 'labTestNumber' },
             { data: 'quantity' },
             { data: 'testedBy' },
             { data: 'requestedBy' },
@@ -23,7 +36,7 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
-                targets: 5,
+                targets: 6,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display') {
