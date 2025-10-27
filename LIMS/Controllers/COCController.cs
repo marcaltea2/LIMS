@@ -8,7 +8,6 @@ using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using System.Threading.Tasks;
 
 namespace LIMS.Controllers
 {
@@ -39,16 +38,35 @@ namespace LIMS.Controllers
         [HttpGet]
         public async Task<IActionResult> GetCOCs()
         {
-            var clientId = User.GetClientId();
-            var chainOfCustodies = await _chainOfCustodyService.GetAll((int)clientId!);
+            var today = DateTime.Today;
 
-            var result = chainOfCustodies?.Select(c => new ChainOfCustodyListVM
-            {
-                COCId = c.COCId,
-                CreatedDate = c.CreatedDate,
-                ClientName = c.Client?.ClientName ?? "",
-                CreatedByName = c.CreatedByUser?.Username ?? ""
-            }).ToList();
+            var clientId = User.GetClientId();
+            var chainOfCustodies = await _chainOfCustodyService.GetAll((int)clientId!) ?? new List<ChainOfCustodyDto>();
+
+            var result = chainOfCustodies
+                            .OrderByDescending(c =>
+                                c.ModifiedDate.HasValue && c.ModifiedDate.Value.Date == today
+                                    ? 3
+                                    : c.CreatedDate.Date == today
+                                        ? 2
+                                        : 1)
+                            .ThenByDescending(c =>
+                                c.ModifiedDate.HasValue && c.ModifiedDate.Value.Date == today
+                                    ? c.ModifiedDate
+                                    : c.CreatedDate.Date == today
+                                        ? c.CreatedDate
+                                        : null)
+                            .ThenByDescending(c => c.COCNumber)
+                            .Select(c => new ChainOfCustodyListVM
+                            {
+                                COCId = c.COCId,
+                                COCNumber = c.COCNumber,
+                                CreatedDate = c.CreatedDate,
+                                ModifiedDate = c.ModifiedDate,
+                                ClientName = c.Client?.ClientName ?? "",
+                                CreatedByName = c.CreatedByUser?.Username ?? ""
+                            })
+                            .ToList();
 
             return Json(result);
         }
@@ -89,6 +107,7 @@ namespace LIMS.Controllers
 
                 _model.ChainOfCustody = new ChainOfCustodyDto
                 {
+                    COCNumber = await _chainOfCustodyService.GenerateCOCNumber(),
                     ClientId = clientId.Value,
                     Client = client,
                     Samples = new List<SampleDto>() { 
@@ -140,6 +159,8 @@ namespace LIMS.Controllers
             });
         }
 
+        [Authorize(Policy = Permissions.ChainOfCustody.Add)]
+        [Authorize(Policy = Permissions.ChainOfCustody.Edit)]
         [HttpPost]
         public async Task<IActionResult> SendEmailCOC(int cocId, bool isEdit)
         {
@@ -155,27 +176,40 @@ namespace LIMS.Controllers
                     });
                 }
 
+                ResultResponse result;
+
                 if (isEdit)
                 {
-                    await _chainOfCustodyService.SendEmailCOCUpdated(dto);
+                    result = await _chainOfCustodyService.SendEmailCOCUpdated(dto);
                 }
                 else
                 {
-                    await _chainOfCustodyService.SendEmailCOCCreated(dto);
+                    result = await _chainOfCustodyService.SendEmailCOCCreated(dto);
                 }
 
-                return Json(new
+                if (result.IsSuccess)
                 {
-                    success = true,
-                    message = isEdit ? "Chain of Custody updated successfully." : "Chain of Custody saved and email sent successfully."
-                });
+                    return Json(new
+                    {
+                        success = true,
+                        message = result.Message
+                    });
+                }
+                else
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = result.Message
+                    });
+                }
             }
             catch (Exception ex)
             {
                 return Json(new
                 {
                     success = false,
-                    message = $"Failed to send email: {ex.Message}"
+                    message = $"An unexpected error occurred while sending the email: {ex.Message}"
                 });
             }
         }
@@ -200,6 +234,13 @@ namespace LIMS.Controllers
                 success = true,
                 message = "Chain of Custody deleted successfully."
             });
+        }
+
+        [Authorize(Policy = Permissions.ChainOfCustody.Add)]
+        [Authorize(Policy = Permissions.ChainOfCustody.Edit)]
+        public async Task<string> GenerateNextCOCNumber()
+        {
+            return await _chainOfCustodyService.GenerateCOCNumber();
         }
 
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)

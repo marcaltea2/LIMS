@@ -16,5 +16,6 @@ namespace Domain.Interfaces
         Task<ChainOfCustody> GetChainOfCustody(int cocId);
 
         Task<IEnumerable<ChainOfCustody>> GetChainOfCustodies(int clientId);
+        Task<string> GenerateCOCNumber();
     }
 }

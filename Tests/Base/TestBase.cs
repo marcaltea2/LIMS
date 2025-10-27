@@ -1,9 +1,11 @@
 ﻿using Data_Access.DbContext;
+using Data_Access.Repositories;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Moq;
 using System;
@@ -13,6 +15,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Tests.Data;
 using Tests.Seeder;
+using static Org.BouncyCastle.Math.EC.ECCurve;
 
 namespace Tests.Base
 {
@@ -25,7 +28,11 @@ namespace Tests.Base
         protected readonly Mock<ICalibrationRepository> _mockCalibrationRepo;
         protected readonly Mock<IChainOfCustodyRepository> _mockChainOfCustodyRepo;
 
-        protected TestBase()
+        private readonly string _connectionString;
+        protected readonly IConfiguration _config;
+        protected readonly ChainOfCustodyRepository _chainOfCustodyRepository;
+
+        protected TestBase(IConfiguration config)
         {
             var _dbOptions = new DbContextOptionsBuilder<ApplicationDbContext>()
                 .UseInMemoryDatabase(Guid.NewGuid().ToString())
@@ -33,6 +40,10 @@ namespace Tests.Base
 
             _db = new ApplicationDbContext(_dbOptions);
             _db.Database.EnsureCreated();
+
+            _config = config;
+            _connectionString = config.GetConnectionString("ConnString")!;
+            _chainOfCustodyRepository = new ChainOfCustodyRepository(_db, _config);
 
             // Setup Mocks
             _mockUnitOfWork = new Mock<IUnitOfWork>();

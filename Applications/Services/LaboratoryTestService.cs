@@ -175,7 +175,7 @@ namespace Applications.Services
             return await _unitOfWork.LaboratoryTest.GetDashboardCount(userId, clientId, role);
         }
 
-        public async Task SendEmailLabTestCreated(LaboratoryTestDto labTest)
+        public async Task<ResultResponse> SendEmailLabTestCreated(LaboratoryTestDto labTest)
         {
             var subject = $"Laboratory Test Report Created - Subject for Certification and Approval ({labTest?.LTRNumber ?? ""})";
 
@@ -208,25 +208,42 @@ namespace Applications.Services
                     "Laboratory Test Create/Email",
                     "No active client email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No client email found. Email not sent.");
             }
 
             var clientEmail = new List<string> { client.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: clientEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                    toEmail: clientEmail,
+                    ccEmail: new List<string>(),
+                    bccEmail: new List<string>(),
+                    subject: subject,
+                    body: sb.ToString(),
+                    urlPath: string.Empty,
+                    attachments: null
+                );
 
-            await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to Client.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to client successfully.");
+                    return new ResultResponse(true, "Notification email sent successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailLabTestToCertify(LaboratoryTestDto labTest)
+        public async Task<ResultResponse> SendEmailLabTestToCertify(LaboratoryTestDto labTest)
         {
             var subject = $"Laboratory Test Report Assigned for Certification ({labTest?.LTRNumber ?? ""})";
 
@@ -262,25 +279,42 @@ namespace Applications.Services
                     "Laboratory Test Create/Email",
                     "No active certifier email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No certifier email found. Notification email was not sent.");
             }
 
             var certifierEmail = new List<string> { certifier.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: certifierEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: certifierEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to Certifier.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to certifier successfully.");
+                    return new ResultResponse(true, "Notification email sent to certifier successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailLabTestToApprove(LaboratoryTestDto labTest)
+        public async Task<ResultResponse> SendEmailLabTestToApprove(LaboratoryTestDto labTest)
         {
             var subject = $"Laboratory Test Report Assigned for Approval ({labTest?.LTRNumber ?? ""})";
 
@@ -316,25 +350,42 @@ namespace Applications.Services
                     "Laboratory Test Create/Email",
                     "No active approver email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No active approver email found. Email notification skipped.");
             }
 
             var approverEmail = new List<string> { approver.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: approverEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: approverEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Laboratory Test Certify/Email", "Notification email sent to Approver.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Approve/Email", "Notification email sent to approver successfully.");
+                    return new ResultResponse(true, "Notification email sent to approver successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Approve/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Approve/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailLabTestCertified(LaboratoryTestDto labTest)
+        public async Task<ResultResponse> SendEmailLabTestCertified(LaboratoryTestDto labTest)
         {
             var subject = $"Laboratory Test Report Certified - ({labTest?.LTRNumber ?? ""})";
 
@@ -367,25 +418,42 @@ namespace Applications.Services
                     "Laboratory Test Certified/Email",
                     "No active client email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No active client email found. Email notification skipped.");
             }
 
             var clientEmail = new List<string> { client.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: clientEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: clientEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Laboratory Test Certified/Email", "Notification email sent to Client.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Certified/Email", "Notification email sent to client successfully.");
+                    return new ResultResponse(true, "Notification email sent to client successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Certified/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Certified/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailLabTestApproved(LaboratoryTestDto labTest)
+        public async Task<ResultResponse> SendEmailLabTestApproved(LaboratoryTestDto labTest)
         {
             var subject = $"Laboratory Test Report Approved - ({labTest?.LTRNumber ?? ""})";
 
@@ -419,22 +487,39 @@ namespace Applications.Services
                     "Laboratory Test Approved/Email",
                     "No active client email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No active client email found. Email notification skipped.");
             }
 
             var clientEmail = new List<string> { client.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: clientEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: clientEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Laboratory Test Approved/Email", "Notification email sent to Client.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Approved/Email", "Notification email sent to client successfully.");
+                    return new ResultResponse(true, "Notification email sent to client successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Approved/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Approved/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
     }
 }

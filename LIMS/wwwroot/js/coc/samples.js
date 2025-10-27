@@ -133,6 +133,20 @@
             initTooltips();
             $("#samplesTable tbody").empty();
             addRow(0);
+            loadNextCOCNumber();
+        };
+
+        const loadNextCOCNumber = () => {
+            $.ajax({
+                url: '/COC/GenerateNextCOCNumber',
+                type: 'GET',
+                success: function (data) {
+                    $("#ChainOfCustody_COCNumber").val(data);
+                },
+                error: function (xhr) {
+                    console.error('Error fetching next COC number:', xhr);
+                }
+            });
         };
 
         const sendEmail = (cocId, isEdit) => {
@@ -166,24 +180,45 @@
                     if (emailResponse.success) {
                         handlePostEmail({
                             title: 'Success!',
-                            text: messages.success,
+                            text: emailResponse.message ||
+                                (isEdit
+                                    ? 'Chain of Custody updated and email sent successfully.'
+                                    : 'Chain of Custody saved and email sent successfully.'),
                             icon: 'success',
                             timer: 1800,
                             showConfirmButton: false
                         });
                     } else {
                         handlePostEmail({
-                            title: 'Warning',
-                            text: messages.warning + emailResponse.message,
-                            icon: 'warning'
+                            title: 'Email Sending Failed',
+                            html: `
+                                <p><strong>Reason:</strong> ${emailResponse.message || 'Unknown error occurred.'}</p>
+                                <p class="text-muted small">Please contact your system administrator if this continues.</p>
+                            `,
+                            icon: 'error',
+                            confirmButtonText: 'OK'
                         });
                     }
                 },
-                error: function () {
+                error: function (xhr, status, error) {
+                    let message = 'An unexpected error occurred while sending the email.';
+                    if (xhr.responseText) {
+                        try {
+                            const err = JSON.parse(xhr.responseText);
+                            if (err.message) message = err.message;
+                        } catch {
+                            message = xhr.responseText;
+                        }
+                    }
+
                     handlePostEmail({
-                        title: 'Warning',
-                        text: messages.warning + 'failed to send email.',
-                        icon: 'warning'
+                        title: 'Server Error',
+                        html: `
+                            <p><strong>Status:</strong> ${xhr.status} (${status})</p>
+                            <p><strong>Message:</strong> ${message}</p>
+                        `,
+                        icon: 'error',
+                        confirmButtonText: 'Close'
                     });
                 }
             });

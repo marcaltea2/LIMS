@@ -11,6 +11,7 @@ namespace Common.Helpers.Models
         public Guid SampleId { get; set; }
         public int LabTestId { get; set; }
         public int COCId { get; set; }
+        public string COCNumber { get; set; } = string.Empty;
         public string ClientName { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
         public string SampleSource { get; set; } = string.Empty;
@@ -25,5 +26,7 @@ namespace Common.Helpers.Models
         public string Remarks { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
+        public DateTime? DateReceived { get; set; }
+        public DateTime? DateReturned { get; set; }
     }
 }

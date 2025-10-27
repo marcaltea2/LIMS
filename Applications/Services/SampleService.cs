@@ -82,7 +82,7 @@ namespace Applications.Services
             return await _unitOfWork.Sample.GetSamples(category, role, clientId, userId);
         }
 
-        public async Task SendEmailSampleReturn(SampleDto sample)
+        public async Task<ResultResponse> SendEmailSampleReturn(SampleDto sample)
         {
             var subject = $"Sample Returned with Remarks";
 
@@ -114,25 +114,42 @@ namespace Applications.Services
                     "Sample Return/Email",
                     "No active client email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No active client email found. Notification skipped.");
             }
 
             var clientEmail = new List<string> { client.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: clientEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: clientEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Sample Return/Email", "Notification email sent to client.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Sample Return/Email", "Notification email sent to client.");
+                    return new ResultResponse(true, "Notification email sent to client successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Sample Return/Email", $"Failed to send email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Sample Return/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailSampleReceived(SampleDto sample)
+        public async Task<ResultResponse> SendEmailSampleReceived(SampleDto sample)
         {
             var subject = $"Sample Received for Laboratory Testing";
 
@@ -163,22 +180,39 @@ namespace Applications.Services
                     "Sample Received/Email",
                     "No active client email found. Email notification skipped."
                 );
-                return;
+                return new ResultResponse(false, "No active client email found. Notification skipped.");
             }
 
             var clientEmail = new List<string> { client.Email.Trim() };
 
-            await _emailService.SendEmail(
-                toEmail: clientEmail,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: clientEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
 
-            await _activityLoggerService.LogInfoAsync("Sample Received/Email", "Notification email sent to client.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Sample Received/Email", "Notification email sent to client.");
+                    return new ResultResponse(true, "Notification email sent to client successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Sample Received/Email", $"Failed to send email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Sample Received/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
         }
     }
 }

@@ -21,6 +21,6 @@ namespace Applications.Interfaces
         Task<int> GetTotalStockCount();
         Task<List<ItemStock>?> GetCriticalItemStocks();
         Task<int> GetCriticalItemCount();
-        Task SendEmailInventoryCrticialLevel(InventoryItemDto item, int qty);
+        Task<ResultResponse> SendEmailInventoryCrticialLevel(InventoryItemDto item, int qty);
     }
 }

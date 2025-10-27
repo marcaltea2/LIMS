@@ -10,10 +10,11 @@
         columns: [
             { data: 'sampleId', visible: false, searchable: false },
             { data: 'cocId', visible: false, searchable: false },
+            { data: 'cocNumber' },
+            { data: 'sampledDate' },
             { data: 'clientName' },
             { data: "productName" },
             { data: 'sampleSource' },
-            { data: 'sampledDate' },
             { data: 'quantity' },
             { data: 'requestedBy' },
             { data: 'requestStatus' },
@@ -22,7 +23,7 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
-                targets: 5,
+                targets: 3,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display') {

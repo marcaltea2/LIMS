@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Common.Helpers.Models;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -21,7 +22,9 @@ namespace Applications.Interfaces
 
         Task<IEnumerable<ChainOfCustodyDto>?> GetAll(int clientId);
 
-        Task SendEmailCOCCreated(ChainOfCustodyDto coc);
-        Task SendEmailCOCUpdated(ChainOfCustodyDto coc);
+        Task<ResultResponse> SendEmailCOCCreated(ChainOfCustodyDto coc);
+        Task<ResultResponse> SendEmailCOCUpdated(ChainOfCustodyDto coc);
+
+        Task<string> GenerateCOCNumber();
     }
 }

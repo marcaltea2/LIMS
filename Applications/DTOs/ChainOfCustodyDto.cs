@@ -14,6 +14,10 @@ namespace Applications.DTOs
     {
         public int COCId { get; set; }
 
+        [ValidateNever]
+        [Display(Name = "COC Number")]
+        public string COCNumber { get; set; }
+
         [Required(ErrorMessage = "Client is required.")]
         [Display(Name = "Client")]
         public int ClientId { get; set; }

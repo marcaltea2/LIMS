@@ -4,6 +4,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Moq;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,18 @@ namespace Tests.Repositories
 {
     public class CalibrationRepositoryTests : TestBase
     {
+        public CalibrationRepositoryTests() : base(GetConfiguration())
+        {
+        }
+
+        private static IConfiguration GetConfiguration()
+        {
+            return new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.test.json", optional: false)
+                .Build();
+        }
+
         [Fact]
         public async Task UpdateCalibration_ShouldUpdateExistingCalibration()
         {

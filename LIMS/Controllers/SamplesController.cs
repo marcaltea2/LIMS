@@ -98,27 +98,49 @@ namespace LIMS.Controllers
         [HttpPost]
         public async Task<IActionResult> SendEmailSamples([FromBody]SampleDto sample)
         {
+            if (sample == null)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Invalid sample data provided."
+                });
+            }
+
             try
             {
+                ResultResponse result;
+
                 if (sample.IsReceived)
                 {
-                    await _sampleService.SendEmailSampleReceived(sample);
+                    result = await _sampleService.SendEmailSampleReceived(sample);
                 }
                 else if(sample.IsReturned)
                 {
-                    await _sampleService.SendEmailSampleReturn(sample);
+                    result = await _sampleService.SendEmailSampleReturn(sample);
+                }
+                else
+                {
+                    result = new ResultResponse(true, "Sample status updated successfully.");
                 }
 
                 return Json(new
                 {
-                    success = true,
-                    message = sample.IsReceived
-                                ? "Sample received and email sent to client successfully."
-                                : sample.IsReturned
-                                    ? "Sample returned and email sent to client successfully."
-                                    : "Sample updated successfully.",
+                    success = result.IsSuccess,
+                    message = result.Message,
                     data = sample
                 });
+
+                //return Json(new
+                //{
+                //    success = true,
+                //    message = sample.IsReceived
+                //                ? "Sample received and email sent to client successfully."
+                //                : sample.IsReturned
+                //                    ? "Sample returned and email sent to client successfully."
+                //                    : "Sample updated successfully.",
+                //    data = sample
+                //});
             }
             catch (Exception ex)
             {
@@ -148,7 +170,21 @@ namespace LIMS.Controllers
 
             var samples = await _sampleService.GetSamples(category, role!, clientId, userId);
 
-            return Json(samples.OrderByDescending(s => s.ModifiedDate ?? s.CreatedDate));
+            switch (category)
+            {
+                case "RequestForTesting":
+                    samples = samples
+                            .OrderByDescending(s => s.DateReturned.HasValue)               // 1. Records with DateReturned first
+                            .ThenByDescending(s => s.DateReturned)                         //    Sort by latest DateReturned
+                            .ThenByDescending(s => s.DateReceived.HasValue && !s.DateReturned.HasValue) // 2. Then those with DateReceived only
+                            .ThenByDescending(s => s.DateReceived)                         //    Sort by latest DateReceived
+                            .ThenByDescending(s => s.ModifiedDate ?? s.CreatedDate);
+                    break;
+                default:
+                    samples = samples.OrderByDescending(s => s.ModifiedDate ?? s.CreatedDate);
+                    break;
+            }
+            return Json(samples);
         }
     }
 }
