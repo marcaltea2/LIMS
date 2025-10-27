@@ -16,7 +16,9 @@ namespace Applications.Interfaces
         Task<SampleDto?> Get(Guid sampleId);
         Task<SampleDto?> GetSample(Guid sampleId);
         Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId);
+        Task<SampleDto?> ResubmitSample(SampleDto sample);
         Task<ResultResponse> SendEmailSampleReturn(SampleDto sample);
         Task<ResultResponse> SendEmailSampleReceived(SampleDto sample);
+        Task<ResultResponse> SendEmailSampleResubmitted(SampleDto sample);
     }
 }

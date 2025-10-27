@@ -26,7 +26,9 @@ namespace Common.Helpers.Models
         public string Remarks { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
+        public bool IsReceived { get; set; }
         public DateTime? DateReceived { get; set; }
+        public bool IsReturned { get; set; }
         public DateTime? DateReturned { get; set; }
     }
 }
