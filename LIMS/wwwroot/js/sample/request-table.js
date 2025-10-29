@@ -247,9 +247,27 @@
 
                     if (rowIndex.length > 0) {
                         let row = samplesTable.row(rowIndex[0]);
+                        let existingData = row.data();
+
                         if (response.data.isReceived || response.data.isReturned) {
                             $(row.node()).fadeOut(400, function () {
                                 row.remove().draw(false);
+                            });
+                        }
+                        else {
+                            let updatedData = $.extend({}, existingData, response.data);
+
+                            // update row data
+                            row.data(updatedData).invalidate();
+
+                            // move to top visually
+                            let updatedRowNode = row.node();
+                            $(updatedRowNode).fadeOut(200, function () {
+                                let data = samplesTable.row(updatedRowNode).data();
+                                row.remove();
+                                let newRow = samplesTable.row.add(data).draw(false).node();
+                                $('#samples-table tbody').prepend(newRow);
+                                $(newRow).fadeIn(300);
                             });
                         }
                     }

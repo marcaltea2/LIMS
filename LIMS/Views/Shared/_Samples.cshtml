@@ -1,6 +1,7 @@
 ﻿@model IEnumerable<SampleListVM>
 
 <input type="hidden" id="list-id-url" value="@Url.Action("GetSamples", "Samples", new {category = ViewBag.Category, role = ViewBag.UserRole})" />
+<input type="hidden" id="category" value="@ViewBag.Category" />
 
 <div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">
     <div class="card card-primary card-outline">
