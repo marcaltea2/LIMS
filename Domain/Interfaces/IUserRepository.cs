@@ -17,5 +17,6 @@ namespace Domain.Interfaces
         void SoftRemove(User entity);
         Task UpdateUserSealSignature(int userId, byte[]? sealBytes, byte[]? signatureBytes);
         Task<IdentityResult> UpdateUserSettings(User userDomain, string? password);
+        Task<IEnumerable<User>> GetUsersByRoleName(string? roleName);
     }
 }

@@ -153,7 +153,7 @@ namespace Applications.Services
             return await _unitOfWork.InventoryTransaction.GetCriticalItemCount();
         }
 
-        public async Task SendEmailInventoryCrticialLevel(InventoryItemDto item, int qty)
+        public async Task<ResultResponse> SendEmailInventoryCrticialLevel(InventoryItemDto item, int qty)
         {
             var subject = $"Critical Stock Alert = {item.Name}";
 
@@ -184,20 +184,39 @@ namespace Applications.Services
             if (adminEmails.Count == 0)
             {
                 await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", "No active admins emails found. Email notification skipped.");
-                return;
+                return new ResultResponse(false, "No active admin emails found. Email notification skipped.");
             }
 
-            await _emailService.SendEmail(
-                toEmail: adminEmails,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                    toEmail: adminEmails,
+                    ccEmail: new List<string>(),
+                    bccEmail: new List<string>(),
+                    subject: subject,
+                    body: sb.ToString(),
+                    urlPath: string.Empty,
+                    attachments: null
+                );
 
-            await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", "Notification email sent to admins.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", "Critical stock notification sent to admins.");
+                    return new ResultResponse(true, "Critical stock notification email sent successfully.");
+                }
+                else
+                {
+                    string failedMsg = $"Failed to send critical stock email: {result.Message}";
+                    await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", failedMsg);
+                    return new ResultResponse(false, failedMsg);
+                }
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = $"An error occurred while sending critical stock email: {ex.Message}";
+                await _activityLoggerService.LogInfoAsync("Inventory Transaction/Email", errorMsg);
+                return new ResultResponse(false, errorMsg);
+            }
         }
     }
 }

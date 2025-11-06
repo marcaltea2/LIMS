@@ -122,12 +122,13 @@ namespace Applications.Services
             return _mapper.Map<IEnumerable<ChainOfCustodyDto>>(chainOfCustodies);
         }
 
-        public async Task SendEmailCOCCreated(ChainOfCustodyDto coc)
+        public async Task<ResultResponse> SendEmailCOCCreated(ChainOfCustodyDto coc)
         {
-            var subject = $"Chain Of Custody Created - {coc?.Client?.ClientName ?? ""}";
+            var subject = $"Chain Of Custody Created - {coc?.COCNumber ?? ""} - {coc?.Client?.ClientName ?? ""}";
 
             var sb = new StringBuilder();
             sb.AppendLine("<p>Dear Laboratory Tester,</p>");
+            sb.AppendLine($"<p><strong style='color:#007bff;'>Chain of Custody No: {coc?.COCNumber ?? ""}</strong></p>");
             sb.AppendLine($"<p>The following samples have been created for testing purposes upon request by <strong>{coc?.CreatedByUser.LastName ?? ""}, {coc?.CreatedByUser.FirstName ?? ""} {coc?.CreatedByUser.MiddleInitial ?? ""}</strong> from <strong>{coc?.Client?.ClientName ?? ""}</strong>:</p>");
 
             sb.AppendLine("<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>");
@@ -157,7 +158,8 @@ namespace Applications.Services
 
             sb.AppendLine("</table>");
 
-            var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+            //var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+            var testers = await _unitOfWork.User.GetUsersByRoleName(RoleNames.Tester) ?? new List<User>();
 
             var testerEmails = testers
                 .Where(u => !string.IsNullOrWhiteSpace(u.Email))
@@ -168,28 +170,46 @@ namespace Applications.Services
             if (testerEmails.Count == 0)
             {
                 await _activityLoggerService.LogInfoAsync("COC Create/Email", "No active tester emails found. Email notification skipped.");
-                return;
+                return new ResultResponse(false, "No active tester emails found. Email not sent.");
             }
 
-            await _emailService.SendEmail(
-                toEmail: testerEmails,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result = await _emailService.SendEmail(
+                    toEmail: testerEmails,
+                    ccEmail: new List<string>(),
+                    bccEmail: new List<string>(),
+                    subject: subject,
+                    body: sb.ToString(),
+                    urlPath: string.Empty,
+                    attachments: null
+                );
 
-            await _activityLoggerService.LogInfoAsync("COC Create/Email", "Notification email sent to testers.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("COC Create/Email", "Notification email sent to testers successfully.");
+                    return new ResultResponse(true, "Notification email sent successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("COC Create/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("COC Create/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"An error occurred while sending email: {ex.Message}");
+            }
         }
 
-        public async Task SendEmailCOCUpdated(ChainOfCustodyDto coc)
+        public async Task<ResultResponse> SendEmailCOCUpdated(ChainOfCustodyDto coc)
         {
-            var subject = $"Chain Of Custody Updated - {coc?.Client?.ClientName ?? ""}";
+            var subject = $"Chain Of Custody Updated - {coc?.COCNumber ?? ""} - {coc?.Client?.ClientName ?? ""}";
 
             var sb = new StringBuilder();
             sb.AppendLine("<p>Dear Laboratory Tester,</p>");
+            sb.AppendLine($"<p><strong style='color:#007bff;'>Chain of Custody No: {coc?.COCNumber ?? ""}</strong></p>");
             sb.AppendLine($"<p>Please be informed that the Chain of Custody has been <strong>updated</strong> by <strong>{coc?.ModifiedByUser?.LastName ?? ""}, {coc?.ModifiedByUser?.FirstName ?? ""} {coc?.ModifiedByUser?.MiddleInitial ?? ""}</strong> from <strong>{coc?.Client?.ClientName ?? ""}</strong>.</p>");
             sb.AppendLine("<p>The following samples are included for laboratory testing:</p>");
 
@@ -220,7 +240,8 @@ namespace Applications.Services
 
             sb.AppendLine("</table>");
 
-            var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+            //var testers = await _unitOfWork.User.GetAll(u => u.IsActive && u.Role != null && u.Role.RoleName == RoleNames.Tester) ?? new List<User>();
+            var testers = await _unitOfWork.User.GetUsersByRoleName(RoleNames.Tester) ?? new List<User>();
 
             var testerEmails = testers
                 .Where(u => !string.IsNullOrWhiteSpace(u.Email))
@@ -231,20 +252,42 @@ namespace Applications.Services
             if (testerEmails.Count == 0)
             {
                 await _activityLoggerService.LogInfoAsync("COC Create/Email", "No active tester emails found. Email notification skipped.");
-                return;
+                return new ResultResponse(false, "No active tester emails found. Email not sent.");
             }
 
-            await _emailService.SendEmail(
-                toEmail: testerEmails,
-                ccEmail: new List<string>(),
-                bccEmail: new List<string>(),
-                subject: subject,
-                body: sb.ToString(),
-                urlPath: string.Empty,
-                attachments: null
-            );
+            try
+            {
+                var result= await _emailService.SendEmail(
+                    toEmail: testerEmails,
+                    ccEmail: new List<string>(),
+                    bccEmail: new List<string>(),
+                    subject: subject,
+                    body: sb.ToString(),
+                    urlPath: string.Empty,
+                    attachments: null
+                );
 
-            await _activityLoggerService.LogInfoAsync("COC Update/Email", "Notification email sent to testers.");
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("COC Update/Email", "Notification email sent to testers successfully.");
+                    return new ResultResponse(true, "Notification email sent successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("COC Update/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("COC Update/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"An error occurred while sending email: {ex.Message}");
+            }
+        }
+
+        public async Task<string> GenerateCOCNumber()
+        {
+            return await _unitOfWork.ChainOfCustody.GenerateCOCNumber();
         }
     }
 }

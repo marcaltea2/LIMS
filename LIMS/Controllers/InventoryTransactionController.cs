@@ -147,12 +147,12 @@ namespace LIMS.Controllers
         {
             try
             {
-                await _inventoryTransactionService.SendEmailInventoryCrticialLevel(request.Item, request.Qty);
+                var result = await _inventoryTransactionService.SendEmailInventoryCrticialLevel(request.Item, request.Qty);
 
                 return Json(new
                 {
-                    success = true,
-                    message = "Inventory transaction saved and critical level email sent successfully."
+                    success = result.IsSuccess,
+                    message = result.Message
                 });
             }
             catch (Exception ex)

@@ -11,6 +11,10 @@
         "dataTables.bootstrap5.js",
         "dataTables.bootstrap5.css"
       ]
+    },
+    {
+      "library": "jqueryui@1.14.1",
+      "destination": "wwwroot/lib/jqueryui/"
     }
   ]
 }

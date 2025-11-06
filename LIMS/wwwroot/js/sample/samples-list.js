@@ -32,6 +32,7 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' }
         ],
+        ordering: false,
         responsive: false,
         pageLength: 10,
         language: {

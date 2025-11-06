@@ -24,15 +24,19 @@
         <input type="hidden" asp-for="ChainOfCustody.ClientId" />
 
         <div class="row mb-3">
+            <div class="col-md-2">
+                <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label"></label>
+                <input asp-for="ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
+            </div>
             <div class="col-md-6">
                 <label asp-for="ChainOfCustody.Client.ClientName" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.Client.ClientName" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <label asp-for="ChainOfCustody.ORNumber" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" />
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <div class="form-check mt-4">
                     <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input" type="checkbox" />
                     <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
@@ -64,7 +68,7 @@
             </div>
             <div class="text-end">
                 <button type="submit" class="btn btn-primary">Save</button>
-                <a asp-action="Index" class="btn btn-secondary">Back</a>
+                <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
             </div>
         </div>
     </form>

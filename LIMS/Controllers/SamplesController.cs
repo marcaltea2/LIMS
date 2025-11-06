@@ -7,19 +7,26 @@ using Domain.Constants;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Linq.Expressions;
 
 namespace LIMS.Controllers
 {
     [Authorize]
 
-    public class SamplesController : Controller
+    public class SamplesController : BaseController
     {
         private readonly ISampleService _sampleService;
+        private readonly IProductService _productService;
+        private readonly IRequiredTestService _requiredTestService;
 
-        public SamplesController(ISampleService sampleService)
+        public SamplesController(ISampleService sampleService, 
+                                 IProductService productService,
+                                 IRequiredTestService requiredTestService)
         {
             _sampleService = sampleService;
+            _productService = productService;
+            _requiredTestService = requiredTestService;
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
@@ -57,7 +64,44 @@ namespace LIMS.Controllers
             sample.DateReturned ??= DateTime.Now;
 
             return Json(sample);
-        } 
+        }
+
+        [Authorize(Policy = Permissions.Sample.View)]
+        public async Task<IActionResult> GetClientSample(Guid id)
+        {
+            var sample = await _sampleService.Get(id);
+
+            if (sample == null) return NotFound();
+
+            sample.DateReceived ??= DateTime.Now;
+            sample.DateReturned ??= DateTime.Now;
+
+            var products = await _productService.GetAll();
+
+            var productList = products?
+                .OrderBy(p => p.ProductName)
+                .Select(p => new
+                {
+                    p.ProductId,
+                    p.ProductName
+                });
+
+            var requiredTests = await _requiredTestService.GetAll();
+            var requiredTestList = requiredTests?
+                .OrderBy(rt => rt.TestName)
+                .Select(rt => new
+                {
+                    rt.TestId,
+                    rt.TestName
+                });
+            return Json(new
+            {
+                success = true,
+                data = sample,
+                products = productList,
+                requiredTest = requiredTestList
+            });
+        }
 
         [Authorize(Policy = Permissions.Sample.Edit)]
         [HttpPost]
@@ -95,28 +139,139 @@ namespace LIMS.Controllers
             }
         }
 
+        [Authorize(Policy = Permissions.Sample.Edit)]
+        [HttpPost]
+        public async Task<IActionResult> ResubmitSample([FromBody] SampleDto sample)
+        {
+            if (!ModelState.IsValid)
+                return ValidationErrorResponse();
+
+            try
+            {
+                var updatedSample = await _sampleService.ResubmitSample(sample);
+
+                var sampleList = new SamplesList
+                {
+                    SampleId = updatedSample!.SampleId,
+                    LabTestId = 0,
+                    COCId = updatedSample.COCId,
+                    COCNumber = updatedSample.ChainOfCustody.COCNumber,
+                    ClientName = updatedSample.ChainOfCustody.Client.ClientName,
+                    ProductName = updatedSample.Product.ProductName,
+                    SampleSource = updatedSample.SampleSource,
+                    SampledDate = updatedSample.SampledDate,
+                    Quantity = updatedSample.Quantity,
+                    RequestedBy = updatedSample.ChainOfCustody.CreatedByUser.FullName,
+                    TestedBy = string.Empty,
+                    StatusId = updatedSample.StatusId,
+                    Status = updatedSample.SampleStatus.StatusName,
+                    LabTestNumber = string.Empty,
+                    RequestStatus = "Pending Request",
+                    Remarks = updatedSample.Remarks ?? "",
+                    CreatedDate = updatedSample.ChainOfCustody.CreatedDate,
+                    ModifiedDate = updatedSample.ChainOfCustody.ModifiedDate,
+                    IsReceived = updatedSample.IsReceived,
+                    DateReceived = updatedSample.DateReceived,
+                    IsReturned = updatedSample.IsReturned,
+                    DateReturned = updatedSample.DateReturned
+                };
+                return Json(new
+                {
+                    success = true,
+                    message = "Sample has been re-submitted.",
+                    data = updatedSample,
+                    sampleList = sampleList
+                });
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while updating the sample."
+                });
+            }
+        }
+
         [HttpPost]
         public async Task<IActionResult> SendEmailSamples([FromBody]SampleDto sample)
         {
+            if (sample == null)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Invalid sample data provided."
+                });
+            }
+
             try
             {
+                ResultResponse result;
+
                 if (sample.IsReceived)
                 {
-                    await _sampleService.SendEmailSampleReceived(sample);
+                    result = await _sampleService.SendEmailSampleReceived(sample);
                 }
                 else if(sample.IsReturned)
                 {
-                    await _sampleService.SendEmailSampleReturn(sample);
+                    result = await _sampleService.SendEmailSampleReturn(sample);
+                }
+                else
+                {
+                    result = new ResultResponse(true, "Sample status updated successfully.");
                 }
 
                 return Json(new
                 {
-                    success = true,
-                    message = sample.IsReceived
-                                ? "Sample received and email sent to client successfully."
-                                : sample.IsReturned
-                                    ? "Sample returned and email sent to client successfully."
-                                    : "Sample updated successfully.",
+                    success = result.IsSuccess,
+                    message = result.Message,
+                    data = sample
+                });
+
+                //return Json(new
+                //{
+                //    success = true,
+                //    message = sample.IsReceived
+                //                ? "Sample received and email sent to client successfully."
+                //                : sample.IsReturned
+                //                    ? "Sample returned and email sent to client successfully."
+                //                    : "Sample updated successfully.",
+                //    data = sample
+                //});
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailSamplesResubmit([FromBody] SampleDto sample)
+        {
+            if (sample == null)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Invalid sample data provided."
+                });
+            }
+
+            try
+            {
+                ResultResponse result;
+
+                result = await _sampleService.SendEmailSampleResubmitted(sample);
+
+                return Json(new
+                {
+                    success = result.IsSuccess,
+                    message = result.Message,
                     data = sample
                 });
             }
@@ -148,7 +303,21 @@ namespace LIMS.Controllers
 
             var samples = await _sampleService.GetSamples(category, role!, clientId, userId);
 
-            return Json(samples.OrderByDescending(c => c.SampledDate));
+            switch (category)
+            {
+                case "RequestForTesting":
+                    samples = samples
+                            .OrderByDescending(s => s.DateReturned.HasValue)
+                            .ThenByDescending(s => s.DateReturned) 
+                            .ThenByDescending(s => s.DateReceived.HasValue && !s.DateReturned.HasValue)
+                            .ThenByDescending(s => s.DateReceived)
+                            .ThenByDescending(s => s.ModifiedDate ?? s.CreatedDate);
+                    break;
+                default:
+                    samples = samples.OrderByDescending(s => s.ModifiedDate ?? s.CreatedDate);
+                    break;
+            }
+            return Json(samples);
         }
     }
 }

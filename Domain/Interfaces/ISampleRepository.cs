@@ -15,5 +15,6 @@ namespace Domain.Interfaces
         Task<Sample?> UpdateStatus(Sample sample);
         Task<IEnumerable<SamplesList>> GetSamples(string category, string role, int? clientId, int userId);
         Task<Sample?> GetSample(Guid sampleId);
+        Task<bool> ResubmitSample(Sample sample);
     }
 }

@@ -30,6 +30,8 @@ namespace Data_Access.Repositories
             existing.NextCalibrationDate = calibration.NextCalibrationDate;
             existing.ModifiedById = calibration.ModifiedById;
             existing.ModifiedDate = DateTime.Now;
+            existing.Remarks = calibration.Remarks;
+            existing.CalibratedBy = calibration.CalibratedBy;
 
             return existing;
         }

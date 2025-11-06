@@ -71,6 +71,7 @@ namespace Data_Access.Repositories
                     var coc = new ChainOfCustody
                     {
                         COCId = cocRow.COCId,
+                        COCNumber = cocRow.COCNumber,
                         ClientId = cocRow.ClientId,
                         IsRegularTAT = cocRow.IsRegularTAT,
                         ORNumber = cocRow.ORNumber,
@@ -130,6 +131,7 @@ namespace Data_Access.Repositories
                         var coc = new ChainOfCustody
                         {
                             COCId = row.COCId,
+                            COCNumber = row.COCNumber,
                             ClientId = row.ClientId,
                             IsRegularTAT = row.IsRegularTAT,
                             ORNumber = row.ORNumber,
@@ -171,6 +173,33 @@ namespace Data_Access.Repositories
             }
         }
 
+        public async Task<string> GenerateCOCNumber()
+        {
+            var year = DateTime.UtcNow.Year;
+
+            // Get the latest record for the current year
+            var lastCOC = await _db.ChainOfCustodies
+                .Where(t => t.CreatedDate.Year == year)
+                .OrderByDescending(t => t.COCId)
+                .Select(t => t.COCNumber)
+                .FirstOrDefaultAsync();
+
+            int nextSeq = 1;
+
+            if (!string.IsNullOrEmpty(lastCOC))
+            {
+                // Extract the sequence from the last COC number
+                var parts = lastCOC.Split('-'); // ["H", "2025", "C", "00001"]
+                if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
+                {
+                    nextSeq = lastSeq + 1;
+                }
+            }
+
+            // Format: H-2025-C-00001
+            return $"H-{year}-C-{nextSeq:D5}";
+        }
+
         private async Task UpdateSamplesAsync(ChainOfCustody existingCOC, List<Sample> newSamples)
         {
             var existingSamples = existingCOC.Samples.ToList();
@@ -208,5 +237,7 @@ namespace Data_Access.Repositories
                 await _db.Samples.AddAsync(newSample);
             }
         }
+
+
     }
 }

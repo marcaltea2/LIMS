@@ -30,11 +30,11 @@ namespace Applications.Interfaces
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
 
-        Task SendEmailLabTestCreated(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestCreated(LaboratoryTestDto labTest);
 
-        Task SendEmailLabTestToCertify(LaboratoryTestDto labTest);
-        Task SendEmailLabTestToApprove(LaboratoryTestDto labTest);
-        Task SendEmailLabTestCertified(LaboratoryTestDto labTest);
-        Task SendEmailLabTestApproved(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestToCertify(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestToApprove(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestCertified(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestApproved(LaboratoryTestDto labTest);
     }
 }

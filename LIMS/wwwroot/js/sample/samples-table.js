@@ -1,5 +1,6 @@
 ﻿$(document).ready(function () {
     const listUrl = $('#list-id-url').val();
+    let category = $('#category').val(); 
 
     let samplesTable =  $('#samples-table').DataTable({
         ajax: {
@@ -10,11 +11,12 @@
         columns: [
             { data: 'sampleId', visible: false, searchable: false },
             { data: 'labTestId', visible: false, searchable: false },
+            { data: 'cocNumber' },
+            { data: 'labTestNumber' },
             { data: 'clientName' },
             { data: "productName" },
             { data: 'sampleSource' },
             { data: 'sampledDate' },
-            { data: 'labTestNumber' },
             { data: 'quantity' },
             { data: 'testedBy' },
             { data: 'requestedBy' },
@@ -23,7 +25,7 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
-                targets: 5,
+                targets: 7,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display') {
@@ -33,12 +35,23 @@
                 }
             }
         ],
+        ordering: false,
         responsive: false,
         pageLength: 10,
         language: {
             emptyTable: "No data available in table"
         }
     });
+
+    if (category === "SamplesForTesting") {
+        samplesTable.column(3).visible(false); // hide LTR
+        samplesTable.column(2).visible(true);  // show COC
+        samplesTable.column(9).visible(false);
+    } else {
+        samplesTable.column(2).visible(false); // hide COC
+        samplesTable.column(3).visible(true);  // show LTR
+        samplesTable.column(9).visible(true);
+    }
 
     $("#samples-table").on("click", "tr", function () {
         let rowData = samplesTable.row(this).data();

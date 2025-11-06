@@ -89,6 +89,10 @@ namespace Data_Access.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("COCId"));
 
+                    b.Property<string>("COCNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("ClientId")
                         .HasColumnType("int");
 
@@ -937,7 +941,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "787ec8bf-0837-418c-ae79-4fddcd2640cf",
+                            ConcurrencyStamp = "b0af977d-3284-4369-9263-ff78bf206d1a",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -945,7 +949,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "47cc8a2f-4816-4515-a6f4-1934bd850068",
+                            ConcurrencyStamp = "d29dddcf-d0b0-4c59-9079-3497888ed274",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -953,7 +957,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "49501d4c-0abb-42ed-ab69-212644816ec0",
+                            ConcurrencyStamp = "e89c9407-8769-41c5-a6a9-25ff99bf474a",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -961,7 +965,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "e62a5cea-68b0-4664-b4b9-0140dec71e52",
+                            ConcurrencyStamp = "8044e8b9-5c13-4fc1-a5a2-b764330f0403",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -969,7 +973,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "859d34c7-6935-4e25-8b8f-cbaf01501e4b",
+                            ConcurrencyStamp = "1c6a4195-8035-47f1-bc7b-a40319b724fe",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"

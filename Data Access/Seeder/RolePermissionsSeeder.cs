@@ -32,7 +32,7 @@ namespace Data_Access.Seeder
                         Permissions.Client.View,
                         Permissions.Product.View,
                         Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
-                        Permissions.Sample.View, 
+                        Permissions.Sample.View, Permissions.Sample.Edit,
                         Permissions.LaboratoryTest.View
                     }
                 },

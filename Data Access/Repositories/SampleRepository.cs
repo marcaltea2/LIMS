@@ -3,6 +3,7 @@ using Dapper;
 using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
+using iText.Commons.Actions.Contexts;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -121,6 +122,26 @@ namespace Data_Access.Repositories
             sample.ReceivedBy = await multi.ReadFirstOrDefaultAsync<User>();
 
             return sample;
+        }
+
+        public async Task<bool> ResubmitSample(Sample sample)
+        {
+            var existing = await _db.Samples.FirstOrDefaultAsync(s => s.SampleId == sample.SampleId);
+            if (existing == null)
+                return false;
+
+            existing.ProductId = sample.ProductId;
+            existing.RequiredTestId = sample.RequiredTestId;
+            existing.SampleSource = sample.SampleSource;
+            existing.Quantity = sample.Quantity;
+            existing.Notes = sample.Notes;
+            existing.IsReturned = false;
+            existing.DateReturned = DateTime.Now;
+            existing.StatusId = 1;
+
+            _db.Samples.Update(existing);
+
+            return true;
         }
     }
 }

@@ -218,9 +218,26 @@ namespace LIMS.Controllers
         {
             try
             {
-                await _laboratoryTestService.SendEmailLabTestCreated(labTest);
-                await _laboratoryTestService.SendEmailLabTestToCertify(labTest);
-                
+                var createdResult = await _laboratoryTestService.SendEmailLabTestCreated(labTest);
+                if (!createdResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Created' email: {createdResult.Message}"
+                    });
+                }
+
+                var certifyResult = await _laboratoryTestService.SendEmailLabTestToCertify(labTest);
+                if (!certifyResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test To Certify' email: {certifyResult.Message}"
+                    });
+                }
+
                 return Json(new
                 {
                     success = true,
@@ -242,8 +259,25 @@ namespace LIMS.Controllers
         {
             try
             {
-                await _laboratoryTestService.SendEmailLabTestCertified(labTest);
-                await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                var certifiedResult = await _laboratoryTestService.SendEmailLabTestCertified(labTest);
+                if (!certifiedResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Certified' email: {certifiedResult.Message}"
+                    });
+                }
+
+                var approveResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                if (!approveResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test To Approve' email: {approveResult.Message}"
+                    });
+                }
 
                 return Json(new
                 {
@@ -266,7 +300,15 @@ namespace LIMS.Controllers
         {
             try
             {
-                await _laboratoryTestService.SendEmailLabTestApproved(labTest);
+                var result = await _laboratoryTestService.SendEmailLabTestApproved(labTest);
+                if (!result.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Approved' email: {result.Message}"
+                    });
+                }
 
                 return Json(new
                 {

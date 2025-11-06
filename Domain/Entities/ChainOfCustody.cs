@@ -11,6 +11,7 @@ namespace Domain.Entities
     {
         [Key]
         public int COCId { get; set; }
+        public string COCNumber { get; set; }
         public int ClientId { get; set; }
         public bool IsRegularTAT { get; set; }
         public string? ORNumber { get; set; }

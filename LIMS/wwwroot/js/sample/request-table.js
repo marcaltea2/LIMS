@@ -10,10 +10,11 @@
         columns: [
             { data: 'sampleId', visible: false, searchable: false },
             { data: 'cocId', visible: false, searchable: false },
+            { data: 'cocNumber' },
+            { data: 'sampledDate' },
             { data: 'clientName' },
             { data: "productName" },
             { data: 'sampleSource' },
-            { data: 'sampledDate' },
             { data: 'quantity' },
             { data: 'requestedBy' },
             { data: 'requestStatus' },
@@ -22,7 +23,7 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
-                targets: 5,
+                targets: 3,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display') {
@@ -32,6 +33,18 @@
                 }
             }
         ],
+        createdRow: function (row, data, dataIndex) {
+            if (data.isReturned) {
+                $(row).css('background-color', '#ffcccc');
+            }
+            else if (data.dateReturned) {
+                $(row).css('background-color', '#ccffcc');
+            }
+            else if (data.isReceived) {
+                $(row).css('background-color', '#ccffcc');
+            }
+        },
+        ordering: false,
         responsive: false,
         pageLength: 10,
         language: {
@@ -44,18 +57,14 @@
         if (!data) return;
 
         let userRole = $(".container-fluid").data("user-role");
+        let sampleId = data.sampleId; 
 
-        if (userRole === Roles.Client) {
-            let cocId = data.cocId; 
-
-            window.location.href = `${baseUrl}COC/Upsert/${cocId}`;
-            return;
+        if (userRole === Roles.Client && data.isReturned) {
+            loadClientSample(sampleId);
         }
 
         // Show modal only for Tester role
         if (userRole !== Roles.Tester) return;
-
-        let sampleId = data.sampleId; 
 
         const url = `${samplesGetUrl}/${sampleId}`;
 
@@ -169,6 +178,8 @@
 
         let formData = $(this).serialize();
 
+        const warningMessage = "Successfully saved but, ";
+
         const sendEmail = (data) => {
             submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
 
@@ -187,9 +198,6 @@
                 data: JSON.stringify(data),
                 success: function (response) {
                     if (response.success) {
-                        $('#sampleModal').modal('hide');
-                        $("#sampleForm")[0].reset();
-
                         Swal.fire({
                             title: "Success!",
                             text: message.success,
@@ -197,42 +205,10 @@
                             timer: 1500,
                             showConfirmButton: false
                         });
-
-                        let rowIndex = samplesTable.rows().indexes().filter(function (index) {
-                            return samplesTable.cell(index, 0).data() == response.data.sampleId;
-                        });
-
-                        if (rowIndex.length > 0) {
-                            let row = samplesTable.row(rowIndex[0]);
-
-                            // Format the date for display
-                            let sampledDate = new Date(response.data.sampledDate);
-                            let formattedDate = sampledDate.toLocaleDateString('en-US', {
-                                day: '2-digit',
-                                month: 'short',
-                                year: '2-digit'
-                            });
-
-                            // Update each cell
-                            row.cell(rowIndex[0], 2).data(response.data.clientName);
-                            row.cell(rowIndex[0], 3).data(response.data.product.productName);
-                            row.cell(rowIndex[0], 4).data(response.data.sampleSource);
-                            row.cell(rowIndex[0], 5).data(response.data.sampledDate);
-                            row.cell(rowIndex[0], 6).data(response.data.quantity);
-                            row.cell(rowIndex[0], 7).data(response.data.chainOfCustody.createdByUser.userName);
-                            row.cell(rowIndex[0], 8).data(
-                                response.data.isReceived ? "Received" :
-                                    response.data.isReturned ? "Returned" : ""
-                            );
-                            row.cell(rowIndex[0], 9).data(response.data.remarks);
-
-                            // Redraw the table to reflect changes
-                            samplesTable.draw(false);
-                        }
                     } else {
                         Swal.fire({
                             title: "Error",
-                            text: messages.warning + response.message,
+                            text: warningMessage + response.message,
                             icon: "error"
                         });
                     }
@@ -240,11 +216,14 @@
                 error: function () {
                     Swal.fire({
                         title: "Error",
-                        text: messages.warning + 'failed to send email.',
+                        text: warningMessage + 'failed to send email.',
                         icon: "error"
                     });
                 },
                 complete: function () {
+                    $('#sampleModal').modal('hide');
+                    $("#sampleForm")[0].reset();
+
                     form.data('submitting', false);
                     submitButton.prop('disabled', false);
                     submitButton.html(originalButtonText);
@@ -262,6 +241,36 @@
             },
             success: function (response) {
                 if (response.success) {
+                    let rowIndex = samplesTable.rows().indexes().filter(function (index) {
+                        return samplesTable.cell(index, 0).data() == response.data.sampleId;
+                    });
+
+                    if (rowIndex.length > 0) {
+                        let row = samplesTable.row(rowIndex[0]);
+                        let existingData = row.data();
+
+                        if (response.data.isReceived || response.data.isReturned) {
+                            $(row.node()).fadeOut(400, function () {
+                                row.remove().draw(false);
+                            });
+                        }
+                        else {
+                            let updatedData = $.extend({}, existingData, response.data);
+
+                            // update row data
+                            row.data(updatedData).invalidate();
+
+                            // move to top visually
+                            let updatedRowNode = row.node();
+                            $(updatedRowNode).fadeOut(200, function () {
+                                let data = samplesTable.row(updatedRowNode).data();
+                                row.remove();
+                                let newRow = samplesTable.row.add(data).draw(false).node();
+                                $('#samples-table tbody').prepend(newRow);
+                                $(newRow).fadeIn(300);
+                            });
+                        }
+                    }
                     sendEmail(response.data);
                 } else {
                     Swal.fire({
@@ -273,4 +282,182 @@
             }            
         });
     });
+
+    // FUNCTION: Load sample data
+    function loadClientSample(sampleId) {
+        const url = `${samplesGetClientSampleUrl}/${sampleId}`;
+
+        $.ajax({
+            url: url,
+            type: "GET",
+            success: function (response) {
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load sample details.", "error");
+                    return;
+                }
+
+                const { data: sample, products, requiredTest } = response;
+
+                populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Product");
+                populateDropdown("#RequiredTestId", requiredTest, sample.requiredTestId, "testId", "testName", "Select Test");
+
+                fillSampleForm(sample);
+                $("#clientSampleModal").modal("show");
+            },
+            error: function () {
+                Swal.fire("Error", "Unable to fetch sample details.", "error");
+            }
+        });
+    }
+
+    // FUNCTION: Populate dropdown lists
+    function populateDropdown(selector, list, selectedValue, valueField, textField, placeholder) {
+        const $dropdown = $(selector);
+        $dropdown.empty().append(`<option value="">${placeholder}</option>`);
+
+        if (Array.isArray(list)) {
+            $.each(list, function (i, item) {
+                $dropdown.append(
+                    $("<option>", {
+                        value: item[valueField],
+                        text: item[textField],
+                        selected: item[valueField] === selectedValue
+                    })
+                );
+            });
+        }
+    }
+
+    // FUNCTION: Fill form fields
+    function fillSampleForm(sample) {
+        $('input[name="SampleId"]').val(sample.sampleId);
+        $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
+        $('input[name="Quantity"]').val(sample.quantity ?? '');
+        $('textarea[name="Notes"]').val(sample.notes ?? '');
+        $('input[name="SampledDate"]').val(sample.sampledDate?.split('T')[0]);
+    }
+
+    // FUNCTION: Submit (Re-submit Returned Sample)
+    function submitClientSample() {
+        let $modal = $("#clientSampleModal");
+        let submitButton = $("#btnClientResubmit");
+        if (submitButton.data("submitting")) return;
+
+        submitButton.data("submitting", true);
+        let originalText = submitButton.html();
+
+        const formData = {
+            SampleId: $modal.find('input[name="SampleId"]').val(),
+            ProductId: $modal.find("#ProductId").val(),
+            RequiredTestId: $modal.find("#RequiredTestId").val(),
+            SampleSource: $modal.find('input[name="SampleSource"]').val(),
+            Quantity: $modal.find('input[name="Quantity"]').val(),
+            SampledDate: $modal.find('input[name="SampledDate"]').val(),
+            Notes: $modal.find('textarea[name="Notes"]').val(),
+            IsReturned: false
+        };
+
+        $.ajax({
+            url: resubmitSampleUrl,
+            type: "POST",
+            data: JSON.stringify(formData),
+            contentType: "application/json",
+            beforeSend: function () {
+                submitButton.prop("disabled", true);
+                submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Re-submitting...');
+            },
+            success: function (res) {
+                if (res.success && res.data) {
+                    updateSamplesTable(res.sampleList);
+
+                    submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
+
+                    $.ajax({
+                        url: samplesResubmitSendEmailUrl,
+                        type: "POST",
+                        data: JSON.stringify(res.data),
+                        contentType: "application/json",
+                        success: function (emailRes) {
+                            if (emailRes.success) {
+                                Swal.fire({
+                                    title: "Success!",
+                                    text: "Sample re-submitted and email sent successfully.",
+                                    icon: "success",
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: "Warning",
+                                    text: "Successfully saved but, failed to send email.",
+                                    icon: "warning"
+                                });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({
+                                title: "Error",
+                                text: "Successfully saved but, failed to send email.",
+                                icon: "error"
+                            });
+                        },
+                        complete: function () {
+                            $("#clientSampleModal").modal("hide");
+                            samplesTable.ajax.reload(null, false);
+
+                            submitButton.prop("disabled", false);
+                            submitButton.html(originalText);
+                            submitButton.data("submitting", false);
+                        }
+                    });
+                } else {
+                    Swal.fire("Warning", res.message || "Unable to re-submit.", "warning");
+                    $("#clientSampleModal").modal("hide");
+                    samplesTable.ajax.reload(null, false);
+
+                    submitButton.prop("disabled", false);
+                    submitButton.html(originalText);
+                    submitButton.data("submitting", false);
+                }
+            },
+            error: function () {
+                Swal.fire("Error", "Unexpected error during re-submission.", "error");
+                $("#clientSampleModal").modal("hide");
+                submitButton.prop("disabled", false);
+                submitButton.html(originalText);
+                submitButton.data("submitting", false);
+            }
+        });
+    }
+
+    // FUNCTION: Update DataTable with new or updated sample
+    function updateSamplesTable(updatedSample) {
+        const allData = samplesTable.rows().data().toArray();
+
+        // Remove old record (if exists) and prepend new data at the top
+        const filteredData = allData.filter(x => x.sampleId !== updatedSample.sampleId);
+        const newData = [updatedSample, ...filteredData];
+
+        samplesTable.clear().rows.add(newData).draw(false);
+
+        // Apply background colors
+        samplesTable.rows().every(function () {
+            const d = this.data();
+            const $row = $(this.node());
+            const today = new Date().toDateString();
+            const dateReturned = d.dateReturned ? new Date(d.dateReturned).toDateString() : null;
+
+            if (d.isReturned) {
+                $row.css('background-color', '#ffcccc'); // light red
+            } else if (dateReturned === today) {
+                $row.css('background-color', '#ccffcc'); // light green
+            } else {
+                $row.css('background-color', '');
+            }
+        });
+    }
+
+
+    // EVENT: Button click to resubmit
+    $("#btnClientResubmit").on("click", submitClientSample);
 });

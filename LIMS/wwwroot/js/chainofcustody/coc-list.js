@@ -13,6 +13,10 @@
         columns: [
             { data: 'cocId', visible: false, searchable: false },
             {
+                data: 'cocNumber',
+                width: "15%"
+            },
+            {
                 data: 'createdDate',
                 width: "10%",
                 render: function (data) {
@@ -28,16 +32,31 @@
             },
             {
                 data: 'clientName',
-                width: "55%"
+                width: "40%"
             },
             {
                 data: "createdByName",
                 width: "20%"
             }
         ],
+        createdRow: function (row, data, dataIndex) {
+            const today = new Date().toISOString().split('T')[0];
+            const created = data.createdDate ? data.createdDate.split('T')[0] : null;
+            const modified = data.modifiedDate ? data.modifiedDate.split('T')[0] : null;
+
+            // Highlight if modified today
+            if (modified === today) {
+                $(row).css('background-color', '#ffeeba'); // light yellow
+            }
+            // Highlight if created today and not modified today
+            else if (created === today) {
+                $(row).css('background-color', '#d4edda'); // light green
+            }
+        },
         columnDefs: [
             { className: 'text-center', targets: '_all' }
         ],
+        ordering: false,
         responsive: false,
         pageLength: 10,
         language: {

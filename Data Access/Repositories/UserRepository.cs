@@ -211,5 +211,19 @@ namespace Data_Access.Repositories
 
             _db.Users.Update(user);
         }
+
+        public async Task<IEnumerable<User>> GetUsersByRoleName(string? roleName)
+        {
+            var roleParam = new SqlParameter("@RoleName", SqlDbType.NVarChar, 100)
+            {
+                Value = (object?)roleName ?? DBNull.Value
+            };
+
+            var result = await _db.Set<User>()
+                .FromSqlRaw("EXEC [dbo].[GetUsersByRoleName] @RoleName", roleParam)
+                .ToListAsync();
+
+            return result;
+        }
     }
 }
