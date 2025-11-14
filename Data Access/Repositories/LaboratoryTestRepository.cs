@@ -231,6 +231,34 @@ namespace Data_Access.Repositories
             return $"H-{year}-L-{nextSeq:D5}";
         }
 
+        public async Task<string> GenerateLTRNumber(string locationCode, string productTypeCode)
+        {
+            var year = DateTime.UtcNow.Year;
+
+            // Get the latest record for the same location, product type, and year
+            var lastLTR = await _db.LaboratoryTests
+                .Where(t => t.DateTested.Year == year
+                            && t.LTRNumber.StartsWith($"{locationCode}-{year}-{productTypeCode}-"))
+                .OrderByDescending(t => t.LabTestId)
+                .Select(t => t.LTRNumber)
+                .FirstOrDefaultAsync();
+
+            int nextSeq = 1;
+
+            if (!string.IsNullOrEmpty(lastLTR))
+            {
+                // Extract the last sequence part
+                var parts = lastLTR.Split('-'); // e.g., ["LR", "2025", "L", "00001"]
+                if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
+                {
+                    nextSeq = lastSeq + 1;
+                }
+            }
+
+            // Format: {Location}-{Year}-{ProductType}-{Sequence:00001}
+            var newLTR = $"{locationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
+            return newLTR;
+        }
         private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)
         {
             var existingTestResults = existingLabTest.TestResults.ToList();

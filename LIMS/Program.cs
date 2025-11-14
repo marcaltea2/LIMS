@@ -42,6 +42,13 @@ builder.Services.Configure<OpenIdConnectOptions>(
 
         options.Events.OnTokenValidated = async context =>
         {
+            var pathBase = context.HttpContext.Request.PathBase.HasValue
+                ? context.HttpContext.Request.PathBase.Value
+                : "";
+
+            // Build the full redirect URL
+            var loginUrl = pathBase + "/Account/Login?error=NotRegistered";
+            var loginErrorUrl = pathBase + "/Account/Login?error=TokenStorageFailed";
             try
             {
                 var accessToken = context.TokenEndpointResponse?.AccessToken
@@ -63,7 +70,8 @@ builder.Services.Configure<OpenIdConnectOptions>(
 
                 if (!success)
                 {
-                    context.Response.Redirect("/Account/Login?error=NotRegistered");
+                    //context.Response.Redirect("/Account/Login?error=NotRegistered");
+                    context.Response.Redirect(loginUrl);
                     context.HandleResponse();
                 }
             }
@@ -73,7 +81,8 @@ builder.Services.Configure<OpenIdConnectOptions>(
                 Console.WriteLine($"Stack trace: {ex.StackTrace}");
                 // Don't fail authentication, just log the error
                 // Or redirect with error
-                context.Response.Redirect("/Account/Login?error=TokenStorageFailed");
+                //context.Response.Redirect("/Account/Login?error=TokenStorageFailed");
+                context.Response.Redirect(loginErrorUrl);
                 context.HandleResponse();
             }
             
