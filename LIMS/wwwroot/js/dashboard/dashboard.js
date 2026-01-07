@@ -22,7 +22,7 @@
                     <div class="bg-primary small-box">
                         <div class="inner">
                             <h3>${cat.totalItems}</h3>
-                            <p>${cat.categoryName}</p>
+                            <p>${cat.categoryName.toUpperCase()}</p>
                             <small>Critical: ${cat.criticalItems}</small>
                         </div>
                         <div class="icon"><i class="fas fa-pallet"></i></div>
