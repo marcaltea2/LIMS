@@ -130,10 +130,12 @@
 
     $(document).on('change', '#IsReceived', function () {
         const $dateReceived = $('#DateReceived');
+        const $isReturned = $('#IsReturned')
         const currentValue = $dateReceived.val();
 
         if (this.checked) {
             $dateReceived.prop('disabled', false);
+            $isReturned.prop('disabled', true);
 
             if (!currentValue) {
                 const now = new Date();
@@ -142,15 +144,18 @@
             }
         } else {
             $dateReceived.prop('disabled', true);
+            $isReturned.prop('disabled', false);
         }
     });
 
     $(document).on('change', '#IsReturned', function () {
         const $dateReturned = $('#DateReturned');
+        const $isReceived = $('#IsReceived');
         const currentValue = $dateReturned.val();
 
         if (this.checked) {
             $dateReturned.prop('disabled', false);
+            $isReceived.prop('disabled', true);
 
             if (!currentValue) {
                 const now = new Date();
@@ -159,6 +164,7 @@
             }
         } else {
             $dateReturned.prop('disabled', true);
+            $isReceived.prop('disabled', false);
         }
     });
 
