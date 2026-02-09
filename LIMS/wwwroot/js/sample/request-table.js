@@ -110,6 +110,7 @@
 
                     $("#sampleModalLabel").text("Sample Details");
                     $("#sampleModal").modal("show");
+                    $('#receivedReturnedValidation').text('');
                 } else {
                     Swal.fire({
                         title: "Error",
@@ -168,6 +169,7 @@
         }
     });
 
+
     // Save
     $("#sampleForm").on("submit", function (e) {
         e.preventDefault();
@@ -179,9 +181,21 @@
             return;
         }
 
+        const isReceived = $('#IsReceived').is(':checked');
+        const isReturned = $('#IsReturned').is(':checked');
+
+        if (!isReceived && !isReturned) {
+            $('#receivedReturnedValidation').text('Either Received or Returned must be checked.');
+
+            $('#IsReceived').focus();
+            return false;
+        }
+        else {
+            $('#receivedReturnedValidation').text('');
+        }
+
         form.data('submitting', true);
         let originalButtonText = submitButton.html();
-
         let formData = $(this).serialize();
 
         const warningMessage = "Successfully saved but, ";

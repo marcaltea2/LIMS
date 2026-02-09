@@ -114,6 +114,15 @@ namespace LIMS.Controllers
 
                 var updatedSample = await _sampleService.UpdateStatus(sample);
 
+                if(!sample.IsReceived && !sample.IsReturned)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Either Received or Returned must be checked.",
+                    });
+                }
+
                 return Json(new
                 {
                     success = true,
