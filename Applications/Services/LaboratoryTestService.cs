@@ -35,6 +35,7 @@ namespace Applications.Services
             _activityLoggerService = activityLoggerService;
             _emailService = emailService;
         }
+       
 
         public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto)
         {
@@ -160,6 +161,19 @@ namespace Applications.Services
         public async Task<LaboratoryTestDto?> Get(int id, bool isArchived = false, bool includeUserImages = false)
         {
             var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, isArchived, includeUserImages);
+
+            if (laboratoryTest == null)
+            {
+                return null;
+            }
+
+            laboratoryTest.TestResults = laboratoryTest.TestResults.OrderBy(r => r.RowNumber).ToList();
+            return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
+        }
+
+        public async Task<LaboratoryTestDto?> GetApproverImagesAsync(int id, bool isArchived = false, bool includeUserImages = false)
+        {
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetApproversImagesAsync(id, isArchived, includeUserImages);
 
             if (laboratoryTest == null)
             {

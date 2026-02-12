@@ -27,6 +27,7 @@ namespace Applications.Interfaces
         Task<bool> Delete(int id);
 
         Task<LaboratoryTestDto?> Get(int id, bool isArchived = false, bool includeUserImages = false);
+        Task<LaboratoryTestDto?> GetApproverImagesAsync(int id, bool isArchived = false, bool includeUserImages = false);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
 

@@ -2,11 +2,14 @@
 using Applications.Interfaces;
 using Common.Helpers;
 using Common.Helpers.Models;
+using Dapper;
 using Domain.Constants;
+using Domain.Entities;
 using LIMS.Datasets;
 using LIMS.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using System.Data;
 using System.Text.Json;
 
@@ -116,7 +119,27 @@ namespace LIMS.Controllers
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
 
-            var labTest = await _laboratoryTestService.Get(labTestId, archived, true);
+            var labTest = await _laboratoryTestService.Get(labTestId, archived, false);
+            if (labTest == null)
+                return NotFound();
+
+            var vm = new LaboratoryTestDetailsVM
+            {
+                LaboratoryTest = labTest,
+                UserRole = role,
+                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy
+            };
+
+            return Json(vm);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetApproversImages(int labTestId, bool archived = false)
+        {
+            var userId = int.Parse(User.GetUserId() ?? "0");
+            var role = User.GetUserRole();
+
+            var labTest = await _laboratoryTestService.GetApproverImagesAsync(labTestId, archived, true);
             if (labTest == null)
                 return NotFound();
 
