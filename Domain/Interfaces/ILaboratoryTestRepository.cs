@@ -24,7 +24,7 @@ namespace Domain.Interfaces
         Task<bool> ArchiveLabTests(List<int> ids, int userId);
 
         Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages);
-        Task<LaboratoryTest?> GetApproversImagesAsync(int id, bool isArchived, bool includeUserImages);
+        Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
 

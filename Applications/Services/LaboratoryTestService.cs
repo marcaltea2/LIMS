@@ -171,17 +171,16 @@ namespace Applications.Services
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
 
-        public async Task<LaboratoryTestDto?> GetApproverImagesAsync(int id, bool isArchived = false, bool includeUserImages = false)
+        public async Task<ApproversImagesDto> GetApproverImagesAsync(int id, bool isArchived = false)
         {
-            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetApproversImagesAsync(id, isArchived, includeUserImages);
+            var approversImages = await _unitOfWork.LaboratoryTest.GetApproversImagesAsync(id, isArchived);
 
-            if (laboratoryTest == null)
+            if (approversImages == null)
             {
                 return null;
             }
 
-            laboratoryTest.TestResults = laboratoryTest.TestResults.OrderBy(r => r.RowNumber).ToList();
-            return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
+            return _mapper.Map<ApproversImagesDto>(approversImages);
         }
 
         public async Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role)

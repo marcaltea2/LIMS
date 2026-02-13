@@ -139,18 +139,16 @@ namespace LIMS.Controllers
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
 
-            var labTest = await _laboratoryTestService.GetApproverImagesAsync(labTestId, archived, true);
-            if (labTest == null)
+            var approverImages = await _laboratoryTestService.GetApproverImagesAsync(labTestId, archived);
+            if (approverImages == null)
                 return NotFound();
 
-            var vm = new LaboratoryTestDetailsVM
+            var vm = new UserImagesVM
             {
-                LaboratoryTest = labTest,
-                UserRole = role,
-                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy
+                ApproversImages = approverImages
             };
 
-            return Json(vm);
+            return Ok(vm);
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
