@@ -1,4 +1,7 @@
-﻿$(document).ready(function () {
+﻿let approversImagePromise = null;
+let approversImagesLoaded = false;
+
+$(document).ready(function () {
     var labTestId = $('#content').data('labtestid');
     var archived = $('#content').data('archived');
     let cachedLabTestData = null;
@@ -15,6 +18,17 @@
             $('#content').show();
             renderLabTestDetails(data);
             cachedLabTestData = data.laboratoryTest;
+
+            approversImagePromise = loadUserImagesInBackground(data.laboratoryTest);
+            approversImagePromise
+                .then(() => {
+                    approversImagesLoaded = true;
+                    console.log("User images loaded.");
+                })
+                .catch(() => {
+                    console.log("Failed loading images.");
+                });
+
         },
         error: function (xhr, status, error) {
             $('#loading').hide();
@@ -39,6 +53,54 @@
             }
         }
     });
+
+    function loadUserImagesInBackground(labTest) {
+
+        // Get images
+        return $.ajax({
+            url: labTestGetUserImagesUrl, 
+            type: 'GET',
+            contentType: 'application/json',
+            data: {
+                labTestId: labTestId,
+                archived: archived
+            },
+            traditional: true, // Ensure proper array serialization
+            success: function (images) {
+
+                if (labTest.certifiedById && images.approversImages.certifiedById)
+                {
+                    labTest.certifiedBy.prcSealImage = images.approversImages.certifiedBy.prcSealImage;
+                    labTest.certifiedBy.prcSealDataUrl = images.approversImages.certifiedBy.prcSealImage;
+
+                    labTest.certifiedBy.eSignature = images.approversImages.certifiedBy.eSignature;
+                    labTest.certifiedBy.eSignatureDataUrl = images.approversImages.certifiedBy.eSignatureDataUrl;
+                }
+
+                if (labTest.approvedById && images.approversImages.approvedById) {
+                    labTest.approvedBy.prcSealImage = images.approversImages.approvedBy.prcSealImage;
+                    labTest.approvedBy.prcSealDataUrl = images.approversImages.approvedBy.prcSealImage;
+
+                    labTest.approvedBy.eSignature = images.approversImages.approvedBy.eSignature;
+                    labTest.approvedBy.eSignatureDataUrl = images.approversImages.approvedBy.eSignatureDataUrl;
+                }
+
+                if (labTest.testedById && images.approversImages.testedBy) {
+                    labTest.testedBy.prcSealImage = images.approversImages.testedBy.prcSealImage;
+                    labTest.testedBy.prcSealDataUrl = images.approversImages.testedBy.prcSealImage;
+
+                    labTest.testedBy.eSignature = images.approversImages.testedBy.eSignature;
+                    labTest.testedBy.eSignatureDataUrl = images.approversImages.testedBy.eSignatureDataUrl;
+                }
+
+                // update cache AFTER merge
+                cachedLabTestData = labTest;
+            },
+            error: function (xhr, status, error) {
+                console.error('Failed to load user images:', error);
+            }
+        });
+    }
 
     $("#detailsBtn").on("click", function () {
         var $btn = $(this);
@@ -327,12 +389,28 @@ function updateLabTest(action, labTestId, $btn) {
     });
 }
 
-function printLabTestReport(labTestData, button) {
+async function printLabTestReport(labTestData, button) {
+
     const newTab = window.open(pdfViewerUrl, '_blank');
 
     button.prop('disabled', true);
     button.find('.btn-text').text('Printing...');
     button.find('.spinner-border').removeClass('d-none');
+
+    // If still loading, wait for it
+    if (approversImagePromise && !approversImagesLoaded) {
+        try {
+            await approversImagePromise;
+
+        } catch {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'User images failed to load.'
+            });
+            return;
+        }
+    }
 
     $.ajax({
         url: labTestPrintUrl,

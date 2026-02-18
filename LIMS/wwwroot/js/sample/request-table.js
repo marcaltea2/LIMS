@@ -110,6 +110,7 @@
 
                     $("#sampleModalLabel").text("Sample Details");
                     $("#sampleModal").modal("show");
+                    $('#receivedReturnedValidation').text('');
                 } else {
                     Swal.fire({
                         title: "Error",
@@ -130,10 +131,12 @@
 
     $(document).on('change', '#IsReceived', function () {
         const $dateReceived = $('#DateReceived');
+        const $isReturned = $('#IsReturned')
         const currentValue = $dateReceived.val();
 
         if (this.checked) {
             $dateReceived.prop('disabled', false);
+            $isReturned.prop('disabled', true);
 
             if (!currentValue) {
                 const now = new Date();
@@ -142,15 +145,18 @@
             }
         } else {
             $dateReceived.prop('disabled', true);
+            $isReturned.prop('disabled', false);
         }
     });
 
     $(document).on('change', '#IsReturned', function () {
         const $dateReturned = $('#DateReturned');
+        const $isReceived = $('#IsReceived');
         const currentValue = $dateReturned.val();
 
         if (this.checked) {
             $dateReturned.prop('disabled', false);
+            $isReceived.prop('disabled', true);
 
             if (!currentValue) {
                 const now = new Date();
@@ -159,8 +165,10 @@
             }
         } else {
             $dateReturned.prop('disabled', true);
+            $isReceived.prop('disabled', false);
         }
     });
+
 
     // Save
     $("#sampleForm").on("submit", function (e) {
@@ -173,9 +181,21 @@
             return;
         }
 
+        const isReceived = $('#IsReceived').is(':checked');
+        const isReturned = $('#IsReturned').is(':checked');
+
+        if (!isReceived && !isReturned) {
+            $('#receivedReturnedValidation').text('Either Received or Returned must be checked.');
+
+            $('#IsReceived').focus();
+            return false;
+        }
+        else {
+            $('#receivedReturnedValidation').text('');
+        }
+
         form.data('submitting', true);
         let originalButtonText = submitButton.html();
-
         let formData = $(this).serialize();
 
         const warningMessage = "Successfully saved but, ";

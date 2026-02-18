@@ -134,6 +134,29 @@ namespace Data_Access.Repositories
             return true;
         }
 
+        public async Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived)
+        {
+            using var conn = new SqlConnection(_connectionString);
+            await conn.OpenAsync();
+
+            using var multi = await conn.QueryMultipleAsync(
+                "dbo.sp_GetApproversImages",
+                new { Id = id, IsArchived = isArchived },
+                commandType: CommandType.StoredProcedure
+            );
+
+            var approvers = await multi.ReadFirstOrDefaultAsync<ApproversImages>();
+            if (approvers == null) return null;
+
+            var users = (await multi.ReadAsync<UserImages>()).ToList();
+
+            approvers.CertifiedBy = users.FirstOrDefault(u => approvers.CertifiedById.HasValue && u.Id == approvers.CertifiedById.Value);
+            approvers.ApprovedBy = users.FirstOrDefault(u => approvers.ApprovedById.HasValue && u.Id == approvers.ApprovedById.Value);
+            approvers.TestedBy = users.FirstOrDefault(u => approvers.TestedById.HasValue && u.Id == approvers.TestedById.Value);
+
+            return approvers;
+        }
+
         public async Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages)
         {
             using var conn = new SqlConnection(_connectionString);
