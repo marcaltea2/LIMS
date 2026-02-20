@@ -18,14 +18,16 @@ namespace LIMS.Controllers
         private readonly IClientService _clientService;
         private readonly IProductService _productService;
         private readonly IRequiredTestService _requiredTestService;
+        private readonly ILabLocationService _labLocationService;
         private ChainOfCustodyVM _model = new ChainOfCustodyVM();
 
-        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService)
+        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService)
         {
             _chainOfCustodyService = chainOfCustodyService;
             _clientService = clientService;
             _productService = productService;
             _requiredTestService = requiredTestService;
+            _labLocationService = labLocationService;
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
@@ -105,9 +107,17 @@ namespace LIMS.Controllers
                 if (client == null)
                     return BadRequest("Client not found.");
 
+                var labLocationId = User.GetLabLocationId();
+                if (!labLocationId.HasValue)
+                    return BadRequest("Lab Location ID is missing");
+
+                var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
+                if (labLocation == null)
+                    return BadRequest("Lab Location not found.");
+
                 _model.ChainOfCustody = new ChainOfCustodyDto
                 {
-                    COCNumber = await _chainOfCustodyService.GenerateCOCNumber(),
+                    COCNumber = await _chainOfCustodyService.GenerateCOCNumber(labLocation.Code, client.ClientCode),
                     ClientId = clientId.Value,
                     Client = client,
                     Samples = new List<SampleDto>() { 
@@ -238,9 +248,26 @@ namespace LIMS.Controllers
 
         [Authorize(Policy = Permissions.ChainOfCustody.Add)]
         [Authorize(Policy = Permissions.ChainOfCustody.Edit)]
-        public async Task<string> GenerateNextCOCNumber()
+        public async Task<IActionResult> GenerateNextCOCNumber()
         {
-            return await _chainOfCustodyService.GenerateCOCNumber();
+            var clientId = User.GetClientId();
+            if (!clientId.HasValue)
+                return BadRequest("Client ID is missing.");
+
+            var client = await _clientService.Get(c => c.ClientId == clientId.Value);
+            if (client == null)
+                return BadRequest("Client not found.");
+
+            var labLocationId = User.GetLabLocationId();
+            if (!labLocationId.HasValue)
+                return BadRequest("Lab Location ID is missing");
+
+            var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
+            if (labLocation == null)
+                return BadRequest("Lab Location not found.");
+
+            var NextCOCNumber =  await _chainOfCustodyService.GenerateCOCNumber(labLocation.Code, client.ClientCode);
+            return Ok(NextCOCNumber);
         }
 
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)

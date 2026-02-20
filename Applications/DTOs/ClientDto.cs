@@ -17,6 +17,11 @@ namespace Applications.DTOs
         [Display(Name = "Client Name")]
         public string ClientName { get; set; }
 
+        [Required(ErrorMessage = "Client Code is required.")]
+        [StringLength(100, ErrorMessage = "Client Code cannot exceed 100 characters.")]
+        [Display(Name = "Client Code")]
+        public string ClientCode { get; set; }
+
         [StringLength(250, ErrorMessage = "Client Address cannot exceed 250 characters.")]
         [Display(Name = "Client Address")]
         public string? ClientAddress { get; set; }

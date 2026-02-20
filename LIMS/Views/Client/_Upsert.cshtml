@@ -22,19 +22,28 @@
                             <input asp-for="ClientName" class="form-control form-control-sm" />
                             <span asp-validation-for="ClientName" class="text-danger small-label"></span>
                         </div>
+
                         <div class="col-md-6">
-                            <label asp-for="ClientAddress" class="font-weight-normal small-label"></label>
-                            <input asp-for="ClientAddress" class="form-control form-control-sm" data-val="false" />
-                            <span asp-validation-for="ClientAddress" class="text-danger small-label"></span>
+                            <label asp-for="ClientCode" class="font-weight-normal small-label"></label>
+                            <input asp-for="ClientCode" class="form-control form-control-sm" />
+                            <span asp-validation-for="ClientCode" class="text-danger small-label"></span>
                         </div>
                     </div>
 
                     <div class="row mb-3">
                         <div class="col-md-6">
+                            <label asp-for="ClientAddress" class="font-weight-normal small-label"></label>
+                            <input asp-for="ClientAddress" class="form-control form-control-sm" data-val="false" />
+                            <span asp-validation-for="ClientAddress" class="text-danger small-label"></span>
+                        </div>
+                        <div class="col-md-6">
                             <label asp-for="ContactPerson" class="font-weight-normal small-label"></label>
                             <input asp-for="ContactPerson" class="form-control form-control-sm" />
                             <span asp-validation-for="ContactPerson" class="text-danger small-label"></span>
                         </div>
+                    </div>
+
+                    <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="ClientType" class="font-weight-normal small-label"></label>
                             <select asp-for="ClientType" class="form-control form-control-sm">
@@ -44,14 +53,15 @@
                             </select>
                             <span asp-validation-for="ClientType" class="text-danger small-label"></span>
                         </div>
-                    </div>
-
-                    <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="PhoneNo" class="font-weight-normal small-label"></label>
                             <input asp-for="PhoneNo" class="form-control form-control-sm" data-val="false" />
                             <span asp-validation-for="PhoneNo" class="text-danger small-label"></span>
                         </div>
+
+                    </div>
+
+                    <div class="row mb-3">
                         <div class="col-md-6">
                             <label asp-for="FaxNo" class="font-weight-normal small-label"></label>
                             <input asp-for="FaxNo" class="form-control form-control-sm" data-val="false" />

@@ -285,9 +285,9 @@ namespace Applications.Services
             }
         }
 
-        public async Task<string> GenerateCOCNumber()
+        public async Task<string> GenerateCOCNumber(string labLocationCode, string clientCode)
         {
-            return await _unitOfWork.ChainOfCustody.GenerateCOCNumber();
+            return await _unitOfWork.ChainOfCustody.GenerateCOCNumber(labLocationCode, clientCode);
         }
     }
 }

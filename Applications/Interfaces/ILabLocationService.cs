@@ -12,5 +12,6 @@ namespace Applications.Interfaces
     public interface ILabLocationService
     {
         Task<IEnumerable<LabLocationDto>?> GetAll(Expression<Func<LabLocation, bool>>? filter = null, string? includeProperties = null);
+        Task<LabLocationDto?> Get(Expression<Func<LabLocation, bool>> filter, string? includeProperties = null);
     }
 }

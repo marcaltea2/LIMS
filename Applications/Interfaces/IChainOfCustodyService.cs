@@ -24,7 +24,6 @@ namespace Applications.Interfaces
 
         Task<ResultResponse> SendEmailCOCCreated(ChainOfCustodyDto coc);
         Task<ResultResponse> SendEmailCOCUpdated(ChainOfCustodyDto coc);
-
-        Task<string> GenerateCOCNumber();
+        Task<string> GenerateCOCNumber(string labLocationCode, string clientCode);
     }
 }

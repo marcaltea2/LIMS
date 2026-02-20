@@ -172,12 +172,11 @@ namespace Data_Access.Repositories
                 return result;
             }
         }
-
-        public async Task<string> GenerateCOCNumber()
+        public async Task<string> GenerateCOCNumber(string labLocationCode, string clientCode)
         {
             var year = DateTime.UtcNow.Year;
 
-            // Get the latest record for the current year
+            // Get the latest record for the same location, product type, and year
             var lastCOC = await _db.ChainOfCustodies
                 .Where(t => t.CreatedDate.Year == year)
                 .OrderByDescending(t => t.COCId)
@@ -188,16 +187,17 @@ namespace Data_Access.Repositories
 
             if (!string.IsNullOrEmpty(lastCOC))
             {
-                // Extract the sequence from the last COC number
-                var parts = lastCOC.Split('-'); // ["H", "2025", "C", "00001"]
+                // Extract the last sequence part
+                var parts = lastCOC.Split('-'); // e.g., ["LR", "2025", "L", "00001"]
                 if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
                 {
                     nextSeq = lastSeq + 1;
                 }
             }
 
-            // Format: H-2025-C-00001
-            return $"H-{year}-C-{nextSeq:D5}";
+            // Format: {Location}-{Year}-{ProductType}-{Sequence:00001}
+            var newCOC = $"{labLocationCode}-{year}-{clientCode}-{nextSeq:D5}";
+            return newCOC;
         }
 
         private async Task UpdateSamplesAsync(ChainOfCustody existingCOC, List<Sample> newSamples)

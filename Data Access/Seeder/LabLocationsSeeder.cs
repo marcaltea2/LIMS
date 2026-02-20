@@ -16,7 +16,8 @@ namespace Data_Access.Seeder
                 new LabLocation
                 {
                     LabLocationId = 1,
-                    Name = "Petron Research & Laboratory Center",
+                    Name = "Petron Research & Laboratory Center - Pandacan",
+                    Code = "P", 
                     Site = "Manila",
                     Address = "Jesus, Manila, Philippines"
                 },
@@ -24,6 +25,7 @@ namespace Data_Access.Seeder
                 {
                     LabLocationId = 2,
                     Name = "Petron Research & Testing Center – Mandaue",
+                    Code = "M",
                     Site = "Mandaue Terminal, Looc, Mandaue City, Cebu",
                     Address = "Petron Corporation Mandaue Terminal, Looc, Mandaue City, Cebu"
                 },
@@ -31,6 +33,7 @@ namespace Data_Access.Seeder
                 {
                     LabLocationId = 3,
                     Name = "Petron Research & Testing Center – Tagoloan",
+                    Code = "T",
                     Site = "Tagoloan Terminal",
                     Address = "San Vicente, Casinglot, Tagoloan, Misamis Oriental"
                 },
@@ -38,6 +41,7 @@ namespace Data_Access.Seeder
                 {
                     LabLocationId = 4,
                     Name = "Petron Research & Testing Center – Harbor",
+                    Code = "H",
                     Site = "Manila North Harbor Center",
                     Address = "Brgy. 128 Zone 10, Vitas, Tondo, Manila"
                 }

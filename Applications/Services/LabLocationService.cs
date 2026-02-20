@@ -34,5 +34,18 @@ namespace Applications.Services
 
             return _mapper.Map<IEnumerable<LabLocationDto>>(labLocations);
         }
+
+        public async Task<LabLocationDto?> Get(Expression<Func<LabLocation, bool>> filter, string? includeProperties = null)
+        {
+            var labLocation = await _unitOfWork.LabLocation.Get(filter, includeProperties);
+
+            if (labLocation == null)
+            {
+                return null;
+            }
+
+            return _mapper.Map<LabLocationDto>(labLocation);
+        }
+
     }
 }

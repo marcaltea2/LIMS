@@ -13,6 +13,7 @@ namespace Domain.Entities
         [Key]
         public int ClientId { get; set; }
         public string ClientName { get; set; }
+        public string ClientCode { get; set; } = string.Empty;
         public string? ClientAddress { get; set; }
         public string ContactPerson { get; set; }
         public string ClientType { get; set; }
