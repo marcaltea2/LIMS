@@ -10,6 +10,51 @@ namespace Data_Access.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.Sql(@"ALTER PROCEDURE [dbo].[sp_GetApproversImages] 
+                 @Id INT,
+                 @IsArchived BIT
+            AS
+            BEGIN
+                SET NOCOUNT ON;
+
+                -- Store user IDs to avoid repeated lookups
+                DECLARE 
+		            @CertifiedById NVARCHAR(450), 
+                    @ApprovedById NVARCHAR(450), 
+                    @TestedById NVARCHAR(450)
+    
+                -- Get user IDs from the lab test
+                SELECT 
+                    @CertifiedById = CertifiedById,
+                    @ApprovedById = ApprovedById,
+                    @TestedById = TestedById
+                FROM LaboratoryTests
+                WHERE LabTestId = @Id AND IsActive = 1 AND IsArchived = @IsArchived;
+
+	             -- Main LaboratoryTest
+                SELECT * 
+                FROM LaboratoryTests
+                WHERE LabTestId = @Id AND IsActive = 1 AND IsArchived = @IsArchived;
+      
+                -- Create temp table once for both branches
+                CREATE TABLE #UserIds (Id NVARCHAR(450));
+    
+                IF @CertifiedById IS NOT NULL INSERT INTO #UserIds VALUES (@CertifiedById);
+                IF @ApprovedById IS NOT NULL INSERT INTO #UserIds VALUES (@ApprovedById);
+                IF @TestedById IS NOT NULL INSERT INTO #UserIds VALUES (@TestedById);
+    
+                -- Include images (slower ~1500ms)
+                SELECT DISTINCT
+                    u.Id,
+                    u.PRCSealImage,
+                    u.ESignature
+                FROM AspNetUsers u
+                INNER JOIN #UserIds ids ON u.Id = ids.Id;
+    
+                DROP TABLE #UserIds;
+    
+            END");
+
             migrationBuilder.AddColumn<string>(
                 name: "ClientCode",
                 table: "Clients",

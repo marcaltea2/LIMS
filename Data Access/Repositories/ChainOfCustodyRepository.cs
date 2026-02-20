@@ -81,7 +81,7 @@ namespace Data_Access.Repositories
                         CreatedDate = cocRow.CreatedDate,
                         ModifiedBy = cocRow.ModifiedBy,
                         ModifiedDate = cocRow.ModifiedDate,
-                        Client = new Client { ClientId = cocRow.ClientId, ClientName = cocRow.ClientName, ContactPerson = cocRow.ContactPerson, ClientType = cocRow.ClientType, PhoneNo = cocRow.PhoneNo, FaxNo = cocRow.FaxNo },
+                        Client = new Client { ClientId = cocRow.ClientId, ClientName = cocRow.ClientName, ContactPerson = cocRow.ContactPerson, ClientType = cocRow.ClientType, PhoneNo = cocRow.PhoneNo, FaxNo = cocRow.FaxNo, ClientAddress = cocRow.ClientAddress },
                         CreatedByUser = new User { Id = cocRow.CreatedUserId, UserName = cocRow.CreatedByUserName, FirstName = cocRow.CreatedByFirstName, MiddleInitial = cocRow.CreatedByMiddleInitial, LastName = cocRow.CreatedByLastName },
                         ModifiedByUser = cocRow.ModifiedUserId != null ? new User { Id = cocRow.ModifiedUserId, UserName = cocRow.ModifiedByUserName, FirstName = cocRow.ModifiedByFirstName, MiddleInitial = cocRow.ModifiedByMiddleInitial, LastName = cocRow.ModifiedByLastName } : null,
                         Samples = (await multi.ReadAsync<dynamic>()).Select(s => new Sample

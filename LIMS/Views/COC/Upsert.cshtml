@@ -28,13 +28,22 @@
                 <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-6">
+            <div class="col-md-2">
+                <label asp-for="ChainOfCustody.CreatedByUser.FullName" class="form-label font-weight-normal small-label">Account Name</label>
+                <input asp-for="ChainOfCustody.CreatedByUser.FullName" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label asp-for="ChainOfCustody.Client.ClientAddress" class="form-label font-weight-normal small-label">Account Address</label>
+                <input asp-for="ChainOfCustody.Client.ClientAddress" class="form-control form-control-sm" readonly />
+            </div>
+            <div hidden class="col-md-6">
                 <label asp-for="ChainOfCustody.Client.ClientName" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.Client.ClientName" class="form-control form-control-sm" readonly />
             </div>
             <div class="col-md-2">
                 <label asp-for="ChainOfCustody.ORNumber" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" />
+                <small class="text-muted" style="font-size: 0.7rem;"><i class="fas fa-info-circle"></i> For external customers only.</small>
             </div>
             <div class="col-md-2">
                 <div class="form-check mt-4">
@@ -51,7 +60,7 @@
 
         <hr />
 
-        <div class="row mb-3">
+        <div hidden class="row mb-3">
             <div class="col-md-6">
                 <label asp-for="ChainOfCustody.Comments" class="form-label font-weight-normal small-label"></label>
                 <textarea asp-for="ChainOfCustody.Comments" class="form-control form-control-sm" rows="2"></textarea>

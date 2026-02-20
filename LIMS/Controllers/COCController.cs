@@ -19,15 +19,17 @@ namespace LIMS.Controllers
         private readonly IProductService _productService;
         private readonly IRequiredTestService _requiredTestService;
         private readonly ILabLocationService _labLocationService;
+        private readonly IUserService _userService;
         private ChainOfCustodyVM _model = new ChainOfCustodyVM();
 
-        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService)
+        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService, IUserService userService)
         {
             _chainOfCustodyService = chainOfCustodyService;
             _clientService = clientService;
             _productService = productService;
             _requiredTestService = requiredTestService;
             _labLocationService = labLocationService;
+            _userService = userService;
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
@@ -99,6 +101,15 @@ namespace LIMS.Controllers
 
             if (id == null || id == 0)
             {
+
+                var userId = int.Parse(User.GetUserId() ?? "0");
+                if (userId == 0)
+                    return BadRequest("User ID is missing.");
+
+                var user = await _userService.GetUser(userId);
+                if(user == null)
+                     return BadRequest("User not found.");
+
                 var clientId = User.GetClientId();
                 if (!clientId.HasValue)
                     return BadRequest("Client ID is missing.");
@@ -120,6 +131,8 @@ namespace LIMS.Controllers
                     COCNumber = await _chainOfCustodyService.GenerateCOCNumber(labLocation.Code, client.ClientCode),
                     ClientId = clientId.Value,
                     Client = client,
+                    CreatedBy = userId,
+                    CreatedByUser = user,
                     Samples = new List<SampleDto>() { 
                         new SampleDto() { 
                             Quantity = 1,
