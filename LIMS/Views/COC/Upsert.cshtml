@@ -45,10 +45,16 @@
                 <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" />
                 <small class="text-muted" style="font-size: 0.7rem;"><i class="fas fa-info-circle"></i> For external customers only.</small>
             </div>
-            <div class="col-md-2">
-                <div class="form-check mt-4">
-                    <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input" type="checkbox" />
-                    <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
+            <div class="col-md-4">
+                <div class="d-flex gap-3 mt-1">
+                    <div class="form-check mt-4">
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="true" />
+                        <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
+                    </div>
+                    <div class="form-check mt-4">
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="false" />
+                        <label class="form-check-label small-label">Rush TAT</label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -68,15 +74,21 @@
         </div>
         <div class="d-flex justify-content-between">
             <div>
-                @if (Model.ChainOfCustody?.COCId > 0)
+                @if (Model.ChainOfCustody.Samples.All(s => !s.IsReceived))
                 {
-                    <button type="button" class="btn btn-danger" id="btnDelete">
-                        <i class="fas fa-trash"></i> Delete
-                    </button>
+                    @if (Model.ChainOfCustody?.COCId > 0)
+                    {
+                        <button type="button" class="btn btn-danger" id="btnDelete">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    }
                 }
             </div>
             <div class="text-end">
-                <button type="submit" class="btn btn-primary">Save</button>
+                @if (Model.ChainOfCustody.Samples.All(s => !s.IsReceived))
+                {
+                    <button type="submit" class="btn btn-primary">Save</button>
+                }
                 <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
             </div>
         </div>

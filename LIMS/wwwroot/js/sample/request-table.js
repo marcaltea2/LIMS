@@ -22,6 +22,15 @@
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
+            //{
+            //    targets: 2,
+            //    render: function (data, type, row) {
+            //        if (!row.isRegularTAT) {
+            //            return '🔥 ' + data;
+            //        }
+            //        return data;
+            //    }
+            //},
             {
                 targets: 3,
                 type: 'date',
@@ -34,6 +43,11 @@
             }
         ],
         createdRow: function (row, data, dataIndex) {
+            if (!data.isRegularTAT) {
+                $('td:eq(0)', row).addClass('tat-warning-cell');
+
+            }
+
             if (data.isReturned) {
                 $(row).css('background-color', '#ffcccc');
             }
@@ -43,6 +57,7 @@
             else if (data.isReceived) {
                 $(row).css('background-color', '#ccffcc');
             }
+
         },
         ordering: false,
         responsive: false,
@@ -78,6 +93,9 @@
 
                     // Product Name
                     $('input[name="Product.ProductName"]').val(sample.product?.productName ?? sample.productName ?? '');
+
+                    // TAT Type
+                    $('input[name="ChainOfCustody.IsRegularTAT"]').val(sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
                     // Sampled Date
                     if (sample.sampledDate) {

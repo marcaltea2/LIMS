@@ -50,4 +50,8 @@
         }
     </tbody>
 </table>
-<button type="button" class="btn btn-sm btn-secondary" id="addRow"><i class="fas fa-plus"></i> Add Sample</button>
+
+@if (Model.ChainOfCustody.Samples.All(s => !s.IsReceived))
+{
+    <button type="button" class="btn btn-sm btn-secondary" id="addRow"><i class="fas fa-plus"></i> Add Sample</button>
+}

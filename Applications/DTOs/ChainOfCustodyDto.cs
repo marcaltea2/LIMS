@@ -23,7 +23,9 @@ namespace Applications.DTOs
         public int ClientId { get; set; }
 
         [Display(Name = "Regular TAT")]
-        public bool IsRegularTAT { get; set; }
+        public bool IsRegularTAT { get; set; } = true;
+        [Display(Name = "Rush TAT")]
+        public bool IsRushTAT => !IsRegularTAT;
 
         [StringLength(50, ErrorMessage = "OR Number cannot exceed 50 characters.")]
         [Display(Name = "OR Number")]

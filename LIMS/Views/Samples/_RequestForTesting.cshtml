@@ -1,5 +1,6 @@
 ﻿@model IEnumerable<SampleListVM>
 
+<link href="~/css/custom-elements.css" rel="stylesheet" />
 <input type="hidden" id="list-id-url" value="@Url.Action("GetForTesting", "Samples", new { category = ViewBag.Category, role = ViewBag.UserRole })" />
 
 <div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">

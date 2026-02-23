@@ -48,7 +48,7 @@
         samplesTable.column(2).visible(true);  // show COC
         samplesTable.column(9).visible(false);
     } else {
-        samplesTable.column(2).visible(false); // hide COC
+        samplesTable.column(2).visible(true); // hide COC
         samplesTable.column(3).visible(true);  // show LTR
         samplesTable.column(9).visible(true);
     }

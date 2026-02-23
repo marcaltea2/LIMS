@@ -55,7 +55,7 @@ namespace Applications.Services
 
         public async Task<SampleDto?> Get(Guid sampleId)
         {
-            var sample = await _unitOfWork.Sample.Get(s => s.SampleId == sampleId, includeProperties:"Product");
+            var sample = await _unitOfWork.Sample.Get(s => s.SampleId == sampleId, includeProperties: "Product,ChainOfCustody");
 
             if (sample == null)
             {

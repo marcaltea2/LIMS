@@ -12,6 +12,7 @@ namespace Common.Helpers.Models
         public int LabTestId { get; set; }
         public int COCId { get; set; }
         public string COCNumber { get; set; } = string.Empty;
+        public bool IsRegularTAT { get; set; }
         public string ClientName { get; set; } = string.Empty;
         public string ProductName { get; set; } = string.Empty;
         public string SampleSource { get; set; } = string.Empty;
