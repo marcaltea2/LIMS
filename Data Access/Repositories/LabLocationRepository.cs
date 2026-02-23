@@ -17,5 +17,11 @@ namespace Data_Access.Repositories
         {
             _db = db;
         }
+
+        public void SoftRemove(LabLocation entity)
+        {
+            entity.IsActive = false;
+            _db.LabLocations.Update(entity);
+        }
     }
 }

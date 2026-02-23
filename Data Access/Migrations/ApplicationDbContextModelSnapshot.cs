@@ -396,8 +396,17 @@ namespace Data_Access.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FaxNo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNo")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Site")
@@ -414,6 +423,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 1,
                             Address = "Jesus, Manila, Philippines",
                             Code = "P",
+                            IsActive = true,
                             Name = "Petron Research & Laboratory Center - Pandacan",
                             Site = "Manila"
                         },
@@ -422,6 +432,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 2,
                             Address = "Petron Corporation Mandaue Terminal, Looc, Mandaue City, Cebu",
                             Code = "M",
+                            IsActive = true,
                             Name = "Petron Research & Testing Center – Mandaue",
                             Site = "Mandaue Terminal, Looc, Mandaue City, Cebu"
                         },
@@ -430,6 +441,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 3,
                             Address = "San Vicente, Casinglot, Tagoloan, Misamis Oriental",
                             Code = "T",
+                            IsActive = true,
                             Name = "Petron Research & Testing Center – Tagoloan",
                             Site = "Tagoloan Terminal"
                         },
@@ -438,6 +450,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 4,
                             Address = "Brgy. 128 Zone 10, Vitas, Tondo, Manila",
                             Code = "H",
+                            IsActive = true,
                             Name = "Petron Research & Testing Center – Harbor",
                             Site = "Manila North Harbor Center"
                         });
@@ -953,7 +966,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "e5f2d442-fdd8-495e-8575-d672f1f96a1d",
+                            ConcurrencyStamp = "d9c86876-29a2-4baf-8d9f-1fcc4d948819",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -961,7 +974,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "dfe28468-c985-4362-9803-5b3cf0b78a81",
+                            ConcurrencyStamp = "f672c503-eafa-4943-8727-baf3d72af64b",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -969,7 +982,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "d8846a8e-1023-4cf2-bc44-bfffc8ec0915",
+                            ConcurrencyStamp = "fdb8f0a4-a3f0-4320-9e9d-246b8f86cfe6",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -977,7 +990,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "681dccea-6975-4620-bc27-48c94f90a1d0",
+                            ConcurrencyStamp = "8ce3c8cc-003d-4782-b4bc-273c165faf57",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -985,7 +998,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "b6dc4185-7211-486d-b57d-c87d8757f467",
+                            ConcurrencyStamp = "06e91436-0569-4aca-8d52-2c8b093d1d2b",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"

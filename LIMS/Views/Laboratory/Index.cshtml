@@ -1,0 +1,44 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Laboratories";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetLabLocations", "Laboratory")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addLabLocationBtn"><i class="fas fa-plus"></i> Add Laboratory</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="laboratories-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Site</th>
+                        <th>Phone No.</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new LabLocationDto())
+
+@section Scripts {
+    <script>
+        const labLocationEditUrl = '@Url.Action("Edit", "Laboratory")';
+        const labLocationSaveUrl = '@Url.Action("Save", "Laboratory")';
+        const labLocationDeleteUrl = '@Url.Action("Delete", "Laboratory")';
+    </script>
+    <script src="~/js/laboratory/laboratory-list.js" asp-append-version="true"></script>
+    <script src="~/js/laboratory/laboratory-modal.js" asp-append-version="true"></script>
+}
+
+

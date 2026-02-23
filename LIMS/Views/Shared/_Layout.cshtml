@@ -125,6 +125,14 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
+                                <a asp-controller="Laboratory" asp-action="Index" asp-active class="nav-link">
+                                    <i class="nav-icon fas fa-search-location"></i>
+                                    <p>
+                                        Laboratory
+                                    </p>
+                                </a>
+                            </li>
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
                                 <a asp-controller="Product" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-wine-bottle"></i>
                                     <p>

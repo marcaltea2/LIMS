@@ -24,6 +24,14 @@ namespace Domain.Constants
             public const string Delete = "Permissions.Client.Delete";
         }
 
+        public static class Laboratory
+        {
+            public const string View = "Permissions.Laboratory.View";
+            public const string Add = "Permissions.Laboratory.Add";
+            public const string Edit = "Permissions.Laboratory.Edit";
+            public const string Delete = "Permissions.Laboratory.Delete";
+        }
+
         public static class Product
         {
             public const string View = "Permissions.Product.View";
