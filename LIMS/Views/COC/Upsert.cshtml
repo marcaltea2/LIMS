@@ -5,6 +5,8 @@
     ViewData["Title"] = (Model.ChainOfCustody == null || Model.ChainOfCustody.COCId == 0)
      ? "Add Chain of Custody"
      : "Edit Chain of Custody";
+
+    var isLocked = Model.ChainOfCustody.Samples.Any(s => s.IsReceived);
 }
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
@@ -25,7 +27,7 @@
 
         <div class="row mb-3">
             <div class="col-md-2">
-                <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label"></label>
+                <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label" ></label>
                 <input asp-for="ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
             </div>
             <div class="col-md-2">
@@ -42,17 +44,17 @@
             </div>
             <div class="col-md-2">
                 <label asp-for="ChainOfCustody.ORNumber" class="form-label font-weight-normal small-label"></label>
-                <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" />
+                <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" disabled="@(isLocked)" />
                 <small class="text-muted" style="font-size: 0.7rem;"><i class="fas fa-info-circle"></i> For external customers only.</small>
             </div>
             <div class="col-md-4">
                 <div class="d-flex gap-3 mt-1">
                     <div class="form-check mt-4">
-                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="true" />
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="true" disabled="@(isLocked)" />
                         <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
                     </div>
                     <div class="form-check mt-4">
-                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="false" />
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="false" disabled="@(isLocked)" />
                         <label class="form-check-label small-label">Rush TAT</label>
                     </div>
                 </div>
@@ -85,7 +87,7 @@
                 }
             </div>
             <div class="text-end">
-                @if (Model.ChainOfCustody.Samples.All(s => !s.IsReceived))
+                @if (!isLocked)
                 {
                     <button type="submit" class="btn btn-primary">Save</button>
                 }
