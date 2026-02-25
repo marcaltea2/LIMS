@@ -28,6 +28,16 @@ namespace LIMS.Extensions
                 options.AddPolicy(Permissions.Client.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.Client.Delete));
 
+                // Laboratory Location Permissions
+                options.AddPolicy(Permissions.Laboratory.View,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.View));
+                options.AddPolicy(Permissions.Laboratory.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Add));
+                options.AddPolicy(Permissions.Laboratory.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Edit));
+                options.AddPolicy(Permissions.Laboratory.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Delete));
+
                 // Product Permissions
                 options.AddPolicy(Permissions.Product.View,
                     policy => policy.RequireClaim("Permission", Permissions.Product.View));

@@ -18,13 +18,13 @@ namespace LIMS.Controllers
             _labLocationService = labLocationService;
         }
 
-        [Authorize(Policy = Permissions.Client.View)]
+        [Authorize(Policy = Permissions.Laboratory.View)]
         public IActionResult Index()
         {
             return View();
         }
 
-        [Authorize(Policy = Permissions.Client.View)]
+        [Authorize(Policy = Permissions.Laboratory.View)]
         [HttpGet]
         public async Task<IActionResult> GetLabLocations()
         {
@@ -32,7 +32,7 @@ namespace LIMS.Controllers
             return Json(labLocations?.OrderBy(c => c.Name));
         }
 
-        [Authorize(Policy = Permissions.Client.View)]
+        [Authorize(Policy = Permissions.Laboratory.View)]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -44,8 +44,8 @@ namespace LIMS.Controllers
             return Json(labLocation);
         }
 
-        [Authorize(Policy = Permissions.Client.Add)]
-        [Authorize(Policy = Permissions.Client.Edit)]
+        [Authorize(Policy = Permissions.Laboratory.Add)]
+        [Authorize(Policy = Permissions.Laboratory.Edit)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Save(LabLocationDto dto)
@@ -87,7 +87,7 @@ namespace LIMS.Controllers
             }
         }
 
-        [Authorize(Policy = Permissions.Client.Delete)]
+        [Authorize(Policy = Permissions.Laboratory.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {
