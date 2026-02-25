@@ -29,7 +29,7 @@
         resetlabLocationForm();
 
         $("#labLocationModalLabel").text("Add Laboratory");
-        $("#deletelabLocationBtn").hide();
+        $("#deleteLabLocationBtn").hide();
         $("#labLocationId").val(0);
         labLocationModal.show();
     });
@@ -61,7 +61,7 @@
                         });
                     }
 
-                    $("#labLocationModalLabel").text("Edit labLocation");
+                    $("#labLocationModalLabel").text("Edit Laboratory");
                     $("#deletelabLocationBtn").show();
                     labLocationModal.show();
                 } else {
