@@ -22,31 +22,47 @@
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
-            //{
-            //    targets: 2,
-            //    render: function (data, type, row) {
-            //        if (!row.isRegularTAT) {
-            //            return '🔥 ' + data;
-            //        }
-            //        return data;
-            //    }
-            //},
             {
+                targets: 2,
+                render: function (data, type, row) {
+                    if (!row.isRegularTAT) {
+                        return '🔥 ' + data;
+                    }
+                    return data;
+                }
+            },
+            {
+                //targets: 3,
+                //type: 'date',
+                //render: function (data, type, row) {
+                //    if (type === 'display') {
+                //        return new Date(data).toLocaleDateString('en-US');
+                //    }
+                //    return data;
+                //}
+
                 targets: 3,
                 type: 'date',
                 render: function (data, type, row) {
-                    if (type === 'display') {
-                        return new Date(data).toLocaleDateString('en-US');
+                    if (type === 'display' && data) {
+                        return new Date(data).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
                     }
                     return data;
                 }
             }
         ],
         createdRow: function (row, data, dataIndex) {
-            if (!data.isRegularTAT) {
-                $('td:eq(0)', row).addClass('tat-warning-cell');
+            //if (!data.isRegularTAT) {
+            //    $('td:eq(0)', row).addClass('tat-warning-cell');
 
-            }
+            //}
 
             if (data.isReturned) {
                 $(row).css('background-color', '#ffcccc');
