@@ -41,6 +41,6 @@ namespace Applications.DTOs
         [StringLength(20, ErrorMessage = "Fax number cannot exceed 20 characters.")]
         [Display(Name = "Fax Number")]
         public string? FaxNo { get; set; }
-        public bool IsActive { get; set; } 
+        public bool IsActive { get; set; } = true;
     }
 }

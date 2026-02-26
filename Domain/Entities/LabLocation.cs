@@ -17,6 +17,6 @@ namespace Domain.Entities
         public string Address { get; set; }
         public string? PhoneNo { get; set; }
         public string? FaxNo { get; set; }
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { get; set; }
     }
 }
