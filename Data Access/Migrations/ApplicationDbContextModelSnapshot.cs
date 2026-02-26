@@ -638,6 +638,13 @@ namespace Data_Access.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductTypeId"));
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ProductTypeCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ProductTypeName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -650,211 +657,295 @@ namespace Data_Access.Migrations
                         new
                         {
                             ProductTypeId = 1,
+                            IsActive = true,
+                            ProductTypeCode = "FD",
                             ProductTypeName = "Fuels - Diesel"
                         },
                         new
                         {
                             ProductTypeId = 2,
+                            IsActive = true,
+                            ProductTypeCode = "FG",
                             ProductTypeName = "Fuels - Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 3,
+                            IsActive = true,
+                            ProductTypeCode = "FK",
                             ProductTypeName = "Fuels - Kerosene"
                         },
                         new
                         {
                             ProductTypeId = 4,
+                            IsActive = true,
+                            ProductTypeCode = "FJA",
                             ProductTypeName = "Fuels - Jet A-1"
                         },
                         new
                         {
                             ProductTypeId = 5,
+                            IsActive = true,
+                            ProductTypeCode = "FAG",
                             ProductTypeName = "Fuels - Aviation Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 6,
+                            IsActive = true,
+                            ProductTypeCode = "FBP",
                             ProductTypeName = "Fuels - Black Products"
                         },
                         new
                         {
                             ProductTypeId = 7,
+                            IsActive = true,
+                            ProductTypeCode = "FEG",
                             ProductTypeName = "Fuels - E10 Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 8,
+                            IsActive = true,
+                            ProductTypeCode = "FB",
                             ProductTypeName = "Fuels - Biodiesel"
                         },
                         new
                         {
                             ProductTypeId = 9,
+                            IsActive = true,
+                            ProductTypeCode = "FBE",
                             ProductTypeName = "Fuels - Bioethanol"
                         },
                         new
                         {
                             ProductTypeId = 10,
+                            IsActive = true,
+                            ProductTypeCode = "L",
                             ProductTypeName = "Lubricants"
                         },
                         new
                         {
                             ProductTypeId = 11,
+                            IsActive = true,
+                            ProductTypeCode = "LAP",
                             ProductTypeName = "Lubricants - Aftermarket Products"
                         },
                         new
                         {
                             ProductTypeId = 12,
+                            IsActive = true,
+                            ProductTypeCode = "LBO",
                             ProductTypeName = "Lubricants - Base Oils"
                         },
                         new
                         {
                             ProductTypeId = 13,
+                            IsActive = true,
+                            ProductTypeCode = "LIO",
                             ProductTypeName = "Lubricants - Insulating Oils"
                         },
                         new
                         {
                             ProductTypeId = 14,
+                            IsActive = true,
+                            ProductTypeCode = "LS",
                             ProductTypeName = "Lubricants - Solvents"
                         },
                         new
                         {
                             ProductTypeId = 15,
+                            IsActive = true,
+                            ProductTypeCode = "LA",
                             ProductTypeName = "Lubricant Additives"
                         },
                         new
                         {
                             ProductTypeId = 16,
+                            IsActive = true,
+                            ProductTypeCode = "LARCO",
                             ProductTypeName = "Lubricant Additives - Refined Coco Oil"
                         },
                         new
                         {
                             ProductTypeId = 17,
+                            IsActive = true,
+                            ProductTypeCode = "FA",
                             ProductTypeName = "Fuel Additives"
                         },
                         new
                         {
                             ProductTypeId = 18,
+                            IsActive = true,
+                            ProductTypeCode = "FD",
                             ProductTypeName = "Fuel Dyes"
                         },
                         new
                         {
                             ProductTypeId = 19,
+                            IsActive = true,
+                            ProductTypeCode = "G",
                             ProductTypeName = "Grease"
                         },
                         new
                         {
                             ProductTypeId = 20,
+                            IsActive = true,
+                            ProductTypeCode = "GA",
                             ProductTypeName = "Grease Additives"
                         },
                         new
                         {
                             ProductTypeId = 21,
+                            IsActive = true,
+                            ProductTypeCode = "BF",
                             ProductTypeName = "Brake Fluid"
                         },
                         new
                         {
                             ProductTypeId = 22,
+                            IsActive = true,
+                            ProductTypeCode = "A",
                             ProductTypeName = "Asphalt"
                         },
                         new
                         {
                             ProductTypeId = 23,
+                            IsActive = true,
+                            ProductTypeCode = "LPG",
                             ProductTypeName = "LPG"
                         },
                         new
                         {
                             ProductTypeId = 24,
+                            IsActive = true,
+                            ProductTypeCode = "PO",
                             ProductTypeName = "Process Oil"
                         },
                         new
                         {
                             ProductTypeId = 25,
+                            IsActive = true,
+                            ProductTypeCode = "GO",
                             ProductTypeName = "Gear Oil"
                         },
                         new
                         {
                             ProductTypeId = 26,
+                            IsActive = true,
+                            ProductTypeCode = "HO",
                             ProductTypeName = "Hydraulic Oil"
                         },
                         new
                         {
                             ProductTypeId = 27,
+                            IsActive = true,
+                            ProductTypeCode = "IO",
                             ProductTypeName = "Industrial Oils"
                         },
                         new
                         {
                             ProductTypeId = 28,
+                            IsActive = true,
+                            ProductTypeCode = "MO",
                             ProductTypeName = "Marine Oil"
                         },
                         new
                         {
                             ProductTypeId = 29,
+                            IsActive = true,
+                            ProductTypeCode = "AO",
                             ProductTypeName = "Automotive Oil"
                         },
                         new
                         {
                             ProductTypeId = 30,
+                            IsActive = true,
+                            ProductTypeCode = "SP",
                             ProductTypeName = "Specialty Products"
                         },
                         new
                         {
                             ProductTypeId = 31,
+                            IsActive = true,
+                            ProductTypeCode = "PP",
                             ProductTypeName = "Pbase Product"
                         },
                         new
                         {
                             ProductTypeId = 32,
+                            IsActive = true,
+                            ProductTypeCode = "AB",
                             ProductTypeName = "Asphalt-based"
                         },
                         new
                         {
                             ProductTypeId = 33,
+                            IsActive = true,
+                            ProductTypeCode = "PAAD",
                             ProductTypeName = "PAAD"
                         },
                         new
                         {
                             ProductTypeId = 34,
+                            IsActive = true,
+                            ProductTypeCode = "PFAD",
                             ProductTypeName = "PFAD"
                         },
                         new
                         {
                             ProductTypeId = 35,
+                            IsActive = true,
+                            ProductTypeCode = "PGAD",
                             ProductTypeName = "PGAD"
                         },
                         new
                         {
                             ProductTypeId = 36,
+                            IsActive = true,
+                            ProductTypeCode = "PSAD",
                             ProductTypeName = "PSAD"
                         },
                         new
                         {
                             ProductTypeId = 37,
+                            IsActive = true,
+                            ProductTypeCode = "PMAD",
                             ProductTypeName = "PMAD"
                         },
                         new
                         {
                             ProductTypeId = 38,
+                            IsActive = true,
+                            ProductTypeCode = "PIAD",
                             ProductTypeName = "PIAD"
                         },
                         new
                         {
                             ProductTypeId = 39,
+                            IsActive = true,
+                            ProductTypeCode = "PHAD",
                             ProductTypeName = "PHAD"
                         },
                         new
                         {
                             ProductTypeId = 40,
+                            IsActive = true,
+                            ProductTypeCode = "PGRA",
                             ProductTypeName = "PGRA"
                         },
                         new
                         {
                             ProductTypeId = 41,
+                            IsActive = true,
+                            ProductTypeCode = "PBAD",
                             ProductTypeName = "PBAD"
                         },
                         new
                         {
                             ProductTypeId = 42,
+                            IsActive = true,
+                            ProductTypeCode = "JXTG",
                             ProductTypeName = "JXTG"
                         });
                 });
@@ -966,7 +1057,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "d9c86876-29a2-4baf-8d9f-1fcc4d948819",
+                            ConcurrencyStamp = "fa0265d6-2e3a-4996-9a6c-db6543e14cd2",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -974,7 +1065,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "f672c503-eafa-4943-8727-baf3d72af64b",
+                            ConcurrencyStamp = "1cb738eb-70ac-4935-b404-bad24cf9a2fd",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -982,7 +1073,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "fdb8f0a4-a3f0-4320-9e9d-246b8f86cfe6",
+                            ConcurrencyStamp = "a6fc93a3-b3b0-496b-b8fe-e5ee5e8badf0",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -990,7 +1081,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "8ce3c8cc-003d-4782-b4bc-273c165faf57",
+                            ConcurrencyStamp = "ead61caa-203d-4c24-a0ea-566990351a00",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -998,7 +1089,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "06e91436-0569-4aca-8d52-2c8b093d1d2b",
+                            ConcurrencyStamp = "7f19e9c1-94b4-4f73-b548-bd530c61725f",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"

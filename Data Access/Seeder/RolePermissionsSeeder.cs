@@ -19,6 +19,7 @@ namespace Data_Access.Seeder
                         Permissions.Client.View, Permissions.Client.Add, Permissions.Client.Edit, Permissions.Client.Delete,
                         Permissions.Laboratory.View, Permissions.Laboratory.Add, Permissions.Laboratory.Edit, Permissions.Laboratory.Delete,
                         Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                        Permissions.ProductType.View, Permissions.ProductType.Add, Permissions.ProductType.Edit, Permissions.ProductType.Delete,
                         Permissions.LaboratoryTest.View,
                         Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
@@ -33,6 +34,7 @@ namespace Data_Access.Seeder
                         Permissions.Client.View,
                         Permissions.Laboratory.View,
                         Permissions.Product.View,
+                        Permissions.ProductType.View,
                         Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
                         Permissions.Sample.View, Permissions.Sample.Edit,
                         Permissions.LaboratoryTest.View

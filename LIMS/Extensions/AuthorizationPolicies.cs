@@ -48,6 +48,16 @@ namespace LIMS.Extensions
                 options.AddPolicy(Permissions.Product.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.Product.Delete));
 
+                // Product Type Permissions
+                options.AddPolicy(Permissions.ProductType.View,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.View));
+                options.AddPolicy(Permissions.ProductType.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Add));
+                options.AddPolicy(Permissions.ProductType.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Edit));
+                options.AddPolicy(Permissions.ProductType.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Delete));
+
                 // Chain Of Custody Permissions
                 options.AddPolicy(Permissions.ChainOfCustody.View,
                     policy => policy.RequireClaim("Permission", Permissions.ChainOfCustody.View));

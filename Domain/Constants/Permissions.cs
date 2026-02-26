@@ -40,6 +40,14 @@ namespace Domain.Constants
             public const string Delete = "Permissions.Product.Delete";
         }
 
+        public static class ProductType
+        {
+            public const string View = "Permissions.ProductType.View";
+            public const string Add = "Permissions.ProductType.Add";
+            public const string Edit = "Permissions.ProductType.Edit";
+            public const string Delete = "Permissions.ProductType.Delete";
+        }
+
         public static class ChainOfCustody
         {
             public const string View = "Permissions.ChainOfCustody.View";

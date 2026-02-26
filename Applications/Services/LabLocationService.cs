@@ -28,9 +28,9 @@ namespace Applications.Services
 
         public async Task<LabLocationDto> Save(LabLocationDto dto)
         {
-            var existingClient = await _unitOfWork.LabLocation.Get(c => c.Name == dto.Name);
+            var existinglabLocation = await _unitOfWork.LabLocation.Get(c => c.Name == dto.Name);
 
-            DuplicateValidator.ValidateDuplicate(existingClient, "LabLocation", dto.Name, x => x.IsActive);
+            DuplicateValidator.ValidateDuplicate(existinglabLocation, "LabLocation", dto.Name, x => x.IsActive);
 
             var labLocation = _mapper.Map<LabLocation>(dto);
 

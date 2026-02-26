@@ -28,7 +28,7 @@ namespace LIMS.Controllers
         [HttpGet]
         public async Task<IActionResult> GetLabLocations()
         {
-            var labLocations = await _labLocationService.GetAll();
+            var labLocations = await _labLocationService.GetAll() ?? Enumerable.Empty<LabLocationDto>();
             return Json(labLocations?.OrderBy(c => c.Name));
         }
 

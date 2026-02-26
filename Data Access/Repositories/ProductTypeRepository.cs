@@ -17,5 +17,10 @@ namespace Data_Access.Repositories
         {
             _db = db;
         }
+        public void SoftRemove(ProductType entity)
+        {
+            entity.IsActive = false;
+            _db.ProductTypes.Update(entity);
+        }
     }
 }
