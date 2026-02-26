@@ -1,5 +1,6 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Applications.Services;
 using Common.Helpers;
 using Common.Helpers.Models;
 using Dapper;
@@ -25,13 +26,15 @@ namespace LIMS.Controllers
         private readonly IEmailService _emailService;
         private readonly IReportService _reportService;
         private readonly IActivityLoggerService _activityLoggerService;
+        private readonly ILabLocationService _labLocationService;
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
                                         IProductTypeTemplateService productTypeTemplateService, 
                                         IUserService userService,
                                         IReportService reportService,
-                                        IActivityLoggerService activityLoggerService)
+                                        IActivityLoggerService activityLoggerService,
+                                        ILabLocationService labLocationService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -39,6 +42,7 @@ namespace LIMS.Controllers
             _userService = userService;
             _reportService = reportService;
             _activityLoggerService = activityLoggerService;
+            _labLocationService = labLocationService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -86,13 +90,21 @@ namespace LIMS.Controllers
             if (!ModelState.IsValid)
                 return ValidationErrorResponse();
 
+            var labLocationId = User.GetLabLocationId();
+            if (!labLocationId.HasValue)
+                return BadRequest("Lab Location ID is missing");
+
+            var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
+            if (labLocation == null)
+                return BadRequest("Lab Location not found.");
+
             var dto = labTestDto;
 
             bool isEdit = dto.LabTestId > 0;
 
             dto = isEdit
                 ? await _laboratoryTestService.Update(dto)
-                : await _laboratoryTestService.Save(dto);
+                : await _laboratoryTestService.Save(dto, labLocation.Code);
 
             return Json(new
             {

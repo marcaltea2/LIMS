@@ -33,6 +33,16 @@
                 <input asp-for="Sample.ChainOfCustody.Client.ClientAddress" class="form-control form-control-sm" readonly />
             </div>
         </div>
+        <div hidden class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="Sample.Product.ProductType.ProductTypeName" class="form-label font-weight-normal small-label mb-1"></label>
+                <input asp-for="Sample.Product.ProductType.ProductTypeName" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-label font-weight-normal small-label mb-1"></label>
+                <input asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-control form-control-sm" readonly />
+            </div>
+        </div>
         <div class="row mb-2">
             <div class="col-md-4">
                 <label asp-for="Sample.SampleSource" class="form-label font-weight-normal small-label mb-1"></label>

@@ -27,7 +27,6 @@ namespace Domain.Interfaces
         Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
-
-        Task<string> GenerateLTRNumber();
+        Task<string> GenerateLTRNumber(string locationCode, string productTypeCode);
     }
 }

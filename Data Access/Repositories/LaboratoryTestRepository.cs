@@ -226,42 +226,14 @@ namespace Data_Access.Repositories
 
             return result;
         }
-
-        public async Task<string> GenerateLTRNumber()
-        {
-            var year = DateTime.UtcNow.Year;
-
-            // Get the latest record for the current year
-            var lastLTR = await _db.LaboratoryTests
-                .Where(t => t.DateTested.Year == year)
-                .OrderByDescending(t => t.LabTestId)
-                .Select(t => t.LTRNumber)
-                .FirstOrDefaultAsync();
-
-            int nextSeq = 1;
-
-            if (!string.IsNullOrEmpty(lastLTR))
-            {
-                // Extract the sequence from the last LTR number
-                var parts = lastLTR.Split('-'); // ["H", "2025", "L", "00001"]
-                if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
-                {
-                    nextSeq = lastSeq + 1;
-                }
-            }
-
-            // Format: H-2025-L-00001
-            return $"H-{year}-L-{nextSeq:D5}";
-        }
-
-        public async Task<string> GenerateLTRNumber(string locationCode, string productTypeCode)
+        public async Task<string> GenerateLTRNumber(string labLocationCode, string productTypeCode)
         {
             var year = DateTime.UtcNow.Year;
 
             // Get the latest record for the same location, product type, and year
             var lastLTR = await _db.LaboratoryTests
                 .Where(t => t.DateTested.Year == year
-                            && t.LTRNumber.StartsWith($"{locationCode}-{year}-{productTypeCode}-"))
+                            && t.LTRNumber.StartsWith($"{labLocationCode}-{year}-{productTypeCode}-"))
                 .OrderByDescending(t => t.LabTestId)
                 .Select(t => t.LTRNumber)
                 .FirstOrDefaultAsync();
@@ -279,7 +251,7 @@ namespace Data_Access.Repositories
             }
 
             // Format: {Location}-{Year}-{ProductType}-{Sequence:00001}
-            var newLTR = $"{locationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
+            var newLTR = $"{labLocationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
             return newLTR;
         }
         private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)

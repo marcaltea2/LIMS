@@ -37,11 +37,11 @@ namespace Applications.Services
         }
        
 
-        public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto)
+        public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto, string labLocationCode)
         {
             var laboratoryTest = _mapper.Map<LaboratoryTest>(dto);
 
-            laboratoryTest.LTRNumber = await _unitOfWork.LaboratoryTest.GenerateLTRNumber();
+            laboratoryTest.LTRNumber = await _unitOfWork.LaboratoryTest.GenerateLTRNumber(labLocationCode, laboratoryTest.Sample.Product.ProductType.ProductTypeCode);
             laboratoryTest.Sample = null!;
             laboratoryTest.TestedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");

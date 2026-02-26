@@ -12,7 +12,7 @@ namespace Applications.Interfaces
 {
     public interface ILaboratoryTestService
     {
-        Task<LaboratoryTestDto> Save(LaboratoryTestDto dto);
+        Task<LaboratoryTestDto> Save(LaboratoryTestDto dto, string labLocationCode);
 
         Task<LaboratoryTestDto> Update(LaboratoryTestDto dto);
 
