@@ -35,6 +35,10 @@ namespace LIMS.Controllers
             ViewBag.LabLocations = await _labLocationService.GetAll();
             ViewBag.PetronDomain = Domains.PETRON_DOMAIN;
 
+            // This sets the internal account's client to Petron Corporation by default
+            var petronCorp = await _clientService.Get(c => c.ClientName == "Petron Corporation");
+            ViewBag.PetronCorpId = petronCorp?.ClientId;
+
             return View();
         }
 

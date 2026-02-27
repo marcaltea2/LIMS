@@ -309,11 +309,13 @@
             password.rules("remove", "required");
             password.prop("disabled", true).val("");
 
+            client.prop("disabled", true).val(petronCorp);
             client.rules("remove", "required");
         } else {
             label.text("External Account");
             suffix.addClass("d-none");
             password.prop("disabled", false);
+            client.prop("disabled", false);
 
             if (id == 0 || id === "")
             {
