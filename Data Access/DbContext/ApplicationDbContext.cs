@@ -41,6 +41,7 @@ namespace Data_Access.DbContext
         public DbSet<TestProperty> TestProperties { get; set; }
         public DbSet<ProductTypeTemplate> ProductTypeTemplates { get; set; }
         public DbSet<RequiredTest> RequiredTests { get; set; }
+        public DbSet<UnitOfMeasure> UnitOfMeasures { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -55,6 +56,7 @@ namespace Data_Access.DbContext
             EquipmentStatusSeeder.SeedEquipmentStatus(builder);
             TestPropertySeeder.SeedTestProperty(builder);
             RequiredTestSeeder.SeedRequiredTest(builder);
+            UnitOfMeasuresSeeder.SeedUnitOfMeasures(builder);
             #endregion
 
             #region Identity
@@ -132,6 +134,10 @@ namespace Data_Access.DbContext
 
             #region LabLocation
             builder.Entity<LabLocation>().Property(l => l.LabLocationId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region UnitOfMeasure
+            builder.Entity<UnitOfMeasure>().Property(u => u.UnitOfMeasureId).ValueGeneratedOnAdd();
             #endregion
 
             #region ChainOfCustody

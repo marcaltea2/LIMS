@@ -1060,7 +1060,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "32c8cf84-d1f8-47c3-9d82-9d174958a16b",
+                            ConcurrencyStamp = "046b9d23-0200-4083-800a-2ec269257136",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1068,7 +1068,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "72d432a7-ce17-4a5e-932f-89bade6d1a48",
+                            ConcurrencyStamp = "30a77051-d998-43ef-983b-c954a2cefa2c",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1076,7 +1076,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "77c9056c-21f8-414b-9d64-29c8fdfde1a2",
+                            ConcurrencyStamp = "65bae30a-1bbf-4ead-b250-f3f0f8ddc404",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1084,7 +1084,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "f94de914-e12e-4c26-bf65-bbb4dd9101b5",
+                            ConcurrencyStamp = "58a04e86-4bd1-4a55-a7f1-5dc38bbcb956",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1092,7 +1092,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "c061c5d4-f65a-499b-9b37-a5b2faa5ed34",
+                            ConcurrencyStamp = "61812358-b28a-41d8-aa2c-52273d00c0b5",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -2561,6 +2561,91 @@ namespace Data_Access.Migrations
                     b.HasIndex("LabTestId");
 
                     b.ToTable("TestResults");
+                });
+
+            modelBuilder.Entity("Domain.Entities.UnitOfMeasure", b =>
+                {
+                    b.Property<int>("UnitOfMeasureId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UnitOfMeasureId"));
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UnitOfMeasureCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UnitOfMeasureName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UnitOfMeasureType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UnitOfMeasureId");
+
+                    b.ToTable("UnitOfMeasures");
+
+                    b.HasData(
+                        new
+                        {
+                            UnitOfMeasureId = 1,
+                            IsActive = false,
+                            UnitOfMeasureCode = "L",
+                            UnitOfMeasureName = "Liters",
+                            UnitOfMeasureType = "Quantity"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 2,
+                            IsActive = false,
+                            UnitOfMeasureCode = "ST",
+                            UnitOfMeasureName = "Sample Tube",
+                            UnitOfMeasureType = "Quantity"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 3,
+                            IsActive = false,
+                            UnitOfMeasureCode = "SB",
+                            UnitOfMeasureName = "Sample Bottle",
+                            UnitOfMeasureType = "Quantity"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 4,
+                            IsActive = false,
+                            UnitOfMeasureCode = "H",
+                            UnitOfMeasureName = "Hours",
+                            UnitOfMeasureType = "Service Hour"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 5,
+                            IsActive = false,
+                            UnitOfMeasureCode = "D",
+                            UnitOfMeasureName = "Days",
+                            UnitOfMeasureType = "Service Hour"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 6,
+                            IsActive = false,
+                            UnitOfMeasureCode = "M",
+                            UnitOfMeasureName = "Months",
+                            UnitOfMeasureType = "Service Hour"
+                        },
+                        new
+                        {
+                            UnitOfMeasureId = 7,
+                            IsActive = false,
+                            UnitOfMeasureCode = "KM",
+                            UnitOfMeasureName = "Kilometers",
+                            UnitOfMeasureType = "Service Hour"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.User", b =>
