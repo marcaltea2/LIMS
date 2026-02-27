@@ -18,12 +18,14 @@ namespace Applications.Services
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         private readonly IActivityLoggerService _activityLoggerService;
+        private readonly IFileStorageService _fileStorageService;
 
-        public LabLocationService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService)
+        public LabLocationService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService, IFileStorageService fileStorageService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _activityLoggerService = activityLoggerService;
+            _fileStorageService = fileStorageService;
         }
 
         public async Task<LabLocationDto> Save(LabLocationDto dto)
@@ -33,6 +35,11 @@ namespace Applications.Services
             DuplicateValidator.ValidateDuplicate(existinglabLocation, "LabLocation", dto.Name, x => x.IsActive);
 
             var labLocation = _mapper.Map<LabLocation>(dto);
+
+            if(dto.Logo != null)
+            {
+                labLocation.LogoPath = await _fileStorageService.UploadAsync(dto.Logo.OpenReadStream(), dto.Logo.FileName, "lab-logos");
+            }
 
             _unitOfWork.LabLocation.Add(labLocation);
 
@@ -52,6 +59,15 @@ namespace Applications.Services
             DuplicateValidator.ValidateDuplicate(duplicate, "LabLocation", dto.Name, x => x.IsActive);
 
             var labLocation = _mapper.Map<LabLocation>(dto);
+
+            if (dto.Logo != null)
+            {
+                //  delete old logo first
+                if (!string.IsNullOrEmpty(dto.LogoPath))
+                    await _fileStorageService.DeleteAsync(dto.LogoPath);
+
+                labLocation.LogoPath = await _fileStorageService.UploadAsync(dto.Logo.OpenReadStream(), dto.Logo.FileName, "lab-logos");
+            }
 
             _unitOfWork.LabLocation.Update(labLocation);
 

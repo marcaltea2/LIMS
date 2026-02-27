@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Applications.ValidationAttributes;
+using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -42,5 +44,10 @@ namespace Applications.DTOs
         [Display(Name = "Fax Number")]
         public string? FaxNo { get; set; }
         public bool IsActive { get; set; } = true;
+        [Display(Name = "Laboratory Logo")]
+        [AllowedExtensions(new[] { ".jpg", ".jpeg", ".png" })]
+        [MaxFileSize(2 * 1024 * 1024)] 
+        public IFormFile? Logo { get; set; }
+        public string? LogoPath { get; set; }
     }
 }

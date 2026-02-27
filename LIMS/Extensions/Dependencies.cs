@@ -53,6 +53,7 @@ namespace LIMS.Extensions
             services.AddScoped<ITestPropertyService, TestPropertyService>();
             services.AddScoped<IProductTypeTemplateService, ProductTypeTemplateService>();
             services.AddScoped<IRequiredTestService, RequiredTestService>();
+            services.AddScoped<IFileStorageService, LocalFileStorageService>();
 
             services.AddScoped<IReportService, ReportService>();
             services.AddTransient<IEmailService, EmailService>();

@@ -61,8 +61,18 @@
                         });
                     }
 
+                    $('#LogoPath').val(labLocation.logoPath);
+
+                    if (labLocation.logoPath) {
+                        $('#logoPreview').attr('src', labLocation.logoPath).show();
+                        $('#logoPreviewContainer').show();
+                    } else {
+                        $('#logoPreview').hide();
+                        $('#logoPreviewContainer').hide();
+                    }
+
                     $("#labLocationModalLabel").text("Edit Laboratory");
-                    $("#deletelabLocationBtn").show();
+                    $("#deleteLabLocationBtn").show();
                     labLocationModal.show();
                 } else {
                     Swal.fire({
@@ -98,12 +108,15 @@
         submitButton.prop('disabled', true);
         submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Saving...');
 
-        let formData = $(this).serialize();
+        /*let formData = $(this).serialize();*/
+        let formData = new FormData(this);
 
         $.ajax({
             url: labLocationSaveUrl,
             type: "POST",
             data: formData,
+            processData: false,   // ← add this
+            contentType: false,   // ← add this
             success: function (response) {
                 if (response.success) {
                     Swal.fire({
@@ -126,7 +139,8 @@
                             name: response.data.name,
                             code: response.data.code,
                             site: response.data.site,
-                            phoneNo: response.data.phoneNo
+                            phoneNo: response.data.phoneNo,
+                            logoPath: response.data.logoPath
                         }).draw(false);
 
                         labLocationModal.hide();
@@ -138,7 +152,8 @@
                             name: response.data.name,
                             code: response.data.code,
                             site: response.data.site,
-                            phoneNo: response.data.phoneNo
+                            phoneNo: response.data.phoneNo,
+                            logoPath: response.data.logoPath
                         }).draw(false);
 
                         resetlabLocationForm();

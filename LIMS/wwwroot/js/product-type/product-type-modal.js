@@ -62,7 +62,7 @@
                     }
 
                     $("#productTypeModalLabel").text("Edit Product Type");
-                    $("#deleteproductTypeBtn").show();
+                    $("#deleteProductTypeBtn").show();
                     productTypeModal.show();
                 } else {
                     Swal.fire({

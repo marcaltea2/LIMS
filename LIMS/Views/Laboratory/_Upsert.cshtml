@@ -10,7 +10,7 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form id="labLocationForm" method="post">
+            <form id="labLocationForm" method="post" enctype="multipart/form-data">
                 @Html.AntiForgeryToken()
                 <div class="modal-body">
 
@@ -53,6 +53,21 @@
                             <label asp-for="PhoneNo" class="font-weight-normal small-label"></label>
                             <input asp-for="PhoneNo" class="form-control form-control-sm" data-val="false" />
                             <span asp-validation-for="PhoneNo" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <input type="hidden" asp-for="LogoPath" id="LogoPath" />
+
+                            <label asp-for="Logo" class="font-weight-normal small-label"></label>
+                            <input asp-for="Logo" type="file" class="form-control form-control-sm" accept=".jpg,.jpeg,.png" data-val="false" />
+                            <span asp-validation-for="Logo" class="text-danger small-label"></span>
+
+                            <div id="logoPreviewContainer" style="display:none;" class="mt-2">
+                                <img id="logoPreview" src="#" alt="Current Logo"
+                                     class="img-thumbnail" style="max-height:100px;" />
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -402,6 +402,9 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("LogoPath")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -423,7 +426,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 1,
                             Address = "Jesus, Manila, Philippines",
                             Code = "P",
-                            IsActive = true,
+                            IsActive = false,
                             Name = "Petron Research & Laboratory Center - Pandacan",
                             Site = "Manila"
                         },
@@ -432,7 +435,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 2,
                             Address = "Petron Corporation Mandaue Terminal, Looc, Mandaue City, Cebu",
                             Code = "M",
-                            IsActive = true,
+                            IsActive = false,
                             Name = "Petron Research & Testing Center – Mandaue",
                             Site = "Mandaue Terminal, Looc, Mandaue City, Cebu"
                         },
@@ -441,7 +444,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 3,
                             Address = "San Vicente, Casinglot, Tagoloan, Misamis Oriental",
                             Code = "T",
-                            IsActive = true,
+                            IsActive = false,
                             Name = "Petron Research & Testing Center – Tagoloan",
                             Site = "Tagoloan Terminal"
                         },
@@ -450,7 +453,7 @@ namespace Data_Access.Migrations
                             LabLocationId = 4,
                             Address = "Brgy. 128 Zone 10, Vitas, Tondo, Manila",
                             Code = "H",
-                            IsActive = true,
+                            IsActive = false,
                             Name = "Petron Research & Testing Center – Harbor",
                             Site = "Manila North Harbor Center"
                         });
@@ -657,294 +660,294 @@ namespace Data_Access.Migrations
                         new
                         {
                             ProductTypeId = 1,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FD",
                             ProductTypeName = "Fuels - Diesel"
                         },
                         new
                         {
                             ProductTypeId = 2,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FG",
                             ProductTypeName = "Fuels - Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 3,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FK",
                             ProductTypeName = "Fuels - Kerosene"
                         },
                         new
                         {
                             ProductTypeId = 4,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FJA",
                             ProductTypeName = "Fuels - Jet A-1"
                         },
                         new
                         {
                             ProductTypeId = 5,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FAG",
                             ProductTypeName = "Fuels - Aviation Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 6,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FBP",
                             ProductTypeName = "Fuels - Black Products"
                         },
                         new
                         {
                             ProductTypeId = 7,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FEG",
                             ProductTypeName = "Fuels - E10 Gasoline"
                         },
                         new
                         {
                             ProductTypeId = 8,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FB",
                             ProductTypeName = "Fuels - Biodiesel"
                         },
                         new
                         {
                             ProductTypeId = 9,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FBE",
                             ProductTypeName = "Fuels - Bioethanol"
                         },
                         new
                         {
                             ProductTypeId = 10,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "L",
                             ProductTypeName = "Lubricants"
                         },
                         new
                         {
                             ProductTypeId = 11,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LAP",
                             ProductTypeName = "Lubricants - Aftermarket Products"
                         },
                         new
                         {
                             ProductTypeId = 12,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LBO",
                             ProductTypeName = "Lubricants - Base Oils"
                         },
                         new
                         {
                             ProductTypeId = 13,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LIO",
                             ProductTypeName = "Lubricants - Insulating Oils"
                         },
                         new
                         {
                             ProductTypeId = 14,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LS",
                             ProductTypeName = "Lubricants - Solvents"
                         },
                         new
                         {
                             ProductTypeId = 15,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LA",
                             ProductTypeName = "Lubricant Additives"
                         },
                         new
                         {
                             ProductTypeId = 16,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LARCO",
                             ProductTypeName = "Lubricant Additives - Refined Coco Oil"
                         },
                         new
                         {
                             ProductTypeId = 17,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FA",
                             ProductTypeName = "Fuel Additives"
                         },
                         new
                         {
                             ProductTypeId = 18,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "FD",
                             ProductTypeName = "Fuel Dyes"
                         },
                         new
                         {
                             ProductTypeId = 19,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "G",
                             ProductTypeName = "Grease"
                         },
                         new
                         {
                             ProductTypeId = 20,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "GA",
                             ProductTypeName = "Grease Additives"
                         },
                         new
                         {
                             ProductTypeId = 21,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "BF",
                             ProductTypeName = "Brake Fluid"
                         },
                         new
                         {
                             ProductTypeId = 22,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "A",
                             ProductTypeName = "Asphalt"
                         },
                         new
                         {
                             ProductTypeId = 23,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "LPG",
                             ProductTypeName = "LPG"
                         },
                         new
                         {
                             ProductTypeId = 24,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PO",
                             ProductTypeName = "Process Oil"
                         },
                         new
                         {
                             ProductTypeId = 25,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "GO",
                             ProductTypeName = "Gear Oil"
                         },
                         new
                         {
                             ProductTypeId = 26,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "HO",
                             ProductTypeName = "Hydraulic Oil"
                         },
                         new
                         {
                             ProductTypeId = 27,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "IO",
                             ProductTypeName = "Industrial Oils"
                         },
                         new
                         {
                             ProductTypeId = 28,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "MO",
                             ProductTypeName = "Marine Oil"
                         },
                         new
                         {
                             ProductTypeId = 29,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "AO",
                             ProductTypeName = "Automotive Oil"
                         },
                         new
                         {
                             ProductTypeId = 30,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "SP",
                             ProductTypeName = "Specialty Products"
                         },
                         new
                         {
                             ProductTypeId = 31,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PP",
                             ProductTypeName = "Pbase Product"
                         },
                         new
                         {
                             ProductTypeId = 32,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "AB",
                             ProductTypeName = "Asphalt-based"
                         },
                         new
                         {
                             ProductTypeId = 33,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PAAD",
                             ProductTypeName = "PAAD"
                         },
                         new
                         {
                             ProductTypeId = 34,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PFAD",
                             ProductTypeName = "PFAD"
                         },
                         new
                         {
                             ProductTypeId = 35,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PGAD",
                             ProductTypeName = "PGAD"
                         },
                         new
                         {
                             ProductTypeId = 36,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PSAD",
                             ProductTypeName = "PSAD"
                         },
                         new
                         {
                             ProductTypeId = 37,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PMAD",
                             ProductTypeName = "PMAD"
                         },
                         new
                         {
                             ProductTypeId = 38,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PIAD",
                             ProductTypeName = "PIAD"
                         },
                         new
                         {
                             ProductTypeId = 39,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PHAD",
                             ProductTypeName = "PHAD"
                         },
                         new
                         {
                             ProductTypeId = 40,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PGRA",
                             ProductTypeName = "PGRA"
                         },
                         new
                         {
                             ProductTypeId = 41,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "PBAD",
                             ProductTypeName = "PBAD"
                         },
                         new
                         {
                             ProductTypeId = 42,
-                            IsActive = true,
+                            IsActive = false,
                             ProductTypeCode = "JXTG",
                             ProductTypeName = "JXTG"
                         });
@@ -1057,7 +1060,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "fa0265d6-2e3a-4996-9a6c-db6543e14cd2",
+                            ConcurrencyStamp = "32c8cf84-d1f8-47c3-9d82-9d174958a16b",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1065,7 +1068,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "1cb738eb-70ac-4935-b404-bad24cf9a2fd",
+                            ConcurrencyStamp = "72d432a7-ce17-4a5e-932f-89bade6d1a48",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1073,7 +1076,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "a6fc93a3-b3b0-496b-b8fe-e5ee5e8badf0",
+                            ConcurrencyStamp = "77c9056c-21f8-414b-9d64-29c8fdfde1a2",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1081,7 +1084,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "ead61caa-203d-4c24-a0ea-566990351a00",
+                            ConcurrencyStamp = "f94de914-e12e-4c26-bf65-bbb4dd9101b5",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1089,7 +1092,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "7f19e9c1-94b4-4f73-b548-bd530c61725f",
+                            ConcurrencyStamp = "c061c5d4-f65a-499b-9b37-a5b2faa5ed34",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
