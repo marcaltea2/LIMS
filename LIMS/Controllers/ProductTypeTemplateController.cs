@@ -26,7 +26,7 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.ProductTypeTemplate.View)]
         public async Task<IActionResult> Index()
         {
-            var properties = await _testPropertyService.GetAll() ?? Enumerable.Empty<TestPropertyDto>();
+            var properties = await _testPropertyService.GetAll(includeProperties: "TestPropertyMethod") ?? Enumerable.Empty<TestPropertyDto>();
             var productTypes = await _productTypeService.GetAll() ?? Enumerable.Empty<ProductTypeDto>();
 
             var viewModel = new ProductTypeTemplateVM
@@ -34,7 +34,7 @@ namespace LIMS.Controllers
                 Properties = properties.OrderBy(p => p.PropertyName).Select(p => new SelectListItem
                 {
                     Value = p.TestPropertyId.ToString(),
-                    Text = $"{p.PropertyName} | {p.TestMethod}"
+                    Text = $"{p.PropertyName} | {p.TestPropertyMethod?.TestPropertyMethodName}"
                 }),
 
                 ProductTypes = productTypes.OrderBy(t => t.ProductTypeName).Select(pt => new SelectListItem
@@ -50,8 +50,7 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.ProductTypeTemplate.View)]
         public async Task<IActionResult> GetTemplates(int productTypeId)
         {
-            var templates = await _productTypeTemplateService
-                                        .GetAll(t => t.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty");
+            var templates = await _productTypeTemplateService.GetAll(t => t.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty,TestProperty.TestPropertyMethod");
 
             var result = templates?
                 .OrderBy(t => t.RowNumber)
@@ -60,7 +59,7 @@ namespace LIMS.Controllers
                     testPropertyId = t.TestPropertyId,
                     rowNumber = t.RowNumber,
                     propertyName = t.TestProperty?.PropertyName ?? string.Empty,
-                    testMethod = t.TestProperty?.TestMethod ?? string.Empty
+                    testMethod = t.TestProperty?.TestPropertyMethod?.TestPropertyMethodName ?? string.Empty
                 }) ?? Enumerable.Empty<object>();
 
             return Json(result);

@@ -48,6 +48,14 @@ namespace Domain.Constants
             public const string Delete = "Permissions.ProductType.Delete";
         }
 
+        public static class TestProperty
+        {
+            public const string View = "Permissions.TestProperty.View";
+            public const string Add = "Permissions.TestProperty.Add";
+            public const string Edit = "Permissions.TestProperty.Edit";
+            public const string Delete = "Permissions.TestProperty.Delete";
+        }
+
         public static class ChainOfCustody
         {
             public const string View = "Permissions.ChainOfCustody.View";

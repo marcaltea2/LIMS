@@ -12,6 +12,11 @@ namespace Domain.Entities
         [Key]
         public int TestPropertyId { get; set; }
         public string PropertyName { get; set; }
-        public string TestMethod { get; set; }
+        public int TestPropertyCategoryId { get; set; }
+        public int TestPropertyMethodId { get; set; }
+        public bool IsActive { get; set; } = true;
+
+        public TestPropertyCategory TestPropertytCategory { get; set; }
+        public TestPropertyMethod TestPropertyMethod { get; set; }
     }
 }

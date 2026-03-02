@@ -361,7 +361,7 @@ namespace LIMS.Controllers
 
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
-            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties:"ProductType,TestProperty");
+            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty,TestProperty.TestPropertyMethod");
 
             if (properties != null)
             {
@@ -370,7 +370,7 @@ namespace LIMS.Controllers
                     {
                         RowNumber = p.RowNumber,
                         TestProperty = p.TestProperty.PropertyName,
-                        TestMethod = p.TestProperty.TestMethod,
+                        TestMethod = p.TestProperty.TestPropertyMethod?.TestPropertyMethodName,
                         TestSpecification = string.Empty,
                         Result = string.Empty
                     })

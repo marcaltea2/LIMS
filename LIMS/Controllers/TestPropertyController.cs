@@ -1,0 +1,111 @@
+﻿using Applications.DTOs;
+using Applications.Interfaces;
+using Applications.Services;
+using Common.Helpers.Models;
+using Domain.Constants;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace LIMS.Controllers
+{
+    [Authorize(Roles = RoleNames.Admin)]
+    public class TestPropertyController : BaseController
+    {
+        private readonly ITestPropertyService _testPropertyService;
+        public TestPropertyController(ITestPropertyService testPropertyService)
+        {
+            _testPropertyService = testPropertyService;
+        }
+
+        [Authorize(Policy = Permissions.Laboratory.View)]
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        [Authorize(Policy = Permissions.Laboratory.View)]
+        [HttpGet]
+        public async Task<IActionResult> GetTestProperties()
+        {
+            var testProperties = await _testPropertyService.GetAll() ?? Enumerable.Empty<TestPropertyDto>();
+            return Json(testProperties?.OrderBy(c => c.PropertyName));
+        }
+
+        [Authorize(Policy = Permissions.Laboratory.View)]
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var testProperty = await _testPropertyService.Get(c => c.TestPropertyId == id);
+            if (testProperty == null)
+            {
+                return NotFound(new { message = "Test Property not found." });
+            }
+            return Json(testProperty);
+        }
+
+        [Authorize(Policy = Permissions.Laboratory.Add)]
+        [Authorize(Policy = Permissions.Laboratory.Edit)]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Save(TestPropertyDto dto)
+        {
+            if (!ModelState.IsValid)
+                return ValidationErrorResponse();
+
+            bool isEdit = dto.TestPropertyId > 0;
+
+            try
+            {
+                var savedTestProperty = isEdit
+               ? await _testPropertyService.Update(dto)
+               : await _testPropertyService.Save(dto);
+
+                return Json(new
+                {
+                    success = true,
+                    message = isEdit ? "Test Property updated successfully." : "Test Property added successfully.",
+                    isEdit,
+                    data = savedTestProperty
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+            catch (Exception)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "An unexpected error occurred while saving the test property."
+                });
+            }
+        }
+
+        [Authorize(Policy = Permissions.Laboratory.Delete)]
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var deleted = await _testPropertyService.Delete(id);
+
+            if (!deleted)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Test Property not found."
+                });
+            }
+
+            return Json(new
+            {
+                success = true,
+                message = "Test Property deleted successfully."
+            });
+        }
+    }
+}
