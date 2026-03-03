@@ -12,14 +12,25 @@ namespace LIMS.Controllers
     public class TestPropertyController : BaseController
     {
         private readonly ITestPropertyService _testPropertyService;
-        public TestPropertyController(ITestPropertyService testPropertyService)
+        private readonly ITestPropertyCategoryService _testPropertyCategoryService;
+        private readonly ITestPropertyMethodService _testPropertyMethodService;
+        public TestPropertyController(ITestPropertyService testPropertyService, ITestPropertyCategoryService testPropertyCategoryService, ITestPropertyMethodService testPropertyMethodService)
         {
             _testPropertyService = testPropertyService;
+            _testPropertyCategoryService = testPropertyCategoryService;
+            _testPropertyMethodService = testPropertyMethodService;
         }
 
         [Authorize(Policy = Permissions.Laboratory.View)]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+
+            var testCategories = await _testPropertyCategoryService.GetAll();
+            var testMethods = await _testPropertyMethodService.GetAll();
+
+            ViewBag.TestCategories = testCategories?.OrderBy(t => t.TestPropertyCategoryId).ToList() ?? new List<TestPropertyCategoryDto>();
+            ViewBag.TestMethods = testMethods?.OrderBy(t => t.TestPropertyMethodName).ToList() ?? new List<TestPropertyMethodDto>();
+
             return View();
         }
 
@@ -27,8 +38,8 @@ namespace LIMS.Controllers
         [HttpGet]
         public async Task<IActionResult> GetTestProperties()
         {
-            var testProperties = await _testPropertyService.GetAll() ?? Enumerable.Empty<TestPropertyDto>();
-            return Json(testProperties?.OrderBy(c => c.PropertyName));
+            var testProperties = await _testPropertyService.GetAll(includeProperties: "TestPropertyCategory,TestPropertyMethod") ?? new List<TestPropertyDto>();
+            return Json(testProperties?.OrderBy(c => c.TestPropertyName));
         }
 
         [Authorize(Policy = Permissions.Laboratory.View)]

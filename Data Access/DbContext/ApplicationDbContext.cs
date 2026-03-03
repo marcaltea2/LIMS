@@ -149,11 +149,6 @@ namespace Data_Access.DbContext
             {
                 entity.Property(e => e.TestPropertyCategoryId)
                     .ValueGeneratedOnAdd();
-
-                entity.HasMany(e => e.TestProperties)
-                    .WithOne(e => e.TestPropertytCategory)
-                    .HasForeignKey(e => e.TestPropertyCategoryId)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             #endregion
@@ -163,11 +158,6 @@ namespace Data_Access.DbContext
             {
                 entity.Property(e => e.TestPropertyMethodId)
                     .ValueGeneratedOnAdd();
-
-                entity.HasMany(e => e.TestProperties)
-                    .WithOne(e => e.TestPropertyMethod)
-                    .HasForeignKey(e => e.TestPropertyMethodId)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 
@@ -425,7 +415,7 @@ namespace Data_Access.DbContext
                       .HasForeignKey(e => e.TestPropertyId)
                       .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasOne(e => e.TestPropertytCategory)
+                entity.HasOne(e => e.TestPropertyCategory)
                     .WithMany()
                     .HasForeignKey(e => e.TestPropertyCategoryId)
                     .OnDelete(DeleteBehavior.Restrict);

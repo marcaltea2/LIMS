@@ -1,0 +1,44 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Test Properties";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetTestProperties", "TestProperty")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addTestPropertyBtn"><i class="fas fa-plus"></i> Add Property</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+
+            <table id="test-properties-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Property Name</th>
+                        <th>Property Method</th>
+                        <th>Property Category</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new TestPropertyDto())
+
+@section Scripts {
+    <script>
+        const propertyEditUrl = '@Url.Action("Edit", "TestProperty")';
+        const propertySaveUrl = '@Url.Action("Save", "TestProperty")';
+        const propertyDeleteUrl = '@Url.Action("Delete", "TestProperty")';
+    </script>
+    <script src="~/js/test-property/test-property-list.js" asp-append-version="true"></script>
+    <script src="~/js/test-property/test-property-modal.js" asp-append-version="true"></script>
+}
+
+

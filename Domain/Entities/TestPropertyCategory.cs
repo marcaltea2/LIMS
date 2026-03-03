@@ -14,7 +14,5 @@ namespace Domain.Entities
         public int TestPropertyCategoryId { get; set; }
         public string TestPropertyCategoryName { get; set; }
         public bool IsActive { get; set; } = true;
-
-        public ICollection<TestProperty> TestProperties { get; set; }
     }
 }

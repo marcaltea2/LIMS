@@ -1060,7 +1060,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "8e38e7ea-67eb-4546-adc0-db190ba90707",
+                            ConcurrencyStamp = "5ca93454-2876-475e-b461-e3020a782204",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1068,7 +1068,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "a5a01abd-22df-4a2f-9cf3-7f442e1665db",
+                            ConcurrencyStamp = "b2e9f7c9-5209-48b8-bfee-569002735704",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1076,7 +1076,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "040cccf7-d65c-417b-ba6b-959f14f57583",
+                            ConcurrencyStamp = "5a07083d-ab5f-42fa-b8ed-a8d55621970f",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1084,7 +1084,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "02d95487-7c96-4baa-aeb3-165cc8e592b5",
+                            ConcurrencyStamp = "aee6c799-c4df-4f2c-8edb-4f6f5a673c0e",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1092,7 +1092,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "89222213-3a26-4b80-84ad-a386a0728e4e",
+                            ConcurrencyStamp = "c8cbb727-725b-488a-8a6a-b3c3474e303d",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1251,31 +1251,21 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<string>("PropertyName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("TestPropertyCategoryId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("TestPropertyCategoryId1")
                         .HasColumnType("int");
 
                     b.Property<int>("TestPropertyMethodId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("TestPropertyMethodId1")
-                        .HasColumnType("int");
+                    b.Property<string>("TestPropertyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("TestPropertyId");
 
                     b.HasIndex("TestPropertyCategoryId");
 
-                    b.HasIndex("TestPropertyCategoryId1");
-
                     b.HasIndex("TestPropertyMethodId");
-
-                    b.HasIndex("TestPropertyMethodId1");
 
                     b.ToTable("TestProperties");
 
@@ -1284,321 +1274,321 @@ namespace Data_Access.Migrations
                         {
                             TestPropertyId = 1,
                             IsActive = true,
-                            PropertyName = "Appearance",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 1
+                            TestPropertyMethodId = 1,
+                            TestPropertyName = "Appearance"
                         },
                         new
                         {
                             TestPropertyId = 2,
                             IsActive = true,
-                            PropertyName = "Color, ASTM Color",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 2
+                            TestPropertyMethodId = 2,
+                            TestPropertyName = "Color, ASTM Color"
                         },
                         new
                         {
                             TestPropertyId = 3,
                             IsActive = true,
-                            PropertyName = "Density at 15°C, kg/L",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 3
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Density at 15°C, kg/L"
                         },
                         new
                         {
                             TestPropertyId = 4,
                             IsActive = true,
-                            PropertyName = "Flash Point, PMCC, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Flash Point, PMCC, °C"
                         },
                         new
                         {
                             TestPropertyId = 5,
                             IsActive = true,
-                            PropertyName = "Kinematic Viscosity at 40°C, cSt.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 6
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 6,
                             IsActive = true,
-                            PropertyName = "Kinematic Viscosity at 37.8°C, cSt.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 6
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Kinematic Viscosity at 37.8°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 7,
                             IsActive = true,
-                            PropertyName = "Viscosity at 100°F, SSU",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 7
+                            TestPropertyMethodId = 7,
+                            TestPropertyName = "Viscosity at 100°F, SSU"
                         },
                         new
                         {
                             TestPropertyId = 8,
                             IsActive = true,
-                            PropertyName = "Sediments and Water",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 8
+                            TestPropertyMethodId = 8,
+                            TestPropertyName = "Sediments and Water"
                         },
                         new
                         {
                             TestPropertyId = 9,
                             IsActive = true,
-                            PropertyName = "Sulfur, ppm or wt. %",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 9
+                            TestPropertyMethodId = 9,
+                            TestPropertyName = "Sulfur, ppm or wt. %"
                         },
                         new
                         {
                             TestPropertyId = 10,
                             IsActive = true,
-                            PropertyName = "Lubricity, HFRR",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 11
+                            TestPropertyMethodId = 11,
+                            TestPropertyName = "Lubricity, HFRR"
                         },
                         new
                         {
                             TestPropertyId = 11,
                             IsActive = true,
-                            PropertyName = "FAME, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 12
+                            TestPropertyMethodId = 12,
+                            TestPropertyName = "FAME, %vol."
                         },
                         new
                         {
                             TestPropertyId = 12,
                             IsActive = true,
-                            PropertyName = "Methyl Laurate, C12",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 13
+                            TestPropertyMethodId = 13,
+                            TestPropertyName = "Methyl Laurate, C12"
                         },
                         new
                         {
                             TestPropertyId = 13,
                             IsActive = true,
-                            PropertyName = "Moisture Content, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 14
+                            TestPropertyMethodId = 14,
+                            TestPropertyName = "Moisture Content, %vol."
                         },
                         new
                         {
                             TestPropertyId = 14,
                             IsActive = true,
-                            PropertyName = "Calorific Value",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 16
+                            TestPropertyMethodId = 16,
+                            TestPropertyName = "Calorific Value"
                         },
                         new
                         {
                             TestPropertyId = 15,
                             IsActive = true,
-                            PropertyName = "Copper Corrosion at 50°C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 17
+                            TestPropertyMethodId = 17,
+                            TestPropertyName = "Copper Corrosion at 50°C"
                         },
                         new
                         {
                             TestPropertyId = 16,
                             IsActive = true,
-                            PropertyName = "Derived Cetane Number",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 18
+                            TestPropertyMethodId = 18,
+                            TestPropertyName = "Derived Cetane Number"
                         },
                         new
                         {
                             TestPropertyId = 17,
                             IsActive = true,
-                            PropertyName = "Ash, % mass",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 19
+                            TestPropertyMethodId = 19,
+                            TestPropertyName = "Ash, % mass"
                         },
                         new
                         {
                             TestPropertyId = 18,
                             IsActive = true,
-                            PropertyName = "Cloud Point, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 20
+                            TestPropertyMethodId = 20,
+                            TestPropertyName = "Cloud Point, °C"
                         },
                         new
                         {
                             TestPropertyId = 19,
                             IsActive = true,
-                            PropertyName = "Pour Point, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 21
+                            TestPropertyMethodId = 21,
+                            TestPropertyName = "Pour Point, °C"
                         },
                         new
                         {
                             TestPropertyId = 20,
                             IsActive = true,
-                            PropertyName = "Water By Distillation, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 22
+                            TestPropertyMethodId = 22,
+                            TestPropertyName = "Water By Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 21,
                             IsActive = true,
-                            PropertyName = "Cellular Adenosine Triphosphate",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 23
+                            TestPropertyMethodId = 23,
+                            TestPropertyName = "Cellular Adenosine Triphosphate"
                         },
                         new
                         {
                             TestPropertyId = 22,
                             IsActive = true,
-                            PropertyName = "Flash Point at Room Temperature, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Flash Point at Room Temperature, °C"
                         },
                         new
                         {
                             TestPropertyId = 23,
                             IsActive = true,
-                            PropertyName = "Color",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 1
+                            TestPropertyMethodId = 1,
+                            TestPropertyName = "Color"
                         },
                         new
                         {
                             TestPropertyId = 24,
                             IsActive = true,
-                            PropertyName = "Distillation, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Distillation, °C"
                         },
                         new
                         {
                             TestPropertyId = 25,
                             IsActive = true,
-                            PropertyName = "Vapor Pressure at 37.8°C, kPa",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Vapor Pressure at 37.8°C, kPa"
                         },
                         new
                         {
                             TestPropertyId = 26,
                             IsActive = true,
-                            PropertyName = "Research Octane Number",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Research Octane Number"
                         },
                         new
                         {
                             TestPropertyId = 27,
                             IsActive = true,
-                            PropertyName = "Motor Octane Number",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Motor Octane Number"
                         },
                         new
                         {
                             TestPropertyId = 28,
                             IsActive = true,
-                            PropertyName = "Existent Gum",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Existent Gum"
                         },
                         new
                         {
                             TestPropertyId = 29,
                             IsActive = true,
-                            PropertyName = "Electrical Conductivity, pS/m",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 9
+                            TestPropertyMethodId = 9,
+                            TestPropertyName = "Electrical Conductivity, pS/m"
                         },
                         new
                         {
                             TestPropertyId = 30,
                             IsActive = true,
-                            PropertyName = "Freezing Point, °C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Freezing Point, °C"
                         },
                         new
                         {
                             TestPropertyId = 31,
                             IsActive = true,
-                            PropertyName = "Lead Content, ppm",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Lead Content, ppm"
                         },
                         new
                         {
                             TestPropertyId = 32,
                             IsActive = true,
-                            PropertyName = "Water Reaction Interface Rating",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Water Reaction Interface Rating"
                         },
                         new
                         {
                             TestPropertyId = 33,
                             IsActive = true,
-                            PropertyName = "Sodium",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Sodium"
                         },
                         new
                         {
                             TestPropertyId = 34,
                             IsActive = true,
-                            PropertyName = "Vanadium",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Vanadium"
                         },
                         new
                         {
                             TestPropertyId = 35,
                             IsActive = true,
-                            PropertyName = "Ethanol, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Ethanol, %vol."
                         },
                         new
                         {
                             TestPropertyId = 36,
                             IsActive = true,
-                            PropertyName = "Methanol, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24
+                            TestPropertyMethodId = 24,
+                            TestPropertyName = "Methanol, %vol."
                         },
                         new
                         {
                             TestPropertyId = 37,
                             IsActive = true,
-                            PropertyName = "Oxygenates, %vol.",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Oxygenates, %vol."
                         },
                         new
                         {
                             TestPropertyId = 38,
                             IsActive = true,
-                            PropertyName = "Total Acid Number, mg KOH/g",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Total Acid Number, mg KOH/g"
                         },
                         new
                         {
                             TestPropertyId = 39,
                             IsActive = true,
-                            PropertyName = "Microcarbon Residue Test",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Microcarbon Residue Test"
                         },
                         new
                         {
                             TestPropertyId = 40,
                             IsActive = true,
-                            PropertyName = "Oxidation Stability at 110°C",
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 12
+                            TestPropertyMethodId = 12,
+                            TestPropertyName = "Oxidation Stability at 110°C"
                         });
                 });
 
@@ -2417,15 +2407,11 @@ namespace Data_Access.Migrations
 
             modelBuilder.Entity("Domain.Entities.TestProperty", b =>
                 {
-                    b.HasOne("Domain.Entities.TestPropertyCategory", "TestPropertytCategory")
+                    b.HasOne("Domain.Entities.TestPropertyCategory", "TestPropertyCategory")
                         .WithMany()
                         .HasForeignKey("TestPropertyCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("Domain.Entities.TestPropertyCategory", null)
-                        .WithMany("TestProperties")
-                        .HasForeignKey("TestPropertyCategoryId1");
 
                     b.HasOne("Domain.Entities.TestPropertyMethod", "TestPropertyMethod")
                         .WithMany()
@@ -2433,13 +2419,9 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.TestPropertyMethod", null)
-                        .WithMany("TestProperties")
-                        .HasForeignKey("TestPropertyMethodId1");
+                    b.Navigation("TestPropertyCategory");
 
                     b.Navigation("TestPropertyMethod");
-
-                    b.Navigation("TestPropertytCategory");
                 });
 
             modelBuilder.Entity("Domain.Entities.TestResult", b =>
@@ -2563,16 +2545,6 @@ namespace Data_Access.Migrations
             modelBuilder.Entity("Domain.Entities.Sample", b =>
                 {
                     b.Navigation("LaboratoryTest");
-                });
-
-            modelBuilder.Entity("Domain.Entities.TestPropertyCategory", b =>
-                {
-                    b.Navigation("TestProperties");
-                });
-
-            modelBuilder.Entity("Domain.Entities.TestPropertyMethod", b =>
-                {
-                    b.Navigation("TestProperties");
                 });
 #pragma warning restore 612, 618
         }

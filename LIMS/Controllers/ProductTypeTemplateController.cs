@@ -31,10 +31,10 @@ namespace LIMS.Controllers
 
             var viewModel = new ProductTypeTemplateVM
             {
-                Properties = properties.OrderBy(p => p.PropertyName).Select(p => new SelectListItem
+                Properties = properties.OrderBy(p => p.TestPropertyName).Select(p => new SelectListItem
                 {
                     Value = p.TestPropertyId.ToString(),
-                    Text = $"{p.PropertyName} | {p.TestPropertyMethod?.TestPropertyMethodName}"
+                    Text = $"{p.TestPropertyName} | {p.TestPropertyMethod?.TestPropertyMethodName}"
                 }),
 
                 ProductTypes = productTypes.OrderBy(t => t.ProductTypeName).Select(pt => new SelectListItem
@@ -58,7 +58,7 @@ namespace LIMS.Controllers
                 {
                     testPropertyId = t.TestPropertyId,
                     rowNumber = t.RowNumber,
-                    propertyName = t.TestProperty?.PropertyName ?? string.Empty,
+                    testPropertyName = t.TestProperty?.TestPropertyName ?? string.Empty,
                     testMethod = t.TestProperty?.TestPropertyMethod?.TestPropertyMethodName ?? string.Empty
                 }) ?? Enumerable.Empty<object>();
 

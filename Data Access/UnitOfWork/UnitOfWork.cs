@@ -43,6 +43,8 @@ namespace Data_Access.UnitOfWork
         public ITestPropertyRepository TestProperty { get; set; }
         public IProductTypeTemplateRepository ProductTypeTemplate { get; set; }
         public IRequiredTestRepository RequiredTest { get; set; }
+        public ITestPropertyMethodRepository TestPropertyMethod { get; set; }
+        public ITestPropertyCategoryRepository TestPropertyCategory { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, 
                           IConfiguration config, 
@@ -78,6 +80,8 @@ namespace Data_Access.UnitOfWork
             TestProperty = new TestPropertyRepository(_db);
             ProductTypeTemplate = new ProductTypeTemplateRepository(_db);
             RequiredTest = new RequiredTestRepository(_db);
+            TestPropertyMethod = new TestPropertyMethodRepository(_db);
+            TestPropertyCategory = new TestPropertyCategoryRepository(_db);
 
             ActivityLogger = activityLogger;
 

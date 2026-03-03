@@ -37,7 +37,7 @@ $(document).ready(function () {
                 let row = `
                     <tr data-id="${item.testPropertyId}" style="cursor: grab;">
                         <td>${item.rowNumber}</td>
-                        <td>${item.propertyName}</td>
+                        <td>${item.testPropertyName}</td>
                         <td>${item.testMethod}</td>
                         <td>
                             <button type="button" class="btn btn-sm btn-danger btnRemove"><i class="fas fa-minus"></i></button>

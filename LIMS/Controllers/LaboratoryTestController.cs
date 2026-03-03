@@ -369,7 +369,7 @@ namespace LIMS.Controllers
                     .Select(p => new TestResultDto
                     {
                         RowNumber = p.RowNumber,
-                        TestProperty = p.TestProperty.PropertyName,
+                        TestProperty = p.TestProperty.TestPropertyName,
                         TestMethod = p.TestProperty.TestPropertyMethod?.TestPropertyMethodName,
                         TestSpecification = string.Empty,
                         Result = string.Empty

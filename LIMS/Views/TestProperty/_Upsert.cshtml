@@ -1,0 +1,71 @@
+﻿@using Applications.DTOs
+@model TestPropertyDto
+@{
+    var categories = ViewBag.TestCategories as List<TestPropertyCategoryDto>;
+    var methods = ViewBag.TestMethods as List<TestPropertyMethodDto>;
+}
+
+<div class="modal fade" id="testPropertyModal" data-backdrop="static" data-keyboard="false" aria-labelledby="testPropertyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="testPropertyModalLabel">"Add Property"</h5>
+                <button type="button" id="close-modal-testProperty" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="testPropertyForm" method="post">
+                <div class="modal-body">
+
+                    <input type="hidden" name="TestPropertyId" asp-for="TestPropertyId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="TestPropertyName" class="font-weight-normal small-label"></label>
+                            <input asp-for="TestPropertyName" class="form-control form-control-sm" />
+                            <span asp-validation-for="TestPropertyName" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="TestPropertyMethodId" class="font-weight-normal small-label"></label>
+                            <select asp-for="TestPropertyMethodId" id="TestPropertyMethodId" class="form-control form-control-sm">
+                                <option value="">-- Select Property Method --</option>
+                                @foreach (var method in methods)
+                                {
+                                    <option value="@method.TestPropertyMethodId">@method.TestPropertyMethodName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="TestPropertyMethodId" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="TestPropertyCategoryId" class="font-weight-normal small-label"></label>
+                            <select asp-for="TestPropertyCategoryId" id="TestPropertyCategoryId" class="form-control form-control-sm">
+                                <option value="">-- Select Property Category --</option>
+                                @foreach (var category in categories)
+                                {
+                                    <option value="@category.TestPropertyCategoryId">@category.TestPropertyCategoryName</option>
+                                }
+                            </select>
+                            <span asp-validation-for="TestPropertyCategoryId" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="deleteTestPropertyBtn" class="btn btn-danger btn-sm me-auto">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

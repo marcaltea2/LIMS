@@ -28,9 +28,9 @@ namespace Applications.Services
 
         public async Task<TestPropertyDto> Save(TestPropertyDto dto)
         {
-            var existingTestProperty = await _unitOfWork.TestProperty.Get(c => c.PropertyName == dto.PropertyName);
+            var existingTestProperty = await _unitOfWork.TestProperty.Get(c => c.TestPropertyName == dto.TestPropertyName);
 
-            DuplicateValidator.ValidateDuplicate(existingTestProperty, "TestProperty", dto.PropertyName, x => x.IsActive);
+            DuplicateValidator.ValidateDuplicate(existingTestProperty, "TestProperty", dto.TestPropertyName, x => x.IsActive);
 
             var testProperty = _mapper.Map<TestProperty>(dto);
 
@@ -38,7 +38,10 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _activityLoggerService.LogInfoAsync("Test Property/Save", $"Test Property {dto.PropertyName} has been created.");
+            testProperty.TestPropertyMethod = (await _unitOfWork.TestPropertyMethod.Get(pt => pt.TestPropertyMethodId == dto.TestPropertyMethodId))!;
+            testProperty.TestPropertyCategory = (await _unitOfWork.TestPropertyCategory.Get(pt => pt.TestPropertyCategoryId == dto.TestPropertyCategoryId))!;
+
+            await _activityLoggerService.LogInfoAsync("Test Property/Save", $"Test Property {dto.TestPropertyName} has been created.");
 
             return _mapper.Map<TestPropertyDto>(testProperty);
         }
@@ -46,10 +49,10 @@ namespace Applications.Services
         public async Task<TestPropertyDto> Update(TestPropertyDto dto)
         {
             var duplicate = await _unitOfWork.TestProperty.Get(c =>
-                c.PropertyName == dto.PropertyName &&
+                c.TestPropertyName == dto.TestPropertyName &&
                 c.TestPropertyId != dto.TestPropertyId);
 
-            DuplicateValidator.ValidateDuplicate(duplicate, "TestProperty", dto.PropertyName, x => x.IsActive);
+            DuplicateValidator.ValidateDuplicate(duplicate, "TestProperty", dto.TestPropertyName, x => x.IsActive);
 
             var testProperty = _mapper.Map<TestProperty>(dto);
 
@@ -57,7 +60,10 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _activityLoggerService.LogInfoAsync("Test Property/Update", $"Test Property {dto.PropertyName} has been updated.");
+            testProperty.TestPropertyMethod = (await _unitOfWork.TestPropertyMethod.Get(pt => pt.TestPropertyMethodId == dto.TestPropertyMethodId))!;
+            testProperty.TestPropertyCategory = (await _unitOfWork.TestPropertyCategory.Get(pt => pt.TestPropertyCategoryId == dto.TestPropertyCategoryId))!;
+
+            await _activityLoggerService.LogInfoAsync("Test Property/Update", $"Test Property {dto.TestPropertyName} has been updated.");
 
             return _mapper.Map<TestPropertyDto>(testProperty);
         }
@@ -75,7 +81,7 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-            await _activityLoggerService.LogInfoAsync("Test Property/Delete", $"Test Property {testProperty.PropertyName} has been deleted.");
+            await _activityLoggerService.LogInfoAsync("Test Property/Delete", $"Test Property {testProperty.TestPropertyName} has been deleted.");
 
             return true;
         }

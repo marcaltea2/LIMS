@@ -163,7 +163,7 @@
 
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Product,ProductType">
                                 <a href="#" class="nav-link">
-                                    <i class="nav-icon fas fa-wine-bottle"></i>
+                                    <i class="nav-icon fas fa-flask"></i>
                                     <p>
                                         Tests
                                         <i class="fas fa-angle-left right"></i>
@@ -171,21 +171,21 @@
                                 </a>
                                 <ul class="nav nav-treeview">
                                     <li class="nav-item">
-                                        <a asp-controller="ProductType" asp-action="Index" asp-active class="nav-link">
-                                            <i class="fas fa-layer-group"></i>
-                                            <p>Test Categories</p>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a asp-controller="ProductType" asp-action="Index" asp-active class="nav-link">
-                                            <i class="fas fa-layer-group"></i>
+                                        <a asp-controller="TestProperty" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-tag"></i>
                                             <p>Test Properties</p>
                                         </a>
                                     </li>
                                     <li class="nav-item">
-                                        <a asp-controller="ProductType" asp-action="Index" asp-active class="nav-link">
-                                            <i class="fas fa-layer-group"></i>
+                                        <a asp-controller="TestPropertyMethod" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-vial"></i>
                                             <p>Test Methods</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a asp-controller="TestPropertyCategory" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-layer-group"></i>
+                                            <p>Test Categories</p>
                                         </a>
                                     </li>
                                     <li>

@@ -13,7 +13,5 @@ namespace Domain.Entities
         public int TestPropertyMethodId { get; set; }
         public string TestPropertyMethodName { get; set; }
         public bool IsActive { get; set; } = true;
-
-        public ICollection<TestProperty> TestProperties { get; set; }
     }
 }
