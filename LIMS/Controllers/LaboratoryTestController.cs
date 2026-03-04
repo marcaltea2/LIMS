@@ -75,7 +75,9 @@ namespace LIMS.Controllers
             {
                 SampleId = sampleId,
                 Sample = sample,
-                TestResults = testResults
+                TestResults = testResults,
+                DateReceived = sample.DateReceived ?? DateTime.Now,
+
             };
 
             return View(labTestDto);

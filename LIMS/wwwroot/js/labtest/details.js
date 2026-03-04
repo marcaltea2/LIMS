@@ -144,6 +144,9 @@ function renderLabTestDetails(vm) {
     var labTest = vm.laboratoryTest;
     var userRole = vm.userRole;
     var isRequester = vm.isRequester;
+    const dateReceived = new Date(labTest.dateReceived);
+    const dateTested = new Date(labTest.dateTested);
+    const dateSample = new Date(labTest.sample.sampledDate);
 
     // Populate basic fields
     $('#labTestId').val(labTest.labTestId);
@@ -153,13 +156,13 @@ function renderLabTestDetails(vm) {
     $('#remarks').val(labTest.remarks || '');
 
     // Format and populate dates
-    $('#dateReceived').val(formatDateTime(labTest.dateReceived));
-    $('#dateTested').val(formatDate(labTest.dateTested));
+    $('#dateReceived').val(getCurrentDateTimeLocal(dateReceived));
+    $('#dateTested').val(getCurrentDateTimeLocal(dateTested));
 
     // Populate sample information
     if (labTest.sample) {
         $('#sampleSource').val(labTest.sample.sampleSource || '');
-        $('#sampledDate').val(formatDate(labTest.sample.sampledDate));
+        $('#sampledDate').val(getCurrentDateTimeLocal(dateSample));
         $('#quantity').val(labTest.sample.quantity || '');
 
         // Product

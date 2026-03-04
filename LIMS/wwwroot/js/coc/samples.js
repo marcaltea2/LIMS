@@ -8,19 +8,6 @@
     let productOptions = $("#samplesTable select.product-select:first").html();
     let testOptions = $("#samplesTable select.test-select:first").html();
 
-
-    function getCurrentDateTimeLocal() {
-        const now = new Date();
-
-        const year = now.getFullYear();
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        const day = String(now.getDate()).padStart(2, '0');
-        const hours = String(now.getHours()).padStart(2, '0');
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    }
-
     function addRow(index = 0) {
         /*const today = new Date().toISOString().split('T')[0];*/
         const today = getCurrentDateTimeLocal();

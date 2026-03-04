@@ -50,7 +50,7 @@
             </div>
             <div class="col-md-4">
                 <label asp-for="Sample.SampledDate" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.SampledDate" class="form-control form-control-sm" readonly />
+                <input asp-for="Sample.SampledDate" class="form-control form-control-sm" type="datetime-local" value="@Model.Sample.SampledDate.ToString("yyyy-MM-ddTHH:mm")" readonly />
             </div>
             <div class="col-md-4">
                 <label asp-for="Sample.Quantity" class="form-label font-weight-normal small-label mb-1"></label>
@@ -60,11 +60,11 @@
         <div class="row mb-3">
             <div class="col-md-4">
                 <label asp-for="DateReceived" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="DateReceived" class="form-control form-control-sm" />
+                <input asp-for="DateReceived" class="form-control form-control-sm" type="datetime-local" value="@Model.DateReceived.ToString("yyyy-MM-ddTHH:mm")" />
             </div>
             <div class="col-md-4">
                 <label asp-for="DateTested" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="DateTested" class="form-control form-control-sm" />
+                <input asp-for="DateTested" class="form-control form-control-sm" type="datetime-local" value="@Model.DateTested.ToString("yyyy-MM-ddTHH:mm")" />
             </div>
             <div class="col-md-4">
                 <label asp-for="BargeNumber" class="form-label font-weight-normal small-label mb-1"></label>

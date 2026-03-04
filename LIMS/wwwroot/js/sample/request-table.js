@@ -116,7 +116,8 @@
                     // Sampled Date
                     if (sample.sampledDate) {
                         const date = new Date(sample.sampledDate);
-                        $('input[name="SampledDate"]').val(date.toISOString().split('T')[0]);
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('input[name="SampledDate"]').val(formattedDate);
                     } else {
                         $('input[name="SampledDate"]').val('');
                     }
@@ -125,7 +126,8 @@
                     $('#IsReceived').prop('checked', sample.isReceived).trigger('change');
                     if (sample.dateReceived) {
                         const date = new Date(sample.dateReceived);
-                        $('#DateReceived').val(date.toISOString().slice(0, 16));
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('#DateReceived').val(formattedDate);
                     } else {
                         $('#DateReceived').val('');
                     }
@@ -134,7 +136,8 @@
                     $('#IsReturned').prop('checked', sample.isReturned).trigger('change');
                     if (sample.dateReturned) {
                         const date = new Date(sample.dateReturned);
-                        $('#DateReturned').val(date.toISOString().slice(0, 16));
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('#DateReturned').val(formattedDate);
                     } else {
                         $('#DateReturned').val('');
                     }
@@ -510,7 +513,6 @@
             }
         });
     }
-
 
     // EVENT: Button click to resubmit
     $("#btnClientResubmit").on("click", submitClientSample);

@@ -24,12 +24,12 @@ namespace Applications.DTOs
         [Required(ErrorMessage = "Date Received is required.")]
         [DataType(DataType.DateTime)]
         [Display(Name = "Date Received")]
-        public DateTime DateReceived { get; set; } = DateTime.Today;
+        public DateTime DateReceived { get; set; }
 
         [Required(ErrorMessage = "Date Tested is required.")]
         [DataType(DataType.Date)]
         [Display(Name = "Date Tested")]
-        public DateTime DateTested { get; set; } = DateTime.Today;
+        public DateTime DateTested { get; set; } = DateTime.Now;
 
         [Display(Name = "Barge Number")]
         public string? BargeNumber { get; set; }
