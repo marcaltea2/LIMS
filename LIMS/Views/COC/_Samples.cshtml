@@ -7,7 +7,8 @@
 <table class="table table-sm table-bordered align-middle custom-table" id="samplesTable">
     <thead>
         <tr>
-            <th style="width: 250px">Sample</th>
+            <th style="width: 200px">Sample Type</th>
+            <th style="width: 200px">Sample</th>
             <th style="width: 120px">Sample Source</th>
             <th style="width: 100px">Date Sampled</th>
             <th style="width: 60px">Qty</th>
@@ -22,6 +23,11 @@
             for (int i = 0; i < Model.ChainOfCustody.Samples.Count; i++)
             {
                 <tr>
+                    <td>
+                        <select asp-for="ChainOfCustody.Samples[@i].Product.ProductTypeId" class="form-select form-select-sm producttype-select" asp-items="Model.ProductTypeList" data-required="true" disabled="@(isLocked)">
+                            <option value="">-- Select Product Type --</option>
+                        </select>
+                    </td>
                     <td>
                         <select asp-for="ChainOfCustody.Samples[@i].ProductId" class="form-select form-select-sm product-select" asp-items="Model.ProductList" data-required="true" disabled="@(isLocked)">
                             <option value="">-- Select Product --</option>

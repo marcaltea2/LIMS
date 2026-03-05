@@ -32,6 +32,11 @@ namespace Applications.Services
         {
             dto.Client = null;
 
+            foreach (var sample in dto.Samples)
+            {
+                sample.Product = null;
+            }
+
             var chainOfCustody = _mapper.Map<ChainOfCustody>(dto);
             chainOfCustody.Client = null;
             chainOfCustody.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
@@ -54,6 +59,12 @@ namespace Applications.Services
         public async Task<ChainOfCustodyDto> Update(ChainOfCustodyDto dto)
         {
             dto.Client = null;
+
+            foreach (var sample in dto.Samples)
+            {
+                sample.Product = null;
+            }
+
 
             var chainOfCustody = _mapper.Map<ChainOfCustody>(dto);
 

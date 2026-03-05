@@ -19,10 +19,11 @@ namespace LIMS.Controllers
         private readonly IProductService _productService;
         private readonly IRequiredTestService _requiredTestService;
         private readonly ILabLocationService _labLocationService;
+        private readonly IProductTypeService _productTypeService;
         private readonly IUserService _userService;
         private ChainOfCustodyVM _model = new ChainOfCustodyVM();
 
-        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService, IUserService userService)
+        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService, IUserService userService, IProductTypeService productTypeService)
         {
             _chainOfCustodyService = chainOfCustodyService;
             _clientService = clientService;
@@ -30,6 +31,7 @@ namespace LIMS.Controllers
             _requiredTestService = requiredTestService;
             _labLocationService = labLocationService;
             _userService = userService;
+            _productTypeService = productTypeService;
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
@@ -79,9 +81,10 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Upsert(int? id)
         {
             var products = await _productService.GetAll();
+            var productsTypes = await _productTypeService.GetAll();
             var requiredTests = await _requiredTestService.GetAll();
 
-            if(products != null)
+            if (products != null)
             {
                 _model.ProductList = products.OrderBy(p => p.ProductName).Select(p => new SelectListItem
                 {
@@ -90,6 +93,15 @@ namespace LIMS.Controllers
                 });
             }
 
+            if (productsTypes != null)
+            {
+                _model.ProductTypeList = productsTypes.OrderBy(p => p.ProductTypeName).Select(p => new SelectListItem
+                {
+                    Value = p.ProductTypeId.ToString(),
+                    Text = p.ProductTypeName
+                }
+                );
+            }
             if (requiredTests != null)
             {
                 _model.RequiredTestList = requiredTests.OrderBy(t => t.TestName).Select(t => new SelectListItem
@@ -281,6 +293,19 @@ namespace LIMS.Controllers
 
             var NextCOCNumber =  await _chainOfCustodyService.GenerateCOCNumber(labLocation.Code, client.ClientCode);
             return Ok(NextCOCNumber);
+        }
+
+        public async Task<IActionResult> GetProductsByProductType (int productTypeId)
+        {
+            var products = await _productService.GetAll(p => p.ProductTypeId == productTypeId) ?? new List<ProductDto>();
+
+            var result = products?.OrderBy(p => p.ProductName).Select(p => new SelectListItem
+            {
+                Value = p.ProductId.ToString(),
+                Text = p.ProductName
+            });
+
+            return Json(result);
         }
 
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)

@@ -6,6 +6,7 @@
         
     let rowIndex = $("#samplesTable tbody tr").length;
     let productOptions = $("#samplesTable select.product-select:first").html();
+    let productTypeOptions = $("#samplesTable select.producttype-select:first").html();
     let testOptions = $("#samplesTable select.test-select:first").html();
 
     function addRow(index = 0) {
@@ -14,6 +15,9 @@
 
         let row = `
             <tr>
+                 <td>
+                    <select name="ChainOfCustody.Samples[${index}].Product.ProductTypeId" class="form-select form-select-sm producttype-select" data-required="true">${productTypeOptions}</select>
+                </td>
                 <td>
                     <select name="ChainOfCustody.Samples[${index}].ProductId" class="form-select form-select-sm product-select" data-required="true">${productOptions}</select>
                 </td>
@@ -51,6 +55,61 @@
 
         rowIndex++;
     });
+
+    // populate product dropdown based on selected product type
+    $('.producttype-select').each(function () {
+
+        var row = $(this).closest('tr');
+        var productDropdown = row.find('.product-select');
+        var selectedProductId = productDropdown.find('option:selected').val();
+
+        loadProducts($(this), selectedProductId);
+
+    });
+
+    $(document).on('change', '.producttype-select', function () {
+        loadProducts($(this));
+    });
+
+
+    function loadProducts(productTypeDropdown, selectedProductId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var productDropdown = row.find('.product-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            productDropdown.html('<option value="">-- Select Product --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/COC/GetProductsByProductType',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (data) {
+
+                let options = '<option value="">-- Select Product --</option>';
+
+                data.forEach(function (product) {
+
+                    let selected = selectedProductId && product.value == selectedProductId
+                        ? 'selected'
+                        : '';
+
+                    options += `<option value="${product.value}" ${selected}>
+                                ${product.text}
+                            </option>`;
+                });
+
+                productDropdown.html(options);
+
+                if (productDropdown.hasClass('select2-hidden-accessible')) {
+                    productDropdown.trigger('change.select2');
+                }
+            }
+        });
+    }
 
     function reindexRows() {
         $("#samplesTable tbody tr").each(function (i, row) {
@@ -327,6 +386,14 @@
             width: '100%',
             dropdownAutoWidth: true
         });
+
+        $(".producttype-select").select2({
+            theme: 'bootstrap4',
+            placeholder: '-- Select Product Type --',
+            allowClear: true,
+            width: '100%',
+            dropdownAutoWidth: true
+        });
     }
 
     function initTooltips() {
@@ -340,6 +407,16 @@
     // If using Select2, attach tooltip to Select2 container
     function initSelect2Tooltips() {
         $('.product-select').each(function () {
+            const $select = $(this);
+            const $container = $select.next('.select2-container');
+            $container.tooltip({
+                title: "This field is required",
+                placement: "top",
+                trigger: "manual"
+            });
+        });
+
+        $('.producttype-select').each(function () {
             const $select = $(this);
             const $container = $select.next('.select2-container');
             $container.tooltip({
