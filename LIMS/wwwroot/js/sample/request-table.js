@@ -353,10 +353,11 @@
                     return;
                 }
 
-                const { data: sample, products, requiredTest } = response;
+                const { data: sample, products, testPropertyCategories, unitOfMeasures } = response;
 
                 populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Product");
-                populateDropdown("#RequiredTestId", requiredTest, sample.requiredTestId, "testId", "testName", "Select Test");
+                populateDropdown("#TestPropertyCategoryId", testPropertyCategories, sample.testPropertyCategoryId, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
+                populateDropdown("#UomId", unitOfMeasures, sample.uomId, "unitOfMeasureId", "unitOfMeasureName", "Select Unit Of Measure");
 
                 fillSampleForm(sample);
                 $("#clientSampleModal").modal("show");
@@ -387,11 +388,15 @@
 
     // FUNCTION: Fill form fields
     function fillSampleForm(sample) {
+
+        const date = new Date(sample.sampledDate);
+        const formattedDate = getCurrentDateTimeLocal(date);
+
         $('input[name="SampleId"]').val(sample.sampleId);
         $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
         $('input[name="Quantity"]').val(sample.quantity ?? '');
         $('textarea[name="Notes"]').val(sample.notes ?? '');
-        $('input[name="SampledDate"]').val(sample.sampledDate?.split('T')[0]);
+        $('input[name="SampledDate"]').val(formattedDate);
     }
 
     // FUNCTION: Submit (Re-submit Returned Sample)
@@ -406,7 +411,8 @@
         const formData = {
             SampleId: $modal.find('input[name="SampleId"]').val(),
             ProductId: $modal.find("#ProductId").val(),
-            RequiredTestId: $modal.find("#RequiredTestId").val(),
+            testPropertyCategoryId: $modal.find("#TestPropertyCategoryId").val(),
+            UomId: $modal.find("#UomId").val(),
             SampleSource: $modal.find('input[name="SampleSource"]').val(),
             Quantity: $modal.find('input[name="Quantity"]').val(),
             SampledDate: $modal.find('input[name="SampledDate"]').val(),
