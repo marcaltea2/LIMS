@@ -13,6 +13,7 @@ namespace Domain.Entities
         public int ProductId { get; set; }
         public string SampleSource { get; set; }
         public DateTime SampledDate { get; set; }
+        public int UomId { get; set; }
         public int Quantity { get; set; }
         public int RequiredTestId { get; set; }
         public string Notes { get; set; }
@@ -35,5 +36,6 @@ namespace Domain.Entities
         public virtual RequiredTest? RequiredTest { get; set; }
         public virtual User? ReturnedBy { get; set; }
         public virtual User? ReceivedBy { get; set; }
+        public virtual UnitOfMeasure? UOM { get; set; }
     }
 }

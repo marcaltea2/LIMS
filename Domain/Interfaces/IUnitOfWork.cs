@@ -31,6 +31,7 @@ namespace Domain.Interfaces
         IRequiredTestRepository RequiredTest { get; }
         ITestPropertyMethodRepository TestPropertyMethod { get; }
         ITestPropertyCategoryRepository TestPropertyCategory { get; }
+        IUnitOfMeasureRepository UnitOfMeasure { get; set; }
 
         Task Save();
     }

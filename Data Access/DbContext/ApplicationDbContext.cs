@@ -232,6 +232,11 @@ namespace Data_Access.DbContext
                     .WithMany()
                     .HasForeignKey(s => s.ReceivedById)
                     .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.UOM)
+                    .WithMany()
+                    .HasForeignKey(s => s.UomId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 

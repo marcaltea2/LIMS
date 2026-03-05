@@ -8,6 +8,7 @@
     let productOptions = $("#samplesTable select.product-select:first").html();
     let productTypeOptions = $("#samplesTable select.producttype-select:first").html();
     let testOptions = $("#samplesTable select.test-select:first").html();
+    let uomOptions = $("#samplesTable select.test-select:first").html();
 
     function addRow(index = 0) {
         /*const today = new Date().toISOString().split('T')[0];*/
@@ -27,6 +28,8 @@
                 <td>
                     <input name="ChainOfCustody.Samples[${index}].SampledDate" type="datetime-local" class="form-control form-control-sm" data-required="true" value="${today}" />
                 </td>
+                <td>
+                    <select name="ChainOfCustody.Samples[${index}].UomId" class="form-select form-select-sm uom-select" data-required="true">${uomOptions}</select>         
                 <td>
                     <input name="ChainOfCustody.Samples[${index}].Quantity" class="form-control form-control-sm quantity-input text-center" type="number" min="1" value="1" data-required="true" />
                 </td>
@@ -394,6 +397,22 @@
             width: '100%',
             dropdownAutoWidth: true
         });
+
+        $(".uom-select").select2({
+            theme: 'bootstrap4',
+            placeholder: '-- Select Unit Of Measure --',
+            allowClear: true,
+            width: '100%',
+            dropdownAutoWidth: true
+        });
+
+        $(".test-select").select2({
+            theme: 'bootstrap4',
+            placeholder: '-- Select Required Test --',
+            allowClear: true,
+            width: '100%',
+            dropdownAutoWidth: true
+        });
     }
 
     function initTooltips() {
@@ -417,6 +436,16 @@
         });
 
         $('.producttype-select').each(function () {
+            const $select = $(this);
+            const $container = $select.next('.select2-container');
+            $container.tooltip({
+                title: "This field is required",
+                placement: "top",
+                trigger: "manual"
+            });
+        });
+
+        $('.uom-select').each(function () {
             const $select = $(this);
             const $container = $select.next('.select2-container');
             $container.tooltip({

@@ -17,13 +17,14 @@ namespace LIMS.Controllers
         private readonly IChainOfCustodyService _chainOfCustodyService;
         private readonly IClientService _clientService;
         private readonly IProductService _productService;
-        private readonly IRequiredTestService _requiredTestService;
+        private readonly ITestPropertyCategoryService _requiredTestService;
         private readonly ILabLocationService _labLocationService;
         private readonly IProductTypeService _productTypeService;
         private readonly IUserService _userService;
+        private readonly IUnitOfMeasureService _unitOfMeasureService;
         private ChainOfCustodyVM _model = new ChainOfCustodyVM();
 
-        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, IRequiredTestService requiredTestService, ILabLocationService labLocationService, IUserService userService, IProductTypeService productTypeService)
+        public COCController(IChainOfCustodyService chainOfCustodyService, IClientService clientService, IProductService productService, ITestPropertyCategoryService requiredTestService, ILabLocationService labLocationService, IUserService userService, IProductTypeService productTypeService, IUnitOfMeasureService unitOfMeasureService)
         {
             _chainOfCustodyService = chainOfCustodyService;
             _clientService = clientService;
@@ -32,6 +33,7 @@ namespace LIMS.Controllers
             _labLocationService = labLocationService;
             _userService = userService;
             _productTypeService = productTypeService;
+            _unitOfMeasureService = unitOfMeasureService;
         }
 
         [Authorize(Policy = Permissions.ChainOfCustody.View)]
@@ -83,6 +85,16 @@ namespace LIMS.Controllers
             var products = await _productService.GetAll();
             var productsTypes = await _productTypeService.GetAll();
             var requiredTests = await _requiredTestService.GetAll();
+            var unitOfMeasures = await _unitOfMeasureService.GetAll(p => p.UnitOfMeasureType == "Quantity");
+
+            if(unitOfMeasures != null)
+            {
+                _model.UnitOfMeasureList = unitOfMeasures.OrderBy(u => u.UnitOfMeasureName).Select(u => new SelectListItem
+                {
+                    Value = u.UnitOfMeasureId.ToString(),
+                    Text = u.UnitOfMeasureName
+                });
+            }
 
             if (products != null)
             {
@@ -104,10 +116,10 @@ namespace LIMS.Controllers
             }
             if (requiredTests != null)
             {
-                _model.RequiredTestList = requiredTests.OrderBy(t => t.TestName).Select(t => new SelectListItem
+                _model.RequiredTestList = requiredTests.OrderBy(t => t.TestPropertyCategoryName).Select(t => new SelectListItem
                 {
-                    Value = t.TestId.ToString(),
-                    Text = t.TestName
+                    Value = t.TestPropertyCategoryId.ToString(),
+                    Text = t.TestPropertyCategoryName
                 });
             }
 

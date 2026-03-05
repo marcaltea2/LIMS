@@ -30,6 +30,10 @@ namespace Applications.DTOs
         [Display(Name = "Sampled Date")]
         public DateTime SampledDate { get; set; }
 
+        [Required(ErrorMessage = "Unit of Measure is required")]
+        [Display(Name = "UOM")]
+        public int UomId { get; set;}
+
         [Required(ErrorMessage = "Quantity is required.")]
         [Range(1, int.MaxValue, ErrorMessage = "Quantity must be greater than 0.")]
         public int Quantity { get; set; }
@@ -76,5 +80,6 @@ namespace Applications.DTOs
         public virtual UserDto? ReturnedBy { get; set; }
         [ValidateNever]
         public virtual UserDto? ReceivedBy { get; set; }
+        [ValidateNever] UnitOfMeasure? UOM { get; set; }
     }
 }

@@ -130,3 +130,10 @@ table.dataTable thead th {
     font-weight: 600;
     text-align: center;
 }
+
+.samplesTableContainer {
+    overflow: auto;
+    max-height: 400px;
+    width: 100%;
+}
+

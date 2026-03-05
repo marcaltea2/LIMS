@@ -4,15 +4,18 @@
 @{
     var isLocked = Model.ChainOfCustody.Samples.Any(s => s.IsReceived);
 }
+
+<div class="samplesTableContainer">
 <table class="table table-sm table-bordered align-middle custom-table" id="samplesTable">
     <thead>
         <tr>
-            <th style="width: 200px">Sample Type</th>
-            <th style="width: 200px">Sample</th>
-            <th style="width: 120px">Sample Source</th>
+            <th style="width: 150px">Sample Type</th>
+            <th style="width: 150px">Sample</th>
+            <th style="width: 150px">Sample Source</th>
             <th style="width: 100px">Date Sampled</th>
-            <th style="width: 60px">Qty</th>
-            <th>Required Test</th>
+            <th style="width: 60px">UOM</th>
+            <th style="width: 60px">Quantity</th>
+            <th style="width: 150px">Required Test</th>
             <th>Remarks</th>
             <th></th>
         </tr>
@@ -40,6 +43,11 @@
                         <input asp-for="ChainOfCustody.Samples[@i].SampledDate" type="datetime-local" class="form-control form-control-sm" data-required="true" disabled="@(isLocked)" value="@Model.ChainOfCustody.Samples[@i].SampledDate.ToString("yyyy-MM-ddTHH:mm")" />
                     </td>
                     <td>
+                        <select asp-for="ChainOfCustody.Samples[@i].UomId" class="form-select form-select-sm uom-select" asp-items="Model.UnitOfMeasureList" data-required="true" disabled="@(isLocked)">
+                            <option value="">-- Select Unit Of Measure --</option>
+                        </select>
+                    </td>
+                    <td>
                         <input asp-for="ChainOfCustody.Samples[@i].Quantity" class="form-control form-control-sm quanity-input text-center" type="number" min="1" data-required="true" disabled="@(isLocked)" />
                     </td>
                     <td>
@@ -62,6 +70,7 @@
         }
     </tbody>
 </table>
+</div>
 
 @if (!isLocked)
 {

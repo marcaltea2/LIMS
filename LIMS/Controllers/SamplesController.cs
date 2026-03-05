@@ -18,11 +18,11 @@ namespace LIMS.Controllers
     {
         private readonly ISampleService _sampleService;
         private readonly IProductService _productService;
-        private readonly IRequiredTestService _requiredTestService;
+        private readonly ITestPropertyCategoryService _requiredTestService;
 
         public SamplesController(ISampleService sampleService, 
                                  IProductService productService,
-                                 IRequiredTestService requiredTestService)
+                                 ITestPropertyCategoryService requiredTestService)
         {
             _sampleService = sampleService;
             _productService = productService;
@@ -88,11 +88,11 @@ namespace LIMS.Controllers
 
             var requiredTests = await _requiredTestService.GetAll();
             var requiredTestList = requiredTests?
-                .OrderBy(rt => rt.TestName)
+                .OrderBy(rt => rt.TestPropertyCategoryName)
                 .Select(rt => new
                 {
-                    rt.TestId,
-                    rt.TestName
+                    rt.TestPropertyCategoryId,
+                    rt.TestPropertyCategoryName
                 });
             return Json(new
             {

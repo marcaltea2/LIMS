@@ -9,5 +9,6 @@ namespace LIMS.Models
         public IEnumerable<SelectListItem>? ProductList { get; set; } = new List<SelectListItem>();
         public IEnumerable<SelectListItem>? ProductTypeList { get; set; } = new List<SelectListItem>();
         public IEnumerable<SelectListItem>? RequiredTestList { get; set; } = new List<SelectListItem>();
+        public IEnumerable<SelectListItem>? UnitOfMeasureList { get; set; } = new List<SelectListItem>();
     }
 }

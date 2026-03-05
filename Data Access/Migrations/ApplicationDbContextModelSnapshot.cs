@@ -1060,7 +1060,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "5ca93454-2876-475e-b461-e3020a782204",
+                            ConcurrencyStamp = "875b556e-b7c0-43d7-b1e5-947291479db4",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1068,7 +1068,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "b2e9f7c9-5209-48b8-bfee-569002735704",
+                            ConcurrencyStamp = "bd80eb05-c982-4b0a-8508-7f52873b0db1",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1076,7 +1076,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "5a07083d-ab5f-42fa-b8ed-a8d55621970f",
+                            ConcurrencyStamp = "83e75d84-a217-4f1c-af48-2bba53f3980c",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1084,7 +1084,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "aee6c799-c4df-4f2c-8edb-4f6f5a673c0e",
+                            ConcurrencyStamp = "f60a35cd-68fa-46eb-8932-e17977ea6681",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1092,7 +1092,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "c8cbb727-725b-488a-8a6a-b3c3474e303d",
+                            ConcurrencyStamp = "46d1ac9c-c804-4d40-9f38-b9068eec5fb6",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1179,6 +1179,9 @@ namespace Data_Access.Migrations
                     b.Property<int>("StatusId")
                         .HasColumnType("int");
 
+                    b.Property<int>("UomId")
+                        .HasColumnType("int");
+
                     b.HasKey("SampleId");
 
                     b.HasIndex("COCId");
@@ -1192,6 +1195,8 @@ namespace Data_Access.Migrations
                     b.HasIndex("ReturnedById");
 
                     b.HasIndex("StatusId");
+
+                    b.HasIndex("UomId");
 
                     b.ToTable("Samples");
                 });
@@ -2392,6 +2397,12 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.UnitOfMeasure", "UOM")
+                        .WithMany()
+                        .HasForeignKey("UomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("ChainOfCustody");
 
                     b.Navigation("Product");
@@ -2403,6 +2414,8 @@ namespace Data_Access.Migrations
                     b.Navigation("ReturnedBy");
 
                     b.Navigation("SampleStatus");
+
+                    b.Navigation("UOM");
                 });
 
             modelBuilder.Entity("Domain.Entities.TestProperty", b =>

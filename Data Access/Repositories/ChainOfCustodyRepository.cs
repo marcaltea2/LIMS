@@ -91,6 +91,7 @@ namespace Data_Access.Repositories
                             ProductId = s.ProductId,
                             SampleSource = s.SampleSource,
                             SampledDate = s.SampledDate,
+                            UomId = s.UomId,
                             Quantity = s.Quantity,
                             Remarks = s.Remarks,
                             Notes = s.Notes,

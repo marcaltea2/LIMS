@@ -45,6 +45,7 @@ namespace Data_Access.UnitOfWork
         public IRequiredTestRepository RequiredTest { get; set; }
         public ITestPropertyMethodRepository TestPropertyMethod { get; set; }
         public ITestPropertyCategoryRepository TestPropertyCategory { get; set; }
+        public IUnitOfMeasureRepository UnitOfMeasure { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, 
                           IConfiguration config, 
@@ -82,6 +83,7 @@ namespace Data_Access.UnitOfWork
             RequiredTest = new RequiredTestRepository(_db);
             TestPropertyMethod = new TestPropertyMethodRepository(_db);
             TestPropertyCategory = new TestPropertyCategoryRepository(_db);
+            UnitOfMeasure = new UnitOfMeasureRepository(_db);
 
             ActivityLogger = activityLogger;
 
