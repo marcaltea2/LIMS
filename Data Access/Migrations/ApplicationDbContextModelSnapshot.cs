@@ -1060,7 +1060,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "875b556e-b7c0-43d7-b1e5-947291479db4",
+                            ConcurrencyStamp = "370e02f9-11ed-4270-91d3-574907b25989",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1068,7 +1068,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "bd80eb05-c982-4b0a-8508-7f52873b0db1",
+                            ConcurrencyStamp = "ba9a7003-544e-4daf-95a0-e78edf574373",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1076,7 +1076,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "83e75d84-a217-4f1c-af48-2bba53f3980c",
+                            ConcurrencyStamp = "c4fc2952-c731-4c38-a38f-6b55e9831bf1",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1084,7 +1084,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "f60a35cd-68fa-46eb-8932-e17977ea6681",
+                            ConcurrencyStamp = "e82ad936-9550-41b6-9a50-bd1c12ba1367",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1092,7 +1092,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "46d1ac9c-c804-4d40-9f38-b9068eec5fb6",
+                            ConcurrencyStamp = "6cd79ae5-983f-45ec-97fc-60df4c07ed4c",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1163,9 +1163,6 @@ namespace Data_Access.Migrations
                     b.Property<string>("Remarks")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("RequiredTestId")
-                        .HasColumnType("int");
-
                     b.Property<int?>("ReturnedById")
                         .HasColumnType("int");
 
@@ -1179,6 +1176,9 @@ namespace Data_Access.Migrations
                     b.Property<int>("StatusId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TestPropertyCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<int>("UomId")
                         .HasColumnType("int");
 
@@ -1190,11 +1190,11 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ReceivedById");
 
-                    b.HasIndex("RequiredTestId");
-
                     b.HasIndex("ReturnedById");
 
                     b.HasIndex("StatusId");
+
+                    b.HasIndex("TestPropertyCategoryId");
 
                     b.HasIndex("UomId");
 
@@ -1614,7 +1614,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("TestPropertyCategoryId");
 
-                    b.ToTable("TestPropertytCategories");
+                    b.ToTable("TestPropertyCategories");
 
                     b.HasData(
                         new
@@ -2380,12 +2380,6 @@ namespace Data_Access.Migrations
                         .HasForeignKey("ReceivedById")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Domain.Entities.RequiredTest", "RequiredTest")
-                        .WithMany()
-                        .HasForeignKey("RequiredTestId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Domain.Entities.User", "ReturnedBy")
                         .WithMany()
                         .HasForeignKey("ReturnedById")
@@ -2394,6 +2388,12 @@ namespace Data_Access.Migrations
                     b.HasOne("Domain.Entities.SampleStatus", "SampleStatus")
                         .WithMany()
                         .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.TestPropertyCategory", "TestPropertyCategory")
+                        .WithMany()
+                        .HasForeignKey("TestPropertyCategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -2409,11 +2409,11 @@ namespace Data_Access.Migrations
 
                     b.Navigation("ReceivedBy");
 
-                    b.Navigation("RequiredTest");
-
                     b.Navigation("ReturnedBy");
 
                     b.Navigation("SampleStatus");
+
+                    b.Navigation("TestPropertyCategory");
 
                     b.Navigation("UOM");
                 });

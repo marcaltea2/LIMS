@@ -101,11 +101,11 @@ namespace Data_Access.Repositories
                             IsReceived = s.IsReceived,
                             IsReturned = s.IsReturned,
                             ReceivedById = s.ReceivedById,
-                            RequiredTestId = s.RequiredTestId,
+                            TestPropertyCategoryId = s.TestPropertyCategoryId,
                             ReturnedById = s.ReturnedById,
                             Product = new Product { ProductId = s.ProductId, ProductCode = s.ProductCode, ProductName = s.ProductName, ProductTypeId = s.ProductTypeId, ProductType = new ProductType { ProductTypeId = s.ProductTypeId, ProductTypeName = s.ProductTypeName } },
                             SampleStatus = new SampleStatus { StatusId = s.StatusId, StatusName = s.StatusName },
-                            RequiredTest = s.TestId != null ? new RequiredTest { TestId = s.TestId, TestName = s.TestName } : null
+                            TestPropertyCategory = s.TestPropertyCategoryId != null ? new TestPropertyCategory { TestPropertyCategoryId = s.TestId, TestPropertyCategoryName = s.TestName } : null
                         }).ToList()
                     };
 
@@ -225,7 +225,7 @@ namespace Data_Access.Repositories
                 existingSample.SampleSource = updatedSample.SampleSource;
                 existingSample.SampledDate = updatedSample.SampledDate;
                 existingSample.Quantity = updatedSample.Quantity;
-                existingSample.RequiredTestId = updatedSample.RequiredTestId;
+                existingSample.TestPropertyCategoryId = updatedSample.TestPropertyCategoryId;
                 existingSample.Notes = updatedSample.Notes;
             }
 

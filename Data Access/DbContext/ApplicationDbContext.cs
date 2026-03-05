@@ -42,7 +42,7 @@ namespace Data_Access.DbContext
         public DbSet<ProductTypeTemplate> ProductTypeTemplates { get; set; }
         public DbSet<RequiredTest> RequiredTests { get; set; }
         public DbSet<UnitOfMeasure> UnitOfMeasures { get; set; }
-        public DbSet<TestPropertyCategory> TestPropertytCategories { get; set; }
+        public DbSet<TestPropertyCategory> TestPropertyCategories { get; set; }
         public DbSet<TestPropertyMethod> TestPropertyMethods { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -218,9 +218,9 @@ namespace Data_Access.DbContext
                     .HasForeignKey<LaboratoryTest>(l => l.SampleId)
                     .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasOne(s => s.RequiredTest)
+                entity.HasOne(s => s.TestPropertyCategory)
                     .WithMany()
-                    .HasForeignKey(s => s.RequiredTestId)
+                    .HasForeignKey(s => s.TestPropertyCategoryId)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(s => s.ReturnedBy)

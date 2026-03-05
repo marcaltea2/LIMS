@@ -162,7 +162,7 @@ namespace Applications.Services
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
-                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
+                sb.AppendLine($"<td>{sample.TestPropertyCategory.TestPropertyCategoryName}</td>");
                 sb.AppendLine($"<td>{sample.Notes}</td>");
                 sb.AppendLine("</tr>");
             }
@@ -244,7 +244,7 @@ namespace Applications.Services
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
-                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
+                sb.AppendLine($"<td>{sample.TestPropertyCategory.TestPropertyCategoryName}</td>");
                 sb.AppendLine($"<td>{sample.Notes}</td>");
                 sb.AppendLine("</tr>");
             }

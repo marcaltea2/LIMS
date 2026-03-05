@@ -51,7 +51,7 @@
                         <input asp-for="ChainOfCustody.Samples[@i].Quantity" class="form-control form-control-sm quanity-input text-center" type="number" min="1" data-required="true" disabled="@(isLocked)" />
                     </td>
                     <td>
-                        <select asp-for="ChainOfCustody.Samples[@i].RequiredTestId" class="form-select form-select-sm test-select" asp-items="Model.RequiredTestList" data-required="true" disabled="@(isLocked)">
+                        <select asp-for="ChainOfCustody.Samples[@i].TestPropertyCategoryId" class="form-select form-select-sm test-select" asp-items="Model.TestPropertyCategoryList" data-required="true" disabled="@(isLocked)">
                             <option value="">-- Select Required Test --</option>
                         </select>
                     </td>

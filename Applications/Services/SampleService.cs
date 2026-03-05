@@ -114,7 +114,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Return Date:</strong> {sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}");
             sb.AppendLine("</p>");
@@ -180,7 +180,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Received Date:</strong> {sample?.DateReceived?.ToString("MMMM dd, yyyy") ?? ""}");
             sb.AppendLine("</p>");
@@ -249,7 +249,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Re-Submitted Date:</strong> {DateTime.Now:MMMM dd, yyyy}");
             sb.AppendLine("</p>");

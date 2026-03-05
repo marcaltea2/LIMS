@@ -40,7 +40,7 @@ namespace Applications.DTOs
 
         [Required(ErrorMessage = "Test Required is required")]
         [Display(Name = "Test Required")]
-        public int RequiredTestId { get; set; }
+        public int TestPropertyCategoryId { get; set; }
 
         [Required(ErrorMessage = "Notes is required")]
         [StringLength(500, ErrorMessage = "Notes cannot exceed 500 characters.")]
@@ -75,7 +75,7 @@ namespace Applications.DTOs
         [ValidateNever]
         public virtual LaboratoryTestDto? LaboratoryTest { get; set; }
         [ValidateNever]
-        public virtual RequiredTest RequiredTest { get; set; }
+        public virtual TestPropertyCategory? TestPropertyCategory { get; set; }
         [ValidateNever]
         public virtual UserDto? ReturnedBy { get; set; }
         [ValidateNever]

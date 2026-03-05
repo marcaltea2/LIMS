@@ -15,7 +15,7 @@ namespace Domain.Entities
         public DateTime SampledDate { get; set; }
         public int UomId { get; set; }
         public int Quantity { get; set; }
-        public int RequiredTestId { get; set; }
+        public int TestPropertyCategoryId { get; set; }
         public string Notes { get; set; }
         public int StatusId { get; set; }
         public string? QRCode { get; set; }
@@ -33,7 +33,7 @@ namespace Domain.Entities
         public virtual SampleStatus SampleStatus { get; set; }
         public virtual ChainOfCustody ChainOfCustody { get; set; }
         public virtual LaboratoryTest? LaboratoryTest { get; set; }
-        public virtual RequiredTest? RequiredTest { get; set; }
+        public virtual TestPropertyCategory? TestPropertyCategory { get; set; }
         public virtual User? ReturnedBy { get; set; }
         public virtual User? ReceivedBy { get; set; }
         public virtual UnitOfMeasure? UOM { get; set; }

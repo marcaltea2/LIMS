@@ -19,14 +19,17 @@ namespace LIMS.Controllers
         private readonly ISampleService _sampleService;
         private readonly IProductService _productService;
         private readonly ITestPropertyCategoryService _requiredTestService;
+        private readonly IUnitOfMeasureService _unitOfMeasureService;
 
         public SamplesController(ISampleService sampleService, 
                                  IProductService productService,
-                                 ITestPropertyCategoryService requiredTestService)
+                                 ITestPropertyCategoryService requiredTestService, 
+                                 IUnitOfMeasureService unitOfMeasureService)
         {
             _sampleService = sampleService;
             _productService = productService;
             _requiredTestService = requiredTestService;
+            _unitOfMeasureService = unitOfMeasureService;
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
@@ -77,7 +80,6 @@ namespace LIMS.Controllers
             sample.DateReturned ??= DateTime.Now;
 
             var products = await _productService.GetAll();
-
             var productList = products?
                 .OrderBy(p => p.ProductName)
                 .Select(p => new
@@ -86,20 +88,31 @@ namespace LIMS.Controllers
                     p.ProductName
                 });
 
-            var requiredTests = await _requiredTestService.GetAll();
-            var requiredTestList = requiredTests?
+            var testPropertyCategories = await _requiredTestService.GetAll();
+            var testPropertyList = testPropertyCategories?
                 .OrderBy(rt => rt.TestPropertyCategoryName)
                 .Select(rt => new
                 {
                     rt.TestPropertyCategoryId,
                     rt.TestPropertyCategoryName
                 });
+
+            var unitOfMeasures = await _unitOfMeasureService.GetAll();
+            var unitOfMeasureList = unitOfMeasures ?
+                .OrderBy(u => u.UnitOfMeasureName)
+                .Select(u => new
+                {
+                    u.UnitOfMeasureId,
+                    u.UnitOfMeasureName
+                });
+
             return Json(new
             {
                 success = true,
                 data = sample,
                 products = productList,
-                requiredTest = requiredTestList
+                testPropertyCategories = testPropertyList,
+                unitOfMeasures = unitOfMeasureList
             });
         }
 
