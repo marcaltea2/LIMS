@@ -15,6 +15,7 @@ namespace Domain.Entities
         public int RowNumber { get; set; }
         public string TestProperty { get; set; }
         public string? TestMethod { get; set; }
+        public string? RawData {get; set;}
         public string? TestSpecification { get; set; }
         public string? Result { get; set; }
     }
