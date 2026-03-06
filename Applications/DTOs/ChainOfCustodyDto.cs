@@ -52,5 +52,7 @@ namespace Applications.DTOs
         public virtual UserDto? CreatedByUser { get; set; }
         [ValidateNever]
         public virtual UserDto? ModifiedByUser { get; set; }
+
+        public string TATTypeDisplay => IsRegularTAT ? "Regular TAT" : "Rush TAT";
     }
 }

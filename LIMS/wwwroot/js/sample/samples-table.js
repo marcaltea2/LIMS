@@ -25,6 +25,15 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
+                targets: 2,
+                render: function (data, type, row) {
+                    if (!row.isRegularTAT) {
+                        return '🔥 ' + data;
+                    }
+                    return data;
+                }
+            },
+            {
                 targets: 7,
                 type: 'date',
                 render: function (data, type, row) {

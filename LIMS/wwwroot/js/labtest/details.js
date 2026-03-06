@@ -159,6 +159,8 @@ function renderLabTestDetails(vm) {
     $('#dateReceived').val(getCurrentDateTimeLocal(dateReceived));
     $('#dateTested').val(getCurrentDateTimeLocal(dateTested));
 
+    $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
+
     // Populate sample information
     if (labTest.sample) {
         $('#sampleSource').val(labTest.sample.sampleSource || '');
