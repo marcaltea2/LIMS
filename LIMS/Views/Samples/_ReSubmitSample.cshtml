@@ -16,21 +16,24 @@
 
                 <div class="modal-body">
 
-                    <!-- Product -->
+                    <!-- Product and ProductType-->
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label asp-for="ProductId" class="font-weight-normal small-label">Product</label>
-                            <select asp-for="ProductId" class="form-control form-control-sm" id="ProductId">
+                            <label asp-for="Product.ProductTypeId" class="font-weight-normal small-label">Sample Type</label>
+                            <select asp-for="Product.ProductTypeId" class="form-control form-control-sm producttype-select" id="ProductTypeId">
+                                <option value="">-- Select Product Type --</option>
+                                <!-- dynamically filled by AJAX -->
+                            </select>
+                            <span asp-validation-for="Product.ProductTypeId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ProductId" class="font-weight-normal small-label">Sample</label>
+                            <select asp-for="ProductId" class="form-control form-control-sm product-select" id="ProductId">
                                 <option value="">-- Select Product --</option>
                                 <!-- dynamically filled by AJAX -->
                             </select>
                             <span asp-validation-for="ProductId" class="text-danger small"></span>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="SampleSource" class="font-weight-normal small-label"></label>
-                            <input asp-for="SampleSource" class="form-control form-control-sm" />
-                            <span asp-validation-for="SampleSource" class="text-danger small"></span>
                         </div>
                     </div>
 
@@ -55,13 +58,21 @@
                     <!-- Required Test and Sampled Date-->
                     <div class="row mb-3">
                         <div class="col-md-6">
+                            <label asp-for="SampleSource" class="font-weight-normal small-label"></label>
+                            <input asp-for="SampleSource" class="form-control form-control-sm" />
+                            <span asp-validation-for="SampleSource" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
                             <label asp-for="SampledDate" class="font-weight-normal small-label"></label>
                             <input asp-for="SampledDate" class="form-control form-control-sm" type="datetime-local" />
                             <span asp-validation-for="SampledDate" class="text-danger small"></span>
                         </div>
+                    </div>
 
+                    <div class="row mb-3">
                         <div class="col-md-6">
-                            <label asp-for="TestPropertyCategoryId" class="font-weight-normal small-label">Test Required</label>
+                            <label asp-for="TestPropertyCategoryId" class="font-weight-normal small-label">Required Test</label>
                             <select asp-for="TestPropertyCategoryId" class="form-control form-control-sm" id="TestPropertyCategoryId">
                                 <option value="">-- Select Required Test --</option>
                                 <!-- dynamically filled by AJAX -->

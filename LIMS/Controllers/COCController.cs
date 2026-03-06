@@ -317,7 +317,7 @@ namespace LIMS.Controllers
                 Text = p.ProductName
             });
 
-            return Json(result);
+            return Json( new { products = result, success = true } );
         }
 
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)

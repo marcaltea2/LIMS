@@ -18,18 +18,21 @@ namespace LIMS.Controllers
     {
         private readonly ISampleService _sampleService;
         private readonly IProductService _productService;
+        private readonly IProductTypeService _productTypeService;
         private readonly ITestPropertyCategoryService _requiredTestService;
         private readonly IUnitOfMeasureService _unitOfMeasureService;
 
         public SamplesController(ISampleService sampleService, 
                                  IProductService productService,
                                  ITestPropertyCategoryService requiredTestService, 
-                                 IUnitOfMeasureService unitOfMeasureService)
+                                 IUnitOfMeasureService unitOfMeasureService,
+                                 IProductTypeService productTypeService)
         {
             _sampleService = sampleService;
             _productService = productService;
             _requiredTestService = requiredTestService;
             _unitOfMeasureService = unitOfMeasureService;
+            _productTypeService = productTypeService;
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
@@ -79,7 +82,7 @@ namespace LIMS.Controllers
             sample.DateReceived ??= DateTime.Now;
             sample.DateReturned ??= DateTime.Now;
 
-            var products = await _productService.GetAll();
+            var products = await _productService.GetAll(p => p.ProductTypeId ==  sample.Product.ProductTypeId);
             var productList = products?
                 .OrderBy(p => p.ProductName)
                 .Select(p => new
@@ -106,13 +109,23 @@ namespace LIMS.Controllers
                     u.UnitOfMeasureName
                 });
 
+            var productTypes = await _productTypeService.GetAll();
+            var productTypeList = productTypes?
+                .OrderBy(p => p.ProductTypeName)
+                .Select(p => new
+                {
+                    p.ProductTypeId,
+                    p.ProductTypeName
+                });
+
             return Json(new
             {
                 success = true,
                 data = sample,
                 products = productList,
                 testPropertyCategories = testPropertyList,
-                unitOfMeasures = unitOfMeasureList
+                unitOfMeasures = unitOfMeasureList,
+                productTypes = productTypeList
             });
         }
 

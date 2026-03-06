@@ -340,6 +340,45 @@
         });
     });
 
+    // Populate products based on selected product type
+
+    $(document).on('change', '.producttype-select', function () {
+        loadProducts($(this));
+    });
+
+    function loadProducts(productTypeDropdown, selectedProductId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var productDropdown = row.find('.product-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            productDropdown.html('<option value="">-- Select Product --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/COC/GetProductsByProductType',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load sample details.", "error");
+                    return;
+                }
+                const { products: result } = response;
+
+                populateDropdown("#ProductId", result, null, "value", "text", "Select Sample");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch sample details.", "error");
+            }
+
+        });
+    }
+
     // FUNCTION: Load sample data
     function loadClientSample(sampleId) {
         const url = `${samplesGetClientSampleUrl}/${sampleId}`;
@@ -353,9 +392,10 @@
                     return;
                 }
 
-                const { data: sample, products, testPropertyCategories, unitOfMeasures } = response;
+                const { data: sample, products, testPropertyCategories, unitOfMeasures, productTypes } = response;
 
-                populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Product");
+                populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Sample");
+                populateDropdown("#ProductTypeId", productTypes, sample.product.productTypeId, "productTypeId", "productTypeName", "Select Sample Type");
                 populateDropdown("#TestPropertyCategoryId", testPropertyCategories, sample.testPropertyCategoryId, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
                 populateDropdown("#UomId", unitOfMeasures, sample.uomId, "unitOfMeasureId", "unitOfMeasureName", "Select Unit Of Measure");
 

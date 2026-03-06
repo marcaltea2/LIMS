@@ -94,15 +94,13 @@
 
                 let options = '<option value="">-- Select Product --</option>';
 
-                data.forEach(function (product) {
-
-                    let selected = selectedProductId && product.value == selectedProductId
+                data.products.forEach(function (products) {
+                    let selected = selectedProductId && products.value == selectedProductId
                         ? 'selected'
                         : '';
-
-                    options += `<option value="${product.value}" ${selected}>
-                                ${product.text}
-                            </option>`;
+                    options += `<option value="${products.value}" ${selected}>
+                    ${products.text}  <!-- ← also fix this typo: product → products -->
+                </option>`;
                 });
 
                 productDropdown.html(options);
@@ -382,37 +380,37 @@
     });
 
     function initSelect2() {
-        $(".product-select").select2({
-            theme: 'bootstrap4',
-            placeholder: '-- Select Product --',
-            allowClear: true,
-            width: '100%',
-            dropdownAutoWidth: true
-        });
+        //$(".product-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Product --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
 
-        $(".producttype-select").select2({
-            theme: 'bootstrap4',
-            placeholder: '-- Select Product Type --',
-            allowClear: true,
-            width: '100%',
-            dropdownAutoWidth: true
-        });
+        //$(".producttype-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Product Type --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
 
-        $(".uom-select").select2({
-            theme: 'bootstrap4',
-            placeholder: '-- Select Unit Of Measure --',
-            allowClear: true,
-            width: '100%',
-            dropdownAutoWidth: true
-        });
+        //$(".uom-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Unit Of Measure --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
 
-        $(".test-select").select2({
-            theme: 'bootstrap4',
-            placeholder: '-- Select Required Test --',
-            allowClear: true,
-            width: '100%',
-            dropdownAutoWidth: true
-        });
+        //$(".test-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Required Test --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
     }
 
     function initTooltips() {
