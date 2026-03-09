@@ -10,6 +10,8 @@
     var title = Model.LabTestId == 0 ? "Samples for Testing" : "Tested Samples";
     var certifiers = ViewBag.Certifiers as List<UserDto>;
     var approvers = ViewBag.Approvers as List<UserDto>;
+    var equipments = ViewBag.Equipments as List<EquipmentDto>;
+    var uoms = ViewBag.UnitOfMeasures as List<UnitOfMeasureDto>;
 }
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
@@ -18,6 +20,13 @@
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LabTestId" />
         <input type="hidden" asp-for="SampleId" />
+
+        <div class="row mb-2">
+            <div class="col-md-4">
+                <label asp-for="Sample.ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label mb-1"></label>
+                <input asp-for="Sample.ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
+            </div>
+        </div>
 
         <div class="row mb-2">
             <div class="col-md-4">
@@ -58,14 +67,18 @@
             </div>
 
         </div>
-        <div class="row mb-3">
+        <div class="row mb-2">
             <div class="col-md-4">
                 <label asp-for="Sample.SampleSource" class="form-label font-weight-normal small-label mb-1"></label>
                 <input asp-for="Sample.SampleSource" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-4">
+            <div class="col-md-2">
                 <label asp-for="Sample.Quantity" class="form-label font-weight-normal small-label mb-1"></label>
                 <input asp-for="Sample.Quantity" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Sample.UOM.UnitOfMeasureName" class="form-label font-weight-normal small-label mb-1"></label>
+                <input asp-for="Sample.UOM.UnitOfMeasureName" class="form-control form-control-sm" readonly />
             </div>
             <div class="col-md-2">
                 <label asp-for="BargeNumber" class="form-label font-weight-normal small-label mb-1"></label>
@@ -75,6 +88,50 @@
                 <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
                 <input type="text" id="TATTypeDisplay" class="form-control form-control-sm" value="@Model.Sample.ChainOfCustody.TATTypeDisplay" readonly />
                 <input asp-for="Sample.ChainOfCustody.IsRegularTAT" type="hidden" />
+            </div>
+        </div>
+
+        <div class="row mb-2">
+            <div class="col-md-4">
+                <label asp-for="EquipmentId" class="font-weight-normal small-label">Equipment</label>
+                <select asp-for="EquipmentId" id="EquipmentId" class="form-control form-control-sm">
+                    <option value="">-- Select Equipment --</option>
+                    @if (equipments != null && equipments.Any())
+                    {
+                        foreach (var equipment in equipments)
+                        {
+                            <option value="@equipment.EquipmentId">@equipment.Name</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No equipment available</option>
+                    }
+                </select>
+                <span asp-validation-for="EquipmentId" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Quantity" class="form-label font-weight-normal small-label mb-1"></label>
+                <input asp-for="Quantity" class="form-control form-control-sm" />
+                <span asp-validation-for="Quantity" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="UomId" class="font-weight-normal small-label">UOM</label>
+                <select asp-for="UomId" id="UomId" class="form-control form-control-sm">
+                    <option value="">-- Select Unit Of Measure --</option>
+                    @if (uoms != null && uoms.Any())
+                    {
+                        foreach (var uom in uoms)
+                        {
+                            <option value="@uom.UnitOfMeasureId">@uom.UnitOfMeasureName</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No Unit Of Measure available</option>
+                    }
+                </select>
+                <span asp-validation-for="UomId" class="text-danger small-label"></span>
             </div>
         </div>
         <hr />
@@ -146,6 +203,7 @@
         const labTestSendEmailUrl = '@Url.Action("SendEmailLabTest", "LaboratoryTest")';
         const labTestSaveUrl = '@Url.Action("Save", "LaboratoryTest")';
         const labTestDeleteUrl = '@Url.Action("Delete", "LaboratoryTest")';
+        const GetLabTestUrl = '@Url.Action("Upsert", "LaboratoryTest")';
     </script>
 
     <script src="~/js/labtest/properties.js" asp-append-version="true"></script>

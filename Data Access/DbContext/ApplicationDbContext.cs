@@ -290,6 +290,17 @@ namespace Data_Access.DbContext
                     .WithMany()
                     .HasForeignKey(c => c.ModifiedBy)
                     .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.UOM)
+                    .WithMany()
+                    .HasForeignKey(c => c.UomId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.Equipment)
+                    .WithMany()
+                    .HasForeignKey(c => c.EquipmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
             });
             #endregion
 

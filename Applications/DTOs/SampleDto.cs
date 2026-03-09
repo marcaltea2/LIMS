@@ -80,6 +80,7 @@ namespace Applications.DTOs
         public virtual UserDto? ReturnedBy { get; set; }
         [ValidateNever]
         public virtual UserDto? ReceivedBy { get; set; }
-        [ValidateNever] UnitOfMeasure? UOM { get; set; }
+        [ValidateNever] 
+        public UnitOfMeasureDto? UOM { get; set; }
     }
 }

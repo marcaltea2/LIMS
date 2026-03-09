@@ -408,24 +408,6 @@
         });
     }
 
-    // FUNCTION: Populate dropdown lists
-    function populateDropdown(selector, list, selectedValue, valueField, textField, placeholder) {
-        const $dropdown = $(selector);
-        $dropdown.empty().append(`<option value="">${placeholder}</option>`);
-
-        if (Array.isArray(list)) {
-            $.each(list, function (i, item) {
-                $dropdown.append(
-                    $("<option>", {
-                        value: item[valueField],
-                        text: item[textField],
-                        selected: item[valueField] === selectedValue
-                    })
-                );
-            });
-        }
-    }
-
     // FUNCTION: Fill form fields
     function fillSampleForm(sample) {
 

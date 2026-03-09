@@ -152,6 +152,7 @@ function renderLabTestDetails(vm) {
     $('#labTestId').val(labTest.labTestId);
     $('#sampleId').val(labTest.sampleId);
     $('#ltrNumber').val(labTest.ltrNumber || '');
+    $('#cocNumber').val(labTest.sample.chainOfCustody.cocNumber || '');
     $('#bargeNumber').val(labTest.bargeNumber || '');
     $('#remarks').val(labTest.remarks || '');
 
@@ -166,6 +167,10 @@ function renderLabTestDetails(vm) {
         $('#sampleSource').val(labTest.sample.sampleSource || '');
         $('#sampledDate').val(getCurrentDateTimeLocal(dateSample));
         $('#quantity').val(labTest.sample.quantity || '');
+        $('#uomQuantity').val(labTest.sample.uom.unitOfMeasureName ?? '');
+        $('#equipment').val(labTest.equipment?.name ?? '');
+        $('#serviceHours').val(labTest?.quantity ?? '');
+        $('#uomServiceHours').val(labTest?.uom?.unitOfMeasureName ?? '');
 
         // Product
         if (labTest.sample.product) {

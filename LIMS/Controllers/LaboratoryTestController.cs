@@ -27,6 +27,8 @@ namespace LIMS.Controllers
         private readonly IReportService _reportService;
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly ILabLocationService _labLocationService;
+        private readonly IEquipmentService _equipmentService;
+        private readonly IUnitOfMeasureService _unitOfMeasureService;
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
@@ -34,7 +36,9 @@ namespace LIMS.Controllers
                                         IUserService userService,
                                         IReportService reportService,
                                         IActivityLoggerService activityLoggerService,
-                                        ILabLocationService labLocationService)
+                                        ILabLocationService labLocationService,
+                                        IEquipmentService equipmentService,
+                                        IUnitOfMeasureService unitOfMeasureService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -43,6 +47,8 @@ namespace LIMS.Controllers
             _reportService = reportService;
             _activityLoggerService = activityLoggerService;
             _labLocationService = labLocationService;
+            _equipmentService = equipmentService;
+            _unitOfMeasureService = unitOfMeasureService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -50,11 +56,23 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Upsert(Guid sampleId, int? labTestId = null)
         {
             var users = await _userService.GetUsers();
+            var equipments = await _equipmentService.GetAll(e => e.EquipStatusId == 1);
+            var unitOfMeasures = await _unitOfMeasureService.GetAll(e => e.UnitOfMeasureType == "Service Hour");
 
             if (users != null)
             {
                 ViewBag.Certifiers = users.Where(u => u.Role!.RoleName == "Certifier").OrderBy(u => u.FullName).ToList();
                 ViewBag.Approvers = users.Where(u => u.Role!.RoleName == "Approver").OrderBy(u => u.FullName).ToList();
+            }
+
+            if (equipments != null)
+            {
+                ViewBag.Equipments = equipments.OrderBy(e => e.Name).ToList();
+            }
+
+            if (unitOfMeasures != null)
+            {
+                ViewBag.UnitOfMeasures = unitOfMeasures.OrderBy(u => u.UnitOfMeasureName).ToList();
             }
             
             if (labTestId.HasValue && labTestId.Value != 0)

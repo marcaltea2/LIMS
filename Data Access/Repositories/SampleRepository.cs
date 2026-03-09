@@ -108,6 +108,7 @@ namespace Data_Access.Repositories
             sample.Product.ProductType = await multi.ReadFirstOrDefaultAsync<ProductType>();
             sample.SampleStatus = await multi.ReadFirstOrDefaultAsync<SampleStatus>();
             sample.ChainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
+            sample.UOM = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
 
             if (sample.ChainOfCustody != null)
             {

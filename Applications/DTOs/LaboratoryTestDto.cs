@@ -57,6 +57,17 @@ namespace Applications.DTOs
         [Display(Name = "Date Approved")]
         public DateTime? DateApproved { get; set; }
 
+        [Display(Name = "UOM")]
+        public int? UomId { get; set; }
+
+        [Range(1, int.MaxValue, ErrorMessage = "Quantity must be greater than 0.")]
+        [Display(Name = "Service Hours")]
+        public int? Quantity { get; set; }
+
+        [Required(ErrorMessage = "Equipment is required")]
+        [Display(Name = "Equipment")]
+        public int? EquipmentId { get; set; }
+
         public bool IsCertified { get; set; }
 
         public bool IsApproved { get; set; }
@@ -89,5 +100,9 @@ namespace Applications.DTOs
 
         [Required(ErrorMessage = "Test Results is required is required.")]
         public virtual List<TestResultDto> TestResults { get; set; }
+        [ValidateNever]
+        public virtual UnitOfMeasureDto? UOM { get; set; }
+        [ValidateNever]
+        public virtual EquipmentDto? Equipment {get; set;}
     }
 }

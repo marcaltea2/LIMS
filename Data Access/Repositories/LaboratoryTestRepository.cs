@@ -58,6 +58,9 @@ namespace Data_Access.Repositories
             existingLabTest.Remarks = entity.Remarks;
             existingLabTest.ModifiedBy = entity.ModifiedBy;
             existingLabTest.ModifiedDate = entity.ModifiedDate;
+            existingLabTest.EquipmentId = entity.EquipmentId;
+            existingLabTest.Quantity = entity.Quantity;
+            existingLabTest.UomId = entity.UomId;
 
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
@@ -174,6 +177,9 @@ namespace Data_Access.Repositories
 
             var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
             var product = await multi.ReadFirstOrDefaultAsync<Product>();
+            var UomQuantity = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
+            var equipment = await multi.ReadFirstOrDefaultAsync<Equipment>();
+            var UomServiceHour = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
             var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
@@ -182,6 +188,7 @@ namespace Data_Access.Repositories
             if (sample != null)
             {
                 sample.Product = product!;
+                sample.UOM = UomQuantity;  
 
                 if (client != null)
                 {
@@ -204,6 +211,8 @@ namespace Data_Access.Repositories
                 }
 
                 labTest.Sample = sample;
+                labTest.Equipment = equipment;
+                labTest.UOM = UomServiceHour;
             }
 
             labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);

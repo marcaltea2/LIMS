@@ -22,6 +22,9 @@ namespace Domain.Entities
         public DateTime? DateCertified { get; set; }
         public int? ApprovedById { get; set; }
         public DateTime? DateApproved { get; set; }
+        public int? UomId { get; set; }
+        public int? Quantity { get; set; }
+        public int? EquipmentId { get; set; } 
         public bool IsCertified { get; set; }
         public bool IsApproved { get; set; }
         public bool IsActive { get; set; }
@@ -39,5 +42,7 @@ namespace Domain.Entities
         public virtual ICollection<TestResult> TestResults { get; set; }
         public virtual User CreatedByUser { get; set; }
         public virtual User? ModifiedByUser { get; set; }
+        public virtual UnitOfMeasure? UOM { get; set; }
+        public virtual Equipment? Equipment { get; set; }
     }
 }
