@@ -16,6 +16,9 @@
                     <input name="TestResults[${index}].TestMethod" class="form-control form-control-sm" />
                 </td>
                 <td>
+                    <input name="TestResults[${index}].RawData" class="form-control form-control-sm" />
+                </td>
+                <td>
                     <input name="TestResults[${index}].TestSpecification" class="form-control form-control-sm" />
                 </td>
                 <td>
