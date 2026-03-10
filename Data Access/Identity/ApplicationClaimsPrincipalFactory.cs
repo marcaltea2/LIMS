@@ -41,7 +41,7 @@ namespace Data_Access.Identity
             identity.AddClaim(new Claim("PRCLicenseNo", user.PRCLicenseNo ?? ""));
             identity.AddClaim(new Claim("RoleId", user.RoleId.ToString()));
             identity.AddClaim(new Claim("ClientId", user.ClientId?.ToString() ?? ""));
-            identity.AddClaim(new Claim("LabLocationId", user.LabLocationId?.ToString() ?? ""));
+            identity.AddClaim(new Claim("LabLocationId", user.LabLocationId.ToString() ?? ""));
             identity.AddClaim(new Claim("IsInternal", user.IsInternal.ToString()));
             identity.AddClaim(new Claim("Email", user.Email ?? string.Empty));
 

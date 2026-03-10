@@ -50,8 +50,9 @@ namespace Applications.DTOs
         [Display(Name = "Role")]
         public int RoleId { get; set; }
 
+        [Required(ErrorMessage = "Lab Location is required.")]
         [Display(Name = "Lab Location")]
-        public int? LabLocationId { get; set; }
+        public int LabLocationId { get; set; }
 
         public bool IsInternal { get; set; }
         public bool IsActive { get; set; } = true;

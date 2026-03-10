@@ -18,7 +18,7 @@ namespace Domain.Entities
         public string? PRCLicenseNo { get; set; }
         public int? ClientId { get; set; }
         public int RoleId { get; set; }
-        public int? LabLocationId { get; set; }
+        public int LabLocationId { get; set; }
         public bool IsInternal { get; set; }
         public bool IsActive { get; set; } = true;
 
