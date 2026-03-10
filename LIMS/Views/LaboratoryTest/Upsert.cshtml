@@ -12,6 +12,7 @@
     var approvers = ViewBag.Approvers as List<UserDto>;
     var equipments = ViewBag.Equipments as List<EquipmentDto>;
     var uoms = ViewBag.UnitOfMeasures as List<UnitOfMeasureDto>;
+    var testProperties = ViewBag.TestProperties as List<TestPropertyDto>;
 }
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
@@ -65,7 +66,6 @@
                 <label asp-for="DateTested" class="form-label font-weight-normal small-label mb-1"></label>
                 <input asp-for="DateTested" class="form-control form-control-sm" type="datetime-local" value="@Model.DateTested.ToString("yyyy-MM-ddTHH:mm")" />
             </div>
-
         </div>
         <div class="row mb-2">
             <div class="col-md-4">
@@ -132,6 +132,28 @@
                     }
                 </select>
                 <span asp-validation-for="UomId" class="text-danger small-label"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-label font-weight-normal small-label mb-1">Required Test</label>
+                <input asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label asp-for="TestPropertyId" class="font-weight-normal small-label">Test Property</label>
+                <select asp-for="TestPropertyId" id="UomId" class="form-control form-control-sm">
+                    <option value="">-- Select Unit Test Property --</option>
+                    @if (testProperties != null && testProperties.Any())
+                    {
+                        foreach (var testProperty in testProperties)
+                        {
+                            <option value="@testProperty.TestPropertyId">@testProperty.TestPropertyName</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No Test Properties available</option>
+                    }
+                </select>
+                <span asp-validation-for="TestPropertyId" class="text-danger small-label"></span>
             </div>
         </div>
         <hr />

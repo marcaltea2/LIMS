@@ -180,6 +180,7 @@ namespace Data_Access.Repositories
             var UomQuantity = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
             var equipment = await multi.ReadFirstOrDefaultAsync<Equipment>();
             var UomServiceHour = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
+            var testPropertyCategory = await multi.ReadFirstOrDefaultAsync<TestPropertyCategory>();
             var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
@@ -188,7 +189,8 @@ namespace Data_Access.Repositories
             if (sample != null)
             {
                 sample.Product = product!;
-                sample.UOM = UomQuantity;  
+                sample.UOM = UomQuantity;
+                sample.TestPropertyCategory = testPropertyCategory;
 
                 if (client != null)
                 {

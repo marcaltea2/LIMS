@@ -68,6 +68,10 @@ namespace Applications.DTOs
         [Display(Name = "Equipment")]
         public int? EquipmentId { get; set; }
 
+        [Required(ErrorMessage = "Test Property is required")]
+        [Display(Name = "Test Property")]
+        public int? TestPropertyId { get; set; }
+
         public bool IsCertified { get; set; }
 
         public bool IsApproved { get; set; }
@@ -103,6 +107,9 @@ namespace Applications.DTOs
         [ValidateNever]
         public virtual UnitOfMeasureDto? UOM { get; set; }
         [ValidateNever]
-        public virtual EquipmentDto? Equipment {get; set;}
+        public virtual EquipmentDto Equipment {get; set;}
+        [ValidateNever]
+        public virtual TestPropertyDto TestProperty { get; set; }
+
     }
 }

@@ -301,6 +301,12 @@ namespace Data_Access.DbContext
                     .HasForeignKey(c => c.EquipmentId)
                     .OnDelete(DeleteBehavior.Restrict);
 
+                entity.HasOne(c => c.TestProperty)
+                    .WithMany()
+                    .HasForeignKey(c => c.TestPropertyId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+
             });
             #endregion
 

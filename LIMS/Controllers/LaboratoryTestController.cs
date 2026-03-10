@@ -29,6 +29,8 @@ namespace LIMS.Controllers
         private readonly ILabLocationService _labLocationService;
         private readonly IEquipmentService _equipmentService;
         private readonly IUnitOfMeasureService _unitOfMeasureService;
+        private readonly ITestPropertyService _testPropertyService;
+
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
@@ -38,7 +40,8 @@ namespace LIMS.Controllers
                                         IActivityLoggerService activityLoggerService,
                                         ILabLocationService labLocationService,
                                         IEquipmentService equipmentService,
-                                        IUnitOfMeasureService unitOfMeasureService)
+                                        IUnitOfMeasureService unitOfMeasureService,
+                                        ITestPropertyService testPropertyService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -49,6 +52,7 @@ namespace LIMS.Controllers
             _labLocationService = labLocationService;
             _equipmentService = equipmentService;
             _unitOfMeasureService = unitOfMeasureService;
+            _testPropertyService = testPropertyService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -74,11 +78,15 @@ namespace LIMS.Controllers
             {
                 ViewBag.UnitOfMeasures = unitOfMeasures.OrderBy(u => u.UnitOfMeasureName).ToList();
             }
-            
+
+            // Edit lab test
             if (labTestId.HasValue && labTestId.Value != 0)
             {
                 //var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
                 var labTest = await _laboratoryTestService.Get((int)labTestId);
+                var testProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == labTest.Sample.TestPropertyCategoryId);
+                ViewBag.TestProperties = testProperties?.ToList();
+
                 return View(labTest);
             }
 
@@ -86,6 +94,9 @@ namespace LIMS.Controllers
             var sample = await _sampleService.GetSample(sampleId);
             if (sample == null)
                 return NotFound("Sample not found.");
+
+            var sampleTestProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == sample.TestPropertyCategoryId);
+            ViewBag.TestProperties = sampleTestProperties?.ToList();
 
             var testResults = await GetTemplateByProductType(sample.Product?.ProductTypeId);
 
