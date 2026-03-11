@@ -194,6 +194,7 @@ function renderLabTestDetails(vm) {
                     <td hidden>${item.rowNumber}</td>
                     <td>${item.testProperty.testPropertyName || ''}</td>
                     <td class="text-center">${item.testProperty.testPropertyMethod.testPropertyMethodName || ''}</td>
+                    <td class="text-center">${item.rawData || ''}</td>
                     <td class="text-center">${item.testSpecification || ''}</td>
                     <td>${item.result || ''}</td>
                 </tr>
