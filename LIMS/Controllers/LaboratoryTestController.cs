@@ -62,6 +62,7 @@ namespace LIMS.Controllers
             var users = await _userService.GetUsers();
             var equipments = await _equipmentService.GetAll(e => e.EquipStatusId == 1);
             var unitOfMeasures = await _unitOfMeasureService.GetAll(e => e.UnitOfMeasureType == "Service Hour");
+            var testProperties = await _testPropertyService.GetAll(includeProperties:"TestPropertyMethod");
 
             if (users != null)
             {
@@ -79,13 +80,19 @@ namespace LIMS.Controllers
                 ViewBag.UnitOfMeasures = unitOfMeasures.OrderBy(u => u.UnitOfMeasureName).ToList();
             }
 
+            if (testProperties != null)
+            {
+                ViewBag.TestProperties = testProperties.OrderBy(t => t.TestPropertyName).ToList();
+            }
+            
             // Edit lab test
             if (labTestId.HasValue && labTestId.Value != 0)
             {
                 //var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
                 var labTest = await _laboratoryTestService.Get((int)labTestId);
-                var testProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == labTest.Sample.TestPropertyCategoryId);
-                ViewBag.TestProperties = testProperties?.ToList();
+
+                //var testProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == labTest.Sample.TestPropertyCategoryId);
+                //ViewBag.TestProperties = testProperties?.ToList();
 
                 return View(labTest);
             }
@@ -95,8 +102,8 @@ namespace LIMS.Controllers
             if (sample == null)
                 return NotFound("Sample not found.");
 
-            var sampleTestProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == sample.TestPropertyCategoryId);
-            ViewBag.TestProperties = sampleTestProperties?.ToList();
+            //var sampleTestProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == sample.TestPropertyCategoryId);
+            //ViewBag.TestProperties = sampleTestProperties?.ToList();
 
             var testResults = await GetTemplateByProductType(sample.Product?.ProductTypeId);
 
@@ -392,7 +399,7 @@ namespace LIMS.Controllers
 
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
-            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty,TestProperty.TestPropertyMethod");
+            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty,TestProperty.TestPropertyMethod,TestProperty.TestPropertyCategory");
 
             if (properties != null)
             {
@@ -400,8 +407,8 @@ namespace LIMS.Controllers
                     .Select(p => new TestResultDto
                     {
                         RowNumber = p.RowNumber,
-                        TestProperty = p.TestProperty.TestPropertyName,
-                        TestMethod = p.TestProperty.TestPropertyMethod?.TestPropertyMethodName,
+                        TestPropertyId = p.TestProperty.TestPropertyId,
+                        TestProperty = p.TestProperty,
                         TestSpecification = string.Empty,
                         Result = string.Empty
                     })
@@ -489,8 +496,8 @@ namespace LIMS.Controllers
             {
                 var resultTable = ds.TestResults.NewTestResultsRow();
                 resultTable.RowNumber = result.RowNumber;
-                resultTable.TestProperty = result.TestProperty;
-                resultTable.TestMethod = result.TestMethod;
+                resultTable.TestProperty = result.TestProperty?.TestPropertyName;
+                resultTable.TestMethod = result.TestProperty?.TestPropertyMethod?.TestPropertyMethodName;
                 resultTable.TestSpecification = result.TestSpecification;
                 resultTable.Result = result.Result;
                 ds.TestResults.AddTestResultsRow(resultTable);

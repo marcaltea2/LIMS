@@ -39,6 +39,16 @@ namespace Applications.Services
 
         public async Task<LaboratoryTestDto> Save(LaboratoryTestDto dto, string labLocationCode)
         {
+            // Manually set TestProperty to null to avoid circular reference issues during mapping
+
+            if (dto.TestResults != null)
+            {
+                foreach (var tr in dto.TestResults)
+                {
+                    tr.TestProperty = null;
+                }
+            }
+
             var laboratoryTest = _mapper.Map<LaboratoryTest>(dto);
 
             laboratoryTest.LTRNumber = await _unitOfWork.LaboratoryTest.GenerateLTRNumber(labLocationCode, laboratoryTest.Sample.Product.ProductType.ProductTypeCode);
@@ -60,6 +70,17 @@ namespace Applications.Services
 
         public async Task<LaboratoryTestDto> Update(LaboratoryTestDto dto)
         {
+
+            // Manually set TestProperty to null to avoid circular reference issues during mapping
+
+            if (dto.TestResults != null)
+            {
+                foreach (var tr in dto.TestResults)
+                {
+                    tr.TestProperty = null;
+                }
+            }
+
             var laboratoryTest = _mapper.Map<LaboratoryTest>(dto);
 
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");

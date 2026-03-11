@@ -180,11 +180,14 @@ namespace Data_Access.Repositories
             var UomQuantity = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
             var equipment = await multi.ReadFirstOrDefaultAsync<Equipment>();
             var UomServiceHour = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
+            var testProperties = (await multi.ReadAsync<TestProperty>()).ToList();
             var testPropertyCategory = await multi.ReadFirstOrDefaultAsync<TestPropertyCategory>();
+            var testPropertyMethods = (await multi.ReadAsync<TestPropertyMethod>()).ToList();
             var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
             var testResults = (await multi.ReadAsync<TestResult>()).ToList();
+
 
             if (sample != null)
             {
@@ -215,6 +218,21 @@ namespace Data_Access.Repositories
                 labTest.Sample = sample;
                 labTest.Equipment = equipment;
                 labTest.UOM = UomServiceHour;
+            }
+
+            if (testResults != null)
+            {
+                foreach (var prop in testProperties)
+                {
+                    prop.TestPropertyMethod = testPropertyMethods
+                        .FirstOrDefault(m => m.TestPropertyMethodId == prop.TestPropertyMethodId);
+                }
+
+                foreach (var result in testResults)
+                {
+                    result.TestProperty = testProperties
+                        .FirstOrDefault(p => p.TestPropertyId == result.TestPropertyId);
+                }
             }
 
             labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);
@@ -285,8 +303,7 @@ namespace Data_Access.Repositories
                 var existingTestResult = existingTestResults.First(r => r.ResultId == updatedTestResult.ResultId);
 
                 // Update properties
-                existingTestResult.TestProperty = updatedTestResult.TestProperty;
-                existingTestResult.TestMethod = updatedTestResult.TestMethod;
+                existingTestResult.TestPropertyId = updatedTestResult.TestPropertyId;
                 existingTestResult.TestSpecification = updatedTestResult.TestSpecification;
                 existingTestResult.Result = updatedTestResult.Result;
             }

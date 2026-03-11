@@ -301,17 +301,21 @@ namespace Data_Access.DbContext
                     .HasForeignKey(c => c.EquipmentId)
                     .OnDelete(DeleteBehavior.Restrict);
 
-                entity.HasOne(c => c.TestProperty)
-                    .WithMany()
-                    .HasForeignKey(c => c.TestPropertyId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-
             });
             #endregion
 
             #region TestResult
-            builder.Entity<TestResult>().Property(t => t.ResultId).ValueGeneratedOnAdd();
+
+            builder.Entity<TestResult>(entity =>
+            {
+                entity.Property(c => c.ResultId)
+                    .ValueGeneratedOnAdd();
+
+                entity.HasOne(c => c.TestProperty)
+                    .WithMany()
+                    .HasForeignKey(c => c.TestPropertyId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
             #endregion
 
             #region InventoryItemCategory

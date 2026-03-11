@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
     public class TestPropertyController : BaseController
     {
         private readonly ITestPropertyService _testPropertyService;
@@ -21,7 +21,7 @@ namespace LIMS.Controllers
             _testPropertyMethodService = testPropertyMethodService;
         }
 
-        [Authorize(Policy = Permissions.Laboratory.View)]
+        [Authorize(Policy = Permissions.TestProperty.View)]
         public async Task<IActionResult> Index()
         {
 
@@ -34,15 +34,16 @@ namespace LIMS.Controllers
             return View();
         }
 
-        [Authorize(Policy = Permissions.Laboratory.View)]
+        [Authorize(Policy = Permissions.TestProperty.View)]
         [HttpGet]
         public async Task<IActionResult> GetTestProperties()
         {
             var testProperties = await _testPropertyService.GetAll(includeProperties: "TestPropertyCategory,TestPropertyMethod") ?? new List<TestPropertyDto>();
-            return Json(testProperties?.OrderBy(c => c.TestPropertyName));
+            var result = testProperties?.OrderBy(c => c.TestPropertyName);
+            return Json( new { success = true, data = result } );
         }
 
-        [Authorize(Policy = Permissions.Laboratory.View)]
+        [Authorize(Policy = Permissions.TestProperty.View)]
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -54,8 +55,8 @@ namespace LIMS.Controllers
             return Json(testProperty);
         }
 
-        [Authorize(Policy = Permissions.Laboratory.Add)]
-        [Authorize(Policy = Permissions.Laboratory.Edit)]
+        [Authorize(Policy = Permissions.TestProperty.Add)]
+        [Authorize(Policy = Permissions.TestProperty.Edit)]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Save(TestPropertyDto dto)
@@ -97,7 +98,7 @@ namespace LIMS.Controllers
             }
         }
 
-        [Authorize(Policy = Permissions.Laboratory.Delete)]
+        [Authorize(Policy = Permissions.TestProperty.Delete)]
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {

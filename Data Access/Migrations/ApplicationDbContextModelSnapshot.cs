@@ -532,9 +532,6 @@ namespace Data_Access.Migrations
                     b.Property<Guid>("SampleId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("TestPropertyId")
-                        .HasColumnType("int");
-
                     b.Property<int?>("TestedById")
                         .HasColumnType("int");
 
@@ -555,8 +552,6 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("SampleId")
                         .IsUnique();
-
-                    b.HasIndex("TestPropertyId");
 
                     b.HasIndex("TestedById");
 
@@ -1078,7 +1073,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "aa2786e2-65a9-4dab-8475-15cb5891784d",
+                            ConcurrencyStamp = "7908667f-74fc-4d18-96f6-e03941933910",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1086,7 +1081,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "963e378f-6187-41a9-a496-1101bf7ee207",
+                            ConcurrencyStamp = "3e06195d-4144-4f40-a083-07cdcbcc6481",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1094,7 +1089,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "b2b0eeb5-9299-4301-b831-4b47e972fe71",
+                            ConcurrencyStamp = "4de185c5-44c8-41a3-8a43-fca08958891b",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1102,7 +1097,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "64d4eda3-0877-4bc7-9c46-cc9c2d688f3e",
+                            ConcurrencyStamp = "45fe8517-ddf3-470c-ac57-ef0cb1335a13",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1110,7 +1105,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "d055029f-0328-461b-87fc-91a27c550032",
+                            ConcurrencyStamp = "7634a7c8-8738-4677-b6c2-aa5ec23d9682",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1841,12 +1836,8 @@ namespace Data_Access.Migrations
                     b.Property<int>("RowNumber")
                         .HasColumnType("int");
 
-                    b.Property<string>("TestMethod")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("TestProperty")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("TestPropertyId")
+                        .HasColumnType("int");
 
                     b.Property<string>("TestSpecification")
                         .HasColumnType("nvarchar(max)");
@@ -1854,6 +1845,8 @@ namespace Data_Access.Migrations
                     b.HasKey("ResultId");
 
                     b.HasIndex("LabTestId");
+
+                    b.HasIndex("TestPropertyId");
 
                     b.ToTable("TestResults");
                 });
@@ -2311,11 +2304,6 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Domain.Entities.TestProperty", "TestProperty")
-                        .WithMany()
-                        .HasForeignKey("TestPropertyId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("Domain.Entities.User", "TestedBy")
                         .WithMany()
                         .HasForeignKey("TestedById")
@@ -2337,8 +2325,6 @@ namespace Data_Access.Migrations
                     b.Navigation("ModifiedByUser");
 
                     b.Navigation("Sample");
-
-                    b.Navigation("TestProperty");
 
                     b.Navigation("TestedBy");
 
@@ -2487,6 +2473,14 @@ namespace Data_Access.Migrations
                         .HasForeignKey("LabTestId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Domain.Entities.TestProperty", "TestProperty")
+                        .WithMany()
+                        .HasForeignKey("TestPropertyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("TestProperty");
                 });
 
             modelBuilder.Entity("Domain.Entities.User", b =>

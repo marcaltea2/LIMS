@@ -171,6 +171,7 @@ function renderLabTestDetails(vm) {
         $('#equipment').val(labTest.equipment?.name ?? '');
         $('#serviceHours').val(labTest?.quantity ?? '');
         $('#uomServiceHours').val(labTest?.uom?.unitOfMeasureName ?? '');
+        $('#requiredTest').val(labTest?.sample?.testPropertyCategory.testPropertyCategoryName ?? '');
 
         // Product
         if (labTest.sample.product) {
@@ -191,8 +192,8 @@ function renderLabTestDetails(vm) {
             testResultsHtml += `
                 <tr>
                     <td hidden>${item.rowNumber}</td>
-                    <td>${item.testProperty || ''}</td>
-                    <td class="text-center">${item.testMethod || ''}</td>
+                    <td>${item.testProperty.testPropertyName || ''}</td>
+                    <td class="text-center">${item.testProperty.testPropertyMethod.testPropertyMethodName || ''}</td>
                     <td class="text-center">${item.testSpecification || ''}</td>
                     <td>${item.result || ''}</td>
                 </tr>

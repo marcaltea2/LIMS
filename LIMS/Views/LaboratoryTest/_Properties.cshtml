@@ -1,5 +1,8 @@
 ﻿@using Applications.DTOs
 @model LaboratoryTestDto
+@{
+    var testProperties = ViewBag.TestProperties as List<TestPropertyDto>;
+}
 
 <span asp-validation-for="TestResults" class="text-danger small-label"></span>
 <table class="table table-sm table-bordered align-middle custom-table" id="propertiesTable">
@@ -24,10 +27,24 @@
                         <input asp-for="TestResults[@i].RowNumber" class="form-control form-control-sm" readonly />
                     </td>
                     <td>
-                        <input asp-for="TestResults[@i].TestProperty" class="form-control form-control-sm" />
+                        <select asp-for="TestResults[@i].TestPropertyId" id="TestPropertyId" class="form-control form-control-sm test-property-dropdown">
+                            <option value="">-- Select Unit Test Property --</option>
+                            @if (testProperties != null && testProperties.Any())
+                            {
+                                foreach (var testProperty in testProperties)
+                                {
+                                    <option value="@testProperty.TestPropertyId">@testProperty.TestPropertyName</option>
+                                }
+                            }
+                            else
+                            {
+                                <option disabled>No Test Properties available</option>
+                            }
+                        </select>
+                        <span asp-validation-for="TestResults[@i].TestPropertyId" class="text-danger small-label"></span>
                     </td>
                     <td>
-                        <input asp-for="TestResults[@i].TestMethod" class="form-control form-control-sm text-center" />
+                        <input asp-for="TestResults[@i].TestProperty.TestPropertyMethod.TestPropertyMethodName" value="@Model.TestResults[@i].TestProperty.TestPropertyMethod?.TestPropertyMethodName" class="form-control form-control-sm text-center test-property-method" readonly />
                     </td>
                     <td>
                         <input asp-for="TestResults[@i].RawData" class="form-control form-control-sm text-center" />
