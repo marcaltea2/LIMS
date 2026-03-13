@@ -20,7 +20,7 @@
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LabTestId" />
         <input type="hidden" asp-for="SampleId" />
-        <input type="hidden" name="Sample.IsReturned" value="True" />
+        <input type="hidden" asp-for="Sample.IsReturned" />
 
         <div class="row mb-2">
             <div class="col-md-4">

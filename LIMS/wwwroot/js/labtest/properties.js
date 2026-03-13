@@ -129,7 +129,7 @@
         const form = $(this);
         const submitButton = form.find('[type="submit"]');
         const propertiesTable = $("#propertiesTable tbody");
-        const isReturned = $('input[name="Sample.IsReturned"]').val().toLowerCase() === 'true';
+        const isReturned = $('input[name="Sample.IsReturned"]').val();
                 
         // Prevent double submission
         if (form.data('submitting')) return;
@@ -263,7 +263,7 @@
                     if (!response.isEdit) {
                         sendEmail(response.data);
                     }
-                    else if (isReturned) {
+                    else if (isReturned == 'True') {
                         sendEmailResubmit(response.data);
                     }
                     else {
