@@ -32,6 +32,7 @@ namespace Domain.Interfaces
         ITestPropertyMethodRepository TestPropertyMethod { get; }
         ITestPropertyCategoryRepository TestPropertyCategory { get; }
         IUnitOfMeasureRepository UnitOfMeasure { get; set; }
+        ISampleHistoryLoggerRepository SampleHistory { get; set; }
 
         Task Save();
     }

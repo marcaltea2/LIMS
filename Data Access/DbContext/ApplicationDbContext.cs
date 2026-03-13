@@ -44,6 +44,7 @@ namespace Data_Access.DbContext
         public DbSet<UnitOfMeasure> UnitOfMeasures { get; set; }
         public DbSet<TestPropertyCategory> TestPropertyCategories { get; set; }
         public DbSet<TestPropertyMethod> TestPropertyMethods { get; set; }
+        public DbSet<SampleHistory> SampleHistories { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -104,6 +105,21 @@ namespace Data_Access.DbContext
                 .WithMany()
                 .HasForeignKey(l => l.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region SampleHistory
+            builder.Entity<SampleHistory>(entity =>
+            {
+                entity.HasOne(s => s.User)
+                    .WithMany()
+                    .HasForeignKey(s => s.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.Role)
+                    .WithMany()
+                    .HasForeignKey(s => s.RoleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
             #endregion
 
             #region Product

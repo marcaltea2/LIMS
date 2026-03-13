@@ -1073,7 +1073,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "d78bd93b-931d-43e2-a18b-677f1268b802",
+                            ConcurrencyStamp = "fa122e40-577f-42f3-82cc-af980bcb038d",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1081,7 +1081,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "139973e4-6101-434d-82d8-89f461798da4",
+                            ConcurrencyStamp = "339bec57-89f5-402f-80e2-f5356f6d0217",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1089,7 +1089,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "d63cfe32-ceaa-4632-80cb-40edc660d49a",
+                            ConcurrencyStamp = "33ec5a89-fa12-4b9d-b292-11ed860d6a73",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1097,7 +1097,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "210826a8-4c22-4bf5-b78b-98ba0a40532a",
+                            ConcurrencyStamp = "eb069179-7646-4d30-9655-b4c1020ffb6f",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1105,7 +1105,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "d1e2907f-6801-49e5-8782-6302043360e8",
+                            ConcurrencyStamp = "91c76317-ecb8-4027-a05c-a221280d6265",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1212,6 +1212,41 @@ namespace Data_Access.Migrations
                     b.HasIndex("UomId");
 
                     b.ToTable("Samples");
+                });
+
+            modelBuilder.Entity("Domain.Entities.SampleHistory", b =>
+                {
+                    b.Property<Guid>("SampleHistoryId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Remarks")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("SampleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("TimeStamp")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SampleHistoryId");
+
+                    b.HasIndex("RoleId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("SampleHistories");
                 });
 
             modelBuilder.Entity("Domain.Entities.SampleStatus", b =>
@@ -2465,6 +2500,25 @@ namespace Data_Access.Migrations
                     b.Navigation("TestPropertyCategory");
 
                     b.Navigation("UOM");
+                });
+
+            modelBuilder.Entity("Domain.Entities.SampleHistory", b =>
+                {
+                    b.HasOne("Domain.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.Entities.TestProperty", b =>

@@ -15,10 +15,10 @@ namespace Data_Access.Repositories
     public class ActivityLoggerRepository : IActivityLoggerRepository
     {
         private readonly ApplicationDbContext _db;
-        private readonly ILogger<ActivityLoggerRepository> _logger;
+        private readonly ILogger<SampleHistoryLoggerRepository> _logger;
         private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public ActivityLoggerRepository(ApplicationDbContext db, ILogger<ActivityLoggerRepository> logger, IHttpContextAccessor httpContextAccessor)
+        public ActivityLoggerRepository(ApplicationDbContext db, ILogger<SampleHistoryLoggerRepository> logger, IHttpContextAccessor httpContextAccessor)
         {
             _db = db;
             _logger = logger;

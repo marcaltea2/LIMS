@@ -46,13 +46,15 @@ namespace Data_Access.UnitOfWork
         public ITestPropertyMethodRepository TestPropertyMethod { get; set; }
         public ITestPropertyCategoryRepository TestPropertyCategory { get; set; }
         public IUnitOfMeasureRepository UnitOfMeasure { get; set; }
+        public ISampleHistoryLoggerRepository SampleHistory { get; set; }
 
         public UnitOfWork(ApplicationDbContext db, 
                           IConfiguration config, 
                           UserManager<User> userManager,
                           RoleManager<Role> roleManager, 
                           SignInManager<User> signInManager, 
-                          IActivityLoggerRepository activityLogger)
+                          IActivityLoggerRepository activityLogger,
+                          ISampleHistoryLoggerRepository sampleHistoryRepository)
         {
             _db = db;
             _config = config;
@@ -84,6 +86,7 @@ namespace Data_Access.UnitOfWork
             TestPropertyMethod = new TestPropertyMethodRepository(_db);
             TestPropertyCategory = new TestPropertyCategoryRepository(_db);
             UnitOfMeasure = new UnitOfMeasureRepository(_db);
+            SampleHistory = sampleHistoryRepository;
 
             ActivityLogger = activityLogger;
 
