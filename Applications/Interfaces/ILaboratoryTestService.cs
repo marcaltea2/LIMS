@@ -36,6 +36,7 @@ namespace Applications.Interfaces
         Task<ResultResponse> SendEmailLabTestCreated(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestReturnedToTester(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestReturnedToCertifier(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestResubmit(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestToCertify(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestToApprove(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestCertified(LaboratoryTestDto labTest);

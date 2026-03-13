@@ -129,6 +129,7 @@
         const form = $(this);
         const submitButton = form.find('[type="submit"]');
         const propertiesTable = $("#propertiesTable tbody");
+        const isReturned = $('input[name="Sample.IsReturned"]').val().toLowerCase() === 'true';
                 
         // Prevent double submission
         if (form.data('submitting')) return;
@@ -212,6 +213,47 @@
             });
         };
 
+        const sendEmailResubmit = (data) => {
+            submitButton.html('<span class="spinner-border spinner-border-sm me-2"></span>Sending Email...');
+
+            $.ajax({
+                url: labTestSendEmailResubmitUrl,
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            title: 'Success!',
+                            text: response.message,
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = `${baseUrl}Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing`;
+                        });
+                    } else {
+                        Swal.fire({
+                            title: "Error",
+                            text: response.message,
+                            icon: "error"
+                        });
+                    }
+                },
+                error: function (response) {
+                    Swal.fire({
+                        title: "Error",
+                        text: response.message + 'failed to send email.',
+                        icon: "error"
+                    });
+                },
+                complete: function () {
+                    submitButton.prop('disabled', false);
+                    submitButton.html(originalButtonText);
+                }
+            });
+        };
+
         $.ajax({
             url: labTestSaveUrl,
             type: 'POST',
@@ -220,6 +262,9 @@
                 if (response.success) {
                     if (!response.isEdit) {
                         sendEmail(response.data);
+                    }
+                    else if (isReturned) {
+                        sendEmailResubmit(response.data);
                     }
                     else {
                         Swal.fire({

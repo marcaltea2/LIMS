@@ -343,14 +343,17 @@ namespace LIMS.Controllers
                     });
                 }
 
-                var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
-                if (!returnToCertifierResult.IsSuccess)
+                if (labTest.IsCertified) // Notify certifier if it is returned from approver
                 {
-                    return Json(new
+                    var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                    if (!returnToCertifierResult.IsSuccess)
                     {
-                        success = false,
-                        message = $"Failed to send 'Lab Test Returned' email: {returnToCertifierResult.Message}"
-                    });
+                        return Json(new
+                        {
+                            success = false,
+                            message = $"Failed to send 'Lab Test Returned' email: {returnToCertifierResult.Message}"
+                        });
+                    }
                 }
 
                 return Json(new
@@ -398,6 +401,37 @@ namespace LIMS.Controllers
                 {
                     success = true,
                     message = "Laboratory Test certified and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailResubmit([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                var resubmittedResult = await _laboratoryTestService.SendEmailLabTestResubmit(labTest);
+                if (!resubmittedResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Re-submitted' email: {resubmittedResult.Message}"
+                    });
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test Re-submitted and email sent successfully."
                 });
             }
             catch (Exception ex)

@@ -20,6 +20,7 @@
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LabTestId" />
         <input type="hidden" asp-for="SampleId" />
+        <input type="hidden" name="Sample.IsReturned" value="True" />
 
         <div class="row mb-2">
             <div class="col-md-4">
@@ -204,6 +205,7 @@
     <script>
         const baseUrl = '@Url.Content("~/")';
         const labTestSendEmailUrl = '@Url.Action("SendEmailLabTest", "LaboratoryTest")';
+        const labTestSendEmailResubmitUrl = '@Url.Action("SendEmailResubmit", "LaboratoryTest")';
         const labTestSaveUrl = '@Url.Action("Save", "LaboratoryTest")';
         const labTestDeleteUrl = '@Url.Action("Delete", "LaboratoryTest")';
         const GetLabTestUrl = '@Url.Action("Upsert", "LaboratoryTest")';
