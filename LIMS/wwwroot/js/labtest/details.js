@@ -138,6 +138,13 @@ $(document).ready(function () {
 
         printLabTestReport(cachedLabTestData, button);
     });
+
+    $("#returnBtn").on("click", function () {
+        const $btn = $(this);
+
+        updateLabTest("Return", labTestId, $btn)
+
+    });
 });
 
 function renderLabTestDetails(vm) {
@@ -273,6 +280,8 @@ function renderLabTestDetails(vm) {
                 .data('role', userRole)
                 .data('labtestid', labTest.labTestId)
                 .show();
+
+            $('#returnBtn').show();
         }
     }
 
@@ -283,7 +292,6 @@ function renderLabTestDetails(vm) {
             .show();
     }
 }
-
 function formatDate(dateString) {
     if (!dateString) return '';
     var date = new Date(dateString);
@@ -365,7 +373,7 @@ function updateLabTest(action, labTestId, $btn) {
         data: { labTestId: labTestId },
         success: function (response) {
             if (response.success) {
-                if (action === "Certify" || action === "Approve") {
+                if (action === "Certify" || action === "Approve" || action === "Return") {
                     sendEmail(action, response.data);
                 } else {
                     Swal.fire({

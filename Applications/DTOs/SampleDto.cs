@@ -47,7 +47,7 @@ namespace Applications.DTOs
         public string Notes { get; set; }
 
         [Display(Name = "Status")]
-        public int StatusId { get; set; } = 1;
+        public int StatusId { get; set; } = 7;
 
         public string? QRCode { get; set; }
 

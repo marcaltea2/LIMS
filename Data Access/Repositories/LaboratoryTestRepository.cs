@@ -44,6 +44,7 @@ namespace Data_Access.Repositories
         {
             var existingLabTest = await _db.LaboratoryTests
                     .Include(l => l.TestResults)
+                    .Include(l => l.Sample)
                     .FirstOrDefaultAsync(l => l.LabTestId == entity.LabTestId);
 
             if (existingLabTest == null)
@@ -62,9 +63,35 @@ namespace Data_Access.Repositories
             existingLabTest.Quantity = entity.Quantity;
             existingLabTest.UomId = entity.UomId;
 
+            existingLabTest.Sample.IsReturned = entity.Sample.IsReturned;
+            existingLabTest.Sample.StatusId = entity.Sample.StatusId;
+
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
             return existingLabTest;
+        }
+
+        public async Task<bool> ReturnLabTest(int id, int userId, string userRole)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.Sample.StatusId = 6; // 6 - Sample Returned
+            existingLabTest.Sample.IsReturned = true;
+            existingLabTest.Sample.ReturnedById = userId;
+            existingLabTest.Sample.DateReturned = DateTime.UtcNow;
+
+            if (userRole == "Approver")
+            {
+                existingLabTest.IsCertified = false;
+                existingLabTest.DateCertified = null;
+            }
+
+
+            return true;
         }
 
         public async Task<bool> CertifyLabTest(int id, int userId)

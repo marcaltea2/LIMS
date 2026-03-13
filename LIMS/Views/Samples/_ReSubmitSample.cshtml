@@ -85,8 +85,16 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label asp-for="Notes" class="font-weight-normal small-label"></label>
-                            <textarea asp-for="Notes" class="form-control form-control-sm" rows="3"></textarea>
+                            <textarea asp-for="Notes" class="form-control form-control-sm" rows="2"></textarea>
                             <span asp-validation-for="Notes" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="Remarks" class="font-weight-normal small-label"></label>
+                            <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2" readonly></textarea>
+                            <span asp-validation-for="Remarks" class="text-danger small"></span>
                         </div>
                     </div>
                 </div>

@@ -91,9 +91,6 @@ namespace LIMS.Controllers
                 //var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
                 var labTest = await _laboratoryTestService.Get((int)labTestId);
 
-                //var testProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == labTest.Sample.TestPropertyCategoryId);
-                //ViewBag.TestProperties = testProperties?.ToList();
-
                 return View(labTest);
             }
 
@@ -101,9 +98,6 @@ namespace LIMS.Controllers
             var sample = await _sampleService.GetSample(sampleId);
             if (sample == null)
                 return NotFound("Sample not found.");
-
-            //var sampleTestProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == sample.TestPropertyCategoryId);
-            //ViewBag.TestProperties = sampleTestProperties?.ToList();
 
             var testResults = await GetTemplateByProductType(sample.Product?.ProductTypeId);
 
@@ -113,7 +107,6 @@ namespace LIMS.Controllers
                 Sample = sample,
                 TestResults = testResults,
                 DateReceived = sample.DateReceived ?? DateTime.Now,
-
             };
 
             return View(labTestDto);
@@ -199,6 +192,16 @@ namespace LIMS.Controllers
             };
 
             return Ok(vm);
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Roles = $"{RoleNames.Certifier},{RoleNames.Approver}")]
+        [HttpPost]
+        public async Task<IActionResult> Return(int labTestId)
+        {
+            var result = await _laboratoryTestService.ReturnLabTest(labTestId);
+            var data = await _laboratoryTestService.Get(labTestId);
+            return Json(new { success = result, message = "Laboratory Test returned successfully.", data});
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
@@ -313,6 +316,47 @@ namespace LIMS.Controllers
                 {
                     success = true,
                     message = "Laboratory Test saved and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailReturn([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                var returnToTesterResult = await _laboratoryTestService.SendEmailLabTestReturnedToTester(labTest);
+                if (!returnToTesterResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Returned' email: {returnToTesterResult.Message}"
+                    });
+                }
+
+                var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                if (!returnToCertifierResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Returned' email: {returnToCertifierResult.Message}"
+                    });
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test Returned and email sent successfully."
                 });
             }
             catch (Exception ex)

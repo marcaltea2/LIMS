@@ -85,6 +85,8 @@ namespace Applications.Services
 
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.ModifiedDate = DateTime.UtcNow;
+            laboratoryTest.Sample.IsReturned = false; 
+            laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
@@ -92,6 +94,22 @@ namespace Applications.Services
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
                         
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
+        }
+        public async Task<bool> ReturnLabTest(int id)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var userRole = _httpContextAccessor.HttpContext?.User.GetUserRole();
+
+            var result = await _unitOfWork.LaboratoryTest.ReturnLabTest(id, userId, userRole);
+
+            if (result)
+            {
+                await _unitOfWork.Save();
+
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/returnLabTest", "Laboratory Test has been returned.");
+            }
+
+            return result;
         }
 
         public async Task<bool> CertifyLabTest(int id)
@@ -263,6 +281,150 @@ namespace Applications.Services
                 {
                     await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to client successfully.");
                     return new ResultResponse(true, "Notification email sent successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
+        }
+
+        public async Task<ResultResponse> SendEmailLabTestReturnedToTester(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Returned ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.TestedBy?.FullName ?? "Tester"},</p>");
+            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the certifier.</p>");
+
+            sb.AppendLine("<p>Below are the details of the returned laboratory test report:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.Sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+
+            sb.AppendLine("</p>");
+
+
+            sb.AppendLine("<p>Please review the remarks and take the necessary action for clarification.</p>");
+            sb.AppendLine("<p>Thank you for your attention and cooperation.</p>");
+
+
+            var tester = await _unitOfWork.User.Get(u => u.Id == labTest!.TestedById) ?? new User();
+
+            if (tester == null || string.IsNullOrWhiteSpace(tester.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active tester email found. Email notification skipped."
+                );
+                return new ResultResponse(false, "No tester email found. Notification email was not sent.");
+            }
+
+            var testerEmail = new List<string> { tester.Email.Trim() };
+
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: testerEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
+
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to tester successfully.");
+                    return new ResultResponse(true, "Notification email sent to tester successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
+        }
+
+        public async Task<ResultResponse> SendEmailLabTestReturnedToCertifier(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Returned ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"},</p>");
+            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the certifier.</p>");
+
+            sb.AppendLine("<p>Below are the details of the returned laboratory test report:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.Sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+
+            sb.AppendLine("</p>");
+
+
+            sb.AppendLine("<p>Please review the remarks and take the necessary action for clarification.</p>");
+            sb.AppendLine("<p>Thank you for your attention and cooperation.</p>");
+
+
+            var certifier = await _unitOfWork.User.Get(u => u.Id == labTest!.CertifiedById) ?? new User();
+
+            if (certifier == null || string.IsNullOrWhiteSpace(certifier.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active certifier email found. Email notification skipped."
+                );
+                return new ResultResponse(false, "No certifier email found. Notification email was not sent.");
+            }
+
+            var certifierEmail = new List<string> { certifier.Email.Trim() };
+
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: certifierEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
+
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test Create/Email", "Notification email sent to certifier successfully.");
+                    return new ResultResponse(true, "Notification email sent to certifier successfully.");
                 }
                 else
                 {

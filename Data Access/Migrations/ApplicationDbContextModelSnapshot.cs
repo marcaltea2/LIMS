@@ -1073,7 +1073,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "7908667f-74fc-4d18-96f6-e03941933910",
+                            ConcurrencyStamp = "d78bd93b-931d-43e2-a18b-677f1268b802",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1081,7 +1081,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "3e06195d-4144-4f40-a083-07cdcbcc6481",
+                            ConcurrencyStamp = "139973e4-6101-434d-82d8-89f461798da4",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1089,7 +1089,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "4de185c5-44c8-41a3-8a43-fca08958891b",
+                            ConcurrencyStamp = "d63cfe32-ceaa-4632-80cb-40edc660d49a",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1097,7 +1097,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "45fe8517-ddf3-470c-ac57-ef0cb1335a13",
+                            ConcurrencyStamp = "210826a8-4c22-4bf5-b78b-98ba0a40532a",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1105,7 +1105,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "7634a7c8-8738-4677-b6c2-aa5ec23d9682",
+                            ConcurrencyStamp = "d1e2907f-6801-49e5-8782-6302043360e8",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1255,6 +1255,26 @@ namespace Data_Access.Migrations
                         {
                             StatusId = 5,
                             StatusName = "Archived"
+                        },
+                        new
+                        {
+                            StatusId = 6,
+                            StatusName = "Sample Returned"
+                        },
+                        new
+                        {
+                            StatusId = 7,
+                            StatusName = "Pending Request"
+                        },
+                        new
+                        {
+                            StatusId = 8,
+                            StatusName = "For Testing"
+                        },
+                        new
+                        {
+                            StatusId = 10,
+                            StatusName = "For Certification"
                         });
                 });
 

@@ -25,6 +25,7 @@ namespace Common.Helpers.Models
         public string LabTestNumber { get; set; } = string.Empty;
         public string RequestStatus { get; set; }
         public string Remarks { get; set; }
+        public string Notes { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime? ModifiedDate { get; set; }
         public bool IsReceived { get; set; }

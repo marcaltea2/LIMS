@@ -17,8 +17,8 @@
             { data: 'sampleSource' },
             { data: 'quantity' },
             { data: 'requestedBy' },
-            { data: 'requestStatus' },
-            { data: 'remarks' }
+            { data: 'status' },
+            { data: 'notes' }
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
@@ -418,6 +418,7 @@
         $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
         $('input[name="Quantity"]').val(sample.quantity ?? '');
         $('textarea[name="Notes"]').val(sample.notes ?? '');
+        $('textarea[name="Remarks"]').val(sample.remarks ?? '');
         $('input[name="SampledDate"]').val(formattedDate);
     }
 

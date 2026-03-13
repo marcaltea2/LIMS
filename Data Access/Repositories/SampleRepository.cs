@@ -60,6 +60,7 @@ namespace Data_Access.Repositories
                 updateParams.Add("@DateReturned", sample.DateReturned);
                 updateParams.Add("@ReturnedById", sample.ReturnedById);
                 updateParams.Add("@Remarks", sample.Remarks);
+                updateParams.Add("@StatusId", sample.StatusId);
 
                 await connection.ExecuteAsync(
                     "sp_UpdateSampleStatus",
@@ -138,7 +139,7 @@ namespace Data_Access.Repositories
             existing.Notes = sample.Notes;
             existing.IsReturned = false;
             existing.DateReturned = DateTime.Now;
-            existing.StatusId = 1;
+            existing.StatusId = 7;
 
             _db.Samples.Update(existing);
 

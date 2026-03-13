@@ -44,6 +44,13 @@
                 }
             }
         ],
+
+        createdRow: function (row, data, dataIndex) {
+
+            if (data.isReturned) {
+                $(row).css('background-color', '#ffcccc');
+            }
+        },
         ordering: false,
         responsive: false,
         pageLength: 10,

@@ -37,6 +37,26 @@ namespace Data_Access.Seeder
                 {
                     StatusId = 5,
                     StatusName = "Archived"
+                },
+                new SampleStatus
+                {
+                    StatusId = 6,
+                    StatusName = "Sample Returned"
+                },
+                new SampleStatus
+                {
+                    StatusId = 7,
+                    StatusName = "Pending Request"
+                },
+                new SampleStatus
+                {
+                    StatusId = 8,
+                    StatusName = "For Testing"
+                },
+                new SampleStatus
+                {
+                    StatusId = 10,
+                    StatusName = "For Certification"
                 }
             );
         }

@@ -41,6 +41,7 @@ namespace Applications.Services
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             var sample = _mapper.Map<Sample>(sampleDto);
 
+            sample.StatusId = sample.IsReturned ? 6 : 1; // 6 - Sample Returned, 1 - In-transit
             sample.ReceivedById = sample.IsReceived ? userId : null;
             sample.ReturnedById = sample.IsReturned ? userId : null;
 
