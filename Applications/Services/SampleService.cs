@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Applications.Enums;
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
@@ -22,18 +23,22 @@ namespace Applications.Services
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IEmailService _emailService;
+        private readonly ISampleHistoryLoggerService _sampleHistoryLoggerService;
 
         public SampleService(IUnitOfWork unitOfWork, 
                              IMapper mapper, 
                              IActivityLoggerService activityLoggerService, 
                              IHttpContextAccessor httpContextAccessor,
-                             IEmailService emailService)
+                             IEmailService emailService,
+                             ISampleHistoryLoggerService sampleHistoryLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _activityLoggerService = activityLoggerService;
             _httpContextAccessor = httpContextAccessor;
             _emailService = emailService;
+            _activityLoggerService = activityLoggerService;
+            _sampleHistoryLoggerService = sampleHistoryLoggerService;
         }
 
         public async Task<SampleDto?> UpdateStatus(SampleDto sampleDto)
@@ -49,6 +54,12 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
+
+            var action = updatedSample.IsReturned
+                ? SampleHistoryActions.Returned.ToString() 
+                : SampleHistoryActions.Received.ToString();
+
+            await _sampleHistoryLoggerService.LogSampleHistory(action, updatedSample.Remarks, updatedSample.SampleId);
             await _activityLoggerService.LogInfoAsync("Sample/UpdateStatus", "Request Sample for testing (Received/Returned) has been updated.");
 
             return _mapper.Map<SampleDto>(updatedSample);

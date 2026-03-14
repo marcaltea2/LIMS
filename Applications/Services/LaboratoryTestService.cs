@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Applications.Enums;
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
@@ -22,18 +23,21 @@ namespace Applications.Services
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly IEmailService _emailService;
+        private readonly ISampleHistoryLoggerService _sampleHistoryLoggerService;
 
         public LaboratoryTestService(IUnitOfWork unitOfWork, 
                                      IMapper mapper, 
                                      IHttpContextAccessor httpContextAccessor, 
                                      IActivityLoggerService activityLoggerService,
-                                     IEmailService emailService)
+                                     IEmailService emailService,
+                                     ISampleHistoryLoggerService sampleHistoryLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _httpContextAccessor = httpContextAccessor;
             _activityLoggerService = activityLoggerService;
             _emailService = emailService;
+            _sampleHistoryLoggerService = sampleHistoryLoggerService;
         }
        
 
@@ -63,6 +67,7 @@ namespace Applications.Services
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(laboratoryTest.LabTestId, false, false) ?? new LaboratoryTest();
 
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
@@ -91,6 +96,7 @@ namespace Applications.Services
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
 
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
                         
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
@@ -106,7 +112,6 @@ namespace Applications.Services
             if (result)
             {
                 await _unitOfWork.Save();
-
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/returnLabTest", "Laboratory Test has been returned.");
             }
 
