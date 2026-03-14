@@ -1,4 +1,5 @@
-﻿@using Common.Helpers.Models
+﻿@using Applications.DTOs
+@using Common.Helpers.Models
 @model LaboratoryTestDetailsVM
 
 @{
@@ -179,8 +180,8 @@
         </div>
 
         <div class="text-end">
-            <button class="btn btn-danger" id="returnBtn" style="display:none;">
-                <span class="btn-text">Return</span>
+            <button type="button" id="returnBtn" class="btn btn-danger">
+                Return
             </button>
 
             <button id="detailsBtn" class="btn btn-primary" style="display:none;">
@@ -196,6 +197,8 @@
         </div>
     </form>
 </div>
+
+@await Html.PartialAsync("_Remarks", new LaboratoryTestDto())
 
 @section Scripts {
     <script>

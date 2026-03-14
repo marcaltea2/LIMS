@@ -129,7 +129,7 @@
         const form = $(this);
         const submitButton = form.find('[type="submit"]');
         const propertiesTable = $("#propertiesTable tbody");
-        const isReturned = $('input[name="Sample.IsReturned"]').val();
+        const isReturned = $('input[name="IsReturned"]').val();
                 
         // Prevent double submission
         if (form.data('submitting')) return;

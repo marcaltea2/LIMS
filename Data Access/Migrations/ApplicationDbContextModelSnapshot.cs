@@ -78,7 +78,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ModifiedById");
 
-                    b.ToTable("Calibrations", (string)null);
+                    b.ToTable("Calibrations");
                 });
 
             modelBuilder.Entity("Domain.Entities.ChainOfCustody", b =>
@@ -132,7 +132,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ModifiedBy");
 
-                    b.ToTable("ChainOfCustodies", (string)null);
+                    b.ToTable("ChainOfCustodies");
                 });
 
             modelBuilder.Entity("Domain.Entities.Client", b =>
@@ -173,7 +173,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("ClientId");
 
-                    b.ToTable("Clients", (string)null);
+                    b.ToTable("Clients");
                 });
 
             modelBuilder.Entity("Domain.Entities.Equipment", b =>
@@ -209,7 +209,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("LabLocationId");
 
-                    b.ToTable("Equipments", (string)null);
+                    b.ToTable("Equipments");
                 });
 
             modelBuilder.Entity("Domain.Entities.EquipmentStatus", b =>
@@ -226,7 +226,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("EquipStatusId");
 
-                    b.ToTable("EquipmentStatuses", (string)null);
+                    b.ToTable("EquipmentStatuses");
 
                     b.HasData(
                         new
@@ -278,7 +278,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("InventoryItems", (string)null);
+                    b.ToTable("InventoryItems");
                 });
 
             modelBuilder.Entity("Domain.Entities.InventoryItemCategory", b =>
@@ -295,7 +295,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("CategoryId");
 
-                    b.ToTable("InventoryItemCategories", (string)null);
+                    b.ToTable("InventoryItemCategories");
 
                     b.HasData(
                         new
@@ -377,7 +377,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ModifiedById");
 
-                    b.ToTable("InventoryTransactions", (string)null);
+                    b.ToTable("InventoryTransactions");
                 });
 
             modelBuilder.Entity("Domain.Entities.LabLocation", b =>
@@ -418,7 +418,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("LabLocationId");
 
-                    b.ToTable("LabLocations", (string)null);
+                    b.ToTable("LabLocations");
 
                     b.HasData(
                         new
@@ -493,6 +493,9 @@ namespace Data_Access.Migrations
                     b.Property<DateTime>("DateReceived")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DateReturned")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("DateTested")
                         .HasColumnType("datetime2");
 
@@ -513,6 +516,9 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsCertified")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsReturned")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LTRNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -529,8 +535,14 @@ namespace Data_Access.Migrations
                     b.Property<string>("Remarks")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("ReturnedById")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("SampleId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("StatusId")
+                        .HasColumnType("int");
 
                     b.Property<int?>("TestedById")
                         .HasColumnType("int");
@@ -550,14 +562,18 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ModifiedBy");
 
+                    b.HasIndex("ReturnedById");
+
                     b.HasIndex("SampleId")
                         .IsUnique();
+
+                    b.HasIndex("StatusId");
 
                     b.HasIndex("TestedById");
 
                     b.HasIndex("UomId");
 
-                    b.ToTable("LaboratoryTests", (string)null);
+                    b.ToTable("LaboratoryTests");
                 });
 
             modelBuilder.Entity("Domain.Entities.Log", b =>
@@ -594,7 +610,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Logs", (string)null);
+                    b.ToTable("Logs");
                 });
 
             modelBuilder.Entity("Domain.Entities.Module", b =>
@@ -615,7 +631,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("ModuleId");
 
-                    b.ToTable("Modules", (string)null);
+                    b.ToTable("Modules");
                 });
 
             modelBuilder.Entity("Domain.Entities.Product", b =>
@@ -643,7 +659,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ProductTypeId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("Domain.Entities.ProductType", b =>
@@ -667,7 +683,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("ProductTypeId");
 
-                    b.ToTable("ProductTypes", (string)null);
+                    b.ToTable("ProductTypes");
 
                     b.HasData(
                         new
@@ -989,7 +1005,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("TestPropertyId");
 
-                    b.ToTable("ProductTypeTemplates", (string)null);
+                    b.ToTable("ProductTypeTemplates");
                 });
 
             modelBuilder.Entity("Domain.Entities.RequiredTest", b =>
@@ -1006,7 +1022,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("TestId");
 
-                    b.ToTable("RequiredTests", (string)null);
+                    b.ToTable("RequiredTests");
 
                     b.HasData(
                         new
@@ -1073,7 +1089,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "fa122e40-577f-42f3-82cc-af980bcb038d",
+                            ConcurrencyStamp = "a4b614da-4bb6-4f3a-8871-78a855cb9497",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1081,7 +1097,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "339bec57-89f5-402f-80e2-f5356f6d0217",
+                            ConcurrencyStamp = "50691630-d2a4-42c6-954d-79999afd4e98",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1089,7 +1105,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "33ec5a89-fa12-4b9d-b292-11ed860d6a73",
+                            ConcurrencyStamp = "e2e326cf-ad1c-4b42-8121-fd667a6e3e59",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1097,7 +1113,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "eb069179-7646-4d30-9655-b4c1020ffb6f",
+                            ConcurrencyStamp = "5248bd6c-a7d1-4f4c-b8db-ad45967e324c",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1105,7 +1121,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "91c76317-ecb8-4027-a05c-a221280d6265",
+                            ConcurrencyStamp = "6eb0dfa2-d903-4426-a862-50252db42089",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1133,7 +1149,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("ModuleId");
 
-                    b.ToTable("RoleModulesAccess", (string)null);
+                    b.ToTable("RoleModulesAccess");
                 });
 
             modelBuilder.Entity("Domain.Entities.Sample", b =>
@@ -1211,7 +1227,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("UomId");
 
-                    b.ToTable("Samples", (string)null);
+                    b.ToTable("Samples");
                 });
 
             modelBuilder.Entity("Domain.Entities.SampleHistory", b =>
@@ -1246,7 +1262,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("SampleHistories", (string)null);
+                    b.ToTable("SampleHistories");
                 });
 
             modelBuilder.Entity("Domain.Entities.SampleStatus", b =>
@@ -1263,7 +1279,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("StatusId");
 
-                    b.ToTable("SampleStatuses", (string)null);
+                    b.ToTable("SampleStatuses");
 
                     b.HasData(
                         new
@@ -1340,7 +1356,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("TestPropertyMethodId");
 
-                    b.ToTable("TestProperties", (string)null);
+                    b.ToTable("TestProperties");
 
                     b.HasData(
                         new
@@ -1682,7 +1698,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("TestPropertyCategoryId");
 
-                    b.ToTable("TestPropertyCategories", (string)null);
+                    b.ToTable("TestPropertyCategories");
 
                     b.HasData(
                         new
@@ -1722,7 +1738,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("TestPropertyMethodId");
 
-                    b.ToTable("TestPropertyMethods", (string)null);
+                    b.ToTable("TestPropertyMethods");
 
                     b.HasData(
                         new
@@ -1903,7 +1919,7 @@ namespace Data_Access.Migrations
 
                     b.HasIndex("TestPropertyId");
 
-                    b.ToTable("TestResults", (string)null);
+                    b.ToTable("TestResults");
                 });
 
             modelBuilder.Entity("Domain.Entities.UnitOfMeasure", b =>
@@ -1930,7 +1946,7 @@ namespace Data_Access.Migrations
 
                     b.HasKey("UnitOfMeasureId");
 
-                    b.ToTable("UnitOfMeasures", (string)null);
+                    b.ToTable("UnitOfMeasures");
 
                     b.HasData(
                         new
@@ -2353,11 +2369,21 @@ namespace Data_Access.Migrations
                         .HasForeignKey("ModifiedBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Domain.Entities.User", "ReturnedBy")
+                        .WithMany()
+                        .HasForeignKey("ReturnedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Entities.Sample", "Sample")
                         .WithOne("LaboratoryTest")
                         .HasForeignKey("Domain.Entities.LaboratoryTest", "SampleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Domain.Entities.SampleStatus", "SampleStatus")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Domain.Entities.User", "TestedBy")
                         .WithMany()
@@ -2379,7 +2405,11 @@ namespace Data_Access.Migrations
 
                     b.Navigation("ModifiedByUser");
 
+                    b.Navigation("ReturnedBy");
+
                     b.Navigation("Sample");
+
+                    b.Navigation("SampleStatus");
 
                     b.Navigation("TestedBy");
 

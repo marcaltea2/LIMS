@@ -63,8 +63,8 @@ namespace Data_Access.Repositories
             existingLabTest.Quantity = entity.Quantity;
             existingLabTest.UomId = entity.UomId;
 
-            existingLabTest.Sample.IsReturned = entity.Sample.IsReturned;
-            existingLabTest.Sample.StatusId = entity.Sample.StatusId;
+            existingLabTest.IsReturned = entity.Sample.IsReturned;
+            existingLabTest.StatusId = entity.Sample.StatusId;
 
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
@@ -79,10 +79,10 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 6; // 6 - Sample Returned
-            existingLabTest.Sample.IsReturned = true;
-            existingLabTest.Sample.ReturnedById = userId;
-            existingLabTest.Sample.DateReturned = DateTime.UtcNow;
+            existingLabTest.StatusId = 6; // 6 - Sample Returned
+            existingLabTest.IsReturned = true;
+            existingLabTest.ReturnedById = userId;
+            existingLabTest.DateReturned = DateTime.UtcNow;
 
             if (userRole == "Approver")
             {

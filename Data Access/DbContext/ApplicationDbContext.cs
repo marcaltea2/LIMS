@@ -292,6 +292,11 @@ namespace Data_Access.DbContext
                     .HasForeignKey(l => l.ApprovedById)
                     .OnDelete(DeleteBehavior.Restrict);
 
+                entity.HasOne(l => l.ReturnedBy)
+                    .WithMany()
+                    .HasForeignKey(l => l.ReturnedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 entity.HasMany(e => e.TestResults)
                     .WithOne()
                     .HasForeignKey(tr => tr.LabTestId)
@@ -315,6 +320,11 @@ namespace Data_Access.DbContext
                 entity.HasOne(c => c.Equipment)
                     .WithMany()
                     .HasForeignKey(c => c.EquipmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.SampleStatus)
+                    .WithMany()
+                    .HasForeignKey(c => c.StatusId)
                     .OnDelete(DeleteBehavior.Restrict);
 
             });

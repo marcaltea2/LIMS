@@ -142,6 +142,7 @@ $(document).ready(function () {
     $("#returnBtn").on("click", function () {
         const $btn = $(this);
 
+        /*$("#labTestReturnRemarksModal").modal("show");*/
         updateLabTest("Return", labTestId, $btn)
 
     });
@@ -300,7 +301,6 @@ function formatDate(dateString) {
     var year = date.getFullYear();
     return `${day}/${month}/${year}`;
 }
-
 // Helper function to format datetime
 function formatDateTime(dateString) {
     if (!dateString) return '';

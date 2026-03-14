@@ -20,7 +20,7 @@
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LabTestId" />
         <input type="hidden" asp-for="SampleId" />
-        <input type="hidden" asp-for="Sample.IsReturned" />
+        <input type="hidden" asp-for="IsReturned" />
 
         <div class="row mb-2">
             <div class="col-md-4">
@@ -189,7 +189,7 @@
             </div>
         </div>
         <div class="text-end">
-            <button type="submit" class="btn btn-primary">@(Model.Sample.IsReturned ? "Re-submit" : "Save")</button>
+            <button type="submit" class="btn btn-primary">@(Model.IsReturned ? "Re-submit" : "Save")</button>
             <a asp-controller="Samples"
                asp-action="Index"
                asp-route-category="@category"

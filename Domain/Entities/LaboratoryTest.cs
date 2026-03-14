@@ -30,6 +30,12 @@ namespace Domain.Entities
         public bool IsActive { get; set; }
         public bool IsArchived { get; set; }
 
+        public bool IsReturned { get; set; }
+        public int? ReturnedById { get; set; }
+        public DateTime? DateReturned { get; set; }
+
+        public int? StatusId { get; set; }
+
         public int CreatedBy { get; set; }
         public DateTime CreatedDate { get; set; }
         public int? ModifiedBy { get; set; }
@@ -39,10 +45,12 @@ namespace Domain.Entities
         public virtual User? TestedBy { get; set; }
         public virtual User? CertifiedBy { get; set; }
         public virtual User? ApprovedBy { get; set; }
+        public virtual User? ReturnedBy { get; set; }
         public virtual ICollection<TestResult> TestResults { get; set; }
         public virtual User CreatedByUser { get; set; }
         public virtual User? ModifiedByUser { get; set; }
         public virtual UnitOfMeasure? UOM { get; set; }
         public virtual Equipment Equipment { get; set; }
+        public virtual SampleStatus? SampleStatus { get; set; }
     }
 }

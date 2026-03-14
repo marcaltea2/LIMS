@@ -76,6 +76,12 @@ namespace Applications.DTOs
 
         public bool IsArchived { get; set; } = false;
 
+        public bool IsReturned { get; set; }
+        public int? ReturnedById { get; set; }
+        public DateTime? DateReturned { get; set; }
+
+        public int? StatusId { get; set; }
+
         public int CreatedBy { get; set; }
 
         public DateTime CreatedDate { get; set; }
@@ -94,6 +100,8 @@ namespace Applications.DTOs
         [ValidateNever]
         public virtual UserDto? ApprovedBy { get; set; }
         [ValidateNever]
+        public virtual UserDto? ReturnedBy { get; set; }
+        [ValidateNever]
         public virtual UserDto? CreatedByUser { get; set; }
         [ValidateNever]
         public virtual UserDto? ModifiedByUser { get; set; }
@@ -104,6 +112,8 @@ namespace Applications.DTOs
         public virtual UnitOfMeasureDto? UOM { get; set; }
         [ValidateNever]
         public virtual EquipmentDto Equipment {get; set;}
+        [ValidateNever]
+        public virtual SampleStatusDto? SampleStatus { get; set; }
 
     }
 }
