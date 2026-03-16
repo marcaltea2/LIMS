@@ -16,7 +16,7 @@ namespace Applications.Interfaces
 
         Task<LaboratoryTestDto> Update(LaboratoryTestDto dto);
 
-        Task<bool> ReturnLabTest(int id);
+        Task<bool> ReturnLabTest(int id, string remarks);
 
         Task<bool> CertifyLabTest(int id);
 

@@ -1,24 +1,25 @@
 ﻿@model Applications.DTOs.LaboratoryTestDto
 
 <div class="modal fade" id="labTestReturnRemarksModal" data-backdrop="static" data-keyboard="false" aria-labelledby="labTestReturnRemarksModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-md" role="document">
         <div class="modal-content card-primary card-outline">
             <div class="modal-header">
-                <h5 class="modal-title" id="labTestReturnRemarksModal">Return Laboratory Test</h5>
+                <h5 class="modal-title" id="labTestReturnRemarksModalLabel">Return Laboratory Test</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
-            <form id="clientSampleForm" method="post" novalidate>
+            <form id="returnLabTestForm" method="post" novalidate>
                 @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="LabTestId" />
                 <input type="hidden" asp-for="SampleId" />
 
                 <div class="modal-body">
                     <div class="row mb-3">
                         <div class="col-md-12">
-                            <label asp-for="Remarks" class="font-weight-normal small-label">Additional Remarks <span class="text-danger">*</span></label>
-                            <textarea asp-for="Remarks" placeholder="Describe what needs to be corrected before resubmission..." class="form-control form-control-sm" rows="2"></textarea>
+                            <label asp-for="Remarks" class="font-weight-normal small-label">Remarks</label>
+                            <textarea asp-for="Remarks" placeholder="Describe what needs to be corrected before resubmission..." class="form-control form-control-sm return-remarks" rows="4" data-required="true"></textarea>
                             <span asp-validation-for="Remarks" class="text-danger small"></span>
                         </div>
                     </div>
@@ -26,9 +27,7 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary btn-sm" id="btnReturnRemarks">
-                        <i class="fas fa-paper-plane"></i> Confirm Return
-                    </button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btnReturnRemarks"><i class="fas fa-paper-plane"></i> Confirm Return</button>
                 </div>
             </form>
         </div>

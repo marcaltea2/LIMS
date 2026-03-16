@@ -8,6 +8,6 @@ namespace Domain.Interfaces
 {
     public interface ISampleHistoryLoggerRepository
     {
-        Task LogSampleHistory(string action, string message, int userId, int roleId, Guid SampleId);
+        Task LogSampleHistory(string action, string message, int userId, int roleId, Guid sampleId, int? labTestId);
     }
 }

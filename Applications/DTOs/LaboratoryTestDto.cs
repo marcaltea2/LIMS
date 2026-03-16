@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Applications.Enums;
+using Domain.Entities;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System;
 using System.Collections.Generic;
@@ -91,6 +92,11 @@ namespace Applications.DTOs
         public DateTime? ModifiedDate { get; set; }
 
         // 🔗 Navigation properties
+        public SampleHistoryDto? LatestReturnHistory => SampleHistories?
+            .Where(h => h.Action == SampleHistoryActions.Returned.ToString())
+            .OrderByDescending(h => h.TimeStamp)
+            .FirstOrDefault();
+
         [ValidateNever]
         public virtual SampleDto Sample { get; set; }
         [ValidateNever]
@@ -108,6 +114,8 @@ namespace Applications.DTOs
 
         [Required(ErrorMessage = "Test Results is required is required.")]
         public virtual List<TestResultDto> TestResults { get; set; }
+        [ValidateNever]
+        public virtual List<SampleHistoryDto> SampleHistories { get; set; }
         [ValidateNever]
         public virtual UnitOfMeasureDto? UOM { get; set; }
         [ValidateNever]

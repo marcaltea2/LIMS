@@ -1,10 +1,13 @@
 ﻿let approversImagePromise = null;
 let approversImagesLoaded = false;
+let returnModal = new bootstrap.Modal(document.getElementById('labTestReturnRemarksModal'));
 
 $(document).ready(function () {
     var labTestId = $('#content').data('labtestid');
     var archived = $('#content').data('archived');
     let cachedLabTestData = null;
+
+
 
     $.ajax({
         url: labTestGetLabTestUrl,
@@ -140,11 +143,15 @@ $(document).ready(function () {
     });
 
     $("#returnBtn").on("click", function () {
-        const $btn = $(this);
+        $("#labTestReturnRemarksModalLabel").text("Return Laboratory Test");
+        returnModal.show();
+    });
 
-        /*$("#labTestReturnRemarksModal").modal("show");*/
+    $("#returnLabTestForm").on("submit", function (e) {
+        e.preventDefault();
+
+        const $btn = $("#btnReturnRemarks");
         updateLabTest("Return", labTestId, $btn)
-
     });
 });
 
@@ -169,6 +176,7 @@ function renderLabTestDetails(vm) {
     $('#dateTested').val(getCurrentDateTimeLocal(dateTested));
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
+
 
     // Populate sample information
     if (labTest.sample) {
@@ -319,7 +327,7 @@ function formatDateTime(dateString) {
 function updateLabTest(action, labTestId, $btn) {
     var originalText = $btn.html();
     var returnUrl = $("#returnUrl").val() || dashboardUrl;
-
+    var remarks = $("#Remarks").val();
     // Show spinner + disable button
     $btn.prop("disabled", true).html(`
         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
@@ -337,6 +345,7 @@ function updateLabTest(action, labTestId, $btn) {
             data: JSON.stringify(data),
             success: function (response) {
                 if (response.success) {
+                    returnModal.hide();
                     Swal.fire({
                         title: "Success!",
                         text: response.message,
@@ -370,7 +379,7 @@ function updateLabTest(action, labTestId, $btn) {
     $.ajax({
         url: url,
         type: "POST",
-        data: { labTestId: labTestId },
+        data: { labTestId: labTestId, remarks: remarks },
         success: function (response) {
             if (response.success) {
                 if (action === "Certify" || action === "Approve" || action === "Return") {

@@ -60,6 +60,7 @@ namespace Applications.Services
             laboratoryTest.TestedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedDate = DateTime.UtcNow;
+            laboratoryTest.StatusId = 2;
 
             await _unitOfWork.Sample.UpdateStatus(laboratoryTest.SampleId, 2); // Tested
             _unitOfWork.LaboratoryTest.Add(laboratoryTest);
@@ -67,7 +68,7 @@ namespace Applications.Services
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(laboratoryTest.LabTestId, false, false) ?? new LaboratoryTest();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId);
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
@@ -96,13 +97,13 @@ namespace Applications.Services
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId);
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
                         
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
         }
 
-        public async Task<bool> ReturnLabTest(int id)
+        public async Task<bool> ReturnLabTest(int id, string remarks)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             var userRole = _httpContextAccessor.HttpContext?.User.GetUserRole();
@@ -110,8 +111,11 @@ namespace Applications.Services
             var result = await _unitOfWork.LaboratoryTest.ReturnLabTest(id, userId, userRole);
 
             if (result)
-            {
+            {   
+                var labTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false);
+
                 await _unitOfWork.Save();
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Returned.ToString(), remarks, labTest.SampleId, labTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/returnLabTest", "Laboratory Test has been returned.");
             }
 
@@ -128,6 +132,9 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
+                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Certified.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/CertifyLabTest", "Laboratory Test has been certified.");                
             }
 
@@ -144,6 +151,9 @@ namespace Applications.Services
             {
                 await _unitOfWork.Save();
 
+                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Approved.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/ApproveLabTest", "Laboratory Test has been approved.");
             }
 

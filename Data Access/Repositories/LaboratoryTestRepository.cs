@@ -213,7 +213,9 @@ namespace Data_Access.Repositories
             var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
+            var roles = (await multi.ReadAsync<Role>()).ToList();
             var testResults = (await multi.ReadAsync<TestResult>()).ToList();
+            var sampleHistories = (await multi.ReadAsync<SampleHistory>()).ToList();
 
 
             if (sample != null)
@@ -262,11 +264,20 @@ namespace Data_Access.Repositories
                 }
             }
 
+            if (sampleHistories != null)
+            {
+                foreach (var history in sampleHistories)
+                {
+                    history.User = users.FirstOrDefault(u => u.Id == history.UserId);
+                    history.Role = roles.FirstOrDefault(r => r.Id == history.RoleId);
+                }
+            }
+
             labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);
             labTest.ApprovedBy = users.FirstOrDefault(u => labTest.ApprovedById.HasValue && u.Id == labTest.ApprovedById.Value);
             labTest.TestedBy = users.FirstOrDefault(u => labTest.TestedById.HasValue && u.Id == labTest.TestedById.Value);
             labTest.TestResults = testResults;
-
+            labTest.SampleHistories = sampleHistories;
             return labTest;
         }
 

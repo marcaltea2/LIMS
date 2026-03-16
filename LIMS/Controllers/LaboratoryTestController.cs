@@ -197,9 +197,10 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
         [Authorize(Roles = $"{RoleNames.Certifier},{RoleNames.Approver}")]
         [HttpPost]
-        public async Task<IActionResult> Return(int labTestId)
+        public async Task<IActionResult> Return(int labTestId, string? remarks)
         {
-            var result = await _laboratoryTestService.ReturnLabTest(labTestId);
+
+            var result = await _laboratoryTestService.ReturnLabTest(labTestId, remarks);
             var data = await _laboratoryTestService.Get(labTestId);
             return Json(new { success = result, message = "Laboratory Test returned successfully.", data});
         }

@@ -22,17 +22,18 @@ namespace Data_Access.Repositories
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task LogSampleHistory(string action, string message, int userId, int roleId, Guid SampleId)
+        public async Task LogSampleHistory(string action, string? remarks, int userId, int roleId, Guid sampleId, int? labTestId)
         {
             var sampleHistory = new SampleHistory
             {
                 SampleHistoryId = Guid.NewGuid(),
-                SampleId = SampleId,
+                SampleId = sampleId,
+                LabTestId = labTestId,
                 Action = action,
                 UserId = userId,
                 RoleId = roleId,
                 TimeStamp = DateTime.UtcNow,
-                Remarks = message
+                Remarks = remarks
             };
 
             _db.SampleHistories.Add(sampleHistory);

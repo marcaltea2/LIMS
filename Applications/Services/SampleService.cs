@@ -54,12 +54,11 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
-
             var action = updatedSample.IsReturned
-                ? SampleHistoryActions.Returned.ToString() 
+                ? SampleHistoryActions.Returned.ToString()
                 : SampleHistoryActions.Received.ToString();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(action, updatedSample.Remarks, updatedSample.SampleId);
+            await _sampleHistoryLoggerService.LogSampleHistory(action, updatedSample.Remarks, updatedSample.SampleId, null);
             await _activityLoggerService.LogInfoAsync("Sample/UpdateStatus", "Request Sample for testing (Received/Returned) has been updated.");
 
             return _mapper.Map<SampleDto>(updatedSample);
@@ -104,6 +103,7 @@ namespace Applications.Services
             {
                 var updatedSample = await _unitOfWork.Sample.GetSample(sample.SampleId);
 
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Resubmitted.ToString(), updatedSample.Notes, updatedSample.SampleId, null);
                 return _mapper.Map<SampleDto>(updatedSample);
             }
 

@@ -8,6 +8,6 @@ namespace Applications.Interfaces
 {
     public interface ISampleHistoryLoggerService
     {
-        Task LogSampleHistory(string action, string message, Guid sampleId);
+        Task LogSampleHistory(string action, string message, Guid sampleId, int? labTestId);
     }
 }

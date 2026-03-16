@@ -40,6 +40,7 @@ namespace Applications.Mappings
             CreateMap<UnitOfMeasure, UnitOfMeasureDto>().ReverseMap();
             CreateMap<TestPropertyCategory, TestPropertyCategoryDto>().ReverseMap();
             CreateMap<TestPropertyMethod, TestPropertyMethodDto>().ReverseMap();
+            CreateMap<SampleHistory, SampleHistoryDto>().ReverseMap();
 
         }
     }
