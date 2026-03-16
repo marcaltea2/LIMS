@@ -309,6 +309,7 @@ function renderLabTestDetails(vm) {
             .data('labtestid', labTest.labTestId)
             .show();
 
+        $('#returnBtn').hide();
         if (userRole === Roles.Tester) {
             $('#updateBtn').show();
         }
