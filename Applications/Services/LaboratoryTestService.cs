@@ -92,7 +92,9 @@ namespace Applications.Services
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.ModifiedDate = DateTime.UtcNow;
             laboratoryTest.Sample.IsReturned = false; 
-            laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
+
+            if (dto.IsReturned)
+                 laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();

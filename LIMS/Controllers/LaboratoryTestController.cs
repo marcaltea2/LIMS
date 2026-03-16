@@ -205,9 +205,22 @@ namespace LIMS.Controllers
             return Json(new { success = result, message = "Laboratory Test returned successfully.", data});
         }
 
+        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Roles = RoleNames.Tester)]
+        [HttpPost]
+        public async Task<IActionResult> UpdateRemarks(int labTestId, string? remarks)
+        {
+            var data = await _laboratoryTestService.Get(labTestId);
+            data.Remarks = remarks;
+
+            var result = await _laboratoryTestService.Update(data);
+
+            return Json(new { success = result, message = "Laboratory Test updated successfully.", result });
+        }
+
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
         [Authorize(Roles = RoleNames.Admin)]
-        [HttpPost]
+        [HttpPost]  
         public async Task<IActionResult> Archive(int labTestId)
         {
             var result = await _laboratoryTestService.ArchiveLabTest(labTestId);

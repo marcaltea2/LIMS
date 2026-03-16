@@ -21,6 +21,9 @@ $(document).ready(function () {
             $('#content').show();
             renderLabTestDetails(data);
             cachedLabTestData = data.laboratoryTest;
+            if (data.userRole === Roles.Tester) {
+                $('#remarks').prop('readonly', false);
+            }
 
             approversImagePromise = loadUserImagesInBackground(data.laboratoryTest);
             approversImagePromise
@@ -147,11 +150,17 @@ $(document).ready(function () {
         returnModal.show();
     });
 
+    $("#updateBtn").on("click", function () {
+        const $btn = $(this);
+        var remarks = $("#remarks").val();
+        updateLabTest("UpdateRemarks", labTestId, $btn, remarks)
+    });
+
     $("#returnLabTestForm").on("submit", function (e) {
         e.preventDefault();
-
+        var remarks = $("#Remarks").val();
         const $btn = $("#btnReturnRemarks");
-        updateLabTest("Return", labTestId, $btn)
+        updateLabTest("Return", labTestId, $btn, remarks)
     });
 });
 
@@ -299,6 +308,11 @@ function renderLabTestDetails(vm) {
         $('#printBtn')
             .data('labtestid', labTest.labTestId)
             .show();
+
+        if (userRole === Roles.Tester) {
+            $('#updateBtn').show();
+        }
+
     }
 }
 function formatDate(dateString) {
@@ -324,10 +338,10 @@ function formatDateTime(dateString) {
     hours = String(hours).padStart(2, '0');
     return `${month}/${day}/${year} ${hours}:${minutes} ${ampm}`;
 }
-function updateLabTest(action, labTestId, $btn) {
+function updateLabTest(action, labTestId, $btn, remarks = null) {
     var originalText = $btn.html();
     var returnUrl = $("#returnUrl").val() || dashboardUrl;
-    var remarks = $("#Remarks").val();
+
     // Show spinner + disable button
     $btn.prop("disabled", true).html(`
         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
