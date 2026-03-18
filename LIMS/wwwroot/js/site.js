@@ -18,7 +18,7 @@ function getCurrentDateTimeLocal(currentDate = null) {
 // FUNCTION: Populate dropdown lists
 function populateDropdown(selector, list, selectedValue, valueField, textField, placeholder) {
     const $dropdown = $(selector);
-    $dropdown.empty().append(`<option value="">${placeholder}</option>`);
+    $dropdown.empty().append(`<option value="">-- ${placeholder} --</option>`);
 
     if (Array.isArray(list)) {
         $.each(list, function (i, item) {

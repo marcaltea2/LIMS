@@ -344,6 +344,7 @@
 
     $(document).on('change', '.producttype-select', function () {
         loadProducts($(this));
+        loadTestCategory($(this));
     });
 
     function loadProducts(productTypeDropdown, selectedProductId = null) {
@@ -358,7 +359,7 @@
         }
 
         $.ajax({
-            url: '/COC/GetProductsByProductType',
+            url: '/Product/GetProductsByProductId',
             type: 'GET',
             data: { productTypeId: productTypeId },
             success: function (response) {
@@ -367,15 +368,47 @@
                     Swal.fire("Error", "Failed to load sample details.", "error");
                     return;
                 }
-                const { products: result } = response;
+                const { data: result } = response;
 
-                populateDropdown("#ProductId", result, null, "value", "text", "Select Sample");
+                populateDropdown("#ProductId", result, null, "productId", "productName", "Select Sample");
             },
 
             error: function () {
                 Swal.fire("Error", "Unable to fetch sample details.", "error");
             }
 
+        });
+    }
+
+    function loadTestCategory(productTypeDropdown, selectedTestCategoryId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var testCategoryDropdown = row.find('.test-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            testCategoryDropdown.html('<option value="">-- Select Required Test --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load test category details.", "error");
+                    return;
+                }
+                const { data: result } = response;
+
+                populateDropdown("#TestPropertyCategoryId", result, null, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch test category details.", "error");
+            }
         });
     }
 

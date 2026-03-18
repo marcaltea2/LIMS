@@ -38,7 +38,10 @@ namespace Data_Access.Seeder
                         Permissions.ProductType.View,
                         Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
                         Permissions.Sample.View, Permissions.Sample.Edit,
-                        Permissions.LaboratoryTest.View
+                        Permissions.LaboratoryTest.View,
+                        Permissions.ProductType.View,
+                        Permissions.Product.View,
+                        Permissions.TestProperty.View
                     }
                 },
                 { RoleNames.Tester, new List<string>

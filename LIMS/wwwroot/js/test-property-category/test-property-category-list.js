@@ -5,7 +5,7 @@
         ajax: {
             url: listUrl,
             type: 'GET',
-            dataSrc: ''
+            dataSrc: 'data'
         },
         columns: [
             { data: 'testPropertyCategoryId', visible: false, searchable: false },

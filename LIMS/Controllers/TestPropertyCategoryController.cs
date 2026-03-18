@@ -31,7 +31,17 @@ namespace LIMS.Controllers
         public async Task<IActionResult> GetTestPropertyCategories()
         {
             var testPropertyCategories = await _testPropertyCategoryService.GetAll(includeProperties:"ProductType") ?? new List<TestPropertyCategoryDto>();
-            return Json(testPropertyCategories?.OrderBy(c => c.TestPropertyCategoryName));
+            var result = testPropertyCategories.OrderBy(t => t.TestPropertyCategoryName);
+            return Json(new {succecss = true, data = result});
+        }
+
+        [Authorize(Policy = Permissions.TestProperty.View)]
+        [HttpGet]
+        public async Task<IActionResult> GetTestPropertyCategoryByProductTypeId(int? productTypeId)
+        {
+            var testPropertyCategories = await _testPropertyCategoryService.GetAll(t => t.ProductTypeId == productTypeId, includeProperties: "ProductType") ?? new List<TestPropertyCategoryDto>();
+            var result = testPropertyCategories.OrderBy(t => t.TestPropertyCategoryName);
+            return Json(new { success = true, data = result });
         }
 
         [Authorize(Policy = Permissions.TestProperty.View)]

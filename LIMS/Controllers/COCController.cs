@@ -307,19 +307,6 @@ namespace LIMS.Controllers
             return Ok(NextCOCNumber);
         }
 
-        public async Task<IActionResult> GetProductsByProductType (int productTypeId)
-        {
-            var products = await _productService.GetAll(p => p.ProductTypeId == productTypeId) ?? new List<ProductDto>();
-
-            var result = products?.OrderBy(p => p.ProductName).Select(p => new SelectListItem
-            {
-                Value = p.ProductId.ToString(),
-                Text = p.ProductName
-            });
-
-            return Json( new { products = result, success = true } );
-        }
-
         private async Task<string> GenerateAndSavePdfAsync(ChainOfCustodyDto dto)
         {
             var pdfModel = ChainOfCustodyPdfFactory.Create(dto);
