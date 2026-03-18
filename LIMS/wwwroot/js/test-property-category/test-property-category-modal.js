@@ -30,7 +30,7 @@
 
         $("#testPropertyCategoryModalLabel").text("Add Category");
         $("#deleteTestPropertyCategoryBtn").hide();
-        $("#testPropertyCategoryId").val(0);
+        $("#TestPropertyCategoryId").val(0);
         testPropertyCategoryModal.show();
     });
 
@@ -122,7 +122,8 @@
 
                         row.data({
                             testPropertyCategoryId: response.data.testPropertyCategoryId,
-                            testPropertyCategoryName: response.data.testPropertyCategoryName ?? ""
+                            testPropertyCategoryName: response.data.testPropertyCategoryName,
+                            productType: response.data.productType
                         }).draw(false);
 
                         testPropertyCategoryModal.hide();
@@ -131,7 +132,8 @@
                         // Add new row
                         testPropertyCategoryTable.row.add({
                             testPropertyCategoryId: response.data.testPropertyCategoryId,
-                            testPropertyCategoryName: response.data.testPropertyCategoryName ?? "",
+                            testPropertyCategoryName: response.data.testPropertyCategoryName,
+                            productType: response.data.productType,
                         }).draw(false);
 
                         resettestPropertyCategoryForm();

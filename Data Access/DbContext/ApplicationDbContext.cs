@@ -177,6 +177,11 @@ namespace Data_Access.DbContext
             {
                 entity.Property(e => e.TestPropertyCategoryId)
                     .ValueGeneratedOnAdd();
+
+                entity.HasOne(p => p.ProductType)
+                    .WithMany()
+                    .HasForeignKey(p => p.ProductTypeId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             #endregion

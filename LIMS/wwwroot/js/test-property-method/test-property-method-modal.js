@@ -30,7 +30,7 @@
 
         $("#testPropertyMethodModalLabel").text("Add Method");
         $("#deleteTestPropertyMethodBtn").hide();
-        $("#testPropertyMethodId").val(0);
+        $("#TestPropertyMethodId").val(0);
         testPropertyMethodModal.show();
     });
 

@@ -30,7 +30,7 @@
 
         $("#productTypeModalLabel").text("Add Product Type");
         $("#deleteProductTypeBtn").hide();
-        $("#productTypeId").val(0);
+        $("#ProductTypeId").val(0);
         productTypeModal.show();
     });
 

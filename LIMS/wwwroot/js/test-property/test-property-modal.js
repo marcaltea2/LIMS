@@ -30,7 +30,7 @@
 
         $("#testPropertyModalLabel").text("Add Property");
         $("#deleteTestPropertyBtn").hide();
-        $("#testPropertyId").val(0);
+        $("#TestPropertyId").val(0);
         testPropertyModal.show();
     });
 

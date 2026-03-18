@@ -13,9 +13,9 @@ namespace Data_Access.Seeder
         public static void SeedTestPropertyCategory(ModelBuilder builder)
         {
             builder.Entity<TestPropertyCategory>().HasData(
-            new TestPropertyCategory { TestPropertyCategoryId = 1, TestPropertyCategoryName = "Automotive Oil" },
-            new TestPropertyCategory { TestPropertyCategoryId = 2, TestPropertyCategoryName = "Gear Oil" },
-            new TestPropertyCategory { TestPropertyCategoryId = 3, TestPropertyCategoryName = "Hydraulic Oil" }
+            new TestPropertyCategory { TestPropertyCategoryId = 1, TestPropertyCategoryName = "Automotive Typical", ProductTypeId = 10 },
+            new TestPropertyCategory { TestPropertyCategoryId = 2, TestPropertyCategoryName = "Hydraulic Typical", ProductTypeId = 10 },
+            new TestPropertyCategory { TestPropertyCategoryId = 3, TestPropertyCategoryName = "Industrial Typical", ProductTypeId = 10 }
              );
         }
     }

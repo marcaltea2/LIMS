@@ -38,6 +38,8 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
+            testPropertyCategory.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
+
             await _activityLoggerService.LogInfoAsync("Test Property Category/Save", $"Test Property Category {dto.TestPropertyCategoryName} has been created.");
 
             return _mapper.Map<TestPropertyCategoryDto>(testPropertyCategory);
@@ -56,6 +58,8 @@ namespace Applications.Services
             _unitOfWork.TestPropertyCategory.Update(testPropertyCategory);
 
             await _unitOfWork.Save();
+
+            testPropertyCategory.ProductType = (await _unitOfWork.ProductType.Get(pt => pt.ProductTypeId == dto.ProductTypeId))!;
 
             await _activityLoggerService.LogInfoAsync("Test Property Category/Update", $"Test Property Category {dto.TestPropertyCategoryName} has been updated.");
 

@@ -9,7 +9,14 @@
         },
         columns: [
             { data: 'testPropertyCategoryId', visible: false, searchable: false },
-            { data: 'testPropertyCategoryName', width: "100%", defaultContent: "" }
+            { data: 'testPropertyCategoryName', width: "50%" },
+            {
+                data: 'productType',
+                width: "50%",
+                render: function (data) {
+                    return data && data.productTypeName ? data.productTypeName : '';
+                }
+            }
 
         ],
         columnDefs: [

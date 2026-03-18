@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -14,6 +15,12 @@ namespace Applications.DTOs
         [StringLength(50, ErrorMessage = "Category Name cannot exceed 50 characters.")]
         [Display(Name = "Category Name")]
         public string TestPropertyCategoryName { get; set; }
+        [Required(ErrorMessage = "Product Type is required.")]
+        [Display(Name = "Product Type")]
+        public int ProductTypeId { get; set; }
         public bool IsActive { get; set; } = true;
+
+        [ValidateNever]
+        public virtual ProductTypeDto ProductType { get; set; }
     }
 }

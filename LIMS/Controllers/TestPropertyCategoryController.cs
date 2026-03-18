@@ -1,5 +1,6 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Applications.Services;
 using Domain.Constants;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -10,14 +11,18 @@ namespace LIMS.Controllers
     public class TestPropertyCategoryController : BaseController
     {
         private readonly ITestPropertyCategoryService _testPropertyCategoryService;
-        public TestPropertyCategoryController(ITestPropertyCategoryService testPropertyCategoryService)
+        private readonly IProductTypeService _productTypeService;
+        public TestPropertyCategoryController(ITestPropertyCategoryService testPropertyCategoryService, IProductTypeService productTypeService)
         {
             _testPropertyCategoryService = testPropertyCategoryService;
+            _productTypeService = productTypeService;
         }
 
         [Authorize(Policy = Permissions.TestProperty.View)]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            var productTypes = await _productTypeService.GetAll();
+            ViewBag.ProductTypes = productTypes?.OrderBy(t => t.ProductTypeName).ToList() ?? new List<ProductTypeDto>();
             return View();
         }
 
@@ -25,7 +30,7 @@ namespace LIMS.Controllers
         [HttpGet]
         public async Task<IActionResult> GetTestPropertyCategories()
         {
-            var testPropertyCategories = await _testPropertyCategoryService.GetAll() ?? new List<TestPropertyCategoryDto>();
+            var testPropertyCategories = await _testPropertyCategoryService.GetAll(includeProperties:"ProductType") ?? new List<TestPropertyCategoryDto>();
             return Json(testPropertyCategories?.OrderBy(c => c.TestPropertyCategoryName));
         }
 
@@ -33,7 +38,7 @@ namespace LIMS.Controllers
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var testPropertyCategory = await _testPropertyCategoryService.Get(c => c.TestPropertyCategoryId == id);
+            var testPropertyCategory = await _testPropertyCategoryService.Get(c => c.TestPropertyCategoryId == id, includeProperties:"ProductType");
             if (testPropertyCategory == null)
             {
                 return NotFound(new { message = "Test Property Category not found." });

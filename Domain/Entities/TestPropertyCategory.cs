@@ -13,6 +13,9 @@ namespace Domain.Entities
         [Key]
         public int TestPropertyCategoryId { get; set; }
         public string TestPropertyCategoryName { get; set; }
+        public int ProductTypeId { get; set; }
         public bool IsActive { get; set; } = true;
+
+        public ProductType ProductType { get; set; }
     }
 }
