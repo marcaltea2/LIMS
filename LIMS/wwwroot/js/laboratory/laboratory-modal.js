@@ -30,7 +30,7 @@
 
         $("#labLocationModalLabel").text("Add Laboratory");
         $("#deleteLabLocationBtn").hide();
-        $("#labLocationId").val(0);
+        $("#LabLocationId").val(0);
         labLocationModal.show();
     });
 
