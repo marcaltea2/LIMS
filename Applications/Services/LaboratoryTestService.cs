@@ -127,14 +127,17 @@ namespace Applications.Services
         public async Task<bool> CertifyLabTest(int id)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-
-           var result = await _unitOfWork.LaboratoryTest.CertifyLabTest(id, userId);
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+            var result = await _unitOfWork.LaboratoryTest.CertifyLabTest(id, userId);
 
             if (result)
             {
-                await _unitOfWork.Save();
+                if (laboratoryTest.ApprovedById == null)
+                {
+                    var approve = await _unitOfWork.LaboratoryTest.ApproveLabTest(id, userId);
+                }
 
-                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+                await _unitOfWork.Save();
 
                 await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Certified.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/CertifyLabTest", "Laboratory Test has been certified.");                
@@ -146,14 +149,12 @@ namespace Applications.Services
         public async Task<bool> ApproveLabTest(int id)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
             var result = await _unitOfWork.LaboratoryTest.ApproveLabTest(id, userId);
 
             if (result)
             {
                 await _unitOfWork.Save();
-
-                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
 
                 await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Approved.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/ApproveLabTest", "Laboratory Test has been approved.");
@@ -165,13 +166,14 @@ namespace Applications.Services
         public async Task<bool> ArchiveLabTest(int id)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
             var result = await _unitOfWork.LaboratoryTest.ArchiveLabTest(id, userId);
 
             if (result)
             {
                 await _unitOfWork.Save();
 
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Archived.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/ArchiveLabTest", "Laboratory Test has been archived.");
             }
 

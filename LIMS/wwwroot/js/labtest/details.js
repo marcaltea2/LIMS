@@ -7,8 +7,6 @@ $(document).ready(function () {
     var archived = $('#content').data('archived');
     let cachedLabTestData = null;
 
-
-
     $.ajax({
         url: labTestGetLabTestUrl,
         type: 'GET',
@@ -123,9 +121,6 @@ $(document).ready(function () {
             case Roles.Approver:
                 updateLabTest("Approve", labTestId, $btn);
                 break;
-            //case Roles.Client:
-            //    window.location.href = `/LaboratoryTest/Print?labTestId=${labTestId}`;
-            //    break;
         }
     });
 
@@ -158,7 +153,7 @@ $(document).ready(function () {
 
     $("#returnLabTestForm").on("submit", function (e) {
         e.preventDefault();
-        var remarks = $("#Remarks").val();
+        var remarks = $("#returnRemarks").val();
         const $btn = $("#btnReturnRemarks");
         updateLabTest("Return", labTestId, $btn, remarks)
     });
@@ -310,10 +305,6 @@ function renderLabTestDetails(vm) {
             .show();
 
         $('#returnBtn').hide();
-        if (userRole === Roles.Tester) {
-            $('#updateBtn').show();
-        }
-
     }
 }
 function formatDate(dateString) {

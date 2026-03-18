@@ -16,5 +16,7 @@ namespace Applications.Enums
         Certified,          
         Approved,         
         Updated,           
+        Archived,
+        Unarchived,
     }
 }

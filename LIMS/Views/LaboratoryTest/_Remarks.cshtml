@@ -11,16 +11,12 @@
             </div>
 
             <form id="returnLabTestForm" method="post" novalidate>
-                @Html.AntiForgeryToken()
-                <input type="hidden" asp-for="LabTestId" />
-                <input type="hidden" asp-for="SampleId" />
 
                 <div class="modal-body">
                     <div class="row mb-3">
                         <div class="col-md-12">
-                            <label asp-for="Remarks" class="font-weight-normal small-label">Remarks</label>
-                            <textarea asp-for="Remarks" placeholder="Describe what needs to be corrected before resubmission..." class="form-control form-control-sm return-remarks" rows="4" data-required="true"></textarea>
-                            <span asp-validation-for="Remarks" class="text-danger small"></span>
+                            <label id="returnRemarksLabel" class="font-weight-normal small-label">Remarks</label>
+                            <textarea id="returnRemarks" placeholder="Describe what needs to be corrected before resubmission..." class="form-control form-control-sm return-remarks" rows="4" data-required="true"></textarea>
                         </div>
                     </div>
                 </div>

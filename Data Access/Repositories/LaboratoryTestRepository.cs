@@ -66,6 +66,9 @@ namespace Data_Access.Repositories
             existingLabTest.IsReturned = entity.Sample.IsReturned;
             existingLabTest.StatusId = entity.Sample.StatusId;
 
+            existingLabTest.CertifiedById = entity.CertifiedById;
+            existingLabTest.ApprovedById = entity.ApprovedById;
+
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
             return existingLabTest;
@@ -79,7 +82,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.StatusId = 6; // 6 - Sample Returned
+            existingLabTest.StatusId = 6; // Sample returned lab test status
+            existingLabTest.StatusId = 6; // Sample Returned sample status
             existingLabTest.IsReturned = true;
             existingLabTest.ReturnedById = userId;
             existingLabTest.DateReturned = DateTime.UtcNow;
@@ -102,7 +106,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 3; // Certified
+            existingLabTest.StatusId = 3; // For approval lab test status
+            existingLabTest.Sample.StatusId = 3; // For approval sample status
             existingLabTest.IsCertified = true;
             existingLabTest.CertifiedById = userId;
             existingLabTest.DateCertified = DateTime.UtcNow;
@@ -118,7 +123,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 4; // Approved
+            existingLabTest.StatusId = 4; // Approved lab test status
+            existingLabTest.Sample.StatusId = 4; // Approved sample status
             existingLabTest.IsApproved = true;
             existingLabTest.ApprovedById = userId;
             existingLabTest.DateApproved = DateTime.UtcNow;
@@ -134,7 +140,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 5; // Archived
+            existingLabTest.StatusId = 5; // Archived lab test status
+            existingLabTest.Sample.StatusId = 5; // Archived sample status
             existingLabTest.IsArchived = true;
             existingLabTest.ModifiedBy = userId;
             existingLabTest.ModifiedDate = DateTime.UtcNow;

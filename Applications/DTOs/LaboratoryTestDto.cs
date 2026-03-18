@@ -50,9 +50,9 @@ namespace Applications.DTOs
         [Display(Name = "Date Certified")]
         public DateTime? DateCertified { get; set; }
 
-        [Required(ErrorMessage = "Approver is required.")]
+        //[Required(ErrorMessage = "Approver is required.")]
         [Display(Name = "Approved By")]
-        public int ApprovedById { get; set; }
+        public int? ApprovedById { get; set; }
 
         [DataType(DataType.Date)]
         [Display(Name = "Date Approved")]
