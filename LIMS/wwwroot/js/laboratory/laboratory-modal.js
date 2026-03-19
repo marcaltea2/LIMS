@@ -24,6 +24,18 @@
         $.validator.unobtrusive.parse(form);
     }
 
+    $('#btnDeleteLogo').click(function () {
+        // Hide the preview
+        $('#logoPreviewContainer').hide();
+        $('#logoPreview').attr('src', '#');
+
+        // Clear the file input
+        $('input[name="Logo"]').val('');
+
+        // Clear the hidden LogoPath so backend knows it was removed
+        $('#LogoPath').val('');
+    });
+
     // Open modal for Add
     $("#addLabLocationBtn").on("click", function () {
         resetlabLocationForm();
