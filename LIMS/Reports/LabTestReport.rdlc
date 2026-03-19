@@ -1313,7 +1313,7 @@
                   <Value>=First(Fields!SampledDate.Value, "Sample")</Value>
                   <Style>
                     <FontFamily>Calibri</FontFamily>
-                    <Format>dd-MMM-yy</Format>
+                    <Format>dd-MMM-yy hh:mm tt</Format>
                   </Style>
                 </TextRun>
               </TextRuns>
@@ -1385,7 +1385,7 @@
                   <Value>=First(Fields!DateTested.Value, "LaboratoryTest")</Value>
                   <Style>
                     <FontFamily>Calibri</FontFamily>
-                    <Format>dd-MMM-yy</Format>
+                    <Format>dd-MMM-yy hh:mm tt</Format>
                   </Style>
                 </TextRun>
               </TextRuns>
@@ -1411,6 +1411,21 @@
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
+        <Image Name="Image7">
+          <Source>Database</Source>
+          <Value>=First(Fields!Logo.Value, "LabLocation")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Left>7.11597in</Left>
+          <Height>0.59055in</Height>
+          <Width>0.6581in</Width>
+          <ZIndex>28</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
       </ReportItems>
       <Style>
         <Border>
@@ -2635,6 +2650,26 @@
         <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
         <rd:SchemaPath>C:\Program Files\Developments\LIMS2\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
         <rd:TableName>Client</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="LabLocation">
+      <Query>
+        <DataSourceName>LaboratoryTestDs</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Logo">
+          <DataField>Logo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
+        <rd:SchemaPath>C:\Program Files (x86)\Developments\LIMS\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
+        <rd:TableName>LabLocation</rd:TableName>
         <rd:TableAdapterFillMethod />
         <rd:TableAdapterGetDataMethod />
         <rd:TableAdapterName />

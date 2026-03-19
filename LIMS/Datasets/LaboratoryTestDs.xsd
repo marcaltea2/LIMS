@@ -63,10 +63,9 @@
               <xs:element name="PRCLicenseNo" msdata:Caption="PRC License No." msprop:Generator_ColumnPropNameInTable="PRCLicenseNoColumn" msprop:Generator_ColumnPropNameInRow="PRCLicenseNo" msprop:Generator_UserColumnName="PRCLicenseNo" msprop:Generator_ColumnVarNameInTable="columnPRCLicenseNo" type="xs:string" minOccurs="0" />
               <xs:element name="FullName" msdata:Caption="Fullname" msprop:Generator_ColumnPropNameInTable="FullNameColumn" msprop:Generator_ColumnPropNameInRow="FullName" msprop:Generator_UserColumnName="FullName" msprop:Generator_ColumnVarNameInTable="columnFullName" type="xs:string" minOccurs="0" />
               <xs:element name="LabLocationId" msprop:Generator_ColumnPropNameInTable="LabLocationIdColumn" msprop:Generator_ColumnPropNameInRow="LabLocationId" msprop:Generator_UserColumnName="LabLocationId" msprop:Generator_ColumnVarNameInTable="columnLabLocationId" type="xs:int" minOccurs="0" />
-				<xs:element name="PRCSeal" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-				<xs:element name="ESignature" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-
-			</xs:sequence>
+              <xs:element name="PRCSeal" msprop:Generator_ColumnPropNameInTable="PRCSealColumn" msprop:Generator_ColumnPropNameInRow="PRCSeal" msprop:Generator_UserColumnName="PRCSeal" msprop:Generator_ColumnVarNameInTable="columnPRCSeal" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="ESignature" msprop:Generator_ColumnPropNameInTable="ESignatureColumn" msprop:Generator_ColumnPropNameInRow="ESignature" msprop:Generator_UserColumnName="ESignature" msprop:Generator_ColumnVarNameInTable="columnESignature" type="xs:base64Binary" minOccurs="0" />
+            </xs:sequence>
           </xs:complexType>
         </xs:element>
         <xs:element name="CertifiedBy" msprop:Generator_RowEvHandlerName="CertifiedByRowChangeEventHandler" msprop:Generator_RowDeletedName="CertifiedByRowDeleted" msprop:Generator_RowDeletingName="CertifiedByRowDeleting" msprop:Generator_RowEvArgName="CertifiedByRowChangeEvent" msprop:Generator_TablePropName="CertifiedBy" msprop:Generator_RowChangedName="CertifiedByRowChanged" msprop:Generator_UserTableName="CertifiedBy" msprop:Generator_RowChangingName="CertifiedByRowChanging" msprop:Generator_RowClassName="CertifiedByRow" msprop:Generator_TableClassName="CertifiedByDataTable" msprop:Generator_TableVarName="tableCertifiedBy">
@@ -78,10 +77,9 @@
               <xs:element name="LastName" msprop:Generator_ColumnPropNameInTable="LastNameColumn" msprop:Generator_ColumnPropNameInRow="LastName" msprop:Generator_UserColumnName="LastName" msprop:Generator_ColumnVarNameInTable="columnLastName" type="xs:string" minOccurs="0" />
               <xs:element name="PRCLicenseNo" msdata:Caption="PRC License No." msprop:Generator_ColumnPropNameInTable="PRCLicenseNoColumn" msprop:Generator_ColumnPropNameInRow="PRCLicenseNo" msprop:Generator_UserColumnName="PRCLicenseNo" msprop:Generator_ColumnVarNameInTable="columnPRCLicenseNo" type="xs:string" minOccurs="0" />
               <xs:element name="FullName" msprop:Generator_ColumnPropNameInTable="FullNameColumn" msprop:Generator_ColumnPropNameInRow="FullName" msprop:Generator_UserColumnName="FullName" msprop:Generator_ColumnVarNameInTable="columnFullName" type="xs:string" minOccurs="0" />
-				<xs:element name="PRCSeal" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-				<xs:element name="ESignature" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-
-			</xs:sequence>
+              <xs:element name="PRCSeal" msprop:Generator_ColumnPropNameInTable="PRCSealColumn" msprop:Generator_ColumnPropNameInRow="PRCSeal" msprop:Generator_UserColumnName="PRCSeal" msprop:Generator_ColumnVarNameInTable="columnPRCSeal" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="ESignature" msprop:Generator_ColumnPropNameInTable="ESignatureColumn" msprop:Generator_ColumnPropNameInRow="ESignature" msprop:Generator_UserColumnName="ESignature" msprop:Generator_ColumnVarNameInTable="columnESignature" type="xs:base64Binary" minOccurs="0" />
+            </xs:sequence>
           </xs:complexType>
         </xs:element>
         <xs:element name="ApprovedBy" msprop:Generator_RowEvHandlerName="ApprovedByRowChangeEventHandler" msprop:Generator_RowDeletedName="ApprovedByRowDeleted" msprop:Generator_RowDeletingName="ApprovedByRowDeleting" msprop:Generator_RowEvArgName="ApprovedByRowChangeEvent" msprop:Generator_TablePropName="ApprovedBy" msprop:Generator_RowChangedName="ApprovedByRowChanged" msprop:Generator_UserTableName="ApprovedBy" msprop:Generator_RowChangingName="ApprovedByRowChanging" msprop:Generator_RowClassName="ApprovedByRow" msprop:Generator_TableClassName="ApprovedByDataTable" msprop:Generator_TableVarName="tableApprovedBy">
@@ -93,10 +91,9 @@
               <xs:element name="LastName" msprop:Generator_ColumnPropNameInTable="LastNameColumn" msprop:Generator_ColumnPropNameInRow="LastName" msprop:Generator_UserColumnName="LastName" msprop:Generator_ColumnVarNameInTable="columnLastName" type="xs:string" minOccurs="0" />
               <xs:element name="PRCLicenseNo" msdata:Caption="PRC License No." msprop:Generator_ColumnPropNameInTable="PRCLicenseNoColumn" msprop:Generator_ColumnPropNameInRow="PRCLicenseNo" msprop:Generator_UserColumnName="PRCLicenseNo" msprop:Generator_ColumnVarNameInTable="columnPRCLicenseNo" type="xs:string" minOccurs="0" />
               <xs:element name="FullName" msprop:Generator_ColumnPropNameInTable="FullNameColumn" msprop:Generator_ColumnPropNameInRow="FullName" msprop:Generator_UserColumnName="FullName" msprop:Generator_ColumnVarNameInTable="columnFullName" type="xs:string" minOccurs="0" />
-				<xs:element name="PRCSeal" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-				<xs:element name="ESignature" msdata:DataType="System.Byte[], mscorlib" type="xs:base64Binary" minOccurs="0" />
-
-			</xs:sequence>
+              <xs:element name="PRCSeal" msprop:Generator_ColumnPropNameInTable="PRCSealColumn" msprop:Generator_ColumnPropNameInRow="PRCSeal" msprop:Generator_UserColumnName="PRCSeal" msprop:Generator_ColumnVarNameInTable="columnPRCSeal" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="ESignature" msprop:Generator_ColumnPropNameInTable="ESignatureColumn" msprop:Generator_ColumnPropNameInRow="ESignature" msprop:Generator_UserColumnName="ESignature" msprop:Generator_ColumnVarNameInTable="columnESignature" type="xs:base64Binary" minOccurs="0" />
+            </xs:sequence>
           </xs:complexType>
         </xs:element>
         <xs:element name="TestResults" msprop:Generator_RowEvHandlerName="TestResultsRowChangeEventHandler" msprop:Generator_RowDeletedName="TestResultsRowDeleted" msprop:Generator_RowDeletingName="TestResultsRowDeleting" msprop:Generator_RowEvArgName="TestResultsRowChangeEvent" msprop:Generator_TablePropName="TestResults" msprop:Generator_RowChangedName="TestResultsRowChanged" msprop:Generator_UserTableName="TestResults" msprop:Generator_RowChangingName="TestResultsRowChanging" msprop:Generator_RowClassName="TestResultsRow" msprop:Generator_TableClassName="TestResultsDataTable" msprop:Generator_TableVarName="tableTestResults">
@@ -121,6 +118,13 @@
               <xs:element name="ClientType" msprop:Generator_ColumnPropNameInTable="ClientTypeColumn" msprop:Generator_ColumnPropNameInRow="ClientType" msprop:Generator_UserColumnName="ClientType" msprop:Generator_ColumnVarNameInTable="columnClientType" type="xs:string" minOccurs="0" />
               <xs:element name="PhoneNo" msprop:Generator_ColumnPropNameInTable="PhoneNoColumn" msprop:Generator_ColumnPropNameInRow="PhoneNo" msprop:Generator_UserColumnName="PhoneNo" msprop:Generator_ColumnVarNameInTable="columnPhoneNo" type="xs:string" minOccurs="0" />
               <xs:element name="FaxNo" msprop:Generator_ColumnPropNameInTable="FaxNoColumn" msprop:Generator_ColumnPropNameInRow="FaxNo" msprop:Generator_UserColumnName="FaxNo" msprop:Generator_ColumnVarNameInTable="columnFaxNo" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="LabLocation" msprop:Generator_RowEvHandlerName="LabLocationRowChangeEventHandler" msprop:Generator_RowDeletedName="LabLocationRowDeleted" msprop:Generator_RowDeletingName="LabLocationRowDeleting" msprop:Generator_RowEvArgName="LabLocationRowChangeEvent" msprop:Generator_TablePropName="LabLocation" msprop:Generator_RowChangedName="LabLocationRowChanged" msprop:Generator_RowChangingName="LabLocationRowChanging" msprop:Generator_TableClassName="LabLocationDataTable" msprop:Generator_RowClassName="LabLocationRow" msprop:Generator_TableVarName="tableLabLocation" msprop:Generator_UserTableName="LabLocation">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Logo" msprop:Generator_ColumnPropNameInRow="Logo" msprop:Generator_ColumnPropNameInTable="LogoColumn" msprop:Generator_ColumnVarNameInTable="columnLogo" msprop:Generator_UserColumnName="Logo" type="xs:base64Binary" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
