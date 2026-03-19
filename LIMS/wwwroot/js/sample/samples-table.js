@@ -20,6 +20,19 @@
             { data: 'quantity' },
             { data: 'testedBy' },
             { data: 'requestedBy' },
+            {
+                data: 'dateApproved', width: "10%",
+                render: function (data) {
+                    if (!data) return '';
+
+                    let date = new Date(data);
+                    let day = String(date.getDate()).padStart(2, '0');
+                    let month = date.toLocaleString('en-US', { month: 'short' });
+                    let year = String(date.getFullYear()).slice(-2);
+
+                    return `${day}-${month}-${year}`;
+                }
+            },
             { data: 'status' }
         ],
         columnDefs: [
@@ -63,10 +76,18 @@
         samplesTable.column(3).visible(false); // hide LTR
         samplesTable.column(2).visible(true);  // show COC
         samplesTable.column(9).visible(false);
+
     } else {
         samplesTable.column(2).visible(true); // hide COC
         samplesTable.column(3).visible(true);  // show LTR
         samplesTable.column(9).visible(true);
+    }
+
+    if (category === "ApprovedReports") {
+        samplesTable.column(11).visible(true);
+    }
+    else {
+        samplesTable.column(11).visible(false);
     }
 
     $("#samples-table").on("click", "tr", function () {
