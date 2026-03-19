@@ -6,6 +6,8 @@
 }
 
 $(document).ready(function () {
+    initSelect2();
+
     $("#tblProperties tbody").sortable({
         helper: function (e, ui) {
             ui.children().each(function () {
@@ -235,7 +237,7 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
             }
 
             const { data: result } = response;
-
+            initSelect2();
             populateDropdown(
                 "#ddlTestProperty",
                 result,
@@ -248,5 +250,30 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
         error: function () {
             Swal.fire("Error", "Unable to fetch test property details.", "error");
         }
+    });
+}
+function initSelect2() {
+    $("#ddlTestProperty").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Test Property --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
+    });
+
+    $("#ddlCategory").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Test Category --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
+    });
+
+    $("#ddlProductType").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Sample Type --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
     });
 }
