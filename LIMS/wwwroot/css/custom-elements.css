@@ -1,4 +1,38 @@
-﻿/* Table compact spacing */
+﻿/*rush tat command regular tat selection*/
+.radio-as-checkbox {
+    border-radius: 0.25em !important;
+}
+#samples-table tbody tr {
+    position: relative;
+}
+
+/* 🔥 Fire Alert Badge */
+.tat-warning-cell::before {
+    content: "🔥";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    line-height: 1;
+    background: radial-gradient(circle at center, #ffb347 0%, #ff3c00 60%, #b30000 100% );
+    border-radius: 50%;
+    /* 🔴 red glow shadow */
+    box-shadow: 0 0 4px #ff3c00, 0 0 8px rgba(255, 0, 0, 0.6), 0 0 12px rgba(255, 0, 0, 0.4);
+    z-index: 999;
+    pointer-events: none;
+}
+
+
+.tat-warning-cell {
+    position: relative;
+    overflow: visible !important;
+}
+/* Table compact spacing */
 table.table td, table.table th {
     padding: 0.25rem !important; /* Tighter cell padding */
     vertical-align: middle;

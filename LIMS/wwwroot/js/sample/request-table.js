@@ -17,23 +17,53 @@
             { data: 'sampleSource' },
             { data: 'quantity' },
             { data: 'requestedBy' },
-            { data: 'requestStatus' },
-            { data: 'remarks' }
+            { data: 'status' },
+            { data: 'notes' }
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
+                targets: 2,
+                render: function (data, type, row) {
+                    if (!row.isRegularTAT) {
+                        return '🔥 ' + data;
+                    }
+                    return data;
+                }
+            },
+            {
+                //targets: 3,
+                //type: 'date',
+                //render: function (data, type, row) {
+                //    if (type === 'display') {
+                //        return new Date(data).toLocaleDateString('en-US');
+                //    }
+                //    return data;
+                //}
+
                 targets: 3,
                 type: 'date',
                 render: function (data, type, row) {
-                    if (type === 'display') {
-                        return new Date(data).toLocaleDateString('en-US');
+                    if (type === 'display' && data) {
+                        return new Date(data).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
                     }
                     return data;
                 }
             }
         ],
         createdRow: function (row, data, dataIndex) {
+            //if (!data.isRegularTAT) {
+            //    $('td:eq(0)', row).addClass('tat-warning-cell');
+
+            //}
+
             if (data.isReturned) {
                 $(row).css('background-color', '#ffcccc');
             }
@@ -43,6 +73,7 @@
             else if (data.isReceived) {
                 $(row).css('background-color', '#ccffcc');
             }
+
         },
         ordering: false,
         responsive: false,
@@ -79,10 +110,14 @@
                     // Product Name
                     $('input[name="Product.ProductName"]').val(sample.product?.productName ?? sample.productName ?? '');
 
+                    // TAT Type
+                    $('input[name="ChainOfCustody.IsRegularTAT"]').val(sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
+
                     // Sampled Date
                     if (sample.sampledDate) {
                         const date = new Date(sample.sampledDate);
-                        $('input[name="SampledDate"]').val(date.toISOString().split('T')[0]);
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('input[name="SampledDate"]').val(formattedDate);
                     } else {
                         $('input[name="SampledDate"]').val('');
                     }
@@ -91,7 +126,8 @@
                     $('#IsReceived').prop('checked', sample.isReceived).trigger('change');
                     if (sample.dateReceived) {
                         const date = new Date(sample.dateReceived);
-                        $('#DateReceived').val(date.toISOString().slice(0, 16));
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('#DateReceived').val(formattedDate);
                     } else {
                         $('#DateReceived').val('');
                     }
@@ -100,7 +136,8 @@
                     $('#IsReturned').prop('checked', sample.isReturned).trigger('change');
                     if (sample.dateReturned) {
                         const date = new Date(sample.dateReturned);
-                        $('#DateReturned').val(date.toISOString().slice(0, 16));
+                        const formattedDate = getCurrentDateTimeLocal(date);
+                        $('#DateReturned').val(formattedDate);
                     } else {
                         $('#DateReturned').val('');
                     }
@@ -303,6 +340,78 @@
         });
     });
 
+    // Populate products based on selected product type
+
+    $(document).on('change', '.producttype-select', function () {
+        loadProducts($(this));
+        loadTestCategory($(this));
+    });
+
+    function loadProducts(productTypeDropdown, selectedProductId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var productDropdown = row.find('.product-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            productDropdown.html('<option value="">-- Select Product --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/Product/GetProductsByProductId',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load sample details.", "error");
+                    return;
+                }
+                const { data: result } = response;
+
+                populateDropdown("#ProductId", result, null, "productId", "productName", "Select Sample");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch sample details.", "error");
+            }
+
+        });
+    }
+
+    function loadTestCategory(productTypeDropdown, selectedTestCategoryId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var testCategoryDropdown = row.find('.test-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            testCategoryDropdown.html('<option value="">-- Select Required Test --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load test category details.", "error");
+                    return;
+                }
+                const { data: result } = response;
+
+                populateDropdown("#TestPropertyCategoryId", result, null, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch test category details.", "error");
+            }
+        });
+    }
+
     // FUNCTION: Load sample data
     function loadClientSample(sampleId) {
         const url = `${samplesGetClientSampleUrl}/${sampleId}`;
@@ -316,10 +425,12 @@
                     return;
                 }
 
-                const { data: sample, products, requiredTest } = response;
+                const { data: sample, products, testPropertyCategories, unitOfMeasures, productTypes } = response;
 
-                populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Product");
-                populateDropdown("#RequiredTestId", requiredTest, sample.requiredTestId, "testId", "testName", "Select Test");
+                populateDropdown("#ProductId", products, sample.productId, "productId", "productName", "Select Sample");
+                populateDropdown("#ProductTypeId", productTypes, sample.product.productTypeId, "productTypeId", "productTypeName", "Select Sample Type");
+                populateDropdown("#TestPropertyCategoryId", testPropertyCategories, sample.testPropertyCategoryId, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
+                populateDropdown("#UomId", unitOfMeasures, sample.uomId, "unitOfMeasureId", "unitOfMeasureName", "Select Unit Of Measure");
 
                 fillSampleForm(sample);
                 $("#clientSampleModal").modal("show");
@@ -330,31 +441,18 @@
         });
     }
 
-    // FUNCTION: Populate dropdown lists
-    function populateDropdown(selector, list, selectedValue, valueField, textField, placeholder) {
-        const $dropdown = $(selector);
-        $dropdown.empty().append(`<option value="">${placeholder}</option>`);
-
-        if (Array.isArray(list)) {
-            $.each(list, function (i, item) {
-                $dropdown.append(
-                    $("<option>", {
-                        value: item[valueField],
-                        text: item[textField],
-                        selected: item[valueField] === selectedValue
-                    })
-                );
-            });
-        }
-    }
-
     // FUNCTION: Fill form fields
     function fillSampleForm(sample) {
+
+        const date = new Date(sample.sampledDate);
+        const formattedDate = getCurrentDateTimeLocal(date);
+
         $('input[name="SampleId"]').val(sample.sampleId);
         $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
         $('input[name="Quantity"]').val(sample.quantity ?? '');
         $('textarea[name="Notes"]').val(sample.notes ?? '');
-        $('input[name="SampledDate"]').val(sample.sampledDate?.split('T')[0]);
+        $('textarea[name="Remarks"]').val(sample.remarks ?? '');
+        $('input[name="SampledDate"]').val(formattedDate);
     }
 
     // FUNCTION: Submit (Re-submit Returned Sample)
@@ -369,7 +467,8 @@
         const formData = {
             SampleId: $modal.find('input[name="SampleId"]').val(),
             ProductId: $modal.find("#ProductId").val(),
-            RequiredTestId: $modal.find("#RequiredTestId").val(),
+            testPropertyCategoryId: $modal.find("#TestPropertyCategoryId").val(),
+            UomId: $modal.find("#UomId").val(),
             SampleSource: $modal.find('input[name="SampleSource"]').val(),
             Quantity: $modal.find('input[name="Quantity"]').val(),
             SampledDate: $modal.find('input[name="SampledDate"]').val(),
@@ -476,7 +575,6 @@
             }
         });
     }
-
 
     // EVENT: Button click to resubmit
     $("#btnClientResubmit").on("click", submitClientSample);

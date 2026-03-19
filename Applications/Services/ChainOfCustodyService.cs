@@ -32,6 +32,11 @@ namespace Applications.Services
         {
             dto.Client = null;
 
+            foreach (var sample in dto.Samples)
+            {
+                sample.Product = null;
+            }
+
             var chainOfCustody = _mapper.Map<ChainOfCustody>(dto);
             chainOfCustody.Client = null;
             chainOfCustody.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
@@ -54,6 +59,12 @@ namespace Applications.Services
         public async Task<ChainOfCustodyDto> Update(ChainOfCustodyDto dto)
         {
             dto.Client = null;
+
+            foreach (var sample in dto.Samples)
+            {
+                sample.Product = null;
+            }
+
 
             var chainOfCustody = _mapper.Map<ChainOfCustody>(dto);
 
@@ -151,7 +162,7 @@ namespace Applications.Services
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
-                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
+                sb.AppendLine($"<td>{sample.TestPropertyCategory.TestPropertyCategoryName}</td>");
                 sb.AppendLine($"<td>{sample.Notes}</td>");
                 sb.AppendLine("</tr>");
             }
@@ -233,7 +244,7 @@ namespace Applications.Services
                 sb.AppendLine($"<td>{sample.SampleSource}</td>");
                 sb.AppendLine($"<td>{sample.SampledDate.ToString("dd-MMM-yy")}</td>");
                 sb.AppendLine($"<td>{sample.Quantity}</td>");
-                sb.AppendLine($"<td>{sample.RequiredTest.TestName}</td>");
+                sb.AppendLine($"<td>{sample.TestPropertyCategory.TestPropertyCategoryName}</td>");
                 sb.AppendLine($"<td>{sample.Notes}</td>");
                 sb.AppendLine("</tr>");
             }
@@ -285,9 +296,9 @@ namespace Applications.Services
             }
         }
 
-        public async Task<string> GenerateCOCNumber()
+        public async Task<string> GenerateCOCNumber(string labLocationCode, string clientCode)
         {
-            return await _unitOfWork.ChainOfCustody.GenerateCOCNumber();
+            return await _unitOfWork.ChainOfCustody.GenerateCOCNumber(labLocationCode, clientCode);
         }
     }
 }

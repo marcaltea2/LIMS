@@ -9,5 +9,6 @@ namespace Domain.Interfaces
 {
     public interface IProductTypeRepository : IRepository<ProductType>
     {
+        void SoftRemove(ProductType entity);
     }
 }

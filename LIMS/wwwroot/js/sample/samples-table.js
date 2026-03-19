@@ -25,6 +25,15 @@
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
+                targets: 2,
+                render: function (data, type, row) {
+                    if (!row.isRegularTAT) {
+                        return '🔥 ' + data;
+                    }
+                    return data;
+                }
+            },
+            {
                 targets: 7,
                 type: 'date',
                 render: function (data, type, row) {
@@ -35,6 +44,13 @@
                 }
             }
         ],
+
+        createdRow: function (row, data, dataIndex) {
+
+            if (data.isReturned) {
+                $(row).css('background-color', '#ffcccc');
+            }
+        },
         ordering: false,
         responsive: false,
         pageLength: 10,
@@ -48,7 +64,7 @@
         samplesTable.column(2).visible(true);  // show COC
         samplesTable.column(9).visible(false);
     } else {
-        samplesTable.column(2).visible(false); // hide COC
+        samplesTable.column(2).visible(true); // hide COC
         samplesTable.column(3).visible(true);  // show LTR
         samplesTable.column(9).visible(true);
     }

@@ -29,6 +29,10 @@ namespace Domain.Interfaces
         ITestPropertyRepository TestProperty { get; }
         IProductTypeTemplateRepository ProductTypeTemplate { get; }
         IRequiredTestRepository RequiredTest { get; }
+        ITestPropertyMethodRepository TestPropertyMethod { get; }
+        ITestPropertyCategoryRepository TestPropertyCategory { get; }
+        IUnitOfMeasureRepository UnitOfMeasure { get; set; }
+        ISampleHistoryLoggerRepository SampleHistory { get; set; }
 
         Task Save();
     }

@@ -1,4 +1,5 @@
 ﻿using Applications.DTOs;
+using Applications.Enums;
 using Applications.Interfaces;
 using AutoMapper;
 using Common.Helpers;
@@ -22,18 +23,22 @@ namespace Applications.Services
         private readonly IActivityLoggerService _activityLoggerService;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IEmailService _emailService;
+        private readonly ISampleHistoryLoggerService _sampleHistoryLoggerService;
 
         public SampleService(IUnitOfWork unitOfWork, 
                              IMapper mapper, 
                              IActivityLoggerService activityLoggerService, 
                              IHttpContextAccessor httpContextAccessor,
-                             IEmailService emailService)
+                             IEmailService emailService,
+                             ISampleHistoryLoggerService sampleHistoryLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _activityLoggerService = activityLoggerService;
             _httpContextAccessor = httpContextAccessor;
             _emailService = emailService;
+            _activityLoggerService = activityLoggerService;
+            _sampleHistoryLoggerService = sampleHistoryLoggerService;
         }
 
         public async Task<SampleDto?> UpdateStatus(SampleDto sampleDto)
@@ -41,6 +46,7 @@ namespace Applications.Services
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             var sample = _mapper.Map<Sample>(sampleDto);
 
+            sample.StatusId = sample.IsReturned ? 6 : 1; // 6 - Sample Returned, 1 - In-transit
             sample.ReceivedById = sample.IsReceived ? userId : null;
             sample.ReturnedById = sample.IsReturned ? userId : null;
 
@@ -48,6 +54,11 @@ namespace Applications.Services
 
             await _unitOfWork.Save();
 
+            var action = updatedSample.IsReturned
+                ? SampleHistoryActions.Returned.ToString()
+                : SampleHistoryActions.Received.ToString();
+
+            await _sampleHistoryLoggerService.LogSampleHistory(action, updatedSample.Remarks, updatedSample.SampleId, null);
             await _activityLoggerService.LogInfoAsync("Sample/UpdateStatus", "Request Sample for testing (Received/Returned) has been updated.");
 
             return _mapper.Map<SampleDto>(updatedSample);
@@ -55,7 +66,7 @@ namespace Applications.Services
 
         public async Task<SampleDto?> Get(Guid sampleId)
         {
-            var sample = await _unitOfWork.Sample.Get(s => s.SampleId == sampleId, includeProperties:"Product");
+            var sample = await _unitOfWork.Sample.Get(s => s.SampleId == sampleId, includeProperties: "Product,ChainOfCustody");
 
             if (sample == null)
             {
@@ -92,6 +103,7 @@ namespace Applications.Services
             {
                 var updatedSample = await _unitOfWork.Sample.GetSample(sample.SampleId);
 
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Resubmitted.ToString(), updatedSample.Notes, updatedSample.SampleId, null);
                 return _mapper.Map<SampleDto>(updatedSample);
             }
 
@@ -114,7 +126,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Return Date:</strong> {sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}");
             sb.AppendLine("</p>");
@@ -180,7 +192,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Received Date:</strong> {sample?.DateReceived?.ToString("MMMM dd, yyyy") ?? ""}");
             sb.AppendLine("</p>");
@@ -249,7 +261,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Sample Source:</strong> {sample?.SampleSource ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Sampled:</strong> {sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Quantity:</strong> {sample?.Quantity.ToString() ?? ""}<br/>");
-            sb.AppendLine($"<strong>Test Required:</strong> {sample?.RequiredTest?.TestName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Test Required:</strong> {sample?.TestPropertyCategory?.TestPropertyCategoryName ?? ""}<br/>");
             sb.AppendLine($"<strong>Remarks:</strong> {sample?.Remarks ?? ""}<br/>");
             sb.AppendLine($"<strong>Re-Submitted Date:</strong> {DateTime.Now:MMMM dd, yyyy}");
             sb.AppendLine("</p>");

@@ -12,9 +12,11 @@ namespace Applications.Interfaces
 {
     public interface ILaboratoryTestService
     {
-        Task<LaboratoryTestDto> Save(LaboratoryTestDto dto);
+        Task<LaboratoryTestDto> Save(LaboratoryTestDto dto, string labLocationCode);
 
         Task<LaboratoryTestDto> Update(LaboratoryTestDto dto);
+
+        Task<bool> ReturnLabTest(int id, string remarks);
 
         Task<bool> CertifyLabTest(int id);
 
@@ -32,7 +34,9 @@ namespace Applications.Interfaces
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
 
         Task<ResultResponse> SendEmailLabTestCreated(LaboratoryTestDto labTest);
-
+        Task<ResultResponse> SendEmailLabTestReturnedToTester(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestReturnedToCertifier(LaboratoryTestDto labTest);
+        Task<ResultResponse> SendEmailLabTestResubmit(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestToCertify(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestToApprove(LaboratoryTestDto labTest);
         Task<ResultResponse> SendEmailLabTestCertified(LaboratoryTestDto labTest);

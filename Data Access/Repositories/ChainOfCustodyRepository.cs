@@ -81,7 +81,7 @@ namespace Data_Access.Repositories
                         CreatedDate = cocRow.CreatedDate,
                         ModifiedBy = cocRow.ModifiedBy,
                         ModifiedDate = cocRow.ModifiedDate,
-                        Client = new Client { ClientId = cocRow.ClientId, ClientName = cocRow.ClientName, ContactPerson = cocRow.ContactPerson, ClientType = cocRow.ClientType, PhoneNo = cocRow.PhoneNo, FaxNo = cocRow.FaxNo },
+                        Client = new Client { ClientId = cocRow.ClientId, ClientName = cocRow.ClientName, ContactPerson = cocRow.ContactPerson, ClientType = cocRow.ClientType, PhoneNo = cocRow.PhoneNo, FaxNo = cocRow.FaxNo, ClientAddress = cocRow.ClientAddress },
                         CreatedByUser = new User { Id = cocRow.CreatedUserId, UserName = cocRow.CreatedByUserName, FirstName = cocRow.CreatedByFirstName, MiddleInitial = cocRow.CreatedByMiddleInitial, LastName = cocRow.CreatedByLastName },
                         ModifiedByUser = cocRow.ModifiedUserId != null ? new User { Id = cocRow.ModifiedUserId, UserName = cocRow.ModifiedByUserName, FirstName = cocRow.ModifiedByFirstName, MiddleInitial = cocRow.ModifiedByMiddleInitial, LastName = cocRow.ModifiedByLastName } : null,
                         Samples = (await multi.ReadAsync<dynamic>()).Select(s => new Sample
@@ -91,6 +91,7 @@ namespace Data_Access.Repositories
                             ProductId = s.ProductId,
                             SampleSource = s.SampleSource,
                             SampledDate = s.SampledDate,
+                            UomId = s.UomId,
                             Quantity = s.Quantity,
                             Remarks = s.Remarks,
                             Notes = s.Notes,
@@ -100,11 +101,11 @@ namespace Data_Access.Repositories
                             IsReceived = s.IsReceived,
                             IsReturned = s.IsReturned,
                             ReceivedById = s.ReceivedById,
-                            RequiredTestId = s.RequiredTestId,
+                            TestPropertyCategoryId = s.TestPropertyCategoryId,
                             ReturnedById = s.ReturnedById,
                             Product = new Product { ProductId = s.ProductId, ProductCode = s.ProductCode, ProductName = s.ProductName, ProductTypeId = s.ProductTypeId, ProductType = new ProductType { ProductTypeId = s.ProductTypeId, ProductTypeName = s.ProductTypeName } },
                             SampleStatus = new SampleStatus { StatusId = s.StatusId, StatusName = s.StatusName },
-                            RequiredTest = s.TestId != null ? new RequiredTest { TestId = s.TestId, TestName = s.TestName } : null
+                            TestPropertyCategory = s.TestPropertyCategoryId != null ? new TestPropertyCategory { TestPropertyCategoryId = s.TestId, TestPropertyCategoryName = s.TestName } : null
                         }).ToList()
                     };
 
@@ -172,12 +173,11 @@ namespace Data_Access.Repositories
                 return result;
             }
         }
-
-        public async Task<string> GenerateCOCNumber()
+        public async Task<string> GenerateCOCNumber(string labLocationCode, string clientCode)
         {
             var year = DateTime.UtcNow.Year;
 
-            // Get the latest record for the current year
+            // Get the latest record for the same location, product type, and year
             var lastCOC = await _db.ChainOfCustodies
                 .Where(t => t.CreatedDate.Year == year)
                 .OrderByDescending(t => t.COCId)
@@ -188,16 +188,17 @@ namespace Data_Access.Repositories
 
             if (!string.IsNullOrEmpty(lastCOC))
             {
-                // Extract the sequence from the last COC number
-                var parts = lastCOC.Split('-'); // ["H", "2025", "C", "00001"]
+                // Extract the last sequence part
+                var parts = lastCOC.Split('-'); // e.g., ["LR", "2025", "L", "00001"]
                 if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
                 {
                     nextSeq = lastSeq + 1;
                 }
             }
 
-            // Format: H-2025-C-00001
-            return $"H-{year}-C-{nextSeq:D5}";
+            // Format: {Location}-{Year}-{ProductType}-{Sequence:00001}
+            var newCOC = $"{labLocationCode}-{year}-{clientCode}-{nextSeq:D5}";
+            return newCOC;
         }
 
         private async Task UpdateSamplesAsync(ChainOfCustody existingCOC, List<Sample> newSamples)
@@ -224,7 +225,7 @@ namespace Data_Access.Repositories
                 existingSample.SampleSource = updatedSample.SampleSource;
                 existingSample.SampledDate = updatedSample.SampledDate;
                 existingSample.Quantity = updatedSample.Quantity;
-                existingSample.RequiredTestId = updatedSample.RequiredTestId;
+                existingSample.TestPropertyCategoryId = updatedSample.TestPropertyCategoryId;
                 existingSample.Notes = updatedSample.Notes;
             }
 

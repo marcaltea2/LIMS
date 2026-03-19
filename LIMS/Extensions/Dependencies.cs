@@ -34,6 +34,7 @@ namespace LIMS.Extensions
             services.AddScoped<IUserService, UserService>();
 
             services.AddScoped<IActivityLoggerRepository, ActivityLoggerRepository>();
+            services.AddScoped<ISampleHistoryLoggerRepository, SampleHistoryLoggerRepository>();
             services.AddScoped<IActivityLoggerService, ActivityLoggerService>();
             services.AddScoped<IClientService, ClientService>();
             services.AddScoped<IProductService, ProductService>();
@@ -53,6 +54,11 @@ namespace LIMS.Extensions
             services.AddScoped<ITestPropertyService, TestPropertyService>();
             services.AddScoped<IProductTypeTemplateService, ProductTypeTemplateService>();
             services.AddScoped<IRequiredTestService, RequiredTestService>();
+            services.AddScoped<IFileStorageService, LocalFileStorageService>();
+            services.AddScoped<ITestPropertyMethodService, TestPropertyMethodService>();
+            services.AddScoped<ITestPropertyCategoryService, TestPropertyCategoryService>();
+            services.AddScoped<IUnitOfMeasureService, UnitOfMeasureService>();
+            services.AddScoped<ISampleHistoryLoggerService, SampleHistoryLoggerService>();
 
             services.AddScoped<IReportService, ReportService>();
             services.AddTransient<IEmailService, EmailService>();

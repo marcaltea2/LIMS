@@ -5,6 +5,8 @@
     ViewData["Title"] = (Model.ChainOfCustody == null || Model.ChainOfCustody.COCId == 0)
      ? "Add Chain of Custody"
      : "Edit Chain of Custody";
+
+    var isLocked = Model.ChainOfCustody.Samples.Any(s => s.IsReceived);
 }
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
@@ -25,21 +27,36 @@
 
         <div class="row mb-3">
             <div class="col-md-2">
-                <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label"></label>
+                <label asp-for="ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label" ></label>
                 <input asp-for="ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-6">
+            <div class="col-md-2">
+                <label asp-for="ChainOfCustody.CreatedByUser.FullName" class="form-label font-weight-normal small-label">Account Name</label>
+                <input asp-for="ChainOfCustody.CreatedByUser.FullName" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label asp-for="ChainOfCustody.Client.ClientAddress" class="form-label font-weight-normal small-label">Account Address</label>
+                <input asp-for="ChainOfCustody.Client.ClientAddress" class="form-control form-control-sm" readonly />
+            </div>
+            <div hidden class="col-md-6">
                 <label asp-for="ChainOfCustody.Client.ClientName" class="form-label font-weight-normal small-label"></label>
                 <input asp-for="ChainOfCustody.Client.ClientName" class="form-control form-control-sm" readonly />
             </div>
             <div class="col-md-2">
                 <label asp-for="ChainOfCustody.ORNumber" class="form-label font-weight-normal small-label"></label>
-                <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" />
+                <input asp-for="ChainOfCustody.ORNumber" class="form-control form-control-sm" disabled="@(isLocked)" />
+                <small class="text-muted" style="font-size: 0.7rem;"><i class="fas fa-info-circle"></i> For external customers only.</small>
             </div>
-            <div class="col-md-2">
-                <div class="form-check mt-4">
-                    <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input" type="checkbox" />
-                    <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
+            <div class="col-md-4">
+                <div class="d-flex gap-3 mt-1">
+                    <div class="form-check mt-4">
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="true" disabled="@(isLocked)" />
+                        <label asp-for="ChainOfCustody.IsRegularTAT" class="form-check-label small-label"></label>
+                    </div>
+                    <div class="form-check mt-4">
+                        <input asp-for="ChainOfCustody.IsRegularTAT" class="form-check-input radio-as-checkbox" type="radio" value="false" disabled="@(isLocked)" />
+                        <label class="form-check-label small-label">Rush TAT</label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -51,7 +68,7 @@
 
         <hr />
 
-        <div class="row mb-3">
+        <div hidden class="row mb-3">
             <div class="col-md-6">
                 <label asp-for="ChainOfCustody.Comments" class="form-label font-weight-normal small-label"></label>
                 <textarea asp-for="ChainOfCustody.Comments" class="form-control form-control-sm" rows="2"></textarea>
@@ -59,15 +76,21 @@
         </div>
         <div class="d-flex justify-content-between">
             <div>
-                @if (Model.ChainOfCustody?.COCId > 0)
+                @if (Model.ChainOfCustody.Samples.All(s => !s.IsReceived))
                 {
-                    <button type="button" class="btn btn-danger" id="btnDelete">
-                        <i class="fas fa-trash"></i> Delete
-                    </button>
+                    @if (Model.ChainOfCustody?.COCId > 0)
+                    {
+                        <button type="button" class="btn btn-danger" id="btnDelete">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    }
                 }
             </div>
             <div class="text-end">
-                <button type="submit" class="btn btn-primary">Save</button>
+                @if (!isLocked)
+                {
+                    <button type="submit" class="btn btn-primary">Save</button>
+                }
                 <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
             </div>
         </div>

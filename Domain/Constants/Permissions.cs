@@ -24,12 +24,36 @@ namespace Domain.Constants
             public const string Delete = "Permissions.Client.Delete";
         }
 
+        public static class Laboratory
+        {
+            public const string View = "Permissions.Laboratory.View";
+            public const string Add = "Permissions.Laboratory.Add";
+            public const string Edit = "Permissions.Laboratory.Edit";
+            public const string Delete = "Permissions.Laboratory.Delete";
+        }
+
         public static class Product
         {
             public const string View = "Permissions.Product.View";
             public const string Add = "Permissions.Product.Add";
             public const string Edit = "Permissions.Product.Edit";
             public const string Delete = "Permissions.Product.Delete";
+        }
+
+        public static class ProductType
+        {
+            public const string View = "Permissions.ProductType.View";
+            public const string Add = "Permissions.ProductType.Add";
+            public const string Edit = "Permissions.ProductType.Edit";
+            public const string Delete = "Permissions.ProductType.Delete";
+        }
+
+        public static class TestProperty
+        {
+            public const string View = "Permissions.TestProperty.View";
+            public const string Add = "Permissions.TestProperty.Add";
+            public const string Edit = "Permissions.TestProperty.Edit";
+            public const string Delete = "Permissions.TestProperty.Delete";
         }
 
         public static class ChainOfCustody

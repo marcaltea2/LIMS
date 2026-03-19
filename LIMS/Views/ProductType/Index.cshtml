@@ -1,0 +1,42 @@
+﻿@using Applications.DTOs
+@{
+    ViewData["Title"] = "Product Types";
+}
+<input type="hidden" id="list-id-url" value="@Url.Action("GetProductTypes", "ProductType")" />
+
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <button class="btn btn-primary" id="addProductTypeBtn"><i class="fas fa-plus"></i> Add Product Type</button>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <table id="product-types-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Code</th>
+                        <th>Name</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Upsert", new ProductTypeDto())
+
+@section Scripts {
+    <script>
+        const productTypeEditUrl = '@Url.Action("Edit", "ProductType")';
+        const productTypeSaveUrl = '@Url.Action("Save", "ProductType")';
+        const productTypeDeleteUrl = '@Url.Action("Delete", "ProductType")';
+    </script>
+    <script src="~/js/product-type/product-type-list.js" asp-append-version="true"></script>
+    <script src="~/js/product-type/product-type-modal.js" asp-append-version="true"></script>
+}
+
+

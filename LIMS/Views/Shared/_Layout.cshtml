@@ -125,13 +125,75 @@
                                 </a>
                             </li>
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin">
-                                <a asp-controller="Product" asp-action="Index" asp-active class="nav-link">
-                                    <i class="nav-icon fas fa-wine-bottle"></i>
+                                <a asp-controller="Laboratory" asp-action="Index" asp-active class="nav-link">
+                                    <i class="nav-icon fas fa-search-location"></i>
                                     <p>
-                                        Products
+                                        Laboratory
                                     </p>
                                 </a>
                             </li>
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Product,ProductType">
+                                <a href="#" class="nav-link">
+                                    <i class="nav-icon fas fa-wine-bottle"></i>
+                                    <p>
+                                        Products
+                                        <i class="fas fa-angle-left right"></i>
+                                    </p>
+                                </a>
+
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item">
+                                        <a asp-controller="Product" asp-action="Index" asp-active class="nav-link">
+                                            <i class="nav-icon fas fa-box"></i>
+                                            <p>Product Items</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a asp-controller="ProductType" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-layer-group"></i>
+                                            <p>Product Types</p>
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Product,ProductType">
+                                <a href="#" class="nav-link">
+                                    <i class="nav-icon fas fa-flask"></i>
+                                    <p>
+                                        Tests
+                                        <i class="fas fa-angle-left right"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    <li class="nav-item">
+                                        <a asp-controller="TestProperty" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-tag"></i>
+                                            <p>Test Properties</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a asp-controller="TestPropertyMethod" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-vial"></i>
+                                            <p>Test Methods</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a asp-controller="TestPropertyCategory" asp-action="Index" asp-active class="nav-link">
+                                            <i class="fas fa-layer-group"></i>
+                                            <p>Test Categories</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider" />
+                                    </li>
+                                </ul>
+                            </li>
+
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Client" asp-controllers="COC">
                                 <a asp-controller="COC" asp-action="Index" asp-active class="nav-link">
                                     <i class="nav-icon fas fa-vials"></i>
@@ -140,6 +202,17 @@
                                     </p>
                                 </a>
                             </li>
+
+                            // This is request for testing tab for tester
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Tester" asp-controllers="Samples">
+                                <a asp-controller="Samples" asp-action="ForTesting" asp-active class="nav-link" asp-route-category="RequestForTesting" asp-route-title="Request for Testing">
+                                    <i class="nav-icon fas fa-vials"></i>
+                                    <p>
+                                        Chain of Custody 
+                                    </p>
+                                </a>
+                            </li>
+
                             <li class="nav-item" asp-authorize-roles="@RoleNames.Admin" asp-controllers="Inventory,InventoryItem,InventoryTransaction">
                                 <a href="#" class="nav-link">
                                     <i class="nav-icon fas fa-warehouse"></i>

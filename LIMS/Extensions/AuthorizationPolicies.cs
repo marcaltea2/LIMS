@@ -28,6 +28,16 @@ namespace LIMS.Extensions
                 options.AddPolicy(Permissions.Client.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.Client.Delete));
 
+                // Laboratory Location Permissions
+                options.AddPolicy(Permissions.Laboratory.View,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.View));
+                options.AddPolicy(Permissions.Laboratory.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Add));
+                options.AddPolicy(Permissions.Laboratory.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Edit));
+                options.AddPolicy(Permissions.Laboratory.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.Laboratory.Delete));
+
                 // Product Permissions
                 options.AddPolicy(Permissions.Product.View,
                     policy => policy.RequireClaim("Permission", Permissions.Product.View));
@@ -37,6 +47,26 @@ namespace LIMS.Extensions
                     policy => policy.RequireClaim("Permission", Permissions.Product.Edit));
                 options.AddPolicy(Permissions.Product.Delete,
                     policy => policy.RequireClaim("Permission", Permissions.Product.Delete));
+
+                // Product Type Permissions
+                options.AddPolicy(Permissions.ProductType.View,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.View));
+                options.AddPolicy(Permissions.ProductType.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Add));
+                options.AddPolicy(Permissions.ProductType.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Edit));
+                options.AddPolicy(Permissions.ProductType.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.ProductType.Delete));
+
+                // Test Property Permissions
+                options.AddPolicy(Permissions.TestProperty.View,
+                    policy => policy.RequireClaim("Permission", Permissions.TestProperty.View));
+                options.AddPolicy(Permissions.TestProperty.Add,
+                    policy => policy.RequireClaim("Permission", Permissions.TestProperty.Add));
+                options.AddPolicy(Permissions.TestProperty.Edit,
+                    policy => policy.RequireClaim("Permission", Permissions.TestProperty.Edit));
+                options.AddPolicy(Permissions.TestProperty.Delete,
+                    policy => policy.RequireClaim("Permission", Permissions.TestProperty.Delete));
 
                 // Chain Of Custody Permissions
                 options.AddPolicy(Permissions.ChainOfCustody.View,

@@ -1,53 +1,79 @@
 ﻿@using Applications.DTOs
 @using LIMS.Models
 @model ChainOfCustodyVM
+@{
+    var isLocked = Model.ChainOfCustody.Samples.Any(s => s.IsReceived);
+}
 
-<table class="table table-sm table-bordered align-middle custom-table" id="samplesTable">
-    <thead>
-        <tr>
-            <th style="width: 250px">Sample</th>
-            <th style="width: 120px">Sample Source</th>
-            <th style="width: 100px">Sampled Date</th>
-            <th style="width: 60px">Qty</th>
-            <th>Required Test</th>
-            <th>Notes</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model.ChainOfCustody?.Samples != null && Model.ChainOfCustody.Samples.Any())
-        {
-            for (int i = 0; i < Model.ChainOfCustody.Samples.Count; i++)
+<div class="samplesTableContainer" style="overflow-x: auto; width: 100%;">
+    <table class="table table-sm table-bordered align-middle custom-table" id="samplesTable" style="width: max-content; min-width: 100%; white-space: nowrap;">
+        <thead>
+            <tr>
+                <th style="width: 150px">Sample Type</th>
+                <th style="width: 150px">Sample</th>
+                <th style="width: 150px">Required Test</th>
+                <th style="width: 150px">Sample Source</th>
+                <th style="width: 100px">Date Sampled</th>
+                <th style="width: 60px">Quantity</th>
+                <th style="width: 60px">UOM</th>
+                <th>Remarks</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.ChainOfCustody?.Samples != null && Model.ChainOfCustody.Samples.Any())
             {
-                <tr>
-                    <td>
-                        <select asp-for="ChainOfCustody.Samples[@i].ProductId" class="form-select form-select-sm product-select" asp-items="Model.ProductList" data-required="true">
-                            <option value="">-- Select Product --</option>
-                        </select>
-                    </td>
-                    <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].SampleSource" class="form-control form-control-sm" data-required="true" />
-                    </td>
-                    <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].SampledDate" type="date" class="form-control form-control-sm" data-required="true" />
-                    </td>
-                    <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].Quantity" class="form-control form-control-sm quanity-input text-center" type="number" min="1" data-required="true" />
-                    </td>
-                    <td>
-                        <select asp-for="ChainOfCustody.Samples[@i].RequiredTestId" class="form-select form-select-sm test-select" asp-items="Model.RequiredTestList" data-required="true">
-                            <option value="">-- Select Required Test --</option>
-                        </select>
-                    </td>
-                    <td>
-                        <input asp-for="ChainOfCustody.Samples[@i].Notes" class="form-control form-control-sm" data-required="true" />
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-danger btn-sm remove-row"><i class="fas fa-minus"></i></button>
-                    </td>
-                </tr>
+                for (int i = 0; i < Model.ChainOfCustody.Samples.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <select asp-for="ChainOfCustody.Samples[@i].Product.ProductTypeId" class="form-select form-select-sm producttype-select" asp-items="Model.ProductTypeList" data-required="true" disabled="@(isLocked)">
+                                <option value="">-- Select Sample Type --</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select asp-for="ChainOfCustody.Samples[@i].ProductId" class="form-select form-select-sm product-select" data-selected="@Model.ChainOfCustody.Samples[i].ProductId">
+                                <option value="">-- Select Sample --</option>
+                            </select>
+                        </td>
+                        <td>
+                            <select asp-for="ChainOfCustody.Samples[@i].TestPropertyCategoryId" class="form-select form-select-sm test-select" data-selected="@Model.ChainOfCustody.Samples[i].TestPropertyCategoryId" asp-items="Model.TestPropertyCategoryList" data-required="true" disabled="@(isLocked)">
+                                <option value="">-- Select Required Test --</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input asp-for="ChainOfCustody.Samples[@i].SampleSource" class="form-control form-control-sm" data-required="true" disabled="@(isLocked)" />
+                        </td>
+                        <td>
+                            <input asp-for="ChainOfCustody.Samples[@i].SampledDate" type="datetime-local" class="form-control form-control-sm" data-required="true" disabled="@(isLocked)" value="@Model.ChainOfCustody.Samples[@i].SampledDate.ToString("yyyy-MM-ddTHH:mm")" />
+                        </td>
+                        <td>
+                            <input asp-for="ChainOfCustody.Samples[@i].Quantity" class="form-control form-control-sm quanity-input text-center" type="number" min="1" data-required="true" disabled="@(isLocked)" />
+                        </td>
+                        <td>
+                            <select asp-for="ChainOfCustody.Samples[@i].UomId" class="form-select form-select-sm uom-select" asp-items="Model.UnitOfMeasureList" data-required="true" disabled="@(isLocked)">
+                                <option value="">-- Select Unit Of Measure --</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input asp-for="ChainOfCustody.Samples[@i].Notes" class="form-control form-control-sm" data-required="true" disabled="@(isLocked)" />
+                        </td>
+
+                        @if (!isLocked)
+                        {
+                            <td>
+                                <button type="button" class="btn btn-danger btn-sm remove-row"><i class="fas fa-minus"></i></button>
+                            </td>
+                        }
+                    </tr>
+                }
             }
-        }
-    </tbody>
-</table>
-<button type="button" class="btn btn-sm btn-secondary" id="addRow"><i class="fas fa-plus"></i> Add Sample</button>
+        </tbody>
+    </table>
+</div>
+
+@if (!isLocked)
+{
+    <button type="button" class="btn btn-sm btn-secondary" id="addRow"><i class="fas fa-plus"></i> Add Sample</button>
+}
+

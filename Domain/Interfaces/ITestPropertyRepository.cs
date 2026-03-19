@@ -9,5 +9,6 @@ namespace Domain.Interfaces
 {
     public interface ITestPropertyRepository : IRepository<TestProperty>
     {
+        void SoftRemove(TestProperty entity);
     }
 }

@@ -1177,14 +1177,14 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public SampleRow AddSampleRow(int ProductId, string SampleSource, System.DateTime SampledDate, int Quantity, int RequiredTestId, string Notes, LaboratoryTestRow parentLaboratoryTestRowByLaboratoryTest_Sample) {
+            public SampleRow AddSampleRow(int ProductId, string SampleSource, System.DateTime SampledDate, int Quantity, int TestPropertyCategoryId, string Notes, LaboratoryTestRow parentLaboratoryTestRowByLaboratoryTest_Sample) {
                 SampleRow rowSampleRow = ((SampleRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ProductId,
                         SampleSource,
                         SampledDate,
                         Quantity,
-                        RequiredTestId,
+                        TestPropertyCategoryId,
                         Notes,
                         null};
                 if ((parentLaboratoryTestRowByLaboratoryTest_Sample != null)) {
@@ -1216,7 +1216,7 @@ namespace LIMS.Datasets {
                 this.columnSampleSource = base.Columns["SampleSource"];
                 this.columnSampledDate = base.Columns["SampledDate"];
                 this.columnQuantity = base.Columns["Quantity"];
-                this.columnRequiredTestId = base.Columns["RequiredTestId"];
+                this.columnRequiredTestId = base.Columns["TestPropertyCategoryId"];
                 this.columnNotes = base.Columns["Notes"];
                 this.columnSampleId = base.Columns["SampleId"];
             }
@@ -1232,7 +1232,7 @@ namespace LIMS.Datasets {
                 base.Columns.Add(this.columnSampledDate);
                 this.columnQuantity = new global::System.Data.DataColumn("Quantity", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnQuantity);
-                this.columnRequiredTestId = new global::System.Data.DataColumn("RequiredTestId", typeof(int), null, global::System.Data.MappingType.Element);
+                this.columnRequiredTestId = new global::System.Data.DataColumn("TestPropertyCategoryId", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnRequiredTestId);
                 this.columnNotes = new global::System.Data.DataColumn("Notes", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNotes);
@@ -3891,13 +3891,13 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public int RequiredTestId {
+            public int TestPropertyCategoryId {
                 get {
                     try {
                         return ((int)(this[this.tableSample.RequiredTestIdColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'RequiredTestId\' in table \'Sample\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TestPropertyCategoryId\' in table \'Sample\' is DBNull.", e);
                     }
                 }
                 set {

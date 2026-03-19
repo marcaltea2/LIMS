@@ -30,20 +30,24 @@ namespace Applications.DTOs
         [Display(Name = "Sampled Date")]
         public DateTime SampledDate { get; set; }
 
+        [Required(ErrorMessage = "Unit of Measure is required")]
+        [Display(Name = "UOM")]
+        public int UomId { get; set;}
+
         [Required(ErrorMessage = "Quantity is required.")]
         [Range(1, int.MaxValue, ErrorMessage = "Quantity must be greater than 0.")]
         public int Quantity { get; set; }
 
         [Required(ErrorMessage = "Test Required is required")]
         [Display(Name = "Test Required")]
-        public int RequiredTestId { get; set; }
+        public int TestPropertyCategoryId { get; set; }
 
         [Required(ErrorMessage = "Notes is required")]
         [StringLength(500, ErrorMessage = "Notes cannot exceed 500 characters.")]
         public string Notes { get; set; }
 
         [Display(Name = "Status")]
-        public int StatusId { get; set; } = 1;
+        public int StatusId { get; set; } = 7;
 
         public string? QRCode { get; set; }
 
@@ -71,10 +75,12 @@ namespace Applications.DTOs
         [ValidateNever]
         public virtual LaboratoryTestDto? LaboratoryTest { get; set; }
         [ValidateNever]
-        public virtual RequiredTest RequiredTest { get; set; }
+        public virtual TestPropertyCategory? TestPropertyCategory { get; set; }
         [ValidateNever]
         public virtual UserDto? ReturnedBy { get; set; }
         [ValidateNever]
         public virtual UserDto? ReceivedBy { get; set; }
+        [ValidateNever] 
+        public UnitOfMeasureDto? UOM { get; set; }
     }
 }

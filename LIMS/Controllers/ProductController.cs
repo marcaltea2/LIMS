@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = RoleNames.Admin)]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Client}")]
     public class ProductController : BaseController
     {
         private readonly IProductTypeService _productTypeService;
@@ -34,7 +34,17 @@ namespace LIMS.Controllers
         public async Task<IActionResult> GetProducts()
         {
             var products = await _productService.GetAll(includeProperties: "ProductType");
-            return Json(products);
+            var result = products?.OrderBy(p => p.ProductName);
+            return Json( new { success= true, data = result });
+        }
+
+        [Authorize(Policy = Permissions.Product.View)]
+        [HttpGet]
+        public async Task<IActionResult> GetProductsByProductId(int? productTypeId)
+        {
+            var products = await _productService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType");
+            var result = products?.OrderBy(p => p.ProductName);
+            return Json(new { success = true, data = result });
         }
 
         [Authorize(Policy = Permissions.Product.View)]

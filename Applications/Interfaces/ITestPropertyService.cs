@@ -11,6 +11,10 @@ namespace Applications.Interfaces
 {
     public interface ITestPropertyService
     {
+        Task<TestPropertyDto> Save(TestPropertyDto dto);
+        Task<TestPropertyDto> Update(TestPropertyDto dto);
+        Task<bool> Delete(int id);
         Task<IEnumerable<TestPropertyDto>?> GetAll(Expression<Func<TestProperty, bool>>? filter = null, string? includeProperties = null);
+        Task<TestPropertyDto?> Get(Expression<Func<TestProperty, bool>> filter, string? includeProperties = null);
     }
 }

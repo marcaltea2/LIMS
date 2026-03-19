@@ -13,6 +13,6 @@ namespace Applications.Interfaces
     public interface IProductTypeTemplateService
     {
         Task<IEnumerable<ProductTypeTemplateDto>?> GetAll(Expression<Func<ProductTypeTemplate, bool>>? filter = null, string? includeProperties = null);
-        Task SaveTemplates(int productTypeId, IEnumerable<TemplateRow> templates);
+        Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates);
     }
 }

@@ -19,7 +19,7 @@ namespace Data_Access.Repositories
             _db = db;
         }
 
-        public async Task SaveTemplates(int productTypeId, IEnumerable<TemplateRow> templates)
+        public async Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates)
         {
             // Step 1: Remove all existing templates for this product type
             var existing = _db.ProductTypeTemplates
@@ -31,6 +31,7 @@ namespace Data_Access.Repositories
             var newTemplates = templates.Select(t => new ProductTypeTemplate
             {
                 ProductTypeId = productTypeId,
+                TestPropertyCategoryId = testPropertyCategoryId,
                 TestPropertyId = t.TestPropertyId,
                 RowNumber = t.RowNumber
             }).ToList();

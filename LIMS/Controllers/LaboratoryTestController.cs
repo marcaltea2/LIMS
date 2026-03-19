@@ -1,5 +1,6 @@
 ﻿using Applications.DTOs;
 using Applications.Interfaces;
+using Applications.Services;
 using Common.Helpers;
 using Common.Helpers.Models;
 using Dapper;
@@ -25,13 +26,22 @@ namespace LIMS.Controllers
         private readonly IEmailService _emailService;
         private readonly IReportService _reportService;
         private readonly IActivityLoggerService _activityLoggerService;
+        private readonly ILabLocationService _labLocationService;
+        private readonly IEquipmentService _equipmentService;
+        private readonly IUnitOfMeasureService _unitOfMeasureService;
+        private readonly ITestPropertyService _testPropertyService;
+
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
                                         ISampleService sampleService, 
                                         IProductTypeTemplateService productTypeTemplateService, 
                                         IUserService userService,
                                         IReportService reportService,
-                                        IActivityLoggerService activityLoggerService)
+                                        IActivityLoggerService activityLoggerService,
+                                        ILabLocationService labLocationService,
+                                        IEquipmentService equipmentService,
+                                        IUnitOfMeasureService unitOfMeasureService,
+                                        ITestPropertyService testPropertyService)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -39,6 +49,10 @@ namespace LIMS.Controllers
             _userService = userService;
             _reportService = reportService;
             _activityLoggerService = activityLoggerService;
+            _labLocationService = labLocationService;
+            _equipmentService = equipmentService;
+            _unitOfMeasureService = unitOfMeasureService;
+            _testPropertyService = testPropertyService;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -46,17 +60,37 @@ namespace LIMS.Controllers
         public async Task<IActionResult> Upsert(Guid sampleId, int? labTestId = null)
         {
             var users = await _userService.GetUsers();
+            var equipments = await _equipmentService.GetAll(e => e.EquipStatusId == 1);
+            var unitOfMeasures = await _unitOfMeasureService.GetAll(e => e.UnitOfMeasureType == "Service Hour");
+            var testProperties = await _testPropertyService.GetAll(includeProperties:"TestPropertyMethod");
 
             if (users != null)
             {
                 ViewBag.Certifiers = users.Where(u => u.Role!.RoleName == "Certifier").OrderBy(u => u.FullName).ToList();
                 ViewBag.Approvers = users.Where(u => u.Role!.RoleName == "Approver").OrderBy(u => u.FullName).ToList();
             }
+
+            if (equipments != null)
+            {
+                ViewBag.Equipments = equipments.OrderBy(e => e.Name).ToList();
+            }
+
+            if (unitOfMeasures != null)
+            {
+                ViewBag.UnitOfMeasures = unitOfMeasures.OrderBy(u => u.UnitOfMeasureName).ToList();
+            }
+
+            if (testProperties != null)
+            {
+                ViewBag.TestProperties = testProperties.OrderBy(t => t.TestPropertyName).ToList();
+            }
             
+            // Edit lab test
             if (labTestId.HasValue && labTestId.Value != 0)
             {
                 //var labTest = await _laboratoryTestService.Get(lt => lt.LabTestId == labTestId);
                 var labTest = await _laboratoryTestService.Get((int)labTestId);
+
                 return View(labTest);
             }
 
@@ -71,7 +105,8 @@ namespace LIMS.Controllers
             {
                 SampleId = sampleId,
                 Sample = sample,
-                TestResults = testResults
+                TestResults = testResults,
+                DateReceived = sample.DateReceived ?? DateTime.Now,
             };
 
             return View(labTestDto);
@@ -86,13 +121,21 @@ namespace LIMS.Controllers
             if (!ModelState.IsValid)
                 return ValidationErrorResponse();
 
+            var labLocationId = User.GetLabLocationId();
+            if (!labLocationId.HasValue)
+                return BadRequest("Lab Location ID is missing");
+
+            var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
+            if (labLocation == null)
+                return BadRequest("Lab Location not found.");
+
             var dto = labTestDto;
 
             bool isEdit = dto.LabTestId > 0;
 
             dto = isEdit
                 ? await _laboratoryTestService.Update(dto)
-                : await _laboratoryTestService.Save(dto);
+                : await _laboratoryTestService.Save(dto, labLocation.Code);
 
             return Json(new
             {
@@ -151,9 +194,33 @@ namespace LIMS.Controllers
             return Ok(vm);
         }
 
+        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Roles = $"{RoleNames.Certifier},{RoleNames.Approver}")]
+        [HttpPost]
+        public async Task<IActionResult> Return(int labTestId, string? remarks)
+        {
+
+            var result = await _laboratoryTestService.ReturnLabTest(labTestId, remarks);
+            var data = await _laboratoryTestService.Get(labTestId);
+            return Json(new { success = result, message = "Laboratory Test returned successfully.", data});
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Roles = RoleNames.Tester)]
+        [HttpPost]
+        public async Task<IActionResult> UpdateRemarks(int labTestId, string? remarks)
+        {
+            var data = await _laboratoryTestService.Get(labTestId);
+            data.Remarks = remarks;
+
+            var result = await _laboratoryTestService.Update(data);
+
+            return Json(new { success = result, message = "Laboratory Test updated successfully.", result });
+        }
+
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
         [Authorize(Roles = RoleNames.Admin)]
-        [HttpPost]
+        [HttpPost]  
         public async Task<IActionResult> Archive(int labTestId)
         {
             var result = await _laboratoryTestService.ArchiveLabTest(labTestId);
@@ -276,6 +343,50 @@ namespace LIMS.Controllers
         }
 
         [HttpPost]
+        public async Task<IActionResult> SendEmailReturn([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                var returnToTesterResult = await _laboratoryTestService.SendEmailLabTestReturnedToTester(labTest);
+                if (!returnToTesterResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Returned' email: {returnToTesterResult.Message}"
+                    });
+                }
+
+                if (labTest.IsCertified) // Notify certifier if it is returned from approver
+                {
+                    var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                    if (!returnToCertifierResult.IsSuccess)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = $"Failed to send 'Lab Test Returned' email: {returnToCertifierResult.Message}"
+                        });
+                    }
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test Returned and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
         public async Task<IActionResult> SendEmailCertify([FromBody] LaboratoryTestDto labTest)
         {
             try
@@ -304,6 +415,37 @@ namespace LIMS.Controllers
                 {
                     success = true,
                     message = "Laboratory Test certified and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SendEmailResubmit([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                var resubmittedResult = await _laboratoryTestService.SendEmailLabTestResubmit(labTest);
+                if (!resubmittedResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Re-submitted' email: {resubmittedResult.Message}"
+                    });
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test Re-submitted and email sent successfully."
                 });
             }
             catch (Exception ex)
@@ -349,7 +491,7 @@ namespace LIMS.Controllers
 
         private async Task<List<TestResultDto>> GetTemplateByProductType(int? productTypeId)
         {
-            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties:"ProductType,TestProperty");
+            var properties = await _productTypeTemplateService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType,TestProperty,TestProperty.TestPropertyMethod,TestProperty.TestPropertyCategory");
 
             if (properties != null)
             {
@@ -357,8 +499,8 @@ namespace LIMS.Controllers
                     .Select(p => new TestResultDto
                     {
                         RowNumber = p.RowNumber,
-                        TestProperty = p.TestProperty.PropertyName,
-                        TestMethod = p.TestProperty.TestMethod,
+                        TestPropertyId = p.TestProperty.TestPropertyId,
+                        TestProperty = p.TestProperty,
                         TestSpecification = string.Empty,
                         Result = string.Empty
                     })
@@ -446,8 +588,8 @@ namespace LIMS.Controllers
             {
                 var resultTable = ds.TestResults.NewTestResultsRow();
                 resultTable.RowNumber = result.RowNumber;
-                resultTable.TestProperty = result.TestProperty;
-                resultTable.TestMethod = result.TestMethod;
+                resultTable.TestProperty = result.TestProperty?.TestPropertyName;
+                resultTable.TestMethod = result.TestProperty?.TestPropertyMethod?.TestPropertyMethodName;
                 resultTable.TestSpecification = result.TestSpecification;
                 resultTable.Result = result.Result;
                 ds.TestResults.AddTestResultsRow(resultTable);

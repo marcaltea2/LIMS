@@ -6,6 +6,8 @@
 }
 
 $(document).ready(function () {
+    initSelect2();
+
     $("#tblProperties tbody").sortable({
         helper: function (e, ui) {
             ui.children().each(function () {
@@ -31,23 +33,39 @@ $(document).ready(function () {
         if (!productTypeId) return;
 
         $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${productTypeId}`, function (data) {
-            if (!data || data.length === 0) return;
 
-            data.forEach(item => {
-                let row = `
-                    <tr data-id="${item.testPropertyId}" style="cursor: grab;">
-                        <td>${item.rowNumber}</td>
-                        <td>${item.propertyName}</td>
-                        <td>${item.testMethod}</td>
-                        <td>
-                            <button type="button" class="btn btn-sm btn-danger btnRemove"><i class="fas fa-minus"></i></button>
-                            <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
-                        </td>
-                    </tr>`;
-                $("#tblProperties tbody").append(row);
-            });
-            refreshRowNumbers();
+            let selectedCategoryId = null;
+
+            if (data && data.length > 0) {
+                selectedCategoryId = data[0]?.testpropertyCategoryId ?? null;
+
+                data.forEach(item => {
+                    let row = `
+                <tr data-id="${item.testPropertyId}" style="cursor: grab;">
+                    <td>${item.rowNumber}</td>
+                    <td>${item.testPropertyName}</td>
+                    <td>${item.testMethod}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-danger btnRemove">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
+                    </td>
+                </tr>`;
+                    $("#tblProperties tbody").append(row);
+                });
+
+                refreshRowNumbers();
+            }
+
+            // ✅ Load category AFTER getting selectedCategoryId
+            loadTestCategory($("#ddlProductType"), selectedCategoryId);
+            loadTestProperty($("#ddlTestProperty"));
         });
+    });
+
+    $(document).on('change', '#ddlCategory', function () {
+        loadTestProperty($(this));
     });
 
     // Add new property
@@ -95,8 +113,15 @@ $(document).ready(function () {
     // Save all templates (row numbers based on current order)
     $("#btnSave").click(function () {
         const productTypeId = $("#ddlProductType").val();
+        const testPropertyCategoryId = $("#ddlCategory").val();
+
         if (!productTypeId) {
             Swal.fire("Warning", "Please select a Product Type first.", "warning");
+            return;
+        }
+
+        if (!testPropertyCategoryId) {
+            Swal.fire("Warning", "Please select a Test Property Category first.", "warning");
             return;
         }
 
@@ -125,6 +150,7 @@ $(document).ready(function () {
             contentType: "application/json",
             data: JSON.stringify({
                 productTypeId: productTypeId,
+                testPropertyCategoryId: testPropertyCategoryId,
                 templates: templates
             }),
             success: function (res) {
@@ -143,3 +169,111 @@ $(document).ready(function () {
         });
     });
 });
+
+// Populate Test Property Categories based on selected sample type
+function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
+
+    var productTypeId = productTypeDropdown.val();
+    var testCategoryDropdown = $('#ddlCategory'); // ✅ direct selector
+
+    if (!productTypeId) {
+        testCategoryDropdown.html('<option value="">-- Select Test Category --</option>');
+        return;
+    }
+
+    $.ajax({
+        url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+        type: 'GET',
+        data: { productTypeId: productTypeId },
+        success: function (response) {
+
+            if (!response.success) {
+                Swal.fire("Error", "Failed to load test category details.", "error");
+                return;
+            }
+
+            const { data: result } = response;
+
+            populateDropdown(
+                "#ddlCategory",
+                result,
+                selectedCategoryId,
+                "testPropertyCategoryId",
+                "testPropertyCategoryName",
+                "Select Test Category"
+            );
+
+            // ✅ AUTO trigger loading of properties if category exists
+            if (selectedCategoryId) {
+                loadTestProperty($('#ddlCategory'));
+            }
+        },
+        error: function () {
+            Swal.fire("Error", "Unable to fetch test category details.", "error");
+        }
+    });
+}
+
+// Populate Test Properties based on selected test category
+function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
+
+    var testCategoryId = testCategoryDropdown.val();
+    var testDropdown = $('#ddlTestProperty'); // ✅ direct selector
+
+    if (!testCategoryId) {
+        testDropdown.html('<option value="">-- Select Test Property --</option>');
+        return;
+    }
+
+    $.ajax({
+        url: '/TestProperty/GetTestPropertiesByTestCategoryId',
+        type: 'GET',
+        data: { testCategoryId: testCategoryId },
+        success: function (response) {
+
+            if (!response.success) {
+                Swal.fire("Error", "Failed to load test property details.", "error");
+                return;
+            }
+
+            const { data: result } = response;
+            initSelect2();
+            populateDropdown(
+                "#ddlTestProperty",
+                result,
+                selectedTestPropertyId,
+                "value",
+                "text",
+                "Select Test Property"
+            );
+        },
+        error: function () {
+            Swal.fire("Error", "Unable to fetch test property details.", "error");
+        }
+    });
+}
+function initSelect2() {
+    $("#ddlTestProperty").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Test Property --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
+    });
+
+    $("#ddlCategory").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Test Category --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
+    });
+
+    $("#ddlProductType").select2({
+        theme: 'bootstrap4',
+        placeholder: '-- Select Sample Type --',
+        allowClear: true,
+        width: '100%',
+        dropdownAutoWidth: true
+    });
+}

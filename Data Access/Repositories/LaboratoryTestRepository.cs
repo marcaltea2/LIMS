@@ -44,6 +44,7 @@ namespace Data_Access.Repositories
         {
             var existingLabTest = await _db.LaboratoryTests
                     .Include(l => l.TestResults)
+                    .Include(l => l.Sample)
                     .FirstOrDefaultAsync(l => l.LabTestId == entity.LabTestId);
 
             if (existingLabTest == null)
@@ -58,10 +59,43 @@ namespace Data_Access.Repositories
             existingLabTest.Remarks = entity.Remarks;
             existingLabTest.ModifiedBy = entity.ModifiedBy;
             existingLabTest.ModifiedDate = entity.ModifiedDate;
+            existingLabTest.EquipmentId = entity.EquipmentId;
+            existingLabTest.Quantity = entity.Quantity;
+            existingLabTest.UomId = entity.UomId;
+
+            existingLabTest.IsReturned = entity.Sample.IsReturned;
+            existingLabTest.StatusId = entity.Sample.StatusId;
+
+            existingLabTest.CertifiedById = entity.CertifiedById;
+            existingLabTest.ApprovedById = entity.ApprovedById;
 
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
             return existingLabTest;
+        }
+
+        public async Task<bool> ReturnLabTest(int id, int userId, string userRole)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.StatusId = 6; // Sample returned lab test status
+            existingLabTest.StatusId = 6; // Sample Returned sample status
+            existingLabTest.IsReturned = true;
+            existingLabTest.ReturnedById = userId;
+            existingLabTest.DateReturned = DateTime.UtcNow;
+
+            if (userRole == "Approver")
+            {
+                existingLabTest.IsCertified = false;
+                existingLabTest.DateCertified = null;
+            }
+
+
+            return true;
         }
 
         public async Task<bool> CertifyLabTest(int id, int userId)
@@ -72,7 +106,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 3; // Certified
+            existingLabTest.StatusId = 3; // For approval lab test status
+            existingLabTest.Sample.StatusId = 3; // For approval sample status
             existingLabTest.IsCertified = true;
             existingLabTest.CertifiedById = userId;
             existingLabTest.DateCertified = DateTime.UtcNow;
@@ -88,7 +123,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 4; // Approved
+            existingLabTest.StatusId = 4; // Approved lab test status
+            existingLabTest.Sample.StatusId = 4; // Approved sample status
             existingLabTest.IsApproved = true;
             existingLabTest.ApprovedById = userId;
             existingLabTest.DateApproved = DateTime.UtcNow;
@@ -104,7 +140,8 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
-            existingLabTest.Sample.StatusId = 5; // Archived
+            existingLabTest.StatusId = 5; // Archived lab test status
+            existingLabTest.Sample.StatusId = 5; // Archived sample status
             existingLabTest.IsArchived = true;
             existingLabTest.ModifiedBy = userId;
             existingLabTest.ModifiedDate = DateTime.UtcNow;
@@ -174,14 +211,25 @@ namespace Data_Access.Repositories
 
             var sample = await multi.ReadFirstOrDefaultAsync<Sample>();
             var product = await multi.ReadFirstOrDefaultAsync<Product>();
+            var UomQuantity = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
+            var equipment = await multi.ReadFirstOrDefaultAsync<Equipment>();
+            var UomServiceHour = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
+            var testProperties = (await multi.ReadAsync<TestProperty>()).ToList();
+            var testPropertyCategory = await multi.ReadFirstOrDefaultAsync<TestPropertyCategory>();
+            var testPropertyMethods = (await multi.ReadAsync<TestPropertyMethod>()).ToList();
             var chainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
             var client = await multi.ReadFirstOrDefaultAsync<Client>();
             var users = (await multi.ReadAsync<User>()).ToList();
+            var roles = (await multi.ReadAsync<Role>()).ToList();
             var testResults = (await multi.ReadAsync<TestResult>()).ToList();
+            var sampleHistories = (await multi.ReadAsync<SampleHistory>()).ToList();
+
 
             if (sample != null)
             {
                 sample.Product = product!;
+                sample.UOM = UomQuantity;
+                sample.TestPropertyCategory = testPropertyCategory;
 
                 if (client != null)
                 {
@@ -204,13 +252,39 @@ namespace Data_Access.Repositories
                 }
 
                 labTest.Sample = sample;
+                labTest.Equipment = equipment;
+                labTest.UOM = UomServiceHour;
+            }
+
+            if (testResults != null)
+            {
+                foreach (var prop in testProperties)
+                {
+                    prop.TestPropertyMethod = testPropertyMethods
+                        .FirstOrDefault(m => m.TestPropertyMethodId == prop.TestPropertyMethodId);
+                }
+
+                foreach (var result in testResults)
+                {
+                    result.TestProperty = testProperties
+                        .FirstOrDefault(p => p.TestPropertyId == result.TestPropertyId);
+                }
+            }
+
+            if (sampleHistories != null)
+            {
+                foreach (var history in sampleHistories)
+                {
+                    history.User = users.FirstOrDefault(u => u.Id == history.UserId);
+                    history.Role = roles.FirstOrDefault(r => r.Id == history.RoleId);
+                }
             }
 
             labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);
             labTest.ApprovedBy = users.FirstOrDefault(u => labTest.ApprovedById.HasValue && u.Id == labTest.ApprovedById.Value);
             labTest.TestedBy = users.FirstOrDefault(u => labTest.TestedById.HasValue && u.Id == labTest.TestedById.Value);
             labTest.TestResults = testResults;
-
+            labTest.SampleHistories = sampleHistories;
             return labTest;
         }
 
@@ -226,42 +300,14 @@ namespace Data_Access.Repositories
 
             return result;
         }
-
-        public async Task<string> GenerateLTRNumber()
-        {
-            var year = DateTime.UtcNow.Year;
-
-            // Get the latest record for the current year
-            var lastLTR = await _db.LaboratoryTests
-                .Where(t => t.DateTested.Year == year)
-                .OrderByDescending(t => t.LabTestId)
-                .Select(t => t.LTRNumber)
-                .FirstOrDefaultAsync();
-
-            int nextSeq = 1;
-
-            if (!string.IsNullOrEmpty(lastLTR))
-            {
-                // Extract the sequence from the last LTR number
-                var parts = lastLTR.Split('-'); // ["H", "2025", "L", "00001"]
-                if (parts.Length == 4 && int.TryParse(parts[3], out int lastSeq))
-                {
-                    nextSeq = lastSeq + 1;
-                }
-            }
-
-            // Format: H-2025-L-00001
-            return $"H-{year}-L-{nextSeq:D5}";
-        }
-
-        public async Task<string> GenerateLTRNumber(string locationCode, string productTypeCode)
+        public async Task<string> GenerateLTRNumber(string labLocationCode, string productTypeCode)
         {
             var year = DateTime.UtcNow.Year;
 
             // Get the latest record for the same location, product type, and year
             var lastLTR = await _db.LaboratoryTests
                 .Where(t => t.DateTested.Year == year
-                            && t.LTRNumber.StartsWith($"{locationCode}-{year}-{productTypeCode}-"))
+                            && t.LTRNumber.StartsWith($"{labLocationCode}-{year}-{productTypeCode}-"))
                 .OrderByDescending(t => t.LabTestId)
                 .Select(t => t.LTRNumber)
                 .FirstOrDefaultAsync();
@@ -279,7 +325,7 @@ namespace Data_Access.Repositories
             }
 
             // Format: {Location}-{Year}-{ProductType}-{Sequence:00001}
-            var newLTR = $"{locationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
+            var newLTR = $"{labLocationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
             return newLTR;
         }
         private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)
@@ -302,8 +348,7 @@ namespace Data_Access.Repositories
                 var existingTestResult = existingTestResults.First(r => r.ResultId == updatedTestResult.ResultId);
 
                 // Update properties
-                existingTestResult.TestProperty = updatedTestResult.TestProperty;
-                existingTestResult.TestMethod = updatedTestResult.TestMethod;
+                existingTestResult.TestPropertyId = updatedTestResult.TestPropertyId;
                 existingTestResult.TestSpecification = updatedTestResult.TestSpecification;
                 existingTestResult.Result = updatedTestResult.Result;
             }

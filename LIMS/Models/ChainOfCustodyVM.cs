@@ -7,6 +7,8 @@ namespace LIMS.Models
     {
         public ChainOfCustodyDto? ChainOfCustody { get; set; }
         public IEnumerable<SelectListItem>? ProductList { get; set; } = new List<SelectListItem>();
-        public IEnumerable<SelectListItem>? RequiredTestList { get; set; } = new List<SelectListItem>();
+        public IEnumerable<SelectListItem>? ProductTypeList { get; set; } = new List<SelectListItem>();
+        public IEnumerable<SelectListItem>? TestPropertyCategoryList { get; set; } = new List<SelectListItem>();
+        public IEnumerable<SelectListItem>? UnitOfMeasureList { get; set; } = new List<SelectListItem>();
     }
 }

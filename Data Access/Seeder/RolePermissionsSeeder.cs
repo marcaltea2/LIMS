@@ -17,7 +17,10 @@ namespace Data_Access.Seeder
                     {
                         Permissions.User.View, Permissions.User.Add, Permissions.User.Edit, Permissions.User.Delete,
                         Permissions.Client.View, Permissions.Client.Add, Permissions.Client.Edit, Permissions.Client.Delete,
+                        Permissions.Laboratory.View, Permissions.Laboratory.Add, Permissions.Laboratory.Edit, Permissions.Laboratory.Delete,
                         Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                        Permissions.ProductType.View, Permissions.ProductType.Add, Permissions.ProductType.Edit, Permissions.ProductType.Delete,
+                        Permissions.TestProperty.View, Permissions.TestProperty.Add, Permissions.TestProperty.Edit, Permissions.TestProperty.Delete,
                         Permissions.LaboratoryTest.View,
                         Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
@@ -30,10 +33,15 @@ namespace Data_Access.Seeder
                 { RoleNames.Client, new List<string>
                     {
                         Permissions.Client.View,
+                        Permissions.Laboratory.View,
                         Permissions.Product.View,
+                        Permissions.ProductType.View,
                         Permissions.ChainOfCustody.View, Permissions.ChainOfCustody.Add, Permissions.ChainOfCustody.Edit, Permissions.ChainOfCustody.Delete,
                         Permissions.Sample.View, Permissions.Sample.Edit,
-                        Permissions.LaboratoryTest.View
+                        Permissions.LaboratoryTest.View,
+                        Permissions.ProductType.View,
+                        Permissions.Product.View,
+                        Permissions.TestProperty.View
                     }
                 },
                 { RoleNames.Tester, new List<string>
@@ -45,7 +53,12 @@ namespace Data_Access.Seeder
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
-                    }
+                        Permissions.TestProperty.View,
+                        Permissions.Product.View, 
+                        Permissions.ProductType.View, 
+
+
+                }
                 },
                 { RoleNames.Certifier, new List<string>
                     {
@@ -54,6 +67,12 @@ namespace Data_Access.Seeder
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.TestProperty.View, Permissions.TestProperty.Add, Permissions.TestProperty.Edit, Permissions.TestProperty.Delete,
+                        Permissions.Product.View, Permissions.Product.Add, Permissions.Product.Edit, Permissions.Product.Delete,
+                        Permissions.ProductType.View, Permissions.ProductType.Add, Permissions.ProductType.Edit, Permissions.ProductType.Delete,
+                        Permissions.TestProperty.View,
+                        Permissions.Product.View, 
+                        Permissions.ProductType.View, 
                         Permissions.Sample.View,
                     }
                 },
@@ -64,6 +83,9 @@ namespace Data_Access.Seeder
                         Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
                         Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
                         Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.TestProperty.View, Permissions.TestProperty.Add, Permissions.TestProperty.Edit, Permissions.TestProperty.Delete,
+                        Permissions.Product.View, 
+                        Permissions.ProductType.View, 
                         Permissions.Sample.View,
                     }
                 }

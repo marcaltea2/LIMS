@@ -1,5 +1,6 @@
 ﻿let approversImagePromise = null;
 let approversImagesLoaded = false;
+let returnModal = new bootstrap.Modal(document.getElementById('labTestReturnRemarksModal'));
 
 $(document).ready(function () {
     var labTestId = $('#content').data('labtestid');
@@ -18,6 +19,9 @@ $(document).ready(function () {
             $('#content').show();
             renderLabTestDetails(data);
             cachedLabTestData = data.laboratoryTest;
+            if (data.userRole === Roles.Tester) {
+                $('#remarks').prop('readonly', false);
+            }
 
             approversImagePromise = loadUserImagesInBackground(data.laboratoryTest);
             approversImagePromise
@@ -117,9 +121,6 @@ $(document).ready(function () {
             case Roles.Approver:
                 updateLabTest("Approve", labTestId, $btn);
                 break;
-            //case Roles.Client:
-            //    window.location.href = `/LaboratoryTest/Print?labTestId=${labTestId}`;
-            //    break;
         }
     });
 
@@ -138,29 +139,59 @@ $(document).ready(function () {
 
         printLabTestReport(cachedLabTestData, button);
     });
+
+    $("#returnBtn").on("click", function () {
+        $("#labTestReturnRemarksModalLabel").text("Return Laboratory Test");
+        returnModal.show();
+    });
+
+    $("#updateBtn").on("click", function () {
+        const $btn = $(this);
+        var remarks = $("#remarks").val();
+        updateLabTest("UpdateRemarks", labTestId, $btn, remarks)
+    });
+
+    $("#returnLabTestForm").on("submit", function (e) {
+        e.preventDefault();
+        var remarks = $("#returnRemarks").val();
+        const $btn = $("#btnReturnRemarks");
+        updateLabTest("Return", labTestId, $btn, remarks)
+    });
 });
 
 function renderLabTestDetails(vm) {
     var labTest = vm.laboratoryTest;
     var userRole = vm.userRole;
     var isRequester = vm.isRequester;
+    const dateReceived = new Date(labTest.dateReceived);
+    const dateTested = new Date(labTest.dateTested);
+    const dateSample = new Date(labTest.sample.sampledDate);
 
     // Populate basic fields
     $('#labTestId').val(labTest.labTestId);
     $('#sampleId').val(labTest.sampleId);
     $('#ltrNumber').val(labTest.ltrNumber || '');
+    $('#cocNumber').val(labTest.sample.chainOfCustody.cocNumber || '');
     $('#bargeNumber').val(labTest.bargeNumber || '');
     $('#remarks').val(labTest.remarks || '');
 
     // Format and populate dates
-    $('#dateReceived').val(formatDateTime(labTest.dateReceived));
-    $('#dateTested').val(formatDate(labTest.dateTested));
+    $('#dateReceived').val(getCurrentDateTimeLocal(dateReceived));
+    $('#dateTested').val(getCurrentDateTimeLocal(dateTested));
+
+    $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
+
 
     // Populate sample information
     if (labTest.sample) {
         $('#sampleSource').val(labTest.sample.sampleSource || '');
-        $('#sampledDate').val(formatDate(labTest.sample.sampledDate));
+        $('#sampledDate').val(getCurrentDateTimeLocal(dateSample));
         $('#quantity').val(labTest.sample.quantity || '');
+        $('#uomQuantity').val(labTest.sample.uom.unitOfMeasureName ?? '');
+        $('#equipment').val(labTest.equipment?.name ?? '');
+        $('#serviceHours').val(labTest?.quantity ?? '');
+        $('#uomServiceHours').val(labTest?.uom?.unitOfMeasureName ?? '');
+        $('#requiredTest').val(labTest?.sample?.testPropertyCategory.testPropertyCategoryName ?? '');
 
         // Product
         if (labTest.sample.product) {
@@ -181,8 +212,9 @@ function renderLabTestDetails(vm) {
             testResultsHtml += `
                 <tr>
                     <td hidden>${item.rowNumber}</td>
-                    <td>${item.testProperty || ''}</td>
-                    <td class="text-center">${item.testMethod || ''}</td>
+                    <td>${item.testProperty.testPropertyName || ''}</td>
+                    <td class="text-center">${item.testProperty.testPropertyMethod.testPropertyMethodName || ''}</td>
+                    <td class="text-center">${item.rawData || ''}</td>
                     <td class="text-center">${item.testSpecification || ''}</td>
                     <td>${item.result || ''}</td>
                 </tr>
@@ -261,6 +293,8 @@ function renderLabTestDetails(vm) {
                 .data('role', userRole)
                 .data('labtestid', labTest.labTestId)
                 .show();
+
+            $('#returnBtn').show();
         }
     }
 
@@ -269,9 +303,10 @@ function renderLabTestDetails(vm) {
         $('#printBtn')
             .data('labtestid', labTest.labTestId)
             .show();
+
+        $('#returnBtn').hide();
     }
 }
-
 function formatDate(dateString) {
     if (!dateString) return '';
     var date = new Date(dateString);
@@ -280,7 +315,6 @@ function formatDate(dateString) {
     var year = date.getFullYear();
     return `${day}/${month}/${year}`;
 }
-
 // Helper function to format datetime
 function formatDateTime(dateString) {
     if (!dateString) return '';
@@ -296,7 +330,7 @@ function formatDateTime(dateString) {
     hours = String(hours).padStart(2, '0');
     return `${month}/${day}/${year} ${hours}:${minutes} ${ampm}`;
 }
-function updateLabTest(action, labTestId, $btn) {
+function updateLabTest(action, labTestId, $btn, remarks = null) {
     var originalText = $btn.html();
     var returnUrl = $("#returnUrl").val() || dashboardUrl;
 
@@ -317,6 +351,7 @@ function updateLabTest(action, labTestId, $btn) {
             data: JSON.stringify(data),
             success: function (response) {
                 if (response.success) {
+                    returnModal.hide();
                     Swal.fire({
                         title: "Success!",
                         text: response.message,
@@ -350,10 +385,10 @@ function updateLabTest(action, labTestId, $btn) {
     $.ajax({
         url: url,
         type: "POST",
-        data: { labTestId: labTestId },
+        data: { labTestId: labTestId, remarks: remarks },
         success: function (response) {
             if (response.success) {
-                if (action === "Certify" || action === "Approve") {
+                if (action === "Certify" || action === "Approve" || action === "Return") {
                     sendEmail(action, response.data);
                 } else {
                     Swal.fire({

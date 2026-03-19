@@ -1,4 +1,5 @@
-﻿@using Common.Helpers.Models
+﻿@using Applications.DTOs
+@using Common.Helpers.Models
 @model LaboratoryTestDetailsVM
 
 @{
@@ -28,6 +29,10 @@
 
         <div class="row mb-2">
             <div class="col-md-4">
+                <label class="form-label font-weight-normal small-label mb-1">COC Number</label>
+                <input id="cocNumber" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-4">
                 <label class="form-label font-weight-normal small-label mb-1">LTR Number</label>
                 <input id="ltrNumber" class="form-control form-control-sm" readonly />
             </div>
@@ -50,33 +55,61 @@
 
         <div class="row mb-2">
             <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Sample Source</label>
-                <input id="sampleSource" class="form-control form-control-sm" readonly />
+                <label class="form-label font-weight-normal small-label mb-1">Date Received</label>
+                <input id="dateReceived" class="form-control form-control-sm" type="datetime-local" readonly />
             </div>
             <div class="col-md-4">
                 <label class="form-label font-weight-normal small-label mb-1">Sampled Date</label>
-                <input id="sampledDate" class="form-control form-control-sm" readonly />
+                <input id="sampledDate" class="form-control form-control-sm" type = "datetime-local" readonly />
             </div>
             <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Quantity</label>
-                <input id="quantity" class="form-control form-control-sm" readonly />
+                <label class="form-label font-weight-normal small-label mb-1">Date Tested</label>
+                <input id="dateTested" class="form-control form-control-sm" type="datetime-local" readonly />
             </div>
         </div>
 
         <div class="row mb-2">
             <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Date Received</label>
-                <input id="dateReceived" class="form-control form-control-sm" readonly />
+                <label class="form-label font-weight-normal small-label mb-1">Sample Source</label>
+                <input id="sampleSource" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Date Tested</label>
-                <input id="dateTested" class="form-control form-control-sm" readonly />
+            <div class="col-md-2">
+                <label class="form-label font-weight-normal small-label mb-1">Quantity</label>
+                <input id="quantity" class="form-control form-control-sm" readonly />
             </div>
-            <div class="col-md-4">
+            <div class="col-md-2">
+                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
+                <input id="uomQuantity" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
                 <label class="form-label font-weight-normal small-label mb-1">Barge Number</label>
                 <input id="bargeNumber" class="form-control form-control-sm" readonly />
             </div>
+            <div class="col-md-2">
+                <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
+                <input id="isRushTAT" class="form-control form-control-sm" readonly />
+            </div>
         </div>
+
+        <div class="row mb-2">
+            <div class="col-md-4">
+                <label class="form-label font-weight-normal small-label mb-1">Equipmet</label>
+                <input id="equipment" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label font-weight-normal small-label mb-1">Service Hours</label>
+                <input id="serviceHours" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
+                <input id="uomServiceHours" class="form-control form-control-sm" readonly />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label font-weight-normal small-label mb-1">Required Test</label>
+                <input id="requiredTest" class="form-control form-control-sm" readonly />
+            </div>
+        </div>
+
 
         <hr />
 
@@ -88,6 +121,7 @@
                             <th hidden></th>
                             <th style="width: 25%">Property</th>
                             <th style="width: 20%">Test Method</th>
+                            <th style="width: 20%">Raw Data</th>
                             <th style="width: 25%">Specification</th>
                             <th style="width: 25%">Result</th>
                         </tr>
@@ -146,6 +180,10 @@
         </div>
 
         <div class="text-end">
+            <button type="button" id="returnBtn" class="btn btn-danger" style="display:none;">
+                Return
+            </button>
+
             <button id="detailsBtn" class="btn btn-primary" style="display:none;">
                 Action
             </button>
@@ -155,10 +193,16 @@
                 <span class="btn-text"><i class="fas fa-print"></i> Print</span>
             </button>
 
+            <button type="button" id="updateBtn" class="btn btn-primary" style="display:none;">
+                Update
+            </button>
+
             <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
         </div>
     </form>
 </div>
+
+@await Html.PartialAsync("_Remarks", new LaboratoryTestDto())
 
 @section Scripts {
     <script>

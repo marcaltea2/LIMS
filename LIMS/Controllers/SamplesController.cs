@@ -18,15 +18,21 @@ namespace LIMS.Controllers
     {
         private readonly ISampleService _sampleService;
         private readonly IProductService _productService;
-        private readonly IRequiredTestService _requiredTestService;
+        private readonly IProductTypeService _productTypeService;
+        private readonly ITestPropertyCategoryService _requiredTestService;
+        private readonly IUnitOfMeasureService _unitOfMeasureService;
 
         public SamplesController(ISampleService sampleService, 
                                  IProductService productService,
-                                 IRequiredTestService requiredTestService)
+                                 ITestPropertyCategoryService requiredTestService, 
+                                 IUnitOfMeasureService unitOfMeasureService,
+                                 IProductTypeService productTypeService)
         {
             _sampleService = sampleService;
             _productService = productService;
             _requiredTestService = requiredTestService;
+            _unitOfMeasureService = unitOfMeasureService;
+            _productTypeService = productTypeService;
         }
 
         [Authorize(Policy = Permissions.Sample.View)]
@@ -76,8 +82,7 @@ namespace LIMS.Controllers
             sample.DateReceived ??= DateTime.Now;
             sample.DateReturned ??= DateTime.Now;
 
-            var products = await _productService.GetAll();
-
+            var products = await _productService.GetAll(p => p.ProductTypeId ==  sample.Product.ProductTypeId);
             var productList = products?
                 .OrderBy(p => p.ProductName)
                 .Select(p => new
@@ -86,20 +91,41 @@ namespace LIMS.Controllers
                     p.ProductName
                 });
 
-            var requiredTests = await _requiredTestService.GetAll();
-            var requiredTestList = requiredTests?
-                .OrderBy(rt => rt.TestName)
+            var testPropertyCategories = await _requiredTestService.GetAll();
+            var testPropertyList = testPropertyCategories?
+                .OrderBy(rt => rt.TestPropertyCategoryName)
                 .Select(rt => new
                 {
-                    rt.TestId,
-                    rt.TestName
+                    rt.TestPropertyCategoryId,
+                    rt.TestPropertyCategoryName
                 });
+
+            var unitOfMeasures = await _unitOfMeasureService.GetAll();
+            var unitOfMeasureList = unitOfMeasures ?
+                .OrderBy(u => u.UnitOfMeasureName)
+                .Select(u => new
+                {
+                    u.UnitOfMeasureId,
+                    u.UnitOfMeasureName
+                });
+
+            var productTypes = await _productTypeService.GetAll();
+            var productTypeList = productTypes?
+                .OrderBy(p => p.ProductTypeName)
+                .Select(p => new
+                {
+                    p.ProductTypeId,
+                    p.ProductTypeName
+                });
+
             return Json(new
             {
                 success = true,
                 data = sample,
                 products = productList,
-                requiredTest = requiredTestList
+                testPropertyCategories = testPropertyList,
+                unitOfMeasures = unitOfMeasureList,
+                productTypes = productTypeList
             });
         }
 

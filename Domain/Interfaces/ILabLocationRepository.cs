@@ -9,5 +9,6 @@ namespace Domain.Interfaces
 {
     public interface ILabLocationRepository : IRepository<LabLocation>
     {
+        void SoftRemove(LabLocation entity);
     }
 }

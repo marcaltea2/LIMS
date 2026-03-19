@@ -37,6 +37,10 @@ namespace Applications.Mappings
             CreateMap<RequiredTest, RequiredTestDto>().ReverseMap();
             CreateMap<ApproversImages, ApproversImagesDto>().ReverseMap();
             CreateMap<UserImages, UserImagesDto>().ReverseMap();
+            CreateMap<UnitOfMeasure, UnitOfMeasureDto>().ReverseMap();
+            CreateMap<TestPropertyCategory, TestPropertyCategoryDto>().ReverseMap();
+            CreateMap<TestPropertyMethod, TestPropertyMethodDto>().ReverseMap();
+            CreateMap<SampleHistory, SampleHistoryDto>().ReverseMap();
 
         }
     }

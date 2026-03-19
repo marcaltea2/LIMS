@@ -6,31 +6,48 @@
         
     let rowIndex = $("#samplesTable tbody tr").length;
     let productOptions = $("#samplesTable select.product-select:first").html();
+    let productTypeOptions = $("#samplesTable select.producttype-select:first").html();
     let testOptions = $("#samplesTable select.test-select:first").html();
+    let uomOptions = $("#samplesTable select.uom-select:first").html();
 
     function addRow(index = 0) {
-        const today = new Date().toISOString().split('T')[0];
+        /*const today = new Date().toISOString().split('T')[0];*/
+        const today = getCurrentDateTimeLocal();
 
         let row = `
             <tr>
+                 <td>
+                    <select name="ChainOfCustody.Samples[${index}].Product.ProductTypeId" class="form-select form-select-sm producttype-select" data-required="true" >${productTypeOptions}</select>
+                </td>
+
                 <td>
                     <select name="ChainOfCustody.Samples[${index}].ProductId" class="form-select form-select-sm product-select" data-required="true">${productOptions}</select>
                 </td>
-                <td>
-                    <input name="ChainOfCustody.Samples[${index}].SampleSource" class="form-control form-control-sm" data-required="true" />
-                </td>
-                <td>
-                    <input name="ChainOfCustody.Samples[${index}].SampledDate" type="date" class="form-control form-control-sm" data-required="true" value="${today}" />
-                </td>
-                <td>
-                    <input name="ChainOfCustody.Samples[${index}].Quantity" class="form-control form-control-sm quantity-input text-center" type="number" min="1" value="1" data-required="true" />
-                </td>
+
                 <td>
                     <select name="ChainOfCustody.Samples[${index}].RequiredTestId" class="form-select form-select-sm test-select" data-required="true">${testOptions}</select>
                 </td>
+
+                <td>
+                    <input name="ChainOfCustody.Samples[${index}].SampleSource" class="form-control form-control-sm" data-required="true" />
+                </td>
+
+                <td>
+                    <input name="ChainOfCustody.Samples[${index}].SampledDate" type="datetime-local" class="form-control form-control-sm" data-required="true" value="${today}" />
+                </td>
+
+                <td>
+                    <input name="ChainOfCustody.Samples[${index}].Quantity" class="form-control form-control-sm quantity-input text-center" type="number" min="1" value="1" data-required="true" />
+                </td>
+
+                <td>
+                    <select name="ChainOfCustody.Samples[${index}].UomId" class="form-select form-select-sm uom-select" data-required="true">${uomOptions}</select>         
+                </td>
+
                 <td>
                     <input name="ChainOfCustody.Samples[${index}].Notes" class="form-control form-control-sm" data-required="true"/>
                 </td>
+
                 <td>
                     <button type="button" class="btn btn-danger btn-sm remove-row">
                         <i class="fas fa-minus"></i>
@@ -50,6 +67,97 @@
 
         rowIndex++;
     });
+
+    // populate product dropdown based on selected product type
+    $('.producttype-select').each(function () {
+        var row = $(this).closest('tr');
+
+        var productDropdown = row.find('.product-select');
+        var selectedProductId = productDropdown.data('selected');
+
+        var requiredTestDropdown = row.find('.test-select');
+        var selectedTestCategoryId = requiredTestDropdown.data('selected');
+
+        loadProducts($(this), selectedProductId);
+        loadTestCategory($(this), selectedTestCategoryId);
+    });
+
+    $(document).on('change', '.producttype-select', function () {
+        loadProducts($(this));
+        loadTestCategory($(this));
+    });
+
+    function loadProducts(productTypeDropdown, selectedProductId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var productDropdown = row.find('.product-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            productDropdown.html('<option value="">-- Select Sample --</option>');
+            return;
+        }
+           
+        $.ajax({
+            url: '/Product/GetProductsByProductId',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load sample details.", "error");
+                    return;
+                }
+
+                const { data: result } = response;
+
+                // Populate ONLY this row's product dropdown
+                const selectedValue = selectedProductId || productDropdown.val();
+
+                populateDropdown(productDropdown, result, selectedValue, "productId", "productName", "Select Sample");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch sample details.", "error");
+            }
+        });
+    }
+
+    function loadTestCategory(productTypeDropdown, selectedTestCategoryId = null) {
+
+        var row = productTypeDropdown.closest('tr');
+        var testCategoryDropdown = row.find('.test-select');
+        var productTypeId = productTypeDropdown.val();
+
+        if (!productTypeId) {
+            testCategoryDropdown.html('<option value="">-- Select Required Test --</option>');
+            return;
+        }
+
+        $.ajax({
+            url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+            type: 'GET',
+            data: { productTypeId: productTypeId },
+            success: function (response) {
+
+                if (!response.success) {
+                    Swal.fire("Error", "Failed to load test category details.", "error");
+                    return;
+                }
+
+                const { data: result } = response;
+                
+                // Populate ONLY this row's product dropdown
+                const selectedValue = selectedTestCategoryId || testCategoryDropdown.val();
+
+                populateDropdown(testCategoryDropdown, result, selectedValue, "testPropertyCategoryId", "testPropertyCategoryName", "Select Required Test");
+            },
+
+            error: function () {
+                Swal.fire("Error", "Unable to fetch test category details.", "error");
+            }
+        });
+    }
 
     function reindexRows() {
         $("#samplesTable tbody tr").each(function (i, row) {
@@ -319,13 +427,37 @@
     });
 
     function initSelect2() {
-        $(".product-select").select2({
-            theme: 'bootstrap4',
-            placeholder: '-- Select Product --',
-            allowClear: true,
-            width: '100%',
-            dropdownAutoWidth: true
-        });
+        //$(".product-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Product --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
+
+        //$(".producttype-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Product Type --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
+
+        //$(".uom-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Unit Of Measure --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
+
+        //$(".test-select").select2({
+        //    theme: 'bootstrap4',
+        //    placeholder: '-- Select Required Test --',
+        //    allowClear: true,
+        //    width: '100%',
+        //    dropdownAutoWidth: true
+        //});
     }
 
     function initTooltips() {
@@ -339,6 +471,26 @@
     // If using Select2, attach tooltip to Select2 container
     function initSelect2Tooltips() {
         $('.product-select').each(function () {
+            const $select = $(this);
+            const $container = $select.next('.select2-container');
+            $container.tooltip({
+                title: "This field is required",
+                placement: "top",
+                trigger: "manual"
+            });
+        });
+
+        $('.producttype-select').each(function () {
+            const $select = $(this);
+            const $container = $select.next('.select2-container');
+            $container.tooltip({
+                title: "This field is required",
+                placement: "top",
+                trigger: "manual"
+            });
+        });
+
+        $('.uom-select').each(function () {
             const $select = $(this);
             const $container = $select.next('.select2-container');
             $container.tooltip({

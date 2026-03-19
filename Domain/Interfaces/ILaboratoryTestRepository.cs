@@ -15,6 +15,8 @@ namespace Domain.Interfaces
 
         Task<LaboratoryTest?> UpdateLabTest(LaboratoryTest entity);
 
+        Task<bool> ReturnLabTest(int id, int userId, string userRole);
+
         Task<bool> CertifyLabTest(int id, int userId);
 
         Task<bool> ApproveLabTest(int id, int userId);
@@ -27,7 +29,6 @@ namespace Domain.Interfaces
         Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived);
 
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
-
-        Task<string> GenerateLTRNumber();
+        Task<string> GenerateLTRNumber(string locationCode, string productTypeCode);
     }
 }

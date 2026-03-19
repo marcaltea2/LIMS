@@ -41,6 +41,10 @@ namespace Data_Access.DbContext
         public DbSet<TestProperty> TestProperties { get; set; }
         public DbSet<ProductTypeTemplate> ProductTypeTemplates { get; set; }
         public DbSet<RequiredTest> RequiredTests { get; set; }
+        public DbSet<UnitOfMeasure> UnitOfMeasures { get; set; }
+        public DbSet<TestPropertyCategory> TestPropertyCategories { get; set; }
+        public DbSet<TestPropertyMethod> TestPropertyMethods { get; set; }
+        public DbSet<SampleHistory> SampleHistories { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -54,7 +58,10 @@ namespace Data_Access.DbContext
             LabLocationsSeeder.SeedLabLocations(builder);
             EquipmentStatusSeeder.SeedEquipmentStatus(builder);
             TestPropertySeeder.SeedTestProperty(builder);
+            TestPropertyMethodSeeder.SeedTestPropertyMethod(builder);
+            TestPropertyCategorySeeder.SeedTestPropertyCategory(builder);
             RequiredTestSeeder.SeedRequiredTest(builder);
+            UnitOfMeasuresSeeder.SeedUnitOfMeasures(builder);
             #endregion
 
             #region Identity
@@ -100,6 +107,33 @@ namespace Data_Access.DbContext
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
 
+            #region SampleHistory
+            builder.Entity<SampleHistory>(entity =>
+            {
+                entity.HasOne(s => s.User)
+                    .WithMany()
+                    .HasForeignKey(s => s.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.Role)
+                    .WithMany()
+                    .HasForeignKey(s => s.RoleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.Sample)
+                    .WithMany()
+                    .HasForeignKey(s => s.SampleId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+
+                entity.HasOne(s => s.LaboratoryTest)
+                      .WithMany()
+                      .HasForeignKey(s => s.LabTestId)
+                      .OnDelete(DeleteBehavior.Restrict);
+
+            });
+            #endregion
+
             #region Product
             builder.Entity<Product>(entity =>
             {
@@ -132,6 +166,32 @@ namespace Data_Access.DbContext
 
             #region LabLocation
             builder.Entity<LabLocation>().Property(l => l.LabLocationId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region UnitOfMeasure
+            builder.Entity<UnitOfMeasure>().Property(u => u.UnitOfMeasureId).ValueGeneratedOnAdd();
+            #endregion
+
+            #region TestPropertyCategories
+            builder.Entity<TestPropertyCategory>(entity =>
+            {
+                entity.Property(e => e.TestPropertyCategoryId)
+                    .ValueGeneratedOnAdd();
+
+                entity.HasOne(p => p.ProductType)
+                    .WithMany()
+                    .HasForeignKey(p => p.ProductTypeId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            #endregion
+
+            #region TestPropertyMethods
+            builder.Entity<TestPropertyMethod>(entity =>
+            {
+                entity.Property(e => e.TestPropertyMethodId)
+                    .ValueGeneratedOnAdd();
+            });
             #endregion
 
             #region ChainOfCustody
@@ -191,9 +251,9 @@ namespace Data_Access.DbContext
                     .HasForeignKey<LaboratoryTest>(l => l.SampleId)
                     .OnDelete(DeleteBehavior.Cascade);
 
-                entity.HasOne(s => s.RequiredTest)
+                entity.HasOne(s => s.TestPropertyCategory)
                     .WithMany()
-                    .HasForeignKey(s => s.RequiredTestId)
+                    .HasForeignKey(s => s.TestPropertyCategoryId)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(s => s.ReturnedBy)
@@ -204,6 +264,11 @@ namespace Data_Access.DbContext
                 entity.HasOne(s => s.ReceivedBy)
                     .WithMany()
                     .HasForeignKey(s => s.ReceivedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(s => s.UOM)
+                    .WithMany()
+                    .HasForeignKey(s => s.UomId)
                     .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
@@ -244,6 +309,11 @@ namespace Data_Access.DbContext
                     .HasForeignKey(l => l.ApprovedById)
                     .OnDelete(DeleteBehavior.Restrict);
 
+                entity.HasOne(l => l.ReturnedBy)
+                    .WithMany()
+                    .HasForeignKey(l => l.ReturnedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 entity.HasMany(e => e.TestResults)
                     .WithOne()
                     .HasForeignKey(tr => tr.LabTestId)
@@ -258,11 +328,37 @@ namespace Data_Access.DbContext
                     .WithMany()
                     .HasForeignKey(c => c.ModifiedBy)
                     .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.UOM)
+                    .WithMany()
+                    .HasForeignKey(c => c.UomId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.Equipment)
+                    .WithMany()
+                    .HasForeignKey(c => c.EquipmentId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(c => c.SampleStatus)
+                    .WithMany()
+                    .HasForeignKey(c => c.StatusId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
             });
             #endregion
 
             #region TestResult
-            builder.Entity<TestResult>().Property(t => t.ResultId).ValueGeneratedOnAdd();
+
+            builder.Entity<TestResult>(entity =>
+            {
+                entity.Property(c => c.ResultId)
+                    .ValueGeneratedOnAdd();
+
+                entity.HasOne(c => c.TestProperty)
+                    .WithMany()
+                    .HasForeignKey(c => c.TestPropertyId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
             #endregion
 
             #region InventoryItemCategory
@@ -387,6 +483,16 @@ namespace Data_Access.DbContext
                       .WithOne(e => e.TestProperty)
                       .HasForeignKey(e => e.TestPropertyId)
                       .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(e => e.TestPropertyCategory)
+                    .WithMany()
+                    .HasForeignKey(e => e.TestPropertyCategoryId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(e => e.TestPropertyMethod)
+                    .WithMany()
+                    .HasForeignKey(e => e.TestPropertyMethodId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
             #endregion
 
@@ -402,6 +508,10 @@ namespace Data_Access.DbContext
                 entity.HasOne(e => e.ProductType)
                       .WithMany(e => e.ProductTypeTemplates)
                       .HasForeignKey(e => e.ProductTypeId);
+
+                entity.HasOne(e => e.TestPropertyCategory)
+                      .WithMany()
+                      .HasForeignKey(e => e.TestPropertyCategoryId);
 
                 entity.HasOne(e => e.TestProperty)
                       .WithMany()

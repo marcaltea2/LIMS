@@ -37,7 +37,7 @@
               <xs:element name="SampleSource" msdata:Caption="Sample Source" msprop:Generator_ColumnPropNameInTable="SampleSourceColumn" msprop:Generator_ColumnPropNameInRow="SampleSource" msprop:Generator_UserColumnName="SampleSource" msprop:Generator_ColumnVarNameInTable="columnSampleSource" type="xs:string" minOccurs="0" />
               <xs:element name="SampledDate" msdata:Caption="Sampled Date" msprop:Generator_ColumnPropNameInTable="SampledDateColumn" msprop:Generator_ColumnPropNameInRow="SampledDate" msprop:Generator_UserColumnName="SampledDate" msprop:Generator_ColumnVarNameInTable="columnSampledDate" type="xs:dateTime" minOccurs="0" />
               <xs:element name="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_UserColumnName="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" type="xs:int" minOccurs="0" />
-              <xs:element name="RequiredTestId" msprop:Generator_ColumnPropNameInTable="RequiredTestIdColumn" msprop:Generator_ColumnPropNameInRow="RequiredTestId" msprop:Generator_UserColumnName="RequiredTestId" msprop:Generator_ColumnVarNameInTable="columnRequiredTestId" type="xs:int" minOccurs="0" />
+              <xs:element name="TestPropertyCategoryId" msprop:Generator_ColumnPropNameInTable="RequiredTestIdColumn" msprop:Generator_ColumnPropNameInRow="TestPropertyCategoryId" msprop:Generator_UserColumnName="TestPropertyCategoryId" msprop:Generator_ColumnVarNameInTable="columnRequiredTestId" type="xs:int" minOccurs="0" />
               <xs:element name="Notes" msprop:Generator_ColumnPropNameInTable="NotesColumn" msprop:Generator_ColumnPropNameInRow="Notes" msprop:Generator_UserColumnName="Notes" msprop:Generator_ColumnVarNameInTable="columnNotes" type="xs:string" minOccurs="0" />
               <xs:element name="SampleId" msprop:Generator_ColumnPropNameInTable="SampleIdColumn" msprop:Generator_ColumnPropNameInRow="SampleId" msprop:Generator_UserColumnName="SampleId" msprop:Generator_ColumnVarNameInTable="columnSampleId" type="xs:int" minOccurs="0" />
             </xs:sequence>
@@ -148,7 +148,7 @@
     </xs:unique>
     <xs:unique name="Sample_Constraint1" msdata:ConstraintName="Constraint1">
       <xs:selector xpath=".//mstns:Sample" />
-      <xs:field xpath="mstns:RequiredTestId" />
+      <xs:field xpath="mstns:TestPropertyCategoryId" />
     </xs:unique>
     <xs:unique name="Sample_Constraint2" msdata:ConstraintName="Constraint2">
       <xs:selector xpath=".//mstns:Sample" />

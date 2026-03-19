@@ -1,0 +1,39 @@
+﻿@using Applications.DTOs
+@model TestPropertyMethodDto
+
+<div class="modal fade" id="testPropertyMethodModal" data-backdrop="static" data-keyboard="false" aria-labelledby="testPropertyMethodModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="testPropertyMethodModalLabel">"Add Method"</h5>
+                <button type="button" id="close-modal-testPropertyMethod" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="testPropertyMethodForm" method="post">
+                <div class="modal-body">
+
+                    <input type="hidden" name="TestPropertyMethodId" asp-for="TestPropertyMethodId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label asp-for="TestPropertyMethodName" class="font-weight-normal small-label"></label>
+                            <input asp-for="TestPropertyMethodName" class="form-control form-control-sm" />
+                            <span asp-validation-for="TestPropertyMethodName" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="deleteTestPropertyMethodBtn" class="btn btn-danger btn-sm me-auto">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

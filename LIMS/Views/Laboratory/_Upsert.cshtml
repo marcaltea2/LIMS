@@ -1,0 +1,87 @@
+﻿@using Applications.DTOs
+@model LabLocationDto
+
+<div class="modal fade" id="labLocationModal" data-backdrop="static" data-keyboard="false" aria-labelledby="labLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content card-primary card-outline">
+            <div class="modal-header">
+                <h5 class="modal-title" id="labLocationModalLabel">"Add Laboratory"</h5>
+                <button type="button" id="close-modal-labLocation" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="labLocationForm" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+
+                    <input type="hidden" name="LabLocationId" asp-for="LabLocationId" />
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="font-weight-normal small-label"></label>
+                            <input asp-for="Name" class="form-control form-control-sm" />
+                            <span asp-validation-for="Name" class="text-danger small-label"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Code" class="font-weight-normal small-label"></label>
+                            <input asp-for="Code" class="form-control form-control-sm" />
+                            <span asp-validation-for="Code" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Site" class="font-weight-normal small-label"></label>
+                            <input asp-for="Site" class="form-control form-control-sm" data-val="false" />
+                            <span asp-validation-for="Site" class="text-danger small-label"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Address" class="font-weight-normal small-label"></label>
+                            <input asp-for="Address" class="form-control form-control-sm" />
+                            <span asp-validation-for="Address" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FaxNo" class="font-weight-normal small-label"></label>
+                            <input asp-for="FaxNo" class="form-control form-control-sm" data-val="false" />
+                            <span asp-validation-for="FaxNo" class="text-danger small-label"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNo" class="font-weight-normal small-label"></label>
+                            <input asp-for="PhoneNo" class="form-control form-control-sm" data-val="false" />
+                            <span asp-validation-for="PhoneNo" class="text-danger small-label"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <input type="hidden" asp-for="LogoPath" id="LogoPath" />
+
+                            <label asp-for="Logo" class="font-weight-normal small-label"></label>
+                            <input asp-for="Logo" type="file" class="form-control form-control-sm" accept=".jpg,.jpeg,.png" data-val="false" />
+                            <span asp-validation-for="Logo" class="text-danger small-label"></span>
+
+                            <div id="logoPreviewContainer" style="display:none;" class="mt-2">
+                                <img id="logoPreview" src="#" alt="Current Logo"
+                                     class="img-thumbnail" style="max-height:100px;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="deleteLabLocationBtn" class="btn btn-danger btn-sm me-auto">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

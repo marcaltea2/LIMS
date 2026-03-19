@@ -60,6 +60,7 @@ namespace Data_Access.Repositories
                 updateParams.Add("@DateReturned", sample.DateReturned);
                 updateParams.Add("@ReturnedById", sample.ReturnedById);
                 updateParams.Add("@Remarks", sample.Remarks);
+                updateParams.Add("@StatusId", sample.StatusId);
 
                 await connection.ExecuteAsync(
                     "sp_UpdateSampleStatus",
@@ -108,6 +109,7 @@ namespace Data_Access.Repositories
             sample.Product.ProductType = await multi.ReadFirstOrDefaultAsync<ProductType>();
             sample.SampleStatus = await multi.ReadFirstOrDefaultAsync<SampleStatus>();
             sample.ChainOfCustody = await multi.ReadFirstOrDefaultAsync<ChainOfCustody>();
+            sample.UOM = await multi.ReadFirstOrDefaultAsync<UnitOfMeasure>();
 
             if (sample.ChainOfCustody != null)
             {
@@ -117,7 +119,7 @@ namespace Data_Access.Repositories
             }
 
             sample.LaboratoryTest = await multi.ReadFirstOrDefaultAsync<LaboratoryTest>();
-            sample.RequiredTest = await multi.ReadFirstOrDefaultAsync<RequiredTest>();
+            sample.TestPropertyCategory = await multi.ReadFirstOrDefaultAsync<TestPropertyCategory>();
             sample.ReturnedBy = await multi.ReadFirstOrDefaultAsync<User>();
             sample.ReceivedBy = await multi.ReadFirstOrDefaultAsync<User>();
 
@@ -131,13 +133,13 @@ namespace Data_Access.Repositories
                 return false;
 
             existing.ProductId = sample.ProductId;
-            existing.RequiredTestId = sample.RequiredTestId;
+            existing.TestPropertyCategoryId = sample.TestPropertyCategoryId;
             existing.SampleSource = sample.SampleSource;
             existing.Quantity = sample.Quantity;
             existing.Notes = sample.Notes;
             existing.IsReturned = false;
             existing.DateReturned = DateTime.Now;
-            existing.StatusId = 1;
+            existing.StatusId = 7;
 
             _db.Samples.Update(existing);
 
