@@ -996,12 +996,17 @@ namespace Data_Access.Migrations
                     b.Property<int>("RowNumber")
                         .HasColumnType("int");
 
+                    b.Property<int>("TestPropertyCategoryId")
+                        .HasColumnType("int");
+
                     b.Property<int>("TestPropertyId")
                         .HasColumnType("int");
 
                     b.HasKey("ProductTypeTemplateId");
 
                     b.HasIndex("ProductTypeId");
+
+                    b.HasIndex("TestPropertyCategoryId");
 
                     b.HasIndex("TestPropertyId");
 
@@ -1089,7 +1094,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "fe9474a4-5482-4b6c-9d1b-a4f3ff38edea",
+                            ConcurrencyStamp = "581cc2d7-707e-488d-b6f4-ca760088efa2",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1097,7 +1102,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "616aa5fc-b963-445c-8c08-0013a1e401c9",
+                            ConcurrencyStamp = "5c24be9d-c6c2-4375-be7e-da67307888ba",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1105,7 +1110,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "bbd7e2db-1359-45af-b9f5-0c370cc22973",
+                            ConcurrencyStamp = "3df82e20-9618-44ee-a7c1-a001048ca2f0",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1113,7 +1118,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "a7daabc1-5e37-45a1-87f1-48c2ecf5786d",
+                            ConcurrencyStamp = "aa88da48-4530-4e4e-95e8-b33bc0d107ef",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1121,7 +1126,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "605fd51e-9ad7-41a6-823c-a3fc03af85ae",
+                            ConcurrencyStamp = "b168c9b3-fa5f-4a7a-91dc-82d967422f48",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -2464,6 +2469,12 @@ namespace Data_Access.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Domain.Entities.TestPropertyCategory", "TestPropertyCategory")
+                        .WithMany()
+                        .HasForeignKey("TestPropertyCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Domain.Entities.TestProperty", "TestProperty")
                         .WithMany()
                         .HasForeignKey("TestPropertyId")
@@ -2473,6 +2484,8 @@ namespace Data_Access.Migrations
                     b.Navigation("ProductType");
 
                     b.Navigation("TestProperty");
+
+                    b.Navigation("TestPropertyCategory");
                 });
 
             modelBuilder.Entity("Domain.Entities.RoleModuleAccess", b =>

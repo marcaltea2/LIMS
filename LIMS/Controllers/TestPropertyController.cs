@@ -5,6 +5,7 @@ using Common.Helpers.Models;
 using Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace LIMS.Controllers
 {
@@ -41,6 +42,19 @@ namespace LIMS.Controllers
             var testProperties = await _testPropertyService.GetAll(includeProperties: "TestPropertyCategory,TestPropertyMethod") ?? new List<TestPropertyDto>();
             var result = testProperties?.OrderBy(c => c.TestPropertyName);
             return Json( new { success = true, data = result } );
+        }
+
+        [Authorize(Policy = Permissions.TestProperty.View)]
+        [HttpGet]
+        public async Task<IActionResult> GetTestPropertiesByTestCategoryId(int? testCategoryId)
+        {
+            var testProperties = await _testPropertyService.GetAll(t => t.TestPropertyCategoryId == testCategoryId, includeProperties: "TestPropertyCategory,TestPropertyMethod") ?? new List<TestPropertyDto>();
+            var result = testProperties.OrderBy(p => p.TestPropertyName).Select(p => new SelectListItem
+            {
+                Value = p.TestPropertyId.ToString(),
+                Text = $"{p.TestPropertyName} | {p.TestPropertyMethod?.TestPropertyMethodName}"
+            });
+            return Json(new { success = true, data = result });
         }
 
         [Authorize(Policy = Permissions.TestProperty.View)]

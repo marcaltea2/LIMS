@@ -9,26 +9,34 @@
 <div class="container mt-3 small-container">
     <div class="row mb-2">
         <div class="col-md-4">
-            <label class="form-label small-label">Product Type</label>
+            <label class="form-label small-label">Sample Type</label>z
             @Html.DropDownListFor(
             m => m.ProductTypeId,
                         Model.ProductTypes,
                         "-- Select Product Type --",
-                        new { @class = "form-control form-control-sm", @id = "ddlProductType" })
+                        new { @class = "form-control form-control-sm producttype-select", @id = "ddlProductType" }),
         </div>
-        <div class="col-md-8 text-end align-self-end">
+        <div class="col-md-4">
+            <label class="form-label small-label">Test Property Category</label>
+            @Html.DropDownListFor(
+                        m => m.TestPropertyCategoryId,
+                        Model.Categories,
+                        "-- Select Test Category --",
+                        new { @class = "form-control form-control-sm testcategory-select", @id = "ddlCategory" })
+        </div>
+        <div class="col-md-4 text-end align-self-end">
             <button type="button" class="btn btn-success btn-sm" id="btnSave">Save Template</button>
         </div>
     </div>
 
     <div class="row mb-2">
-        <div class="col-md-6">
+        <div class="col-md-8">
             <label class="form-label small-label">Test Property</label>
             @Html.DropDownListFor(
                         m => m.TestPropertyId,
                         Model.Properties,
                         "-- Select Test Property --",
-                        new { @class = "form-control form-control-sm", @id = "ddlTestProperty" })
+                        new { @class = "form-control form-control-sm property-select", @id = "ddlTestProperty" })
         </div>
         <div class="col-md-4 align-self-end">
             <button type="button" class="btn btn-primary btn-sm" id="btnAdd">Add Property</button>

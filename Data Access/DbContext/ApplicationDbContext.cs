@@ -509,6 +509,10 @@ namespace Data_Access.DbContext
                       .WithMany(e => e.ProductTypeTemplates)
                       .HasForeignKey(e => e.ProductTypeId);
 
+                entity.HasOne(e => e.TestPropertyCategory)
+                      .WithMany()
+                      .HasForeignKey(e => e.TestPropertyCategoryId);
+
                 entity.HasOne(e => e.TestProperty)
                       .WithMany()
                       .HasForeignKey(e => e.TestPropertyId);

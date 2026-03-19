@@ -37,9 +37,9 @@ namespace Applications.Services
             return _mapper.Map<IEnumerable<ProductTypeTemplateDto>>(templates);
         }
 
-        public async Task SaveTemplates(int productTypeId, IEnumerable<TemplateRow> templates)
+        public async Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates)
         {
-            await _unitOfWork.ProductTypeTemplate.SaveTemplates(productTypeId, templates);
+            await _unitOfWork.ProductTypeTemplate.SaveTemplates(productTypeId, testPropertyCategoryId, templates);
         }
     }
 }
