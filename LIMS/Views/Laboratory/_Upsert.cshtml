@@ -59,14 +59,14 @@
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <input type="hidden" asp-for="LogoPath" id="LogoPath" />
-
                             <label asp-for="Logo" class="font-weight-normal small-label"></label>
                             <input asp-for="Logo" type="file" class="form-control form-control-sm" accept=".jpg,.jpeg,.png" data-val="false" />
                             <span asp-validation-for="Logo" class="text-danger small-label"></span>
-
                             <div id="logoPreviewContainer" style="display:none;" class="mt-2">
                                 <img id="logoPreview" src="#" alt="Current Logo"
                                      class="img-thumbnail" style="max-height:100px;" />
+                                <br />
+                                <a href="#" class="mt-1 text-decoration-none" style="cursor: pointer; color: red;" id="btnDeleteLogo"> Remove Logo </a>
                             </div>
                         </div>
                     </div>

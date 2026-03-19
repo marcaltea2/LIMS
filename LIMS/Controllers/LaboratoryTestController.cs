@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using System.Text.Json;
+using System.IO;
 
 namespace LIMS.Controllers
 {
@@ -30,6 +31,7 @@ namespace LIMS.Controllers
         private readonly IEquipmentService _equipmentService;
         private readonly IUnitOfMeasureService _unitOfMeasureService;
         private readonly ITestPropertyService _testPropertyService;
+        private readonly IWebHostEnvironment _env;
 
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
@@ -41,7 +43,8 @@ namespace LIMS.Controllers
                                         ILabLocationService labLocationService,
                                         IEquipmentService equipmentService,
                                         IUnitOfMeasureService unitOfMeasureService,
-                                        ITestPropertyService testPropertyService)
+                                        ITestPropertyService testPropertyService,
+                                        IWebHostEnvironment env)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -53,6 +56,7 @@ namespace LIMS.Controllers
             _equipmentService = equipmentService;
             _unitOfMeasureService = unitOfMeasureService;
             _testPropertyService = testPropertyService;
+            _env = env;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -287,7 +291,7 @@ namespace LIMS.Controllers
 
             try
             {
-                var ds = BuildLabReportDataSet(labTest);
+                var ds = await BuildLabReportDataSet(labTest);
                 var pdfBytes = await _reportService.GenerateReportAsync(reportPath, ds);
 
                 Response.Headers.Add("Content-Disposition", $"inline; filename=LabTest_{labTest.LabTestId}.pdf");
@@ -511,9 +515,36 @@ namespace LIMS.Controllers
             return new List<TestResultDto>();
         }
 
-        private DataSet BuildLabReportDataSet(LaboratoryTestDto labTest)
+        private async Task<DataSet> BuildLabReportDataSet(LaboratoryTestDto labTest)
         {
+            var userId = labTest.Sample.ChainOfCustody.CreatedBy;
+            var user = await _userService.GetUser(userId);
+
+            var labLocation = await _labLocationService.Get(l => l.LabLocationId == user.LabLocationId);
+
             var ds = new LaboratoryTestDs();
+
+            var labLocationLogo = ds.LabLocation.NewLabLocationRow();
+
+            if (!string.IsNullOrEmpty(labLocation.LogoPath))
+            {
+                var fullPath = Path.Combine(_env.WebRootPath, labLocation.LogoPath.TrimStart('/'));
+
+                if (System.IO.File.Exists(fullPath))
+                {
+                    labLocationLogo.Logo = System.IO.File.ReadAllBytes(fullPath);
+                }
+                else
+                {
+                    labLocationLogo.Logo = null; 
+                }
+            }
+            else
+            {
+                labLocationLogo.Logo = null; 
+            }
+
+            ds.LabLocation.AddLabLocationRow(labLocationLogo);
 
             // Laboratory Tests
             var labTestTable = ds.LaboratoryTest.NewLaboratoryTestRow();
