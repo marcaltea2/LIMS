@@ -451,7 +451,7 @@
         $('input[name="SampleSource"]').val(sample.sampleSource ?? '');
         $('input[name="Quantity"]').val(sample.quantity ?? '');
         $('textarea[name="Notes"]').val(sample.notes ?? '');
-        $('textarea[name="Remarks"]').val(sample.remarks ?? '');
+        $('textarea[name="Remarks"]').val(sample.remarks ?? 'No Remarks.');
         $('input[name="SampledDate"]').val(formattedDate);
     }
 
