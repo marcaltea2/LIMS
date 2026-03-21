@@ -50,8 +50,15 @@
                 targets: 7,
                 type: 'date',
                 render: function (data, type, row) {
-                    if (type === 'display') {
-                        return new Date(data).toLocaleDateString('en-US');
+                    if (type === 'display' && data) {
+                        return new Date(data).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
                     }
                     return data;
                 }
@@ -89,6 +96,7 @@
     else {
         samplesTable.column(11).visible(false);
     }
+    $('#samples-table').wrap('<div style="overflow-x: auto; width: 100%; white-space: nowrap;"></div>');
 
     $("#samples-table").on("click", "tr", function () {
         let rowData = samplesTable.row(this).data();

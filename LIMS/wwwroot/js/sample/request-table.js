@@ -83,6 +83,8 @@
         }
     });
 
+    $('#samples-table').wrap('<div style="overflow-x: auto; width: 100%; white-space: nowrap;"></div>');
+
     $("#samples-table").on("click", "tr", function () {
         let data = samplesTable.row(this).data();
         if (!data) return;
