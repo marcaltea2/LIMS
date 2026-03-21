@@ -225,12 +225,21 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
         [Authorize(Roles = RoleNames.Admin)]
         [HttpPost]  
-        public async Task<IActionResult> Archive(int labTestId)
+        public async Task<IActionResult> Archive(int labTestId, List<int>? labTestIds)
         {
             var result = await _laboratoryTestService.ArchiveLabTest(labTestId);
             return Json(new { success = result, message = "Laboratory Test archived successfully." });
         }
 
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
+        [Authorize(Roles = RoleNames.Admin)]
+        [HttpPost]  
+        public async Task<IActionResult> ArchiveMultiple([FromBody] List<int> labTestIds)
+        {
+            var result = await _laboratoryTestService.ArchiveLabTests(labTestIds);
+            return Json(new { success = result, message = "Laboratory Tests archived successfully." });
+        }
+            
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
         [Authorize(Roles = RoleNames.Certifier)]
         [HttpPost]

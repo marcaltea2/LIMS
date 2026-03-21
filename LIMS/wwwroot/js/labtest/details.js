@@ -390,7 +390,8 @@ function updateLabTest(action, labTestId, $btn, remarks = null) {
             if (response.success) {
                 if (action === "Certify" || action === "Approve" || action === "Return") {
                     sendEmail(action, response.data);
-                } else {
+                }
+                else {
                     Swal.fire({
                         title: "Success!",
                         text: response.message || "Operation completed successfully.",
