@@ -2,6 +2,7 @@
     const listUrl = $('#list-id-url').val();
     const selectedLabTestIds = new Set();
     let category = $('#category').val(); 
+    let userRole = $(".container-fluid").data("user-role");
 
     let samplesTable =  $('#samples-table').DataTable({
         ajax: {
@@ -92,21 +93,26 @@
     if (category === "SamplesForTesting") {
         samplesTable.column(4).visible(false); // hide LTR
         samplesTable.column(3).visible(true);  // show COC
-        samplesTable.column(10).visible(false);
+        samplesTable.column(10).visible(false); // hide Tested By
 
     } else {
         samplesTable.column(3).visible(true); // hide COC
         samplesTable.column(4).visible(true);  // show LTR
-        samplesTable.column(10).visible(true);
+        samplesTable.column(10).visible(true); // show Tested By
     }
 
     if (category === "ApprovedReports") {
-        samplesTable.column(12).visible(true);
-        samplesTable.column(0).visible(true);
+        samplesTable.column(12).visible(true); // show Date Approved
     }
     else {
-        samplesTable.column(12).visible(false);
-        samplesTable.column(0).visible(false);
+        samplesTable.column(12).visible(false); // hide Date Approved
+    }
+
+    if (userRole == Roles.Admin) {
+        samplesTable.column(0).visible(true); // show checkbox for archiving
+    }
+    else {
+        samplesTable.column(0).visible(false); // hide checkbox for archiving
     }
 
     $('#samples-table').wrap('<div style="overflow-x: auto; width: 100%; white-space: nowrap;"></div>');
@@ -171,7 +177,6 @@
         let sampleId = rowData.sampleId;
         let labTestId = rowData.labTestId;
         let status = rowData.status;
-        let userRole = $(".container-fluid").data("user-role");
 
         switch (userRole) {
             case Roles.Admin:
