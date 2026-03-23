@@ -52,6 +52,14 @@ namespace Data_Access.Seeder
                     Name = "Approver",
                     NormalizedName = "APPROVER",
                     ConcurrencyStamp = Guid.NewGuid().ToString()
+                },
+                new Role
+                {
+                    Id = 6,
+                    RoleName = "OIC",
+                    Name = "OIC",
+                    NormalizedName = "OIC",
+                    ConcurrencyStamp = Guid.NewGuid().ToString()
                 }
             );
         }
