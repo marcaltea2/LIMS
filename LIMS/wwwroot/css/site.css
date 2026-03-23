@@ -156,6 +156,33 @@ article {
 
 }
 
+
+/*User Profile Initials*/
+.avatar {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 500;
+    font-family: 'Roboto', 'Segoe UI', sans-serif;
+    letter-spacing: 0.4px;
+    user-select: none;
+}
+
+/* sizes */
+.avatar-sm {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+}
+
+.avatar-md {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+
 @media (max-width: 992px) { /* Adjust max-width as per your Bootstrap breakpoints */
     .btn-sm-block {
         display: block;

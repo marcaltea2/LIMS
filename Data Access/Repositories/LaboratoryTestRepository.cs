@@ -154,12 +154,18 @@ namespace Data_Access.Repositories
             if (ids == null || !ids.Any())
                 return false;
 
-            var tests = await _db.LaboratoryTests
-                .Where(t => ids.Contains(t.LabTestId))
-                .ToListAsync();
+            //var tests = await _db.LaboratoryTests
+            //    .Where(t => ids.Contains(t.LabTestId))
+            //    .ToListAsync();
 
+            var idList = string.Join(",", ids);
+
+            var tests = await _db.LaboratoryTests
+                .FromSqlRaw($"SELECT * FROM LaboratoryTests WHERE LabTestId IN ({idList})")
+
+                .ToListAsync();
             if (!tests.Any())
-                return false;
+                return false; 
 
             foreach (var test in tests)
             {

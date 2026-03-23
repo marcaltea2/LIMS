@@ -24,6 +24,15 @@ namespace Common.Helpers
         public static string? GetFullName(this ClaimsPrincipal user) =>
             user?.FindFirst("FullName")?.Value;
 
+        public static string? GetFirstName(this ClaimsPrincipal user) =>
+            user?.FindFirst("FirstName")?.Value;
+
+        public static string? GetLastName(this ClaimsPrincipal user) =>
+            user?.FindFirst("LastName")?.Value;
+
+        public static string? GetMiddleInitial(this ClaimsPrincipal user) =>
+            user?.FindFirst("MiddleInitial")?.Value;
+
         public static string? GetPRCLicenseNo(this ClaimsPrincipal user) =>
             user?.FindFirst("PRCLicenseNo")?.Value;
 

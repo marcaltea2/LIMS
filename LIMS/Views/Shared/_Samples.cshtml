@@ -1,53 +1,59 @@
 ﻿@model IEnumerable<SampleListVM>
 
-<input type="hidden" id="list-id-url" value="@Url.Action("GetSamples", "Samples", new {category = ViewBag.Category, role = ViewBag.UserRole})" />
+<input type="hidden" id="list-id-url" value="@Url.Action("GetSamples", "Samples", new { category = ViewBag.Category, role = ViewBag.UserRole })" />
 <input type="hidden" id="category" value="@ViewBag.Category" />
 
 <div class="container-fluid h-100 pt-3" data-user-role="@ViewBag.UserRole">
-    <div class="card card-primary card-outline">
-        @* <div class="card-header bg-gray-dark d-flex justify-content-between align-items-center">
-            <div class="header-actions d-flex align-items-center">
-                <div id="selectedCount" class="text-light me-3 small" style="display: none;">
-                    <span id="countText">0 items selected</span>
+
+    <div id="selection-card" class="card card-outline" style="display:none; background-color: #d6e4f6 !important; border-color:#4682d5 !important;">
+        <div class="card-header">
+            <form id="multipleArchive" method="post">
+                <div class="card-actions d-flex justify-content-between align-items-center">
+                    <div class="text-primary text-small">
+                        <span id="selectedCount" class="text-primary">0 items selected</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="button" id="deselectAll" class="btn btn-outline-primary btn-sm ">
+                            Deselect All
+                        </button>
+
+                        <button type="submit" id="archiveAll" class="btn btn-outline-primary btn-sm ">
+                            Archive Selected
+                        </button>
+                    </div>
                 </div>
-                <div class="btn-group">
-                    <button type="button" id="checkAllBtn" class="btn btn-outline-light btn-sm small-button">
-                        <i class="fas fa-check-square me-1"></i>
-                        Check All
-                    </button>
-                    <button type="button" id="approveBtn" class="btn btn-success btn-sm" style="display: none;">
-                        <i class="fas fa-check-circle me-1"></i>
-                        Approve Selected
-                    </button>
-                </div>
-            </div>
-        </div> *@
-        <div class="card-body">
-            <div style="overflow-x: auto; width: 100%;">
-                <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" style="width: max-content; min-width: 100%; white-space: nowrap;">
-                    <thead class="bg-gray">
-                        <tr>
-                            <th hidden>SampleId</th>
-                            <th hidden>LabTestId</th>
-                            <th>COC No.</th>
-                            <th>LTR No.</th>
-                            <th>Client</th>
-                            <th>Sample</th>
-                            <th>Source</th>
-                            <th>Date Sampled</th>
-                            <th>Quantity</th>
-                            <th>Tested by</th>
-                            <th>Requested By</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div>
+            <table id="samples-table" class="table table-bordered table-hover table-striped table-sm text-sm" style="width: max-content; min-width: 100%; white-space: nowrap;">
+                <thead class="bg-gray">
+                    <tr>
+                        <th><input type="checkbox" id="select-all"></th>
+                        <th hidden>SampleId</th>
+                        <th hidden>LabTestId</th>
+                        <th>COC No.</th>
+                        <th>LTR No.</th>
+                        <th>Client</th>
+                        <th>Sample</th>
+                        <th>Source</th>
+                        <th>Date Sampled</th>
+                        <th>Quantity</th>
+                        <th>Tested by</th>
+                        <th>Requested By</th>
+                        <th>Date Approved</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
+
 
 
 

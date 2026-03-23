@@ -32,5 +32,7 @@ namespace Common.Helpers.Models
         public DateTime? DateReceived { get; set; }
         public bool IsReturned { get; set; }
         public DateTime? DateReturned { get; set; }
+        public bool IsApproved { get; set; }
+        public DateTime? DateApproved { get; set; }
     }
 }
