@@ -160,16 +160,14 @@
                     @{
                         var user = Model.LatestReturnHistory?.User;
                         var role = Model.LatestReturnHistory?.Role?.RoleName;
-                        var initials = AvatarProfile.BuildInitials(user?.FirstName, user?.LastName);
-                        var avatarColor = AvatarProfile.GetAvatarColor(user?.FullName); 
                     }
 
                     <label class="form-label font-weight-normal small-label">Return Remarks from @(string.IsNullOrEmpty(role) ? "Unknown" : role)</label>
-                       <div class="alert alert-danger p-3 rounded" style="background-color: #f7ecec !important; border: none !important;">
+                    <div class="alert alert-danger p-3 rounded" style="background-color: #f7ecec !important; border: none !important; border-left: 3px solid #a73d39 !important;">
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div class="d-flex align-items-center gap-2">
-                                <div class="avatar avatar-sm" style="background-color:@avatarColor;">
-                                    @initials
+                                <div class="avatar avatar-sm" style="background-color:@user?.AvatarColor;">
+                                    @user?.Initials
                                 </div>
 
                                 <div>

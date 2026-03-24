@@ -281,7 +281,7 @@
                                     </p>
                                 </a>
                             </li>
-                            <li class="nav-item" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+                            <li class="nav-item" asp-authorize-roles="@RoleNames.Client, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver, @RoleNames.OIC">
                                 <a asp-controller="UserSettings" asp-action="Index" asp-active class="nav-link">
                                     <i class="fas fa-cog"></i>
                                     <p>
@@ -372,7 +372,8 @@
                 Client: "@RoleNames.Client",
                 Tester: "@RoleNames.Tester",
                 Certifier: "@RoleNames.Certifier",
-                Approver: "@RoleNames.Approver"
+                Approver: "@RoleNames.Approver",
+                OIC: "@RoleNames.OIC"
             };
         </script>
     </div>

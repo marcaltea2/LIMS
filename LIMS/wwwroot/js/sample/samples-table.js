@@ -205,6 +205,9 @@
             case Roles.Approver:
                 DetailsLabTest(labTestId);
                 break;
+            case Roles.OIC:
+                DetailsLabTest(labTestId);
+                break;
             default:
                 break;
         }

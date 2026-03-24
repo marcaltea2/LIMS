@@ -309,6 +309,11 @@ namespace Data_Access.DbContext
                     .HasForeignKey(l => l.ApprovedById)
                     .OnDelete(DeleteBehavior.Restrict);
 
+                entity.HasOne(l => l.OICApprovedBy)
+                    .WithMany()
+                    .HasForeignKey(l => l.OICApprovedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 entity.HasOne(l => l.ReturnedBy)
                     .WithMany()
                     .HasForeignKey(l => l.ReturnedById)

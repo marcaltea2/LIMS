@@ -23,11 +23,14 @@ namespace Domain.Entities
         public DateTime? DateCertified { get; set; }
         public int? ApprovedById { get; set; }
         public DateTime? DateApproved { get; set; }
+        public int? OICApprovedById { get; set; }
+        public DateTime? DateOICApproved { get; set; }
         public int? UomId { get; set; }
         public int? Quantity { get; set; }
         public int EquipmentId { get; set; }
         public bool IsCertified { get; set; }
         public bool IsApproved { get; set; }
+        public bool IsOICApproved { get; set; }
         public bool IsActive { get; set; }
         public bool IsArchived { get; set; }
 
@@ -46,6 +49,7 @@ namespace Domain.Entities
         public virtual User? TestedBy { get; set; }
         public virtual User? CertifiedBy { get; set; }
         public virtual User? ApprovedBy { get; set; }
+        public virtual User? OICApprovedBy { get; set; }
         public virtual User? ReturnedBy { get; set; }
         public virtual ICollection<TestResult> TestResults { get; set; }
         public virtual ICollection<SampleHistory> SampleHistories { get; set; }

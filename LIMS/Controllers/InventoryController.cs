@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
+    [Authorize(Roles = $"{RoleNames.Admin},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}, {RoleNames.OIC}")]
     public class InventoryController : Controller
     {
         private readonly IInventoryTransactionService _inventoryTransactionService;

@@ -172,9 +172,9 @@ article {
 
 /* sizes */
 .avatar-sm {
-    width: 30px;
-    height: 30px;
-    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
 }
 
 .avatar-md {

@@ -77,7 +77,7 @@
                     MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
-        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Approver">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Client, @RoleNames.Approver, @RoleNames.OIC">
             <div class="bg-primary small-box">
                 <div class="inner">
                     <h3 id="reportsForApproval"><i class="fas fa-spinner fa-spin"></i></h3>
@@ -87,11 +87,11 @@
                     <i class="fas fa-check-double"></i>
                 </div>
                 <a asp-controller="Samples" asp-action="Index" asp-route-category="ReportsForApproval" asp-route-title="Reports for Approval"
-                    class="small-box-footer" asp-authorize-roles="@RoleNames.Approver, @RoleNames.Client">
+                    class="small-box-footer" asp-authorize-roles="@RoleNames.Approver, @RoleNames.OIC, @RoleNames.Client">
                     MORE INFO <i class="fas fa-arrow-circle-right"></i></a>
             </div>
         </div>
-        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Approver, @RoleNames.Client, @RoleNames.Tester, @RoleNames.Certifier">
+        <div class="col-xl-3" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Approver, @RoleNames.OIC, @RoleNames.Client, @RoleNames.Tester, @RoleNames.Certifier">
             <div class="bg-success small-box">
                 <div class="inner">
                     <h3 id="approvedReports"><i class="fas fa-spinner fa-spin"></i></h3>
@@ -122,7 +122,7 @@
     </div>
 </div>
 
-<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver, @RoleNames.OIC,">
      <h5>&nbsp&nbsp INVENTORY</h5>
     <div class="row">
         <div class="col-xl-3">
@@ -154,7 +154,7 @@
     </div>
 </div>
 
-<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver">
+<div id="admin-dashboard-container" class="content p-4 pb-0" asp-authorize-roles="@RoleNames.Admin, @RoleNames.Tester, @RoleNames.Certifier, @RoleNames.Approver, @RoleNames.OIC,">
     <h5>&nbsp&nbsp EQUIPMENT</h5>
     <div class="row">
         <div class="col-xl-3">

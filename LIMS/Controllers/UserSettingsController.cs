@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 
 namespace LIMS.Controllers
 {
-    [Authorize(Roles = $"{RoleNames.Client},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}")]
+    [Authorize(Roles = $"{RoleNames.Client},{RoleNames.Tester},{RoleNames.Certifier},{RoleNames.Approver}, {RoleNames.OIC}")]
     public class UserSettingsController : BaseController
     {
         private readonly IUserService _userService;

@@ -1,10 +1,13 @@
 ﻿let approversImagePromise = null;
 let approversImagesLoaded = false;
-let returnModal = new bootstrap.Modal(document.getElementById('labTestReturnRemarksModal'));
+let returnModal;
+let assignOICModal;
 
 $(document).ready(function () {
     var labTestId = $('#content').data('labtestid');
     var archived = $('#content').data('archived');
+    returnModal = new bootstrap.Modal(document.getElementById('labTestReturnRemarksModal'));
+    assignOICModal = new bootstrap.Modal(document.getElementById('assignOICModal'));
     let cachedLabTestData = null;
 
     $.ajax({
@@ -19,8 +22,13 @@ $(document).ready(function () {
             $('#content').show();
             renderLabTestDetails(data);
             cachedLabTestData = data.laboratoryTest;
+
             if (data.userRole === Roles.Tester) {
                 $('#remarks').prop('readonly', false);
+            }
+
+            if (data.userRole === Roles.Certifier) {
+                populateOICList(data.oicApprovers, data.laboratoryTest.oicApprovedById);
             }
 
             approversImagePromise = loadUserImagesInBackground(data.laboratoryTest);
@@ -121,6 +129,9 @@ $(document).ready(function () {
             case Roles.Approver:
                 updateLabTest("Approve", labTestId, $btn);
                 break;
+            case Roles.OIC:
+                updateLabTest("Approve", labTestId, $btn);
+                break;
         }
     });
 
@@ -140,8 +151,8 @@ $(document).ready(function () {
         printLabTestReport(cachedLabTestData, button);
     });
 
+    //Return laboratory test with remarks
     $("#returnBtn").on("click", function () {
-        $("#labTestReturnRemarksModalLabel").text("Return Laboratory Test");
         returnModal.show();
     });
 
@@ -156,6 +167,49 @@ $(document).ready(function () {
         var remarks = $("#returnRemarks").val();
         const $btn = $("#btnReturnRemarks");
         updateLabTest("Return", labTestId, $btn, remarks)
+    });
+
+    // OIC assignment
+    $("#assignOicBtn").on("click", function () {
+        assignOICModal.show();
+    });
+
+    $('#userList').on('change', "input[name='selectedOIC']", function () {
+        $('.user-item').removeClass('bg-light');
+        $(this).closest('.user-item').addClass('bg-light');
+        $('#oicUserId').val($(this).val());
+    });
+
+    $('#oicSearch').on('input', function () {
+        var query = $(this).val().toLowerCase();
+        $('.user-item').each(function () {
+            var name = $(this).attr('data-name').toLowerCase();
+            var role = $(this).attr('data-role').toLowerCase();
+            if (name.includes(query) || role.includes(query)) {
+                $(this).removeClass('d-none');
+            } else {
+                $(this).addClass('d-none');
+            }
+        });
+    });
+
+    $('#assignOICForm').on('submit', function (e) {
+        e.preventDefault();
+
+        const $btn = $("#btnAssignOIC");
+        var oic = $('#oicUserId').val();
+        var remarks = $('#oicReason').val().trim();
+
+        if (!oic) {
+            Swal.fire({
+                title: "Error!",
+                text: "Select OIC Approver.",
+                icon: "error",
+                confirmButtonText: "OK"
+            });
+        }
+
+        updateLabTest("AssignOIC", labTestId, $btn, remarks, oic)
     });
 });
 
@@ -181,6 +235,58 @@ function renderLabTestDetails(vm) {
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
+    if (labTest.oicApprovedById && userRole === Roles.OIC) {
+
+        const user = labTest.latestOICHistory.user || {};
+        const role = labTest.latestOICHistory.role.roleName
+        const history = labTest.latestOICHistory || {};
+
+        const fullName = user.fullName || "Unknown";
+        const initials = user.initials || "";
+        const avatarColor = user.avatarColor 
+        const remarks = history.remarks || "No Remarks";
+
+        let timestamp = "";
+        if (history.timeStamp) {
+            const date = new Date(history.timeStamp);
+            timestamp = date.toLocaleString('en-US', {
+                month: 'short',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        const html = `
+        <label class="form-label font-weight-normal small-label">Reason for assigning OIC</label>
+        <div class="alert alert-success p-3 rounded" style="background-color: #e9f1dc; border: none; border-left: 3px solid #437426;">
+            
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                
+                <div class="d-flex align-items-center gap-2">
+                    <div class="avatar avatar-sm text-white" style="background-color:${avatarColor};">
+                        ${initials}
+                    </div>
+
+                    <div>
+                        <label class="mr-2 text-black text-sm">${fullName}</label>
+                        <small class="text-muted">${role}</small>
+                    </div>
+                </div>
+
+                <small class="text-muted">${timestamp}</small>
+            </div>
+
+            <div>
+                <small class="mb-0 text-sm">${remarks}</small>
+            </div>
+
+        </div>
+    `;
+
+        $("#oicReason").html(html);
+    }
 
     // Populate sample information
     if (labTest.sample) {
@@ -204,6 +310,7 @@ function renderLabTestDetails(vm) {
             $('#clientAddress').val(labTest.sample.chainOfCustody.client.clientAddress || '');
         }
     }
+
 
     // Populate test results table
     var testResultsHtml = '';
@@ -243,6 +350,7 @@ function renderLabTestDetails(vm) {
         $('#certifiedByDate').val(formatDate(labTest.dateCertified));
         $('#certifiedByPRC').val(labTest.certifiedBy.prcLicenseNo || '');
         $('#certifiedBySection').show();
+        $('#assignOicBtn').show();
     } else {
         $('#certifiedBySection').hide();
     }
@@ -255,6 +363,16 @@ function renderLabTestDetails(vm) {
         $('#approvedBySection').show();
     } else {
         $('#approvedBySection').hide();
+    }
+
+    // OIC Approved By
+    if (labTest.isOICApproved && labTest.oicApprovedBy) {
+        $('#oicApprovedByName').val(labTest.oicApprovedBy.fullName || '');
+        $('#oicApprovedByDate').val(formatDate(labTest.dateOICApproved));
+        $('#oicApprovedByPRC').val(labTest.oicApprovedBy.prcLicenseNo || '');
+        $('#oicApprovedBySection').show();
+    } else {
+        $('#oicApprovedBySection').hide();
     }
 
     $('#personnelInfo').html(personnelHtml).show();
@@ -272,6 +390,7 @@ function renderLabTestDetails(vm) {
         var canShowButton =
             (userRole === 'Certifier' && !labTest.isCertified) ||
             (userRole === 'Approver' && !labTest.isApproved) ||
+            (userRole === 'OIC' && !labTest.isOicApproved) ||
             (userRole === 'Admin');
 
         if (canShowButton) {
@@ -286,6 +405,9 @@ function renderLabTestDetails(vm) {
                 case 'Approver':
                     buttonText = 'Approve';
                     break;
+                case 'OIC':
+                    buttonText = 'Approve';
+                    break;
             }
 
             $('#detailsBtn')
@@ -294,6 +416,7 @@ function renderLabTestDetails(vm) {
                 .data('labtestid', labTest.labTestId)
                 .show();
 
+            $('#assignOicBtn').hide();
             $('#returnBtn').show();
         }
     }
@@ -304,6 +427,7 @@ function renderLabTestDetails(vm) {
             .data('labtestid', labTest.labTestId)
             .show();
 
+        $('#assignOicBtn').hide();
         $('#returnBtn').hide();
     }
 }
@@ -330,7 +454,7 @@ function formatDateTime(dateString) {
     hours = String(hours).padStart(2, '0');
     return `${month}/${day}/${year} ${hours}:${minutes} ${ampm}`;
 }
-function updateLabTest(action, labTestId, $btn, remarks = null) {
+function updateLabTest(action, labTestId, $btn, remarks = null, oicApproverId =null) {
     var originalText = $btn.html();
     var returnUrl = $("#returnUrl").val() || dashboardUrl;
 
@@ -385,10 +509,10 @@ function updateLabTest(action, labTestId, $btn, remarks = null) {
     $.ajax({
         url: url,
         type: "POST",
-        data: { labTestId: labTestId, remarks: remarks },
+        data: { labTestId: labTestId, oicApproverId: oicApproverId, remarks: remarks },
         success: function (response) {
             if (response.success) {
-                if (action === "Certify" || action === "Approve" || action === "Return") {
+                if (action === "Certify" || action === "Approve" || action === "Return" || action === "AssignOIC") {
                     sendEmail(action, response.data);
                 }
                 else {
@@ -479,4 +603,39 @@ async function printLabTestReport(labTestData, button) {
         }
     });
 }
+function populateOICList(oicList, selectedOicApproverId = null) {
+    const container = $("#userList");
+    container.empty();
 
+    oicList.forEach(user => {
+        const isSelected = user.id === selectedOicApproverId;
+        const isChecked = isSelected ? 'checked' : '';
+        const selectedClass = isSelected ? 'bg-light' : '';
+
+        const item = `
+            <label class="d-flex align-items-center p-2 mb-0 border-bottom user-item w-100 ${selectedClass}"
+                   data-name="${user.fullName}"
+                   data-role="${user.role?.roleName ?? ''}">
+                <input type="radio" name="selectedOIC" value="${user.id}" class="mr-2 d-none" ${isChecked} />
+                <span class="avatar avatar-sm text-white mr-2 p-2"
+                      style="background-color: ${user.avatarColor};">
+                    ${user.initials}
+                </span>
+                <div>
+                    <div class="font-weight-bold small lh-sm">
+                        ${user.fullName}
+                    </div>
+                    <div class="text-muted text-xs lh-sm">
+                        ${user.role?.roleName ?? ''}
+                    </div>
+                </div>
+            </label>
+        `;
+        container.append(item);
+    });
+
+    // Also set hidden input on load
+    if (selectedOicApproverId) {
+        $('#oicUserId').val(selectedOicApproverId);
+    }
+}

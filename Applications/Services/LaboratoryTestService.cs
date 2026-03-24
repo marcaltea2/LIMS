@@ -7,6 +7,7 @@ using Common.Helpers.Models;
 using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore.Metadata;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -91,10 +92,21 @@ namespace Applications.Services
 
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.ModifiedDate = DateTime.UtcNow;
-            laboratoryTest.Sample.IsReturned = false; 
+
 
             if (dto.IsReturned)
-                 laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
+            {
+                laboratoryTest.IsReturned = false;
+                laboratoryTest.Sample.IsReturned = false;
+
+                laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
+                laboratoryTest.StatusId = 2; // Ong-going Testing
+
+                laboratoryTest.OICApprovedById = null;
+                laboratoryTest.IsOICApproved = false;
+            }
+
+                    
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
@@ -150,6 +162,7 @@ namespace Applications.Services
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+            
             var result = await _unitOfWork.LaboratoryTest.ApproveLabTest(id, userId);
 
             if (result)
@@ -158,6 +171,41 @@ namespace Applications.Services
 
                 await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Approved.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
                 await _activityLoggerService.LogInfoAsync("LaboratoryTest/ApproveLabTest", "Laboratory Test has been approved.");
+            }
+
+            return result;
+        }
+
+        public async Task<bool> OICApproveLabTest(int id)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+
+            var result = await _unitOfWork.LaboratoryTest.OICApproveLabTest(id, userId);
+
+            if (result)
+            {
+                await _unitOfWork.Save();
+
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.OICApproved.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/OICApproveLabTest", "Laboratory Test has been approved.");
+            }
+
+            return result;
+        }
+
+        public async Task<bool> AssignOICLabTest(int oicApproverId, int id, string? remarks)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+            var result = await _unitOfWork.LaboratoryTest.AssignOICLabTest(oicApproverId, id, userId);
+
+            if (result)
+            {
+                await _unitOfWork.Save();
+
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.AssignedOIC.ToString(), remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/Assign OIC Approver", "Laboratory Test has been assigned an OIC Approver.");
             }
 
             return result;
@@ -607,7 +655,7 @@ namespace Applications.Services
             var subject = $"Laboratory Test Report Assigned for Approval ({labTest?.LTRNumber ?? ""})";
 
             var sb = new StringBuilder();
-            sb.AppendLine($"<p>Dear {labTest?.ApprovedBy?.FullName ?? "Certifier"},</p>");
+            sb.AppendLine($"<p>Dear {labTest?.ApprovedBy?.FullName ?? "Approver"},</p>");
             sb.AppendLine("<p>This is to inform you that you have been assigned to <strong>approve</strong> the following <strong>Laboratory Test Report (LTR)</strong>. The report is now ready for your review and approval.</p>");
 
             sb.AppendLine("<p>Below are the details of the laboratory test report:</p>");
@@ -669,6 +717,77 @@ namespace Applications.Services
             catch (Exception ex)
             {
                 await _activityLoggerService.LogInfoAsync("Laboratory Test Approve/Email", $"Exception: {ex.Message}");
+                return new ResultResponse(false, $"Error while sending email: {ex.Message}");
+            }
+        }
+
+        public async Task<ResultResponse> SendEmailLabTestToOICApprove(LaboratoryTestDto labTest)
+        {
+            var subject = $"Laboratory Test Report Assigned for OIC Approval ({labTest?.LTRNumber ?? ""})";
+
+            var sb = new StringBuilder();
+            sb.AppendLine($"<p>Dear {labTest?.OICApprovedBy?.FullName ?? "OIC"},</p>");
+            sb.AppendLine("<p>This is to inform you that you have been assigned as the <strong>Officer-in-Charge (OIC) </strong> responsible for approving the following <strong>Laboratory Test Report (LTR)</strong>. The report is now ready for your review and approval.</p>");
+
+            sb.AppendLine("<p>Below are the details of the laboratory test report:</p>");
+
+            sb.AppendLine("<p>");
+            sb.AppendLine($"<strong>LTR Number:</strong> {labTest?.LTRNumber ?? ""}<br/>");
+            sb.AppendLine($"<strong>Client Name:</strong> {labTest?.Sample?.ChainOfCustody?.Client?.ClientName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Requested By:</strong> {labTest?.Sample?.ChainOfCustody?.CreatedByUser?.FullName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Product Name:</strong> {labTest?.Sample?.Product?.ProductName ?? ""}<br/>");
+            sb.AppendLine($"<strong>Quantity:</strong> {labTest?.Sample?.Quantity.ToString() ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine("</p>");
+
+            sb.AppendLine("<p>Please log in to the <strong>Laboratory Information Management System (LIMS)</strong> to review and complete the approval process at your earliest convenience.</p>");
+
+            sb.AppendLine("<p>Thank you for your prompt attention.</p>");
+            sb.AppendLine("<p><strong>Laboratory Information Management System (LIMS)</strong><br/>");
+            sb.AppendLine($"Tested by: {labTest?.TestedBy?.FullName ?? ""}</p>");
+
+            var oicApprover = await _unitOfWork.User.Get(u => u.Id == labTest!.OICApprovedById) ?? new User();
+
+            if (oicApprover == null || string.IsNullOrWhiteSpace(oicApprover.Email))
+            {
+                await _activityLoggerService.LogInfoAsync(
+                    "Laboratory Test Create/Email",
+                    "No active oic approver email found. Email notification skipped."
+                );
+                return new ResultResponse(false, "No active OIC approver email found. Email notification skipped.");
+            }
+
+            var oicApproverEmail = new List<string> { oicApprover.Email.Trim() };
+
+            try
+            {
+                var result = await _emailService.SendEmail(
+                                toEmail: oicApproverEmail,
+                                ccEmail: new List<string>(),
+                                bccEmail: new List<string>(),
+                                subject: subject,
+                                body: sb.ToString(),
+                                urlPath: string.Empty,
+                                attachments: null
+                            );
+
+                if (result.IsSuccess)
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test OIC Approve/Email", "Notification email sent to approver successfully.");
+                    return new ResultResponse(true, "Notification email sent to OIC approver successfully.");
+                }
+                else
+                {
+                    await _activityLoggerService.LogInfoAsync("Laboratory Test OIC Approve/Email", $"Failed to send notification email: {result.Message}");
+                    return new ResultResponse(false, $"Failed to send email: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                await _activityLoggerService.LogInfoAsync("Laboratory Test OIC Approve/Email", $"Exception: {ex.Message}");
                 return new ResultResponse(false, $"Error while sending email: {ex.Message}");
             }
         }

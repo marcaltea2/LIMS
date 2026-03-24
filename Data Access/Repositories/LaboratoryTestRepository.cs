@@ -63,11 +63,17 @@ namespace Data_Access.Repositories
             existingLabTest.Quantity = entity.Quantity;
             existingLabTest.UomId = entity.UomId;
 
-            existingLabTest.IsReturned = entity.Sample.IsReturned;
-            existingLabTest.StatusId = entity.Sample.StatusId;
+            existingLabTest.IsReturned = entity.IsReturned;
+            existingLabTest.StatusId = entity.StatusId;
+
+            existingLabTest.Sample.IsReturned = entity.Sample.IsReturned;
+            existingLabTest.Sample.StatusId = entity.Sample.StatusId;
 
             existingLabTest.CertifiedById = entity.CertifiedById;
             existingLabTest.ApprovedById = entity.ApprovedById;
+
+            existingLabTest.OICApprovedById = entity.OICApprovedById;
+            existingLabTest.IsOICApproved = entity.IsOICApproved;
 
             await UpdateTestResultsAsync(existingLabTest, entity.TestResults?.ToList() ?? new List<TestResult>());
 
@@ -82,18 +88,22 @@ namespace Data_Access.Repositories
             if (existingLabTest == null)
                 return false;
 
+            existingLabTest.IsReturned = true;
             existingLabTest.StatusId = 6; // Sample returned lab test status
-            existingLabTest.StatusId = 6; // Sample Returned sample status
+
+            existingLabTest.Sample.IsReturned = true;
+            existingLabTest.Sample.StatusId = 6; // Sample Returned sample status
+
             existingLabTest.IsReturned = true;
             existingLabTest.ReturnedById = userId;
+
             existingLabTest.DateReturned = DateTime.UtcNow;
 
-            if (userRole == "Approver")
+            if (userRole == RoleNames.Approver || userRole == RoleNames.OIC)
             {
                 existingLabTest.IsCertified = false;
                 existingLabTest.DateCertified = null;
             }
-
 
             return true;
         }
@@ -128,6 +138,44 @@ namespace Data_Access.Repositories
             existingLabTest.IsApproved = true;
             existingLabTest.ApprovedById = userId;
             existingLabTest.DateApproved = DateTime.UtcNow;
+
+            return true;
+        }
+
+        public async Task<bool> OICApproveLabTest(int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.StatusId = 4; // Approved lab test status
+            existingLabTest.Sample.StatusId = 4; // Approved sample status
+
+            existingLabTest.IsApproved = true;
+            existingLabTest.ApprovedById = existingLabTest.ApprovedById;
+            existingLabTest.DateApproved = DateTime.UtcNow;
+
+            existingLabTest.IsOICApproved = true;
+            existingLabTest.OICApprovedById = userId;
+            existingLabTest.DateOICApproved = DateTime.UtcNow;
+
+            return true;
+
+        }
+
+        public async Task<bool> AssignOICLabTest(int oicApproverId, int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.OICApprovedById = oicApproverId;
+            existingLabTest.ModifiedBy = userId;
+            existingLabTest.ModifiedDate = DateTime.UtcNow;
 
             return true;
         }
@@ -288,6 +336,7 @@ namespace Data_Access.Repositories
 
             labTest.CertifiedBy = users.FirstOrDefault(u => labTest.CertifiedById.HasValue && u.Id == labTest.CertifiedById.Value);
             labTest.ApprovedBy = users.FirstOrDefault(u => labTest.ApprovedById.HasValue && u.Id == labTest.ApprovedById.Value);
+            labTest.OICApprovedBy = users.FirstOrDefault(u => labTest.OICApprovedById.HasValue && u.Id == labTest.OICApprovedById.Value);
             labTest.TestedBy = users.FirstOrDefault(u => labTest.TestedById.HasValue && u.Id == labTest.TestedById.Value);
             labTest.TestResults = testResults;
             labTest.SampleHistories = sampleHistories;

@@ -490,6 +490,9 @@ namespace Data_Access.Migrations
                     b.Property<DateTime?>("DateCertified")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("DateOICApproved")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("DateReceived")
                         .HasColumnType("datetime2");
 
@@ -516,6 +519,9 @@ namespace Data_Access.Migrations
                     b.Property<bool>("IsCertified")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsOICApproved")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsReturned")
                         .HasColumnType("bit");
 
@@ -528,6 +534,9 @@ namespace Data_Access.Migrations
 
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int?>("OICApprovedById")
+                        .HasColumnType("int");
 
                     b.Property<int?>("Quantity")
                         .HasColumnType("int");
@@ -561,6 +570,8 @@ namespace Data_Access.Migrations
                     b.HasIndex("EquipmentId");
 
                     b.HasIndex("ModifiedBy");
+
+                    b.HasIndex("OICApprovedById");
 
                     b.HasIndex("ReturnedById");
 
@@ -1094,7 +1105,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "1245fc26-bf7d-48ff-bcbc-2000fa08ce2d",
+                            ConcurrencyStamp = "10a55fd8-35fd-45dc-8d88-01fac3e46d11",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1102,7 +1113,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "079d0518-4925-4811-a519-803a04ae4c07",
+                            ConcurrencyStamp = "d3884ef4-0413-4d0f-a53a-38f909ebe786",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1110,7 +1121,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "a1fe886a-465c-4725-9e36-cde01fa21d8f",
+                            ConcurrencyStamp = "87cf6bfd-6f5d-4603-813f-cf32e9b4c21c",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1118,7 +1129,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "de9f1068-5fbc-45b8-8e13-4c8f0e8eda64",
+                            ConcurrencyStamp = "d67e32f8-97dd-4527-8f20-59437ea9765f",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1126,7 +1137,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "07ec538c-ed21-4895-aa94-708f1f518e7f",
+                            ConcurrencyStamp = "d97c6037-429e-428a-b488-e46506333aa4",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1134,7 +1145,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 6,
-                            ConcurrencyStamp = "a7ad29a4-20f0-42a5-bd8e-27cba18ceea4",
+                            ConcurrencyStamp = "489af500-8e68-41d9-874f-c1732c233b75",
                             Name = "OIC",
                             NormalizedName = "OIC",
                             RoleName = "OIC"
@@ -2401,6 +2412,11 @@ namespace Data_Access.Migrations
                         .HasForeignKey("ModifiedBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Domain.Entities.User", "OICApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("OICApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Domain.Entities.User", "ReturnedBy")
                         .WithMany()
                         .HasForeignKey("ReturnedById")
@@ -2436,6 +2452,8 @@ namespace Data_Access.Migrations
                     b.Navigation("Equipment");
 
                     b.Navigation("ModifiedByUser");
+
+                    b.Navigation("OICApprovedBy");
 
                     b.Navigation("ReturnedBy");
 
