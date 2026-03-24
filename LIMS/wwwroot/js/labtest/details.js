@@ -164,7 +164,7 @@ $(document).ready(function () {
 
     $("#returnLabTestForm").on("submit", function (e) {
         e.preventDefault();
-        var remarks = $("#returnRemarks").val();
+        var remarks = $("#returnRemarks").val().trim();
         const $btn = $("#btnReturnRemarks");
         updateLabTest("Return", labTestId, $btn, remarks)
     });
@@ -198,7 +198,7 @@ $(document).ready(function () {
 
         const $btn = $("#btnAssignOIC");
         var oic = $('#oicUserId').val();
-        var remarks = $('#oicReason').val().trim();
+        var remarks = $("#oicReason").val().trim();
 
         if (!oic) {
             Swal.fire({
@@ -285,7 +285,7 @@ function renderLabTestDetails(vm) {
         </div>
     `;
 
-        $("#oicReason").html(html);
+        $("#oicReasonRemarks").html(html);
     }
 
     // Populate sample information
