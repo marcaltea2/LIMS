@@ -88,7 +88,21 @@ namespace Data_Access.Seeder
                         Permissions.ProductType.View, 
                         Permissions.Sample.View,
                     }
+                },
+                { RoleNames.OIC, new List<string>
+                    {
+                        Permissions.LaboratoryTest.View, Permissions.LaboratoryTest.Edit,
+                        Permissions.InventoryItem.View, Permissions.InventoryItem.Add, Permissions.InventoryItem.Edit, Permissions.InventoryItem.Delete,
+                        Permissions.InventoryTransaction.View, Permissions.InventoryTransaction.Add, Permissions.InventoryTransaction.Edit, Permissions.InventoryTransaction.Delete,
+                        Permissions.Equipment.View, Permissions.Equipment.Add, Permissions.Equipment.Edit, Permissions.Equipment.Delete,
+                        Permissions.Calibration.View, Permissions.Calibration.Add, Permissions.Calibration.Edit, Permissions.Calibration.Delete,
+                        Permissions.TestProperty.View, Permissions.TestProperty.Add, Permissions.TestProperty.Edit, Permissions.TestProperty.Delete,
+                        Permissions.Product.View,
+                        Permissions.ProductType.View,
+                        Permissions.Sample.View,
+                    }
                 }
+
             };
 
             foreach (var roleEntry in rolePermissions)

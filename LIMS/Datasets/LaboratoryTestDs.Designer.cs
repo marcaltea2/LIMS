@@ -42,6 +42,8 @@ namespace LIMS.Datasets {
         
         private LabLocationDataTable tableLabLocation;
         
+        private OICApprovedByDataTable tableOICApprovedBy;
+        
         private global::System.Data.DataRelation relationLaboratoryTest_Sample;
         
         private global::System.Data.DataRelation relationFK_Sample_Product;
@@ -53,6 +55,8 @@ namespace LIMS.Datasets {
         private global::System.Data.DataRelation relationFK_LaboratoryTest_ApprovedBy;
         
         private global::System.Data.DataRelation relationFK_LaboratoryTest_TestResults;
+        
+        private global::System.Data.DataRelation relationOICApprovedBy_LaboratoryTest;
         
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
@@ -110,6 +114,9 @@ namespace LIMS.Datasets {
                 }
                 if ((ds.Tables["LabLocation"] != null)) {
                     base.Tables.Add(new LabLocationDataTable(ds.Tables["LabLocation"]));
+                }
+                if ((ds.Tables["OICApprovedBy"] != null)) {
+                    base.Tables.Add(new OICApprovedByDataTable(ds.Tables["OICApprovedBy"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -221,6 +228,16 @@ namespace LIMS.Datasets {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public OICApprovedByDataTable OICApprovedBy {
+            get {
+                return this.tableOICApprovedBy;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.BrowsableAttribute(true)]
         [global::System.ComponentModel.DesignerSerializationVisibilityAttribute(global::System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public override global::System.Data.SchemaSerializationMode SchemaSerializationMode {
@@ -313,6 +330,9 @@ namespace LIMS.Datasets {
                 if ((ds.Tables["LabLocation"] != null)) {
                     base.Tables.Add(new LabLocationDataTable(ds.Tables["LabLocation"]));
                 }
+                if ((ds.Tables["OICApprovedBy"] != null)) {
+                    base.Tables.Add(new OICApprovedByDataTable(ds.Tables["OICApprovedBy"]));
+                }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
                 this.Namespace = ds.Namespace;
@@ -400,12 +420,19 @@ namespace LIMS.Datasets {
                     this.tableLabLocation.InitVars();
                 }
             }
+            this.tableOICApprovedBy = ((OICApprovedByDataTable)(base.Tables["OICApprovedBy"]));
+            if ((initTable == true)) {
+                if ((this.tableOICApprovedBy != null)) {
+                    this.tableOICApprovedBy.InitVars();
+                }
+            }
             this.relationLaboratoryTest_Sample = this.Relations["LaboratoryTest_Sample"];
             this.relationFK_Sample_Product = this.Relations["FK_Sample_Product"];
             this.relationFK_LaboratoryTest_TestedBy = this.Relations["FK_LaboratoryTest_TestedBy"];
             this.relationFK_LaboratoryTest_CertifiedBy = this.Relations["FK_LaboratoryTest_CertifiedBy"];
             this.relationFK_LaboratoryTest_ApprovedBy = this.Relations["FK_LaboratoryTest_ApprovedBy"];
             this.relationFK_LaboratoryTest_TestResults = this.Relations["FK_LaboratoryTest_TestResults"];
+            this.relationOICApprovedBy_LaboratoryTest = this.Relations["OICApprovedBy_LaboratoryTest"];
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -434,6 +461,8 @@ namespace LIMS.Datasets {
             base.Tables.Add(this.tableClient);
             this.tableLabLocation = new LabLocationDataTable();
             base.Tables.Add(this.tableLabLocation);
+            this.tableOICApprovedBy = new OICApprovedByDataTable();
+            base.Tables.Add(this.tableOICApprovedBy);
             global::System.Data.ForeignKeyConstraint fkc;
             fkc = new global::System.Data.ForeignKeyConstraint("LaboratoryTest_Sample", new global::System.Data.DataColumn[] {
                         this.tableLaboratoryTest.SampleIdColumn}, new global::System.Data.DataColumn[] {
@@ -501,6 +530,10 @@ namespace LIMS.Datasets {
                         this.tableLaboratoryTest.LabTestIdColumn}, new global::System.Data.DataColumn[] {
                         this.tableTestResults.LabTestIdColumn}, false);
             this.Relations.Add(this.relationFK_LaboratoryTest_TestResults);
+            this.relationOICApprovedBy_LaboratoryTest = new global::System.Data.DataRelation("OICApprovedBy_LaboratoryTest", new global::System.Data.DataColumn[] {
+                        this.tableOICApprovedBy.IdColumn}, new global::System.Data.DataColumn[] {
+                        this.tableLaboratoryTest.OICApprovedByIdColumn}, false);
+            this.Relations.Add(this.relationOICApprovedBy_LaboratoryTest);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -554,6 +587,12 @@ namespace LIMS.Datasets {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private bool ShouldSerializeLabLocation() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        private bool ShouldSerializeOICApprovedBy() {
             return false;
         }
         
@@ -639,6 +678,9 @@ namespace LIMS.Datasets {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public delegate void LabLocationRowChangeEventHandler(object sender, LabLocationRowChangeEvent e);
         
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public delegate void OICApprovedByRowChangeEventHandler(object sender, OICApprovedByRowChangeEvent e);
+        
         /// <summary>
         ///Represents the strongly named DataTable class.
         ///</summary>
@@ -669,6 +711,10 @@ namespace LIMS.Datasets {
             private global::System.Data.DataColumn columnApprovedById;
             
             private global::System.Data.DataColumn columnLabTestId;
+            
+            private global::System.Data.DataColumn columnDateOICApproved;
+            
+            private global::System.Data.DataColumn columnOICApprovedById;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -803,6 +849,22 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn DateOICApprovedColumn {
+                get {
+                    return this.columnDateOICApproved;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn OICApprovedByIdColumn {
+                get {
+                    return this.columnOICApprovedById;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -838,7 +900,7 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public LaboratoryTestRow AddLaboratoryTestRow(string LTRNumber, System.DateTime DateReceived, System.DateTime DateTested, string BargeNumber, string Remarks, System.DateTime DateCertified, System.DateTime DateApproved, int SampleId, int TestedById, int CertifiedById, int ApprovedById, int LabTestId) {
+            public LaboratoryTestRow AddLaboratoryTestRow(string LTRNumber, System.DateTime DateReceived, System.DateTime DateTested, string BargeNumber, string Remarks, System.DateTime DateCertified, System.DateTime DateApproved, int SampleId, int TestedById, int CertifiedById, int ApprovedById, int LabTestId, System.DateTime DateOICApproved, OICApprovedByRow parentOICApprovedByRowByOICApprovedBy_LaboratoryTest) {
                 LaboratoryTestRow rowLaboratoryTestRow = ((LaboratoryTestRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         LTRNumber,
@@ -852,7 +914,12 @@ namespace LIMS.Datasets {
                         TestedById,
                         CertifiedById,
                         ApprovedById,
-                        LabTestId};
+                        LabTestId,
+                        DateOICApproved,
+                        null};
+                if ((parentOICApprovedByRowByOICApprovedBy_LaboratoryTest != null)) {
+                    columnValuesArray[13] = parentOICApprovedByRowByOICApprovedBy_LaboratoryTest[0];
+                }
                 rowLaboratoryTestRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowLaboratoryTestRow);
                 return rowLaboratoryTestRow;
@@ -887,6 +954,8 @@ namespace LIMS.Datasets {
                 this.columnCertifiedById = base.Columns["CertifiedById"];
                 this.columnApprovedById = base.Columns["ApprovedById"];
                 this.columnLabTestId = base.Columns["LabTestId"];
+                this.columnDateOICApproved = base.Columns["DateOICApproved"];
+                this.columnOICApprovedById = base.Columns["OICApprovedById"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -916,6 +985,10 @@ namespace LIMS.Datasets {
                 base.Columns.Add(this.columnApprovedById);
                 this.columnLabTestId = new global::System.Data.DataColumn("LabTestId", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnLabTestId);
+                this.columnDateOICApproved = new global::System.Data.DataColumn("DateOICApproved", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDateOICApproved);
+                this.columnOICApprovedById = new global::System.Data.DataColumn("OICApprovedById", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOICApprovedById);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnSampleId}, false));
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint2", new global::System.Data.DataColumn[] {
@@ -926,6 +999,8 @@ namespace LIMS.Datasets {
                                 this.columnCertifiedById}, false));
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint5", new global::System.Data.DataColumn[] {
                                 this.columnApprovedById}, false));
+                this.Constraints.Add(new global::System.Data.UniqueConstraint("LaboratoryTestKey1", new global::System.Data.DataColumn[] {
+                                this.columnOICApprovedById}, false));
                 this.columnLTRNumber.Caption = "LTR Number";
                 this.columnDateReceived.Caption = "Date Received";
                 this.columnDateTested.Caption = "Date Tested";
@@ -937,6 +1012,7 @@ namespace LIMS.Datasets {
                 this.columnCertifiedById.Unique = true;
                 this.columnApprovedById.Unique = true;
                 this.columnLabTestId.Unique = true;
+                this.columnOICApprovedById.Unique = true;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3693,6 +3769,355 @@ namespace LIMS.Datasets {
         }
         
         /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class OICApprovedByDataTable : global::System.Data.TypedTableBase<OICApprovedByRow> {
+            
+            private global::System.Data.DataColumn columnId;
+            
+            private global::System.Data.DataColumn columnFirstName;
+            
+            private global::System.Data.DataColumn columnMiddleInitial;
+            
+            private global::System.Data.DataColumn columnLastName;
+            
+            private global::System.Data.DataColumn columnPRCLicenseNo;
+            
+            private global::System.Data.DataColumn columnFullName;
+            
+            private global::System.Data.DataColumn columnPRCSeal;
+            
+            private global::System.Data.DataColumn columnESignature;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByDataTable() {
+                this.TableName = "OICApprovedBy";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal OICApprovedByDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called" +
+                " or extended by application code.", DiagnosticId="SYSLIB0051")]
+            protected OICApprovedByDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn IdColumn {
+                get {
+                    return this.columnId;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn FirstNameColumn {
+                get {
+                    return this.columnFirstName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn MiddleInitialColumn {
+                get {
+                    return this.columnMiddleInitial;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn LastNameColumn {
+                get {
+                    return this.columnLastName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PRCLicenseNoColumn {
+                get {
+                    return this.columnPRCLicenseNo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn FullNameColumn {
+                get {
+                    return this.columnFullName;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PRCSealColumn {
+                get {
+                    return this.columnPRCSeal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ESignatureColumn {
+                get {
+                    return this.columnESignature;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRow this[int index] {
+                get {
+                    return ((OICApprovedByRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event OICApprovedByRowChangeEventHandler OICApprovedByRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event OICApprovedByRowChangeEventHandler OICApprovedByRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event OICApprovedByRowChangeEventHandler OICApprovedByRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public event OICApprovedByRowChangeEventHandler OICApprovedByRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void AddOICApprovedByRow(OICApprovedByRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRow AddOICApprovedByRow(int Id, string FirstName, string MiddleInitial, string LastName, string PRCLicenseNo, string FullName, byte[] PRCSeal, byte[] ESignature) {
+                OICApprovedByRow rowOICApprovedByRow = ((OICApprovedByRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        Id,
+                        FirstName,
+                        MiddleInitial,
+                        LastName,
+                        PRCLicenseNo,
+                        FullName,
+                        PRCSeal,
+                        ESignature};
+                rowOICApprovedByRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowOICApprovedByRow);
+                return rowOICApprovedByRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                OICApprovedByDataTable cln = ((OICApprovedByDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new OICApprovedByDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal void InitVars() {
+                this.columnId = base.Columns["Id"];
+                this.columnFirstName = base.Columns["FirstName"];
+                this.columnMiddleInitial = base.Columns["MiddleInitial"];
+                this.columnLastName = base.Columns["LastName"];
+                this.columnPRCLicenseNo = base.Columns["PRCLicenseNo"];
+                this.columnFullName = base.Columns["FullName"];
+                this.columnPRCSeal = base.Columns["PRCSeal"];
+                this.columnESignature = base.Columns["ESignature"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            private void InitClass() {
+                this.columnId = new global::System.Data.DataColumn("Id", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnId);
+                this.columnFirstName = new global::System.Data.DataColumn("FirstName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFirstName);
+                this.columnMiddleInitial = new global::System.Data.DataColumn("MiddleInitial", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnMiddleInitial);
+                this.columnLastName = new global::System.Data.DataColumn("LastName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnLastName);
+                this.columnPRCLicenseNo = new global::System.Data.DataColumn("PRCLicenseNo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPRCLicenseNo);
+                this.columnFullName = new global::System.Data.DataColumn("FullName", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFullName);
+                this.columnPRCSeal = new global::System.Data.DataColumn("PRCSeal", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPRCSeal);
+                this.columnESignature = new global::System.Data.DataColumn("ESignature", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnESignature);
+                this.columnMiddleInitial.Caption = "Middle Initial";
+                this.columnPRCLicenseNo.Caption = "PRC License No.";
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRow NewOICApprovedByRow() {
+                return ((OICApprovedByRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new OICApprovedByRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(OICApprovedByRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.OICApprovedByRowChanged != null)) {
+                    this.OICApprovedByRowChanged(this, new OICApprovedByRowChangeEvent(((OICApprovedByRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.OICApprovedByRowChanging != null)) {
+                    this.OICApprovedByRowChanging(this, new OICApprovedByRowChangeEvent(((OICApprovedByRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.OICApprovedByRowDeleted != null)) {
+                    this.OICApprovedByRowDeleted(this, new OICApprovedByRowChangeEvent(((OICApprovedByRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.OICApprovedByRowDeleting != null)) {
+                    this.OICApprovedByRowDeleting(this, new OICApprovedByRowChangeEvent(((OICApprovedByRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void RemoveOICApprovedByRow(OICApprovedByRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                LaboratoryTestDs ds = new LaboratoryTestDs();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "OICApprovedByDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
         public partial class LaboratoryTestRow : global::System.Data.DataRow {
@@ -3900,6 +4325,49 @@ namespace LIMS.Datasets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public System.DateTime DateOICApproved {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tableLaboratoryTest.DateOICApprovedColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DateOICApproved\' in table \'LaboratoryTest\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableLaboratoryTest.DateOICApprovedColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public int OICApprovedById {
+                get {
+                    try {
+                        return ((int)(this[this.tableLaboratoryTest.OICApprovedByIdColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'OICApprovedById\' in table \'LaboratoryTest\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableLaboratoryTest.OICApprovedByIdColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRow OICApprovedByRow {
+                get {
+                    return ((OICApprovedByRow)(this.GetParentRow(this.Table.ParentRelations["OICApprovedBy_LaboratoryTest"])));
+                }
+                set {
+                    this.SetParentRow(value, this.Table.ParentRelations["OICApprovedBy_LaboratoryTest"]);
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsLTRNumberNull() {
                 return this.IsNull(this.tableLaboratoryTest.LTRNumberColumn);
             }
@@ -4040,6 +4508,30 @@ namespace LIMS.Datasets {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetLabTestIdNull() {
                 this[this.tableLaboratoryTest.LabTestIdColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsDateOICApprovedNull() {
+                return this.IsNull(this.tableLaboratoryTest.DateOICApprovedColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetDateOICApprovedNull() {
+                this[this.tableLaboratoryTest.DateOICApprovedColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsOICApprovedByIdNull() {
+                return this.IsNull(this.tableLaboratoryTest.OICApprovedByIdColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetOICApprovedByIdNull() {
+                this[this.tableLaboratoryTest.OICApprovedByIdColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -5696,6 +6188,256 @@ namespace LIMS.Datasets {
         }
         
         /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class OICApprovedByRow : global::System.Data.DataRow {
+            
+            private OICApprovedByDataTable tableOICApprovedBy;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            internal OICApprovedByRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tableOICApprovedBy = ((OICApprovedByDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public int Id {
+                get {
+                    try {
+                        return ((int)(this[this.tableOICApprovedBy.IdColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Id\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.IdColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string FirstName {
+                get {
+                    try {
+                        return ((string)(this[this.tableOICApprovedBy.FirstNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FirstName\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.FirstNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string MiddleInitial {
+                get {
+                    try {
+                        return ((string)(this[this.tableOICApprovedBy.MiddleInitialColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'MiddleInitial\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.MiddleInitialColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string LastName {
+                get {
+                    try {
+                        return ((string)(this[this.tableOICApprovedBy.LastNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'LastName\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.LastNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string PRCLicenseNo {
+                get {
+                    try {
+                        return ((string)(this[this.tableOICApprovedBy.PRCLicenseNoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PRCLicenseNo\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.PRCLicenseNoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string FullName {
+                get {
+                    try {
+                        return ((string)(this[this.tableOICApprovedBy.FullNameColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FullName\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.FullNameColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] PRCSeal {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableOICApprovedBy.PRCSealColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PRCSeal\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.PRCSealColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public byte[] ESignature {
+                get {
+                    try {
+                        return ((byte[])(this[this.tableOICApprovedBy.ESignatureColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ESignature\' in table \'OICApprovedBy\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableOICApprovedBy.ESignatureColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsIdNull() {
+                return this.IsNull(this.tableOICApprovedBy.IdColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetIdNull() {
+                this[this.tableOICApprovedBy.IdColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsFirstNameNull() {
+                return this.IsNull(this.tableOICApprovedBy.FirstNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetFirstNameNull() {
+                this[this.tableOICApprovedBy.FirstNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsMiddleInitialNull() {
+                return this.IsNull(this.tableOICApprovedBy.MiddleInitialColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetMiddleInitialNull() {
+                this[this.tableOICApprovedBy.MiddleInitialColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsLastNameNull() {
+                return this.IsNull(this.tableOICApprovedBy.LastNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetLastNameNull() {
+                this[this.tableOICApprovedBy.LastNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPRCLicenseNoNull() {
+                return this.IsNull(this.tableOICApprovedBy.PRCLicenseNoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPRCLicenseNoNull() {
+                this[this.tableOICApprovedBy.PRCLicenseNoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsFullNameNull() {
+                return this.IsNull(this.tableOICApprovedBy.FullNameColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetFullNameNull() {
+                this[this.tableOICApprovedBy.FullNameColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPRCSealNull() {
+                return this.IsNull(this.tableOICApprovedBy.PRCSealColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPRCSealNull() {
+                this[this.tableOICApprovedBy.PRCSealColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsESignatureNull() {
+                return this.IsNull(this.tableOICApprovedBy.ESignatureColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetESignatureNull() {
+                this[this.tableOICApprovedBy.ESignatureColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public LaboratoryTestRow[] GetLaboratoryTestRows() {
+                if ((this.Table.ChildRelations["OICApprovedBy_LaboratoryTest"] == null)) {
+                    return new LaboratoryTestRow[0];
+                }
+                else {
+                    return ((LaboratoryTestRow[])(base.GetChildRows(this.Table.ChildRelations["OICApprovedBy_LaboratoryTest"])));
+                }
+            }
+        }
+        
+        /// <summary>
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -5987,6 +6729,40 @@ namespace LIMS.Datasets {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public LabLocationRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+        public class OICApprovedByRowChangeEvent : global::System.EventArgs {
+            
+            private OICApprovedByRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRowChangeEvent(OICApprovedByRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public OICApprovedByRow Row {
                 get {
                     return this.eventRow;
                 }

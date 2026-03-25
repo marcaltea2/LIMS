@@ -18,16 +18,13 @@ namespace Domain.Interfaces
         Task<bool> ReturnLabTest(int id, int userId, string userRole);
 
         Task<bool> CertifyLabTest(int id, int userId);
-
         Task<bool> ApproveLabTest(int id, int userId);
-
+        Task<bool> OICApproveLabTest(int id, int userId);
+        Task<bool> AssignOICLabTest(int oicApproverId, int id, int userId);
         Task<bool> ArchiveLabTest(int id, int userId);
-
         Task<bool> ArchiveLabTests(List<int> ids, int userId);
-
         Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages);
         Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived);
-
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);
         Task<string> GenerateLTRNumber(string locationCode, string productTypeCode);
     }

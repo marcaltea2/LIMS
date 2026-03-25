@@ -13,5 +13,6 @@ namespace Common.Helpers.Models
         public const string Tester = "Tester";
         public const string Certifier = "Certifier";
         public const string Approver = "Approver";
+        public const string OIC = "OIC";
     }
 }

@@ -27,6 +27,8 @@
               <xs:element name="CertifiedById" msprop:Generator_ColumnPropNameInTable="CertifiedByIdColumn" msprop:Generator_ColumnPropNameInRow="CertifiedById" msprop:Generator_UserColumnName="CertifiedById" msprop:Generator_ColumnVarNameInTable="columnCertifiedById" type="xs:int" minOccurs="0" />
               <xs:element name="ApprovedById" msprop:Generator_ColumnPropNameInTable="ApprovedByIdColumn" msprop:Generator_ColumnPropNameInRow="ApprovedById" msprop:Generator_UserColumnName="ApprovedById" msprop:Generator_ColumnVarNameInTable="columnApprovedById" type="xs:int" minOccurs="0" />
               <xs:element name="LabTestId" msprop:Generator_ColumnPropNameInTable="LabTestIdColumn" msprop:Generator_ColumnPropNameInRow="LabTestId" msprop:Generator_UserColumnName="LabTestId" msprop:Generator_ColumnVarNameInTable="columnLabTestId" type="xs:int" minOccurs="0" />
+              <xs:element name="DateOICApproved" msprop:Generator_UserColumnName="DateOICApproved" msprop:Generator_ColumnPropNameInTable="DateOICApprovedColumn" msprop:Generator_ColumnPropNameInRow="DateOICApproved" msprop:Generator_ColumnVarNameInTable="columnDateOICApproved" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="OICApprovedById" msprop:Generator_UserColumnName="OICApprovedById" msprop:Generator_ColumnPropNameInTable="OICApprovedByIdColumn" msprop:Generator_ColumnPropNameInRow="OICApprovedById" msprop:Generator_ColumnVarNameInTable="columnOICApprovedById" type="xs:int" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -121,10 +123,24 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="LabLocation" msprop:Generator_RowEvHandlerName="LabLocationRowChangeEventHandler" msprop:Generator_RowDeletedName="LabLocationRowDeleted" msprop:Generator_RowDeletingName="LabLocationRowDeleting" msprop:Generator_RowEvArgName="LabLocationRowChangeEvent" msprop:Generator_TablePropName="LabLocation" msprop:Generator_RowChangedName="LabLocationRowChanged" msprop:Generator_RowChangingName="LabLocationRowChanging" msprop:Generator_TableClassName="LabLocationDataTable" msprop:Generator_RowClassName="LabLocationRow" msprop:Generator_TableVarName="tableLabLocation" msprop:Generator_UserTableName="LabLocation">
+        <xs:element name="LabLocation" msprop:Generator_RowEvHandlerName="LabLocationRowChangeEventHandler" msprop:Generator_RowDeletedName="LabLocationRowDeleted" msprop:Generator_RowDeletingName="LabLocationRowDeleting" msprop:Generator_RowEvArgName="LabLocationRowChangeEvent" msprop:Generator_TablePropName="LabLocation" msprop:Generator_RowChangedName="LabLocationRowChanged" msprop:Generator_UserTableName="LabLocation" msprop:Generator_RowChangingName="LabLocationRowChanging" msprop:Generator_RowClassName="LabLocationRow" msprop:Generator_TableClassName="LabLocationDataTable" msprop:Generator_TableVarName="tableLabLocation">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="Logo" msprop:Generator_ColumnPropNameInRow="Logo" msprop:Generator_ColumnPropNameInTable="LogoColumn" msprop:Generator_ColumnVarNameInTable="columnLogo" msprop:Generator_UserColumnName="Logo" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="Logo" msprop:Generator_ColumnPropNameInTable="LogoColumn" msprop:Generator_ColumnPropNameInRow="Logo" msprop:Generator_UserColumnName="Logo" msprop:Generator_ColumnVarNameInTable="columnLogo" type="xs:base64Binary" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="OICApprovedBy" msprop:Generator_RowEvHandlerName="OICApprovedByRowChangeEventHandler" msprop:Generator_RowDeletedName="OICApprovedByRowDeleted" msprop:Generator_RowDeletingName="OICApprovedByRowDeleting" msprop:Generator_RowEvArgName="OICApprovedByRowChangeEvent" msprop:Generator_TablePropName="OICApprovedBy" msprop:Generator_RowChangedName="OICApprovedByRowChanged" msprop:Generator_RowChangingName="OICApprovedByRowChanging" msprop:Generator_TableClassName="OICApprovedByDataTable" msprop:Generator_RowClassName="OICApprovedByRow" msprop:Generator_TableVarName="tableOICApprovedBy" msprop:Generator_UserTableName="OICApprovedBy">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Id" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_ColumnVarNameInTable="columnId" msprop:Generator_UserColumnName="Id" type="xs:int" minOccurs="0" />
+              <xs:element name="FirstName" msprop:Generator_ColumnPropNameInRow="FirstName" msprop:Generator_ColumnPropNameInTable="FirstNameColumn" msprop:Generator_ColumnVarNameInTable="columnFirstName" msprop:Generator_UserColumnName="FirstName" type="xs:string" minOccurs="0" />
+              <xs:element name="MiddleInitial" msdata:Caption="Middle Initial" msprop:Generator_ColumnPropNameInRow="MiddleInitial" msprop:Generator_ColumnPropNameInTable="MiddleInitialColumn" msprop:Generator_ColumnVarNameInTable="columnMiddleInitial" msprop:Generator_UserColumnName="MiddleInitial" type="xs:string" minOccurs="0" />
+              <xs:element name="LastName" msprop:Generator_ColumnPropNameInRow="LastName" msprop:Generator_ColumnPropNameInTable="LastNameColumn" msprop:Generator_ColumnVarNameInTable="columnLastName" msprop:Generator_UserColumnName="LastName" type="xs:string" minOccurs="0" />
+              <xs:element name="PRCLicenseNo" msdata:Caption="PRC License No." msprop:Generator_ColumnPropNameInRow="PRCLicenseNo" msprop:Generator_ColumnPropNameInTable="PRCLicenseNoColumn" msprop:Generator_ColumnVarNameInTable="columnPRCLicenseNo" msprop:Generator_UserColumnName="PRCLicenseNo" type="xs:string" minOccurs="0" />
+              <xs:element name="FullName" msprop:Generator_ColumnPropNameInRow="FullName" msprop:Generator_ColumnPropNameInTable="FullNameColumn" msprop:Generator_ColumnVarNameInTable="columnFullName" msprop:Generator_UserColumnName="FullName" type="xs:string" minOccurs="0" />
+              <xs:element name="PRCSeal" msprop:Generator_ColumnPropNameInRow="PRCSeal" msprop:Generator_ColumnPropNameInTable="PRCSealColumn" msprop:Generator_ColumnVarNameInTable="columnPRCSeal" msprop:Generator_UserColumnName="PRCSeal" type="xs:base64Binary" minOccurs="0" />
+              <xs:element name="ESignature" msprop:Generator_ColumnPropNameInRow="ESignature" msprop:Generator_ColumnPropNameInTable="ESignatureColumn" msprop:Generator_ColumnVarNameInTable="columnESignature" msprop:Generator_UserColumnName="ESignature" type="xs:base64Binary" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -149,6 +165,10 @@
     <xs:unique name="Constraint5">
       <xs:selector xpath=".//mstns:LaboratoryTest" />
       <xs:field xpath="mstns:ApprovedById" />
+    </xs:unique>
+    <xs:unique name="LaboratoryTestKey1">
+      <xs:selector xpath=".//mstns:LaboratoryTest" />
+      <xs:field xpath="mstns:OICApprovedById" />
     </xs:unique>
     <xs:unique name="Sample_Constraint1" msdata:ConstraintName="Constraint1">
       <xs:selector xpath=".//mstns:Sample" />
@@ -191,4 +211,9 @@
       <xs:field xpath="mstns:SampleId" />
     </xs:keyref>
   </xs:element>
+  <xs:annotation>
+    <xs:appinfo>
+      <msdata:Relationship name="OICApprovedBy_LaboratoryTest" msdata:parent="OICApprovedBy" msdata:child="LaboratoryTest" msdata:parentkey="Id" msdata:childkey="OICApprovedById" msprop:Generator_UserParentTable="OICApprovedBy" msprop:Generator_UserChildTable="LaboratoryTest" msprop:Generator_RelationVarName="relationOICApprovedBy_LaboratoryTest" msprop:Generator_UserRelationName="OICApprovedBy_LaboratoryTest" msprop:Generator_ChildPropName="GetLaboratoryTestRows" msprop:Generator_ParentPropName="OICApprovedByRow" />
+    </xs:appinfo>
+  </xs:annotation>
 </xs:schema>

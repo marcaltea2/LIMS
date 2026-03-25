@@ -142,7 +142,13 @@
         </div>
 
         <div class="row mb-2">
-            <div class="col-md-4" id="testedBySection">
+            <div id="oicReasonRemarks" class="col-md-12">
+                
+            </div>
+        </div>
+
+        <div class="row mb-4 g-2">
+            <div class="col" id="testedBySection">
                 <label class="form-label font-weight-normal small-label">Tested By</label>
                 <input id="testedByName" type="text" class="form-control form-control-sm" readonly />
                 <label class="form-label font-weight-normal small-label">Date Tested</label>
@@ -151,7 +157,7 @@
                 <input id="testedByPRC" type="text" class="form-control form-control-sm" readonly />
             </div>
 
-            <div class="col-md-4" id="certifiedBySection" style="display:none;">
+            <div class="col" id="certifiedBySection" style="display:none;">
                 <label class="form-label font-weight-normal small-label">Certified By</label>
                 <input id="certifiedByName" type="text" class="form-control form-control-sm" readonly />
                 <label class="form-label font-weight-normal small-label">Date Certified</label>
@@ -160,13 +166,22 @@
                 <input id="certifiedByPRC" type="text" class="form-control form-control-sm" readonly />
             </div>
 
-            <div class="col-md-4" id="approvedBySection" style="display:none;">
+            <div class="col-md" id="approvedBySection" style="display:none;">
                 <label class="form-label font-weight-normal small-label">Approved By</label>
                 <input id="approvedByName" type="text" class="form-control form-control-sm" readonly />
                 <label class="form-label font-weight-normal small-label">Date Approved</label>
                 <input id="approvedByDate" type="text" class="form-control form-control-sm" readonly />
                 <label class="form-label font-weight-normal small-label">PRC License No</label>
                 <input id="approvedByPRC" type="text" class="form-control form-control-sm" readonly />
+            </div>
+
+            <div class="col" id="oicApprovedBySection" style="display:none;">
+                <label class="form-label font-weight-normal small-label">OIC Approved By</label>
+                <input id="oicApprovedByName" type="text" class="form-control form-control-sm" readonly />
+                <label class="form-label font-weight-normal small-label">Date OIC Approved</label>
+                <input id="oicApprovedByDate" type="text" class="form-control form-control-sm" readonly />
+                <label class="form-label font-weight-normal small-label">PRC License No</label>
+                <input id="oicApprovedByPRC" type="text" class="form-control form-control-sm" readonly />
             </div>
         </div>
 
@@ -197,12 +212,17 @@
                 Update
             </button>
 
+            <button type="button" id="assignOicBtn" class="btn btn-primary" style="display:none;">
+                Assign OIC
+            </button>
+
             <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
         </div>
     </form>
 </div>
 
 @await Html.PartialAsync("_Remarks", new LaboratoryTestDto())
+@await Html.PartialAsync("_AssignOIC", new LaboratoryTestDto())
 
 @section Scripts {
     <script>

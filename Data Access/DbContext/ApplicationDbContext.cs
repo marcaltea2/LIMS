@@ -60,8 +60,8 @@ namespace Data_Access.DbContext
             TestPropertySeeder.SeedTestProperty(builder);
             TestPropertyMethodSeeder.SeedTestPropertyMethod(builder);
             TestPropertyCategorySeeder.SeedTestPropertyCategory(builder);
-            RequiredTestSeeder.SeedRequiredTest(builder);
             UnitOfMeasuresSeeder.SeedUnitOfMeasures(builder);
+            ProductSeeder.SeedProducts(builder);
             #endregion
 
             #region Identity
@@ -307,6 +307,11 @@ namespace Data_Access.DbContext
                 entity.HasOne(l => l.ApprovedBy)
                     .WithMany()
                     .HasForeignKey(l => l.ApprovedById)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(l => l.OICApprovedBy)
+                    .WithMany()
+                    .HasForeignKey(l => l.OICApprovedById)
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(l => l.ReturnedBy)

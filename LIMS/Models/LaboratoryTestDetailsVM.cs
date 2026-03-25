@@ -8,5 +8,6 @@ namespace LIMS.Models
         public LaboratoryTestDto LaboratoryTest { get; set; }
         public string? UserRole { get; set; }
         public bool isRequester { get; set; }
+        public List<UserDto> OICApprovers { get; set; }
     }
 }

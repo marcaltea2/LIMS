@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using LIMS.Extensions;
 
 namespace Applications.DTOs
 {
@@ -104,5 +105,8 @@ namespace Applications.DTOs
                     new[] { nameof(Password) });
             }
         }
+
+        public string Initials => AvatarProfile.BuildInitials(FirstName, LastName);
+        public string AvatarColor => AvatarProfile.GetAvatarColor(FullName);
     }
 }

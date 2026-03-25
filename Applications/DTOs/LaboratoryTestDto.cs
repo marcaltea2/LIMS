@@ -58,6 +58,13 @@ namespace Applications.DTOs
         [Display(Name = "Date Approved")]
         public DateTime? DateApproved { get; set; }
 
+        [Display(Name = "OIC Approved By")]
+        public int? OICApprovedById { get; set; }
+
+        [DataType(DataType.Date)]
+        [Display(Name = "Date OIC Approved")]
+        public DateTime? DateOICApproved { get; set; }
+
         [Display(Name = "UOM")]
         public int? UomId { get; set; }
 
@@ -72,6 +79,7 @@ namespace Applications.DTOs
         public bool IsCertified { get; set; }
 
         public bool IsApproved { get; set; }
+        public bool IsOICApproved { get; set; }
 
         public bool IsActive { get; set; } = true;
 
@@ -97,6 +105,11 @@ namespace Applications.DTOs
             .OrderByDescending(h => h.TimeStamp)
             .FirstOrDefault();
 
+        public SampleHistoryDto? LatestOICHistory => SampleHistories?
+            .Where(h => h.Action == SampleHistoryActions.AssignedOIC.ToString())
+            .OrderByDescending(h => h.TimeStamp)
+            .FirstOrDefault();
+
         [ValidateNever]
         public virtual SampleDto Sample { get; set; }
         [ValidateNever]
@@ -105,6 +118,8 @@ namespace Applications.DTOs
         public virtual UserDto? CertifiedBy { get; set; }
         [ValidateNever]
         public virtual UserDto? ApprovedBy { get; set; }
+        [ValidateNever]
+        public virtual UserDto? OICApprovedBy { get; set; }
         [ValidateNever]
         public virtual UserDto? ReturnedBy { get; set; }
         [ValidateNever]

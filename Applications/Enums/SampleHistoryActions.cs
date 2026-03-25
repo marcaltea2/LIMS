@@ -18,5 +18,7 @@ namespace Applications.Enums
         Updated,           
         Archived,
         Unarchived,
+        AssignedOIC,
+        OICApproved,
     }
 }

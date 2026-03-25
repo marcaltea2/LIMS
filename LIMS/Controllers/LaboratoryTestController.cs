@@ -165,6 +165,12 @@ namespace LIMS.Controllers
         {
             var userId = int.Parse(User.GetUserId() ?? "0");
             var role = User.GetUserRole();
+            var users = await _userService.GetUsers();
+
+            var oicApprovers = users
+                .Where(u => u.Role!.RoleName == "OIC")
+                .OrderBy(u => u.FullName)
+                .ToList();
 
             var labTest = await _laboratoryTestService.Get(labTestId, archived, false);
             if (labTest == null)
@@ -174,7 +180,8 @@ namespace LIMS.Controllers
             {
                 LaboratoryTest = labTest,
                 UserRole = role,
-                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy
+                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy,
+                OICApprovers = oicApprovers
             };
 
             return Json(vm);
@@ -199,7 +206,7 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
-        [Authorize(Roles = $"{RoleNames.Certifier},{RoleNames.Approver}")]
+        [Authorize(Roles = $"{RoleNames.Certifier},{RoleNames.Approver},{RoleNames.OIC}")]
         [HttpPost]
         public async Task<IActionResult> Return(int labTestId, string? remarks)
         {
@@ -256,17 +263,45 @@ namespace LIMS.Controllers
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
-        [Authorize(Roles = RoleNames.Approver)]
+        [Authorize(Roles = $"{RoleNames.Approver},{RoleNames.OIC}")]
         [HttpPost]
         public async Task<IActionResult> Approve(int labTestId)
         {
-            var result = await _laboratoryTestService.ApproveLabTest(labTestId);
+            var userRole = User.GetUserRole();
+
+            bool result;
+
+            if (userRole == RoleNames.OIC)
+            {
+                result = await _laboratoryTestService.OICApproveLabTest(labTestId);
+            }
+            else
+            {
+                result = await _laboratoryTestService.ApproveLabTest(labTestId);
+            }
+
             var data = await _laboratoryTestService.Get(labTestId);
 
             return Json(new 
             { 
                 success = result, 
                 message = "Laboratory Test approved successfully.",
+                data
+            });
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
+        [Authorize(Roles = RoleNames.Certifier)]
+        [HttpPost]
+        public async Task<IActionResult> AssignOIC(int oicApproverId, int labTestId, string? remarks)
+        {
+            var result = await _laboratoryTestService.AssignOICLabTest(oicApproverId, labTestId, remarks);
+            var data = await _laboratoryTestService.Get(labTestId);
+
+            return Json(new 
+            { 
+                success = result, 
+                message = "Laboratory assigned OIC Approver successfully.",
                 data
             });
         }
@@ -439,6 +474,36 @@ namespace LIMS.Controllers
                 });
             }
         }
+        [HttpPost]
+        public async Task<IActionResult> SendEmailAssignOIC([FromBody] LaboratoryTestDto labTest)
+        {
+            try
+            {
+                var oicApproveResult = await _laboratoryTestService.SendEmailLabTestToOICApprove(labTest);
+                if (!oicApproveResult.IsSuccess)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = $"Failed to send 'Lab Test Assigned OIC' email: {oicApproveResult.Message}"
+                    });
+                }
+
+                return Json(new
+                {
+                    success = true,
+                    message = "Laboratory Test OIC assigned and email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = $"Failed to send email: {ex.Message}"
+                });
+            }
+        }
 
         [HttpPost]
         public async Task<IActionResult> SendEmailResubmit([FromBody] LaboratoryTestDto labTest)
@@ -564,6 +629,8 @@ namespace LIMS.Controllers
             labTestTable.Remarks = labTest.Remarks;
             labTestTable.DateCertified = labTest.DateCertified ?? DateTime.MinValue;
             labTestTable.DateApproved = labTest.DateApproved ?? DateTime.MinValue;
+            labTestTable["DateOICApproved"] =labTest.DateOICApproved ?? (object)DBNull.Value;
+
             ds.LaboratoryTest.AddLaboratoryTestRow(labTestTable);
 
             // Sample
@@ -620,8 +687,29 @@ namespace LIMS.Controllers
             approvedByTable.PRCLicenseNo = labTest.ApprovedBy?.PRCLicenseNo ?? string.Empty;
             approvedByTable.FullName = labTest.ApprovedBy?.FullName ?? string.Empty;
             approvedByTable.PRCSeal = labTest.ApprovedBy?.PRCSealImage;
-            approvedByTable.ESignature = labTest.ApprovedBy?.ESignature;
+            
+            if (labTest.IsOICApproved)
+            {
+                approvedByTable.ESignature = labTest.OICApprovedBy?.ESignature; // Set OIC approver signature
+            }
+            else
+            {
+                approvedByTable.ESignature = labTest.ApprovedBy?.ESignature;
+            }
+
+
             ds.ApprovedBy.AddApprovedByRow(approvedByTable);
+
+            // OICApprovedBy
+            var oicApprovedByTable = ds.OICApprovedBy.NewOICApprovedByRow();
+            oicApprovedByTable.FirstName = labTest.OICApprovedBy?.FirstName ?? string.Empty;
+            oicApprovedByTable.MiddleInitial = labTest.OICApprovedBy?.MiddleInitial ?? string.Empty;
+            oicApprovedByTable.LastName = labTest.OICApprovedBy?.LastName ?? string.Empty;
+            oicApprovedByTable.PRCLicenseNo = labTest.OICApprovedBy?.PRCLicenseNo ?? string.Empty;
+            oicApprovedByTable.FullName = labTest.OICApprovedBy?.FullName ?? string.Empty;
+            oicApprovedByTable.PRCSeal = labTest.OICApprovedBy?.PRCSealImage;
+            oicApprovedByTable.ESignature = labTest.OICApprovedBy?.ESignature;
+            ds.OICApprovedBy.AddOICApprovedByRow(oicApprovedByTable);
 
             // TestResults
             foreach (var result in labTest.TestResults)
