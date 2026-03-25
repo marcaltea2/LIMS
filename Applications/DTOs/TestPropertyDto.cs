@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Applications.DTOs
 {
-    public class TestPropertyDto
+    public class TestPropertyDto : BaseEntityDto
     {
         public int TestPropertyId { get; set; }
 

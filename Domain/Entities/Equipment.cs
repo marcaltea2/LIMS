@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Equipment
+    public class Equipment : BaseEntity
     {
         [Key]
         public int EquipmentId { get; set; }

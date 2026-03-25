@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Applications.DTOs
 {
-    public class ClientDto
+    public class ClientDto : BaseEntityDto
     {
         [Key]
         public int ClientId { get; set; }

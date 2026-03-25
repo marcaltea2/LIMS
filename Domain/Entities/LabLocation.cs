@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class LabLocation
+    public class LabLocation : BaseEntity
     {
         [Key]
         public int LabLocationId { get; set; }

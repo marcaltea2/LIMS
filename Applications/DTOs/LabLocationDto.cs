@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Applications.DTOs
 {
-    public class LabLocationDto
+    public class LabLocationDto : BaseEntityDto
     {
         [Key]
         public int LabLocationId { get; set; }

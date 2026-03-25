@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class TestPropertyCategory
+    public class TestPropertyCategory : BaseEntity
     {
         [Key]
         public int TestPropertyCategoryId { get; set; }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Applications.DTOs
 {
-    public class InventoryItemDto
+    public class InventoryItemDto : BaseEntityDto
     {
         public int ItemId { get; set; }
 
