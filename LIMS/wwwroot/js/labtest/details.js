@@ -97,6 +97,14 @@ $(document).ready(function () {
                     labTest.approvedBy.eSignatureDataUrl = images.approversImages.approvedBy.eSignatureDataUrl;
                 }
 
+                if (labTest.oicApprovedById && images.approversImages.oicApprovedById) {
+                    labTest.oicApprovedBy.prcSealImage = images.approversImages.oicApprovedBy.prcSealImage;
+                    labTest.oicApprovedBy.prcSealDataUrl = images.approversImages.oicApprovedBy.prcSealImage;
+
+                    labTest.oicApprovedBy.eSignature = images.approversImages.oicApprovedBy.eSignature;
+                    labTest.oicApprovedBy.eSignatureDataUrl = images.approversImages.oicApprovedBy.eSignatureDataUrl;
+                }
+
                 if (labTest.testedById && images.approversImages.testedBy) {
                     labTest.testedBy.prcSealImage = images.approversImages.testedBy.prcSealImage;
                     labTest.testedBy.prcSealDataUrl = images.approversImages.testedBy.prcSealImage;
@@ -175,8 +183,14 @@ $(document).ready(function () {
     });
 
     $('#userList').on('change', "input[name='selectedOIC']", function () {
-        $('.user-item').removeClass('bg-light');
-        $(this).closest('.user-item').addClass('bg-light');
+        $('.user-item')
+            .removeClass('bg-light border border-primary')
+            .addClass('border-0'); // restore no-border
+
+        $(this).closest('.user-item')
+            .removeClass('border-0') // remove border-0
+            .addClass('bg-light border border-primary');
+
         $('#oicUserId').val($(this).val());
     });
 
@@ -609,28 +623,34 @@ function populateOICList(oicList, selectedOicApproverId = null) {
 
     oicList.forEach(user => {
         const isSelected = user.id === selectedOicApproverId;
+
         const isChecked = isSelected ? 'checked' : '';
-        const selectedClass = isSelected ? 'bg-light' : '';
+        const selectedClass = isSelected
+            ? 'bg-light border border-primary'
+            : 'border-0';
 
         const item = `
-            <label class="d-flex align-items-center p-2 mb-0 border-bottom user-item w-100 ${selectedClass}"
-                   data-name="${user.fullName}"
-                   data-role="${user.role?.roleName ?? ''}">
-                <input type="radio" name="selectedOIC" value="${user.id}" class="mr-2 d-none" ${isChecked} />
-                <span class="avatar avatar-sm text-white mr-2 p-2"
-                      style="background-color: ${user.avatarColor};">
-                    ${user.initials}
-                </span>
-                <div>
-                    <div class="font-weight-bold small lh-sm">
-                        ${user.fullName}
-                    </div>
-                    <div class="text-muted text-xs lh-sm">
-                        ${user.role?.roleName ?? ''}
-                    </div>
+        <label class="d-flex align-items-center p-2 mb-0 user-item w-100 ${selectedClass}"
+               data-name="${user.fullName}"
+               data-role="${user.role?.roleName ?? ''}">
+               
+            <input type="radio" name="selectedOIC" value="${user.id}" class="mr-2 d-none" ${isChecked} />
+            
+            <span class="avatar avatar-sm text-white mr-2 p-2"
+                  style="background-color: ${user.avatarColor};">
+                ${user.initials}
+            </span>
+            
+            <div>
+                <div class="font-weight-bold small lh-sm">
+                    ${user.fullName}
                 </div>
-            </label>
-        `;
+                <div class="text-muted text-xs lh-sm">
+                    ${user.role?.roleName ?? ''}
+                </div>
+            </div>
+        </label>
+    `;
         container.append(item);
     });
 

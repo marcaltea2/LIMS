@@ -629,6 +629,8 @@ namespace LIMS.Controllers
             labTestTable.Remarks = labTest.Remarks;
             labTestTable.DateCertified = labTest.DateCertified ?? DateTime.MinValue;
             labTestTable.DateApproved = labTest.DateApproved ?? DateTime.MinValue;
+            labTestTable["DateOICApproved"] =labTest.DateOICApproved ?? (object)DBNull.Value;
+
             ds.LaboratoryTest.AddLaboratoryTestRow(labTestTable);
 
             // Sample
@@ -685,8 +687,29 @@ namespace LIMS.Controllers
             approvedByTable.PRCLicenseNo = labTest.ApprovedBy?.PRCLicenseNo ?? string.Empty;
             approvedByTable.FullName = labTest.ApprovedBy?.FullName ?? string.Empty;
             approvedByTable.PRCSeal = labTest.ApprovedBy?.PRCSealImage;
-            approvedByTable.ESignature = labTest.ApprovedBy?.ESignature;
+            
+            if (labTest.IsOICApproved)
+            {
+                approvedByTable.ESignature = labTest.OICApprovedBy?.ESignature; // Set OIC approver signature
+            }
+            else
+            {
+                approvedByTable.ESignature = labTest.ApprovedBy?.ESignature;
+            }
+
+
             ds.ApprovedBy.AddApprovedByRow(approvedByTable);
+
+            // OICApprovedBy
+            var oicApprovedByTable = ds.OICApprovedBy.NewOICApprovedByRow();
+            oicApprovedByTable.FirstName = labTest.OICApprovedBy?.FirstName ?? string.Empty;
+            oicApprovedByTable.MiddleInitial = labTest.OICApprovedBy?.MiddleInitial ?? string.Empty;
+            oicApprovedByTable.LastName = labTest.OICApprovedBy?.LastName ?? string.Empty;
+            oicApprovedByTable.PRCLicenseNo = labTest.OICApprovedBy?.PRCLicenseNo ?? string.Empty;
+            oicApprovedByTable.FullName = labTest.OICApprovedBy?.FullName ?? string.Empty;
+            oicApprovedByTable.PRCSeal = labTest.OICApprovedBy?.PRCSealImage;
+            oicApprovedByTable.ESignature = labTest.OICApprovedBy?.ESignature;
+            ds.OICApprovedBy.AddOICApprovedByRow(oicApprovedByTable);
 
             // TestResults
             foreach (var result in labTest.TestResults)

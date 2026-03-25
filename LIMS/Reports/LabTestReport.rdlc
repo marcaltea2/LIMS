@@ -461,7 +461,7 @@
     <Height>0.65625in</Height>
     <Style />
   </Body>
-  <Width>7.79653in</Width>
+  <Width>8.19667in</Width>
   <Page>
     <PageHeader>
       <Height>3.6518in</Height>
@@ -1973,7 +1973,7 @@
           <Top>2.39062in</Top>
           <Left>0.23958in</Left>
           <Height>0.25in</Height>
-          <Width>2.6595in</Width>
+          <Width>2.45532in</Width>
           <ZIndex>16</ZIndex>
           <Style>
             <Border>
@@ -2005,10 +2005,10 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo</rd:DefaultName>
-          <Top>2.9184in</Top>
+          <Top>2.90173in</Top>
           <Left>1.23958in</Left>
           <Height>0.23611in</Height>
-          <Width>1.6595in</Width>
+          <Width>1.45532in</Width>
           <ZIndex>17</ZIndex>
           <Style>
             <Border>
@@ -2044,7 +2044,7 @@
           <Top>2.37674in</Top>
           <Left>5.64907in</Left>
           <Height>0.25in</Height>
-          <Width>2.13357in</Width>
+          <Width>1.9669in</Width>
           <ZIndex>18</ZIndex>
           <Style>
             <Border>
@@ -2076,10 +2076,10 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo1</rd:DefaultName>
-          <Top>2.90451in</Top>
+          <Top>2.88784in</Top>
           <Left>6.64907in</Left>
           <Height>0.25in</Height>
-          <Width>1.13357in</Width>
+          <Width>0.9669in</Width>
           <ZIndex>19</ZIndex>
           <Style>
             <Border>
@@ -2115,7 +2115,7 @@
           <Top>2.36285in</Top>
           <Left>2.96852in</Left>
           <Height>0.25in</Height>
-          <Width>2.61111in</Width>
+          <Width>2.37315in</Width>
           <ZIndex>20</ZIndex>
           <Style>
             <Border>
@@ -2147,10 +2147,10 @@
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>PRCLicenseNo2</rd:DefaultName>
-          <Top>2.90451in</Top>
+          <Top>2.88784in</Top>
           <Left>3.98241in</Left>
           <Height>0.25in</Height>
-          <Width>1.59722in</Width>
+          <Width>1.35926in</Width>
           <ZIndex>21</ZIndex>
           <Style>
             <Border>
@@ -2163,16 +2163,32 @@
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
+        <Image Name="Image4">
+          <Source>Database</Source>
+          <Value>=First(Fields!ESignature.Value, "ApprovedBy")</Value>
+          <MIMEType>image/png</MIMEType>
+          <Sizing>FitProportional</Sizing>
+          <Top>1.69in</Top>
+          <Left>5.63519in</Left>
+          <Height>0.67562in</Height>
+          <Width>1.34559in</Width>
+          <ZIndex>22</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Image>
         <Image Name="Image1">
           <Source>Database</Source>
           <Value>=First(Fields!ESignature.Value, "TestedBy")</Value>
           <MIMEType>image/png</MIMEType>
           <Sizing>FitProportional</Sizing>
-          <Top>1.715in</Top>
+          <Top>1.7025in</Top>
           <Left>0.23958in</Left>
           <Height>0.67562in</Height>
-          <Width>2.6595in</Width>
-          <ZIndex>22</ZIndex>
+          <Width>1.27685in</Width>
+          <ZIndex>23</ZIndex>
           <Style>
             <Border>
               <Style>None</Style>
@@ -2188,7 +2204,7 @@
           <Left>0.23958in</Left>
           <Height>0.91667in</Height>
           <Width>1.29167in</Width>
-          <ZIndex>23</ZIndex>
+          <ZIndex>24</ZIndex>
           <Style>
             <Border>
               <Style>None</Style>
@@ -2200,26 +2216,10 @@
           <Value>=First(Fields!ESignature.Value, "CertifiedBy")</Value>
           <MIMEType>image/png</MIMEType>
           <Sizing>FitProportional</Sizing>
-          <Top>1.715in</Top>
+          <Top>1.6775in</Top>
           <Left>2.95463in</Left>
           <Height>0.67562in</Height>
-          <Width>2.625in</Width>
-          <ZIndex>24</ZIndex>
-          <Style>
-            <Border>
-              <Style>None</Style>
-            </Border>
-          </Style>
-        </Image>
-        <Image Name="Image4">
-          <Source>Database</Source>
-          <Value>=First(Fields!ESignature.Value, "ApprovedBy")</Value>
-          <MIMEType>image/png</MIMEType>
-          <Sizing>FitProportional</Sizing>
-          <Top>1.715in</Top>
-          <Left>5.63519in</Left>
-          <Height>0.67562in</Height>
-          <Width>2.13888in</Width>
+          <Width>1.28149in</Width>
           <ZIndex>25</ZIndex>
           <Style>
             <Border>
@@ -2259,6 +2259,72 @@
             </Border>
           </Style>
         </Image>
+        <Textbox Name="Textbox1">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=IIF(IsNothing(First(Fields!DateOICApproved.Value, "LaboratoryTest")), "", "For")</Value>
+                  <Style />
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox1</rd:DefaultName>
+          <Top>1.8782in</Top>
+          <Left>5.31806in</Left>
+          <Height>0.25in</Height>
+          <Width>0.30208in</Width>
+          <ZIndex>28</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox2">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=IIF(
+    IsNothing(First(Fields!DateOICApproved.Value, "LaboratoryTest")),
+    "",
+    First(Fields!DateApproved.Value, "LaboratoryTest")
+)</Value>
+                  <Style>
+                    <Format>dd-MMM-yy</Format>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox1</rd:DefaultName>
+          <Top>1.8782in</Top>
+          <Left>6.98495in</Left>
+          <Height>0.25in</Height>
+          <Width>0.78912in</Width>
+          <ZIndex>29</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
       </ReportItems>
       <Style>
         <Border>
@@ -2337,10 +2403,18 @@
           <DataField>LabTestId</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
+        <Field Name="DateOICApproved">
+          <DataField>DateOICApproved</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="OICApprovedById">
+          <DataField>OICApprovedById</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
-        <rd:SchemaPath>C:\Program Files\Developments\LIMS2\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
+        <rd:SchemaPath>C:\Program Files (x86)\Developments\LIMS\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
         <rd:TableName>LaboratoryTest</rd:TableName>
         <rd:TableAdapterFillMethod />
         <rd:TableAdapterGetDataMethod />
@@ -2670,6 +2744,54 @@
         <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
         <rd:SchemaPath>C:\Program Files (x86)\Developments\LIMS\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
         <rd:TableName>LabLocation</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="OICApprovedBy">
+      <Query>
+        <DataSourceName>LaboratoryTestDs</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="FirstName">
+          <DataField>FirstName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MiddleInitial">
+          <DataField>MiddleInitial</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="LastName">
+          <DataField>LastName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PRCLicenseNo">
+          <DataField>PRCLicenseNo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FullName">
+          <DataField>FullName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="PRCSeal">
+          <DataField>PRCSeal</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
+        <Field Name="ESignature">
+          <DataField>ESignature</DataField>
+          <rd:TypeName>System.Byte[]</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>LaboratoryTestDs</rd:DataSetName>
+        <rd:SchemaPath>C:\Program Files (x86)\Developments\LIMS\LIMS\Datasets\LaboratoryTestDs.xsd</rd:SchemaPath>
+        <rd:TableName>OICApprovedBy</rd:TableName>
         <rd:TableAdapterFillMethod />
         <rd:TableAdapterGetDataMethod />
         <rd:TableAdapterName />

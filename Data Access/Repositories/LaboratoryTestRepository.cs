@@ -243,6 +243,7 @@ namespace Data_Access.Repositories
 
             approvers.CertifiedBy = users.FirstOrDefault(u => approvers.CertifiedById.HasValue && u.Id == approvers.CertifiedById.Value);
             approvers.ApprovedBy = users.FirstOrDefault(u => approvers.ApprovedById.HasValue && u.Id == approvers.ApprovedById.Value);
+            approvers.OICApprovedBy = users.FirstOrDefault(u => approvers.OICApprovedById.HasValue && u.Id == approvers.OICApprovedById.Value);
             approvers.TestedBy = users.FirstOrDefault(u => approvers.TestedById.HasValue && u.Id == approvers.TestedById.Value);
 
             return approvers;
