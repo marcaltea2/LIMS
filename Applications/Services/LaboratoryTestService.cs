@@ -93,14 +93,13 @@ namespace Applications.Services
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.ModifiedDate = DateTime.UtcNow;
 
+            laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
+            laboratoryTest.StatusId = 2; // Ong-going Testing
 
             if (dto.IsReturned)
             {
                 laboratoryTest.IsReturned = false;
                 laboratoryTest.Sample.IsReturned = false;
-
-                laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
-                laboratoryTest.StatusId = 2; // Ong-going Testing
 
                 laboratoryTest.OICApprovedById = null;
                 laboratoryTest.IsOICApproved = false;
