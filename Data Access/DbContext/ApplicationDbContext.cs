@@ -54,6 +54,7 @@ namespace Data_Access.DbContext
             RoleSeeder.SeedRoles(builder);
             SampleStatusSeeder.SeedSampleStatus(builder);
             ProductTypeSeeder.SeedProductTypes(builder);
+            ProductSeeder.SeedProducts(builder);
             InventoryItemCategorySeeder.SeedInventoryItemCategories(builder);
             LabLocationsSeeder.SeedLabLocations(builder);
             EquipmentStatusSeeder.SeedEquipmentStatus(builder);

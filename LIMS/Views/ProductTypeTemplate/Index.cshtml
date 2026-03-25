@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 <link href="~/css/templateassign.css" rel="stylesheet" />
 
-<div class="container mt-3 small-container">
+<div class="container py-3 small-container">
     <div class="row mb-2">
         <div class="col-md-4">
             <label class="form-label small-label">Sample Type</label>
@@ -14,7 +14,7 @@
             m => m.ProductTypeId,
                         Model.ProductTypes,
                         "-- Select Product Type --",
-                        new { @class = "form-control form-control-sm producttype-select", @id = "ddlProductType" }),
+                        new { @class = "form-control form-control-sm producttype-select", @id = "ddlProductType" })
         </div>
         <div class="col-md-4">
             <label class="form-label small-label">Test Property Category</label>
@@ -24,6 +24,7 @@
                         "-- Select Test Category --",
                         new { @class = "form-control form-control-sm testcategory-select", @id = "ddlCategory" })
         </div>
+
         <div class="col-md-4 text-end align-self-end">
             <button type="button" class="btn btn-success btn-sm" id="btnSave">Save Template</button>
         </div>
@@ -41,6 +42,7 @@
         <div class="col-md-4 align-self-end">
             <button type="button" class="btn btn-primary btn-sm" id="btnAdd">Add Property</button>
         </div>
+
     </div>
 
     <table class="table table-bordered table-hover table-striped table-sm text-sm" id="tblProperties">

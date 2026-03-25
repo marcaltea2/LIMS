@@ -671,6 +671,1856 @@ namespace Data_Access.Migrations
                     b.HasIndex("ProductTypeId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            IsActive = false,
+                            ProductCode = "PR001",
+                            ProductName = "Petron Regatta",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            IsActive = false,
+                            ProductCode = "PR002",
+                            ProductName = "Rev-X SUV SAE 10W-30 API CI-4/SN Plus",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            IsActive = false,
+                            ProductCode = "PR003",
+                            ProductName = "Blaze Racing Multi-Grade/ Ultron Extra",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 4,
+                            IsActive = false,
+                            ProductCode = "PR004",
+                            ProductName = "Blaze Racing Premium Multi-Grade/ Ultron Touring",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 5,
+                            IsActive = false,
+                            ProductCode = "PR005",
+                            ProductName = "Rev-X Multi-Grade API CF/SF SAE 15W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 6,
+                            IsActive = false,
+                            ProductCode = "PR006",
+                            ProductName = "Rev-X Premium Multi-Grade SAE 15W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 7,
+                            IsActive = false,
+                            ProductCode = "PR007",
+                            ProductName = "Rev-X Premium Multi-Grade/Rev-X Trekker",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 8,
+                            IsActive = false,
+                            ProductCode = "PR008",
+                            ProductName = "Rev-X Synthetic Blend",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 9,
+                            IsActive = false,
+                            ProductCode = "PR009",
+                            ProductName = "Rev-X Synthetic Blend SAE 15W-40, API CI-4/SL",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 10,
+                            IsActive = false,
+                            ProductCode = "PR010",
+                            ProductName = "Rev-X HD 4X / Rev-X Pantra",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 11,
+                            IsActive = false,
+                            ProductCode = "PR011",
+                            ProductName = "Blaze Racing Fully Synthetic SAE 0W-20",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 12,
+                            IsActive = false,
+                            ProductCode = "PR012",
+                            ProductName = "Blaze Racing Synthetic Blend/Ultron Rallye",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 13,
+                            IsActive = false,
+                            ProductCode = "PR013",
+                            ProductName = "Blaze Racing Synthetic Blend (II)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 14,
+                            IsActive = false,
+                            ProductCode = "PR014",
+                            ProductName = "Blaze Racing Premium Multi-Grade",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 15,
+                            IsActive = false,
+                            ProductCode = "PR015",
+                            ProductName = "Petron Motor Oil 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 16,
+                            IsActive = false,
+                            ProductCode = "PR016",
+                            ProductName = "Rev-X HD 10W",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 17,
+                            IsActive = false,
+                            ProductCode = "PR017",
+                            ProductName = "Rev-X HD 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 18,
+                            IsActive = false,
+                            ProductCode = "PR018",
+                            ProductName = "Rev-X HD 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 19,
+                            IsActive = false,
+                            ProductCode = "PR019",
+                            ProductName = "Petron Motor Oil 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 20,
+                            IsActive = false,
+                            ProductCode = "PR020",
+                            ProductName = "Blaze Racing Synthetic Blend",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 21,
+                            IsActive = false,
+                            ProductCode = "PR021",
+                            ProductName = "Rev-X Turbo HTP",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 22,
+                            IsActive = false,
+                            ProductCode = "PR022",
+                            ProductName = "Rev-X Premium Multigrade SAE 20W-50, API CI-4",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 23,
+                            IsActive = false,
+                            ProductCode = "PR023",
+                            ProductName = "Rev-X Fully Synthetic SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 24,
+                            IsActive = false,
+                            ProductCode = "PR024",
+                            ProductName = "Blaze Racing Synthetic Blend SAE 5W-30, API SN",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 25,
+                            IsActive = false,
+                            ProductCode = "PR025",
+                            ProductName = "Rev-X Fully Synthetic (5W-40)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 26,
+                            IsActive = false,
+                            ProductCode = "PR026",
+                            ProductName = "Blaze Racing Premium Multi-Grade SAE 10W-30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 27,
+                            IsActive = false,
+                            ProductCode = "PR027",
+                            ProductName = "Blaze Racing Premium Multi-Grade SAE 15W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 28,
+                            IsActive = false,
+                            ProductCode = "PR028",
+                            ProductName = "Rev-X Multi-Grade SAE 20W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 29,
+                            IsActive = false,
+                            ProductCode = "PR029",
+                            ProductName = "Rev-X Synthetic Blend SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 30,
+                            IsActive = false,
+                            ProductCode = "PR030",
+                            ProductName = "Rev-X Hauler 20W-50/Rev-X Multi-Grade SAE 20W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 31,
+                            IsActive = false,
+                            ProductCode = "PR031",
+                            ProductName = "Rev-X Fully Synthetic",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 32,
+                            IsActive = false,
+                            ProductCode = "PR032",
+                            ProductName = "STM 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 33,
+                            IsActive = false,
+                            ProductCode = "PR033",
+                            ProductName = "Blaze Racing Fully Synthetic",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 34,
+                            IsActive = false,
+                            ProductCode = "PR034",
+                            ProductName = "Rev-X Premium Multigrade SAE 15W-40 (API CK-4)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 35,
+                            IsActive = false,
+                            ProductCode = "PR035",
+                            ProductName = "Blaze Racing HTP",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 36,
+                            IsActive = false,
+                            ProductCode = "PR036",
+                            ProductName = "Blaze Racing Fully Synthetic SAE 5W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 37,
+                            IsActive = false,
+                            ProductCode = "PR037",
+                            ProductName = "Blaze Racing Fully Synthetic SAE 0W-20",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 38,
+                            IsActive = false,
+                            ProductCode = "PR038",
+                            ProductName = "Blaze Racing Monograde SAE 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 39,
+                            IsActive = false,
+                            ProductCode = "PR039",
+                            ProductName = "Blaze Racing Monograde SAE 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 40,
+                            IsActive = false,
+                            ProductCode = "PR040",
+                            ProductName = "Rev-X Hauler 10",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 41,
+                            IsActive = false,
+                            ProductCode = "PR041",
+                            ProductName = "Rev-X Hauler 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 42,
+                            IsActive = false,
+                            ProductCode = "PR042",
+                            ProductName = "Rev-X Hauler 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 43,
+                            IsActive = false,
+                            ProductCode = "PR043",
+                            ProductName = "Rev-X Hauler 50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 44,
+                            IsActive = false,
+                            ProductCode = "PR044",
+                            ProductName = "Rev-X HD 50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 45,
+                            IsActive = false,
+                            ProductCode = "PR045",
+                            ProductName = "Rev-X Multi-Grade (15W-40) API CG-4/SG",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 46,
+                            IsActive = false,
+                            ProductCode = "PR046",
+                            ProductName = "Rev-X Multi-Grade (15W-40) API CH-4/SJ",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 47,
+                            IsActive = false,
+                            ProductCode = "PR047",
+                            ProductName = "Rev-X CH-4 20W-50/ Rev-X Multi-Grade API CH-4 SAE 20W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 48,
+                            IsActive = false,
+                            ProductCode = "PR048",
+                            ProductName = "Rev-X CG-4 20W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 49,
+                            IsActive = false,
+                            ProductCode = "PR049",
+                            ProductName = "Rev-X Synthetic Blend",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 50,
+                            IsActive = false,
+                            ProductCode = "PR050",
+                            ProductName = "Railroad Extra",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 51,
+                            IsActive = false,
+                            ProductCode = "PR051",
+                            ProductName = "STM 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 52,
+                            IsActive = false,
+                            ProductCode = "PR052",
+                            ProductName = "Rev-X Multi-Grade (15W-40) API CF-4/SG",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 53,
+                            IsActive = false,
+                            ProductCode = "PR053",
+                            ProductName = "Sprint 4T Multi-Grade / Sprint 4T Extra",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 54,
+                            IsActive = false,
+                            ProductCode = "PR054",
+                            ProductName = "Blaze Racing Synthetic Blend",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 55,
+                            IsActive = false,
+                            ProductCode = "PR055",
+                            ProductName = "Sprint 4T Scooter Synthetic Blend",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 56,
+                            IsActive = false,
+                            ProductCode = "PR056",
+                            ProductName = "Sprint 4T Monograde",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 57,
+                            IsActive = false,
+                            ProductCode = "PR057",
+                            ProductName = "Sprint 4T Synthetic Blend SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 58,
+                            IsActive = false,
+                            ProductCode = "PR058",
+                            ProductName = "Sprint 4T Scooter Premium Multi-Grade",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 59,
+                            IsActive = false,
+                            ProductCode = "PR059",
+                            ProductName = "Sprint 4T Mono-Grade (SAE 50)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 60,
+                            IsActive = false,
+                            ProductCode = "PR060",
+                            ProductName = "Sprint 4T Multi-Grade",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 61,
+                            IsActive = false,
+                            ProductCode = "PR061",
+                            ProductName = "Sprint 4T Enduro/Sprint 4T Premium Multigrade",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 62,
+                            IsActive = false,
+                            ProductCode = "PR062",
+                            ProductName = "Yamalube AT Elite SL/MB 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 63,
+                            IsActive = false,
+                            ProductCode = "PR063",
+                            ProductName = "Yamalube AT SL/MB 20W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 64,
+                            IsActive = false,
+                            ProductCode = "PR064",
+                            ProductName = "Yamalube Business SL/MA2 40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 65,
+                            IsActive = false,
+                            ProductCode = "PR065",
+                            ProductName = "Yamalube Performance SL/MA2 20W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 66,
+                            IsActive = false,
+                            ProductCode = "PR066",
+                            ProductName = "Yamalube ST Supreme",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 67,
+                            IsActive = false,
+                            ProductCode = "PR067",
+                            ProductName = "Honda SL/MB 10W30 (Full Syn)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 68,
+                            IsActive = false,
+                            ProductCode = "PR068",
+                            ProductName = "Yamalube AT Blue Core SL/MB 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 69,
+                            IsActive = false,
+                            ProductCode = "PR069",
+                            ProductName = "Sprint 4T Fully Synthetic HTP 5W-40 (PAO-Based)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 70,
+                            IsActive = false,
+                            ProductCode = "PR070",
+                            ProductName = "Sprint 4T Fully Synthetic",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 71,
+                            IsActive = false,
+                            ProductCode = "PR071",
+                            ProductName = "Sprint 4T Fully Synthetic HTP SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 72,
+                            IsActive = false,
+                            ProductCode = "PR072",
+                            ProductName = "Maxspeed 2T",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 73,
+                            IsActive = false,
+                            ProductCode = "PR073",
+                            ProductName = "Sprint 4T Rider Synthetic Blend SAE 15W-50, API SN JASO MA2",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 74,
+                            IsActive = false,
+                            ProductCode = "PR074",
+                            ProductName = "Sprint 4T Rider Fully Synthetic SAE 5W-40, API SN JASO MA2",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 75,
+                            IsActive = false,
+                            ProductCode = "PR075",
+                            ProductName = "2T Autolube",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 76,
+                            IsActive = false,
+                            ProductCode = "PR076",
+                            ProductName = "2T Powerburn",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 77,
+                            IsActive = false,
+                            ProductCode = "PR077",
+                            ProductName = "Rider 4T Synthetic Blend SAE 15W-50, API SN, JASO MA2",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 78,
+                            IsActive = false,
+                            ProductCode = "PR078",
+                            ProductName = "Rider 4T Synthetic Blend SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 79,
+                            IsActive = false,
+                            ProductCode = "PR079",
+                            ProductName = "Rider 4T Multi-Grade SAE 20W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 80,
+                            IsActive = false,
+                            ProductCode = "PR080",
+                            ProductName = "Rider 4T Fully Synthetic SAE 10W-50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 81,
+                            IsActive = false,
+                            ProductCode = "PR081",
+                            ProductName = "Sprint 4T Synthetic Blend SAE 10W-30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 82,
+                            IsActive = false,
+                            ProductCode = "PR082",
+                            ProductName = "Sprint 4T Econo",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 83,
+                            IsActive = false,
+                            ProductCode = "PR083",
+                            ProductName = "Sprint 4T Fully Synthetic HTP SAE 10W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 84,
+                            IsActive = false,
+                            ProductCode = "PR084",
+                            ProductName = "2T Premium",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 85,
+                            IsActive = false,
+                            ProductCode = "PR085",
+                            ProductName = "2T Enviro",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 86,
+                            IsActive = false,
+                            ProductCode = "PR086",
+                            ProductName = "Sprint 4T Scooter Fully Synthetic SAE 5W-40",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 87,
+                            IsActive = false,
+                            ProductCode = "PR087",
+                            ProductName = "Sprint 4T Premium Multi-Grade/Sprint 4T Enduro (20W-50)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 88,
+                            IsActive = false,
+                            ProductCode = "PR088",
+                            ProductName = "Sprint 4T Enduro / Sprint 4T Premium Multi-Grade (15W-40)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 89,
+                            IsActive = false,
+                            ProductCode = "PR089",
+                            ProductName = "Petron ATF Premium HTP",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 90,
+                            IsActive = false,
+                            ProductCode = "PR090",
+                            ProductName = "Petron ATF Premium",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 91,
+                            IsActive = false,
+                            ProductCode = "PR091",
+                            ProductName = "ISUZU Shift on the Fly GL-5 75W-90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 92,
+                            IsActive = false,
+                            ProductCode = "PR092",
+                            ProductName = "Petron GX 80W-90 GL-5 LSD",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 93,
+                            IsActive = false,
+                            ProductCode = "PR093",
+                            ProductName = "Petron GX 85W-140 GL-5 LSD",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 94,
+                            IsActive = false,
+                            ProductCode = "PR094",
+                            ProductName = "Petron GEP 140",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 95,
+                            IsActive = false,
+                            ProductCode = "PR095",
+                            ProductName = "Petron STOU",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 96,
+                            IsActive = false,
+                            ProductCode = "PR096",
+                            ProductName = "Petron GEP 80W-90 GL-4",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 97,
+                            IsActive = false,
+                            ProductCode = "PR097",
+                            ProductName = "Petron GX 85W-140",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 98,
+                            IsActive = false,
+                            ProductCode = "PR098",
+                            ProductName = "Petron TF 38",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 99,
+                            IsActive = false,
+                            ProductCode = "PR099",
+                            ProductName = "Petron GST 140",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 100,
+                            IsActive = false,
+                            ProductCode = "PR100",
+                            ProductName = "Petron GHTP Gear Oil",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 101,
+                            IsActive = false,
+                            ProductCode = "PR101",
+                            ProductName = "Petron GST 90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 102,
+                            IsActive = false,
+                            ProductCode = "PR102",
+                            ProductName = "Petron GX 140",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 103,
+                            IsActive = false,
+                            ProductCode = "PR103",
+                            ProductName = "Petron GX 90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 104,
+                            IsActive = false,
+                            ProductCode = "PR104",
+                            ProductName = "Petron GX 80W-90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 105,
+                            IsActive = false,
+                            ProductCode = "PR105",
+                            ProductName = "CVT Fluid (Finished Product)",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 106,
+                            IsActive = false,
+                            ProductCode = "PR106",
+                            ProductName = "TDH Fluid 50",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 107,
+                            IsActive = false,
+                            ProductCode = "PR107",
+                            ProductName = "Petron GEP 90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 108,
+                            IsActive = false,
+                            ProductCode = "PR108",
+                            ProductName = "Petron Gear Oil 80W-90",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 109,
+                            IsActive = false,
+                            ProductCode = "PR109",
+                            ProductName = "Universal Tractor Oil",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 110,
+                            IsActive = false,
+                            ProductCode = "PR110",
+                            ProductName = "Hydrotur AW 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 111,
+                            IsActive = false,
+                            ProductCode = "PR111",
+                            ProductName = "Hydrotur AW 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 112,
+                            IsActive = false,
+                            ProductCode = "PR112",
+                            ProductName = "Hydrotur AW 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 113,
+                            IsActive = false,
+                            ProductCode = "PR113",
+                            ProductName = "Hydrotur AW 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 114,
+                            IsActive = false,
+                            ProductCode = "PR114",
+                            ProductName = "Rev-X Hydraulic Oil 10",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 115,
+                            IsActive = false,
+                            ProductCode = "PR115",
+                            ProductName = "Hydrotur T 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 116,
+                            IsActive = false,
+                            ProductCode = "PR116",
+                            ProductName = "Petrotherm 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 117,
+                            IsActive = false,
+                            ProductCode = "PR117",
+                            ProductName = "Hydrotur EP 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 118,
+                            IsActive = false,
+                            ProductCode = "PR118",
+                            ProductName = "Hydrotur EP 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 119,
+                            IsActive = false,
+                            ProductCode = "PR119",
+                            ProductName = "Hydrotur EP 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 120,
+                            IsActive = false,
+                            ProductCode = "PR120",
+                            ProductName = "Hydrotur EP 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 121,
+                            IsActive = false,
+                            ProductCode = "PR121",
+                            ProductName = "Hydrotur AWX 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 122,
+                            IsActive = false,
+                            ProductCode = "PR122",
+                            ProductName = "Hydraulic Oil ISO VG 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 123,
+                            IsActive = false,
+                            ProductCode = "PR123",
+                            ProductName = "Hydrotur TEP 77",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 124,
+                            IsActive = false,
+                            ProductCode = "PR124",
+                            ProductName = "Hydrotur TEP 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 125,
+                            IsActive = false,
+                            ProductCode = "PR125",
+                            ProductName = "Hydrotur AWGT 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 126,
+                            IsActive = false,
+                            ProductCode = "PR126",
+                            ProductName = "Hydrotur AWGT 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 127,
+                            IsActive = false,
+                            ProductCode = "PR127",
+                            ProductName = "Hydrotur AWX 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 128,
+                            IsActive = false,
+                            ProductCode = "PR128",
+                            ProductName = "Hydrotur AWX 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 129,
+                            IsActive = false,
+                            ProductCode = "PR129",
+                            ProductName = "Hydrotur AWX 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 130,
+                            IsActive = false,
+                            ProductCode = "PR130",
+                            ProductName = "Hydrotur N 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 131,
+                            IsActive = false,
+                            ProductCode = "PR131",
+                            ProductName = "Hydrotur R 32",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 132,
+                            IsActive = false,
+                            ProductCode = "PR132",
+                            ProductName = "Hydrotur R 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 133,
+                            IsActive = false,
+                            ProductCode = "PR133",
+                            ProductName = "Hydrotur R 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 134,
+                            IsActive = false,
+                            ProductCode = "PR134",
+                            ProductName = "Hydrotur R 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 135,
+                            IsActive = false,
+                            ProductCode = "PR135",
+                            ProductName = "Hydrotur R 125",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 136,
+                            IsActive = false,
+                            ProductCode = "PR136",
+                            ProductName = "Hydrotur R 150",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 137,
+                            IsActive = false,
+                            ProductCode = "PR137",
+                            ProductName = "Hydrotur R 185",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 138,
+                            IsActive = false,
+                            ProductCode = "PR138",
+                            ProductName = "Hydrotur R 220",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 139,
+                            IsActive = false,
+                            ProductCode = "PR139",
+                            ProductName = "Hydrotur R 320",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 140,
+                            IsActive = false,
+                            ProductCode = "PR140",
+                            ProductName = "Hydrotur R 400",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 141,
+                            IsActive = false,
+                            ProductCode = "PR141",
+                            ProductName = "Hydrotur T 46",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 142,
+                            IsActive = false,
+                            ProductCode = "PR142",
+                            ProductName = "Hydrotur T 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 143,
+                            IsActive = false,
+                            ProductCode = "PR143",
+                            ProductName = "Hydrotur SW 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 144,
+                            IsActive = false,
+                            ProductCode = "PR144",
+                            ProductName = "Hydrotur SW 220",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 145,
+                            IsActive = false,
+                            ProductCode = "PR145",
+                            ProductName = "Airlube 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 146,
+                            IsActive = false,
+                            ProductCode = "PR146",
+                            ProductName = "Airlube 150",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 147,
+                            IsActive = false,
+                            ProductCode = "PR147",
+                            ProductName = "Airlube 220",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 148,
+                            IsActive = false,
+                            ProductCode = "PR148",
+                            ProductName = "Airlube 320",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 149,
+                            IsActive = false,
+                            ProductCode = "PR149",
+                            ProductName = "Hypex EP 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 150,
+                            IsActive = false,
+                            ProductCode = "PR150",
+                            ProductName = "Hypex EP 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 151,
+                            IsActive = false,
+                            ProductCode = "PR151",
+                            ProductName = "Hypex EP 150",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 152,
+                            IsActive = false,
+                            ProductCode = "PR152",
+                            ProductName = "Hypex EP 220",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 153,
+                            IsActive = false,
+                            ProductCode = "PR153",
+                            ProductName = "Hypex EP 320",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 154,
+                            IsActive = false,
+                            ProductCode = "PR154",
+                            ProductName = "Hypex EP 385",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 155,
+                            IsActive = false,
+                            ProductCode = "PR155",
+                            ProductName = "Hypex EP 460",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 156,
+                            IsActive = false,
+                            ProductCode = "PR156",
+                            ProductName = "Hypex EP 570",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 157,
+                            IsActive = false,
+                            ProductCode = "PR157",
+                            ProductName = "Hypex EP 680",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 158,
+                            IsActive = false,
+                            ProductCode = "PR158",
+                            ProductName = "Hypex EP 1000",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 159,
+                            IsActive = false,
+                            ProductCode = "PR159",
+                            ProductName = "Hypex EP 4000",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 160,
+                            IsActive = false,
+                            ProductCode = "PR160",
+                            ProductName = "Hypex EP 25K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 161,
+                            IsActive = false,
+                            ProductCode = "PR161",
+                            ProductName = "Petrocyl 680",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 162,
+                            IsActive = false,
+                            ProductCode = "PR162",
+                            ProductName = "Petrocyl S390",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 163,
+                            IsActive = false,
+                            ProductCode = "PR163",
+                            ProductName = "Petrocyl S700",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 164,
+                            IsActive = false,
+                            ProductCode = "PR164",
+                            ProductName = "Petrokut 10",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 165,
+                            IsActive = false,
+                            ProductCode = "PR165",
+                            ProductName = "Petrokut 27",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 166,
+                            IsActive = false,
+                            ProductCode = "PR166",
+                            ProductName = "Petromar DCL 2050",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 167,
+                            IsActive = false,
+                            ProductCode = "PR167",
+                            ProductName = "Petromar DCL 2040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 168,
+                            IsActive = false,
+                            ProductCode = "PR168",
+                            ProductName = "Petromar DCL 4050",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 169,
+                            IsActive = false,
+                            ProductCode = "PR169",
+                            ProductName = "Petromar DCL 4040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 170,
+                            IsActive = false,
+                            ProductCode = "PR170",
+                            ProductName = "Petromar DCL 7050",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 171,
+                            IsActive = false,
+                            ProductCode = "PR171",
+                            ProductName = "Petromar HF 4040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 172,
+                            IsActive = false,
+                            ProductCode = "PR172",
+                            ProductName = "Petromar HF 5040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 173,
+                            IsActive = false,
+                            ProductCode = "PR173",
+                            ProductName = "Petromar HF 1030",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 174,
+                            IsActive = false,
+                            ProductCode = "PR174",
+                            ProductName = "Petromar HF 5540",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 175,
+                            IsActive = false,
+                            ProductCode = "PR175",
+                            ProductName = "Petromar HF 1050",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 176,
+                            IsActive = false,
+                            ProductCode = "PR176",
+                            ProductName = "Petromar HF 3030",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 177,
+                            IsActive = false,
+                            ProductCode = "PR177",
+                            ProductName = "Petromar HF 3040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 178,
+                            IsActive = false,
+                            ProductCode = "PR178",
+                            ProductName = "Petromar HF 1540",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 179,
+                            IsActive = false,
+                            ProductCode = "PR179",
+                            ProductName = "Petromar 65",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 180,
+                            IsActive = false,
+                            ProductCode = "PR180",
+                            ProductName = "Petromar HF 2040",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 181,
+                            IsActive = false,
+                            ProductCode = "PR181",
+                            ProductName = "Process Oil 30",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 182,
+                            IsActive = false,
+                            ProductCode = "PR182",
+                            ProductName = "Process Oil 60",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 183,
+                            IsActive = false,
+                            ProductCode = "PR183",
+                            ProductName = "Process Oil 100",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 184,
+                            IsActive = false,
+                            ProductCode = "PR184",
+                            ProductName = "Process Oil 150",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 185,
+                            IsActive = false,
+                            ProductCode = "PR185",
+                            ProductName = "Motorcycle Fork Oil",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 186,
+                            IsActive = false,
+                            ProductCode = "PR186",
+                            ProductName = "Petrosine 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 187,
+                            IsActive = false,
+                            ProductCode = "PR187",
+                            ProductName = "Stemol 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 188,
+                            IsActive = false,
+                            ProductCode = "PR188",
+                            ProductName = "Zerflo P68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 189,
+                            IsActive = false,
+                            ProductCode = "PR189",
+                            ProductName = "Zerflo 68",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 190,
+                            IsActive = false,
+                            ProductCode = "PR190",
+                            ProductName = "Petromate Diesel Power Booster",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 191,
+                            IsActive = false,
+                            ProductCode = "PR191",
+                            ProductName = "Petromate Greasaway",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 192,
+                            IsActive = false,
+                            ProductCode = "PR192",
+                            ProductName = "Petromate Oil Saver",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 193,
+                            IsActive = false,
+                            ProductCode = "PR193",
+                            ProductName = "Petron Industrial Coolant Bulk",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 194,
+                            IsActive = false,
+                            ProductCode = "PR194",
+                            ProductName = "Petromate Penetrating Oil",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 195,
+                            IsActive = false,
+                            ProductCode = "PR195",
+                            ProductName = "pCHEM DEF",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 196,
+                            IsActive = false,
+                            ProductCode = "PR196",
+                            ProductName = "Petromate Oil Improver",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 197,
+                            IsActive = false,
+                            ProductCode = "PR197",
+                            ProductName = "Petromate Engine Flush",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 198,
+                            IsActive = false,
+                            ProductCode = "PR198",
+                            ProductName = "Petromate Clean N Shine",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 199,
+                            IsActive = false,
+                            ProductCode = "PR199",
+                            ProductName = "Petromate Gas Saver",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 200,
+                            IsActive = false,
+                            ProductCode = "PR200",
+                            ProductName = "Petromate Supercoolant",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 201,
+                            IsActive = false,
+                            ProductCode = "PR201",
+                            ProductName = "Pbase 006",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 202,
+                            IsActive = false,
+                            ProductCode = "PR202",
+                            ProductName = "Pbase 009",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 203,
+                            IsActive = false,
+                            ProductCode = "PR203",
+                            ProductName = "Pbase 60",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 204,
+                            IsActive = false,
+                            ProductCode = "PR204",
+                            ProductName = "Pbase 80",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 205,
+                            IsActive = false,
+                            ProductCode = "PR205",
+                            ProductName = "Pbase 160BS",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 206,
+                            IsActive = false,
+                            ProductCode = "PR206",
+                            ProductName = "Pbase 500",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 207,
+                            IsActive = false,
+                            ProductCode = "PR207",
+                            ProductName = "Pbase 500J",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 208,
+                            IsActive = false,
+                            ProductCode = "PR208",
+                            ProductName = "Pbase 150",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 209,
+                            IsActive = false,
+                            ProductCode = "PR209",
+                            ProductName = "Pbase 150J",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 210,
+                            IsActive = false,
+                            ProductCode = "PR210",
+                            ProductName = "Pbase 230",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 211,
+                            IsActive = false,
+                            ProductCode = "PR211",
+                            ProductName = "Pbase 1900",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 212,
+                            IsActive = false,
+                            ProductCode = "PR212",
+                            ProductName = "Pbase 6185",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 213,
+                            IsActive = false,
+                            ProductCode = "PR213",
+                            ProductName = "Pbase 6186",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 214,
+                            IsActive = false,
+                            ProductCode = "PR214",
+                            ProductName = "MC - 70",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 215,
+                            IsActive = false,
+                            ProductCode = "PR215",
+                            ProductName = "Marinekote 60",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 216,
+                            IsActive = false,
+                            ProductCode = "PR216",
+                            ProductName = "Petromul SS-1",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 217,
+                            IsActive = false,
+                            ProductCode = "PR217",
+                            ProductName = "MC - 250",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 218,
+                            IsActive = false,
+                            ProductCode = "PR218",
+                            ProductName = "Gearkote 22K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 219,
+                            IsActive = false,
+                            ProductCode = "PR219",
+                            ProductName = "Gearkote 68K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 220,
+                            IsActive = false,
+                            ProductCode = "PR220",
+                            ProductName = "Cablekote 70",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 221,
+                            IsActive = false,
+                            ProductCode = "PR221",
+                            ProductName = "Marinekote SS",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 222,
+                            IsActive = false,
+                            ProductCode = "PR222",
+                            ProductName = "Autokote",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 223,
+                            IsActive = false,
+                            ProductCode = "PR223",
+                            ProductName = "Polymer Modified Bitumen",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 224,
+                            IsActive = false,
+                            ProductCode = "PR224",
+                            ProductName = "Hypex EP 2K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 225,
+                            IsActive = false,
+                            ProductCode = "PR225",
+                            ProductName = "Hypex EP 4K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 226,
+                            IsActive = false,
+                            ProductCode = "PR226",
+                            ProductName = "Marinekote 500",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 227,
+                            IsActive = false,
+                            ProductCode = "PR227",
+                            ProductName = "Marinekote 10",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 228,
+                            IsActive = false,
+                            ProductCode = "PR228",
+                            ProductName = "Gearfluid 5K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 229,
+                            IsActive = false,
+                            ProductCode = "PR229",
+                            ProductName = "Gearfluid 2K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 230,
+                            IsActive = false,
+                            ProductCode = "PR230",
+                            ProductName = "Gearfluid 8K",
+                            ProductTypeId = 1
+                        },
+                        new
+                        {
+                            ProductId = 231,
+                            IsActive = false,
+                            ProductCode = "PR231",
+                            ProductName = "Milrol 5K",
+                            ProductTypeId = 1
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.ProductType", b =>
@@ -701,295 +2551,232 @@ namespace Data_Access.Migrations
                         {
                             ProductTypeId = 1,
                             IsActive = false,
-                            ProductTypeCode = "FD",
-                            ProductTypeName = "Fuels - Diesel"
+                            ProductTypeCode = "TL",
+                            ProductTypeName = "Technical - Lubes"
                         },
                         new
                         {
                             ProductTypeId = 2,
+                            IsActive = false,
+                            ProductTypeCode = "TF",
+                            ProductTypeName = "Technical - Fuel"
+                        },
+                        new
+                        {
+                            ProductTypeId = 3,
+                            IsActive = false,
+                            ProductTypeCode = "MF",
+                            ProductTypeName = "Misc - Fuels"
+                        },
+                        new
+                        {
+                            ProductTypeId = 4,
+                            IsActive = false,
+                            ProductTypeCode = "ML",
+                            ProductTypeName = "Misc - Lubes"
+                        },
+                        new
+                        {
+                            ProductTypeId = 5,
+                            IsActive = false,
+                            ProductTypeCode = "MO",
+                            ProductTypeName = "Misc - Others"
+                        },
+                        new
+                        {
+                            ProductTypeId = 6,
+                            IsActive = false,
+                            ProductTypeCode = "FA",
+                            ProductTypeName = "Fuels - ADO"
+                        },
+                        new
+                        {
+                            ProductTypeId = 7,
+                            IsActive = false,
+                            ProductTypeCode = "FA",
+                            ProductTypeName = "Fuels - Avgas"
+                        },
+                        new
+                        {
+                            ProductTypeId = 8,
+                            IsActive = false,
+                            ProductTypeCode = "FC",
+                            ProductTypeName = "Fuels - CME"
+                        },
+                        new
+                        {
+                            ProductTypeId = 9,
+                            IsActive = false,
+                            ProductTypeCode = "FE",
+                            ProductTypeName = "Fuels - Ethanol"
+                        },
+                        new
+                        {
+                            ProductTypeId = 10,
+                            IsActive = false,
+                            ProductTypeCode = "FFA",
+                            ProductTypeName = "Fuels - Fuel Additive"
+                        },
+                        new
+                        {
+                            ProductTypeId = 11,
                             IsActive = false,
                             ProductTypeCode = "FG",
                             ProductTypeName = "Fuels - Gasoline"
                         },
                         new
                         {
-                            ProductTypeId = 3,
-                            IsActive = false,
-                            ProductTypeCode = "FK",
-                            ProductTypeName = "Fuels - Kerosene"
-                        },
-                        new
-                        {
-                            ProductTypeId = 4,
+                            ProductTypeId = 12,
                             IsActive = false,
                             ProductTypeCode = "FJA",
                             ProductTypeName = "Fuels - Jet A-1"
                         },
                         new
                         {
-                            ProductTypeId = 5,
-                            IsActive = false,
-                            ProductTypeCode = "FAG",
-                            ProductTypeName = "Fuels - Aviation Gasoline"
-                        },
-                        new
-                        {
-                            ProductTypeId = 6,
-                            IsActive = false,
-                            ProductTypeCode = "FBP",
-                            ProductTypeName = "Fuels - Black Products"
-                        },
-                        new
-                        {
-                            ProductTypeId = 7,
-                            IsActive = false,
-                            ProductTypeCode = "FEG",
-                            ProductTypeName = "Fuels - E10 Gasoline"
-                        },
-                        new
-                        {
-                            ProductTypeId = 8,
-                            IsActive = false,
-                            ProductTypeCode = "FB",
-                            ProductTypeName = "Fuels - Biodiesel"
-                        },
-                        new
-                        {
-                            ProductTypeId = 9,
-                            IsActive = false,
-                            ProductTypeCode = "FBE",
-                            ProductTypeName = "Fuels - Bioethanol"
-                        },
-                        new
-                        {
-                            ProductTypeId = 10,
-                            IsActive = false,
-                            ProductTypeCode = "L",
-                            ProductTypeName = "Lubricants"
-                        },
-                        new
-                        {
-                            ProductTypeId = 11,
-                            IsActive = false,
-                            ProductTypeCode = "LAP",
-                            ProductTypeName = "Lubricants - Aftermarket Products"
-                        },
-                        new
-                        {
-                            ProductTypeId = 12,
-                            IsActive = false,
-                            ProductTypeCode = "LBO",
-                            ProductTypeName = "Lubricants - Base Oils"
-                        },
-                        new
-                        {
                             ProductTypeId = 13,
                             IsActive = false,
-                            ProductTypeCode = "LIO",
-                            ProductTypeName = "Lubricants - Insulating Oils"
+                            ProductTypeCode = "FK",
+                            ProductTypeName = "Fuels - Kerosene"
                         },
                         new
                         {
                             ProductTypeId = 14,
                             IsActive = false,
-                            ProductTypeCode = "LS",
-                            ProductTypeName = "Lubricants - Solvents"
+                            ProductTypeCode = "FL",
+                            ProductTypeName = "Fuels - LPG"
                         },
                         new
                         {
                             ProductTypeId = 15,
                             IsActive = false,
                             ProductTypeCode = "LA",
-                            ProductTypeName = "Lubricant Additives"
+                            ProductTypeName = "Lubes - AFA 5%"
                         },
                         new
                         {
                             ProductTypeId = 16,
                             IsActive = false,
-                            ProductTypeCode = "LARCO",
-                            ProductTypeName = "Lubricant Additives - Refined Coco Oil"
+                            ProductTypeCode = "LPO",
+                            ProductTypeName = "Lubes - Process Oil"
                         },
                         new
                         {
                             ProductTypeId = 17,
                             IsActive = false,
-                            ProductTypeCode = "FA",
-                            ProductTypeName = "Fuel Additives"
+                            ProductTypeCode = "LGO",
+                            ProductTypeName = "Lubes - Gear Oil"
                         },
                         new
                         {
                             ProductTypeId = 18,
                             IsActive = false,
-                            ProductTypeCode = "FD",
-                            ProductTypeName = "Fuel Dyes"
+                            ProductTypeCode = "LHO",
+                            ProductTypeName = "Lubes - Hydraulic Oil"
                         },
                         new
                         {
                             ProductTypeId = 19,
                             IsActive = false,
-                            ProductTypeCode = "G",
-                            ProductTypeName = "Grease"
+                            ProductTypeCode = "LIO",
+                            ProductTypeName = "Lubes - Industrial Oil"
                         },
                         new
                         {
                             ProductTypeId = 20,
                             IsActive = false,
-                            ProductTypeCode = "GA",
-                            ProductTypeName = "Grease Additives"
+                            ProductTypeCode = "LMO",
+                            ProductTypeName = "Lubes - Marine Oil"
                         },
                         new
                         {
                             ProductTypeId = 21,
                             IsActive = false,
-                            ProductTypeCode = "BF",
-                            ProductTypeName = "Brake Fluid"
+                            ProductTypeCode = "LAO",
+                            ProductTypeName = "Lubes - Automotive Oil"
                         },
                         new
                         {
                             ProductTypeId = 22,
                             IsActive = false,
-                            ProductTypeCode = "A",
-                            ProductTypeName = "Asphalt"
+                            ProductTypeCode = "LS",
+                            ProductTypeName = "Lubes - Special"
                         },
                         new
                         {
                             ProductTypeId = 23,
                             IsActive = false,
-                            ProductTypeCode = "LPG",
-                            ProductTypeName = "LPG"
+                            ProductTypeCode = "LA",
+                            ProductTypeName = "Lubes - Aftermarket"
                         },
                         new
                         {
                             ProductTypeId = 24,
                             IsActive = false,
-                            ProductTypeCode = "PO",
-                            ProductTypeName = "Process Oil"
+                            ProductTypeCode = "LP",
+                            ProductTypeName = "Lubes - Pbase"
                         },
                         new
                         {
                             ProductTypeId = 25,
                             IsActive = false,
-                            ProductTypeCode = "GO",
-                            ProductTypeName = "Gear Oil"
+                            ProductTypeCode = "LFD",
+                            ProductTypeName = "Lubes - Filling/Delivery"
                         },
                         new
                         {
                             ProductTypeId = 26,
                             IsActive = false,
-                            ProductTypeCode = "HO",
-                            ProductTypeName = "Hydraulic Oil"
+                            ProductTypeCode = "LM",
+                            ProductTypeName = "Lubes - Miscellaneous"
                         },
                         new
                         {
                             ProductTypeId = 27,
                             IsActive = false,
-                            ProductTypeCode = "IO",
-                            ProductTypeName = "Industrial Oils"
+                            ProductTypeCode = "LM",
+                            ProductTypeName = "Lubes - Monitoring"
                         },
                         new
                         {
                             ProductTypeId = 28,
                             IsActive = false,
-                            ProductTypeCode = "MO",
-                            ProductTypeName = "Marine Oil"
+                            ProductTypeCode = "LIB",
+                            ProductTypeName = "Lubes - Incoming Baseoil"
                         },
                         new
                         {
                             ProductTypeId = 29,
                             IsActive = false,
-                            ProductTypeCode = "AO",
-                            ProductTypeName = "Automotive Oil"
+                            ProductTypeCode = "LIA",
+                            ProductTypeName = "Lubes - Incoming Additive"
                         },
                         new
                         {
                             ProductTypeId = 30,
                             IsActive = false,
-                            ProductTypeCode = "SP",
-                            ProductTypeName = "Specialty Products"
+                            ProductTypeCode = "LOCD",
+                            ProductTypeName = "Lubes - Opening/Closing Density"
                         },
                         new
                         {
                             ProductTypeId = 31,
                             IsActive = false,
-                            ProductTypeCode = "PP",
-                            ProductTypeName = "Pbase Product"
+                            ProductTypeCode = "LSB",
+                            ProductTypeName = "Lubes - Storage Baseoil"
                         },
                         new
                         {
                             ProductTypeId = 32,
                             IsActive = false,
-                            ProductTypeCode = "AB",
-                            ProductTypeName = "Asphalt-based"
+                            ProductTypeCode = "LSA",
+                            ProductTypeName = "Lubes - Storage Additive"
                         },
                         new
                         {
                             ProductTypeId = 33,
                             IsActive = false,
-                            ProductTypeCode = "PAAD",
-                            ProductTypeName = "PAAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 34,
-                            IsActive = false,
-                            ProductTypeCode = "PFAD",
-                            ProductTypeName = "PFAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 35,
-                            IsActive = false,
-                            ProductTypeCode = "PGAD",
-                            ProductTypeName = "PGAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 36,
-                            IsActive = false,
-                            ProductTypeCode = "PSAD",
-                            ProductTypeName = "PSAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 37,
-                            IsActive = false,
-                            ProductTypeCode = "PMAD",
-                            ProductTypeName = "PMAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 38,
-                            IsActive = false,
-                            ProductTypeCode = "PIAD",
-                            ProductTypeName = "PIAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 39,
-                            IsActive = false,
-                            ProductTypeCode = "PHAD",
-                            ProductTypeName = "PHAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 40,
-                            IsActive = false,
-                            ProductTypeCode = "PGRA",
-                            ProductTypeName = "PGRA"
-                        },
-                        new
-                        {
-                            ProductTypeId = 41,
-                            IsActive = false,
-                            ProductTypeCode = "PBAD",
-                            ProductTypeName = "PBAD"
-                        },
-                        new
-                        {
-                            ProductTypeId = 42,
-                            IsActive = false,
-                            ProductTypeCode = "JXTG",
-                            ProductTypeName = "JXTG"
+                            ProductTypeCode = "LB",
+                            ProductTypeName = "Lubes - Brakefluid"
                         });
                 });
 
@@ -1105,7 +2892,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "10a55fd8-35fd-45dc-8d88-01fac3e46d11",
+                            ConcurrencyStamp = "ab84bad8-0c8b-4e63-9c85-45962f1a61f6",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -1113,7 +2900,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "d3884ef4-0413-4d0f-a53a-38f909ebe786",
+                            ConcurrencyStamp = "6601f849-a8bb-4b7f-b96a-6538edd08e09",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -1121,7 +2908,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "87cf6bfd-6f5d-4603-813f-cf32e9b4c21c",
+                            ConcurrencyStamp = "c5d89b1a-8ced-4521-95a3-551d24659f7a",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -1129,7 +2916,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "d67e32f8-97dd-4527-8f20-59437ea9765f",
+                            ConcurrencyStamp = "f6e1f661-d775-47cb-8671-a8dad0116d6a",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -1137,7 +2924,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "d97c6037-429e-428a-b488-e46506333aa4",
+                            ConcurrencyStamp = "ab5f90a9-9ece-48f0-91d2-34d9605f17be",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -1145,7 +2932,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 6,
-                            ConcurrencyStamp = "489af500-8e68-41d9-874f-c1732c233b75",
+                            ConcurrencyStamp = "1854d076-ae11-43b5-8d86-26fea279e385",
                             Name = "OIC",
                             NormalizedName = "OIC",
                             RoleName = "OIC"
@@ -1399,24 +3186,24 @@ namespace Data_Access.Migrations
                             TestPropertyId = 1,
                             IsActive = true,
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 1,
-                            TestPropertyName = "Appearance"
+                            TestPropertyMethodId = 2,
+                            TestPropertyName = "Flash Point, COC, °C"
                         },
                         new
                         {
                             TestPropertyId = 2,
                             IsActive = true,
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 2,
-                            TestPropertyName = "Color, ASTM Color"
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 3,
                             IsActive = true,
                             TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Density at 15°C, kg/L"
+                            TestPropertyMethodId = 4,
+                            TestPropertyName = "Pentane Insolubles, %wt."
                         },
                         new
                         {
@@ -1424,7 +3211,7 @@ namespace Data_Access.Migrations
                             IsActive = true,
                             TestPropertyCategoryId = 1,
                             TestPropertyMethodId = 5,
-                            TestPropertyName = "Flash Point, PMCC, °C"
+                            TestPropertyName = "Total Base Number, mg KOH/g"
                         },
                         new
                         {
@@ -1432,287 +3219,239 @@ namespace Data_Access.Migrations
                             IsActive = true,
                             TestPropertyCategoryId = 1,
                             TestPropertyMethodId = 6,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
+                            TestPropertyName = "Water by Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 6,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Kinematic Viscosity at 37.8°C, cSt."
+                            TestPropertyCategoryId = 2,
+                            TestPropertyMethodId = 2,
+                            TestPropertyName = "Flash Point, COC, °C"
                         },
                         new
                         {
                             TestPropertyId = 7,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 7,
-                            TestPropertyName = "Viscosity at 100°F, SSU"
+                            TestPropertyCategoryId = 2,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 8,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 8,
-                            TestPropertyName = "Sediments and Water"
+                            TestPropertyCategoryId = 2,
+                            TestPropertyMethodId = 4,
+                            TestPropertyName = "Pentane Insolubles, %wt."
                         },
                         new
                         {
                             TestPropertyId = 9,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 9,
-                            TestPropertyName = "Sulfur, ppm or wt. %"
+                            TestPropertyCategoryId = 2,
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Total Base Number, mg KOH/g"
                         },
                         new
                         {
                             TestPropertyId = 10,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 11,
-                            TestPropertyName = "Lubricity, HFRR"
+                            TestPropertyCategoryId = 2,
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Water by Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 11,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 12,
-                            TestPropertyName = "FAME, %vol."
+                            TestPropertyCategoryId = 3,
+                            TestPropertyMethodId = 7,
+                            TestPropertyName = "Acid Number, mg KOH/g"
                         },
                         new
                         {
                             TestPropertyId = 12,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 13,
-                            TestPropertyName = "Methyl Laurate, C12"
+                            TestPropertyCategoryId = 3,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 13,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 14,
-                            TestPropertyName = "Moisture Content, %vol."
+                            TestPropertyCategoryId = 3,
+                            TestPropertyMethodId = 4,
+                            TestPropertyName = "Pentane Insolubles, %wt."
                         },
                         new
                         {
                             TestPropertyId = 14,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 16,
-                            TestPropertyName = "Calorific Value"
+                            TestPropertyCategoryId = 3,
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Water by Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 15,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 17,
-                            TestPropertyName = "Copper Corrosion at 50°C"
+                            TestPropertyCategoryId = 4,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 16,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 18,
-                            TestPropertyName = "Derived Cetane Number"
+                            TestPropertyCategoryId = 4,
+                            TestPropertyMethodId = 4,
+                            TestPropertyName = "Pentane Insolubles, %wt."
                         },
                         new
                         {
                             TestPropertyId = 17,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 19,
-                            TestPropertyName = "Ash, % mass"
+                            TestPropertyCategoryId = 4,
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Total Base Number, mg KOH/g"
                         },
                         new
                         {
                             TestPropertyId = 18,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 20,
-                            TestPropertyName = "Cloud Point, °C"
+                            TestPropertyCategoryId = 4,
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Water by Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 19,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 21,
-                            TestPropertyName = "Pour Point, °C"
+                            TestPropertyCategoryId = 5,
+                            TestPropertyMethodId = 2,
+                            TestPropertyName = "Flash Point, COC, °C"
                         },
                         new
                         {
                             TestPropertyId = 20,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 22,
-                            TestPropertyName = "Water By Distillation, %vol."
+                            TestPropertyCategoryId = 5,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 21,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 23,
-                            TestPropertyName = "Cellular Adenosine Triphosphate"
+                            TestPropertyCategoryId = 5,
+                            TestPropertyMethodId = 4,
+                            TestPropertyName = "Pentane Insolubles, %wt."
                         },
                         new
                         {
                             TestPropertyId = 22,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Flash Point at Room Temperature, °C"
+                            TestPropertyCategoryId = 5,
+                            TestPropertyMethodId = 5,
+                            TestPropertyName = "Total Base Number, mg KOH/g"
                         },
                         new
                         {
                             TestPropertyId = 23,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 1,
-                            TestPropertyName = "Color"
+                            TestPropertyCategoryId = 5,
+                            TestPropertyMethodId = 6,
+                            TestPropertyName = "Water by Distillation, %vol."
                         },
                         new
                         {
                             TestPropertyId = 24,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Distillation, °C"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 1,
+                            TestPropertyName = "Appearance"
                         },
                         new
                         {
                             TestPropertyId = 25,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Vapor Pressure at 37.8°C, kPa"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 8,
+                            TestPropertyName = "Color, ASTM Color"
                         },
                         new
                         {
                             TestPropertyId = 26,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Research Octane Number"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 9,
+                            TestPropertyName = "Density at 15°C, kg/L"
                         },
                         new
                         {
                             TestPropertyId = 27,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Motor Octane Number"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 28,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Existent Gum"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 3,
+                            TestPropertyName = "Kinematic Viscosity at 100°C, cSt."
                         },
                         new
                         {
                             TestPropertyId = 29,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 9,
-                            TestPropertyName = "Electrical Conductivity, pS/m"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 10,
+                            TestPropertyName = "Viscosity Index"
                         },
                         new
                         {
                             TestPropertyId = 30,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Freezing Point, °C"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 11,
+                            TestPropertyName = "Zinc, ppm"
                         },
                         new
                         {
                             TestPropertyId = 31,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Lead Content, ppm"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 12,
+                            TestPropertyName = "Zinc, mass %"
                         },
                         new
                         {
                             TestPropertyId = 32,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Water Reaction Interface Rating"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 13,
+                            TestPropertyName = "Zinc, mass %"
                         },
                         new
                         {
                             TestPropertyId = 33,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Sodium"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 1,
+                            TestPropertyName = "Sediments"
                         },
                         new
                         {
                             TestPropertyId = 34,
                             IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Vanadium"
-                        },
-                        new
-                        {
-                            TestPropertyId = 35,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Ethanol, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 36,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 24,
-                            TestPropertyName = "Methanol, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 37,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Oxygenates, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 38,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Total Acid Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 39,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Microcarbon Residue Test"
-                        },
-                        new
-                        {
-                            TestPropertyId = 40,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 12,
-                            TestPropertyName = "Oxidation Stability at 110°C"
+                            TestPropertyCategoryId = 6,
+                            TestPropertyMethodId = 14,
+                            TestPropertyName = "Free Water"
                         });
                 });
 
@@ -1745,22 +3484,78 @@ namespace Data_Access.Migrations
                         {
                             TestPropertyCategoryId = 1,
                             IsActive = true,
-                            ProductTypeId = 10,
-                            TestPropertyCategoryName = "Automotive Typical"
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Automotive Oil"
                         },
                         new
                         {
                             TestPropertyCategoryId = 2,
                             IsActive = true,
-                            ProductTypeId = 10,
-                            TestPropertyCategoryName = "Hydraulic Typical"
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Gear Oil"
                         },
                         new
                         {
                             TestPropertyCategoryId = 3,
                             IsActive = true,
-                            ProductTypeId = 10,
-                            TestPropertyCategoryName = "Industrial Typical"
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Hydraulic Oil"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 4,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Industrial Oil"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 5,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Marine Oil"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 6,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Specialty Products"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 7,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Industial Oil"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 8,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Process Oil"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 9,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "After Market"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 10,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Pbase Product"
+                        },
+                        new
+                        {
+                            TestPropertyCategoryId = 11,
+                            IsActive = true,
+                            ProductTypeId = 1,
+                            TestPropertyCategoryName = "Asphalt Based"
                         });
                 });
 
@@ -1794,139 +3589,79 @@ namespace Data_Access.Migrations
                         {
                             TestPropertyMethodId = 2,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D1500"
+                            TestPropertyMethodName = "ASTM D92"
                         },
                         new
                         {
                             TestPropertyMethodId = 3,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D1298"
+                            TestPropertyMethodName = "ASTM D445"
                         },
                         new
                         {
                             TestPropertyMethodId = 4,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D4052"
+                            TestPropertyMethodName = "ASTM D893"
                         },
                         new
                         {
                             TestPropertyMethodId = 5,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D93"
+                            TestPropertyMethodName = "ASTM D2896"
                         },
                         new
                         {
                             TestPropertyMethodId = 6,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D445"
+                            TestPropertyMethodName = "ASTM D95"
                         },
                         new
                         {
                             TestPropertyMethodId = 7,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D2161"
+                            TestPropertyMethodName = "ASTM D974"
                         },
                         new
                         {
                             TestPropertyMethodId = 8,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D2709"
+                            TestPropertyMethodName = "ASTM D1500"
                         },
                         new
                         {
                             TestPropertyMethodId = 9,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D2622"
+                            TestPropertyMethodName = "ASTM D1298"
                         },
                         new
                         {
                             TestPropertyMethodId = 10,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D5453"
+                            TestPropertyMethodName = "ASTM D2270"
                         },
                         new
                         {
                             TestPropertyMethodId = 11,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D6079"
+                            TestPropertyMethodName = "ASTM D5185"
                         },
                         new
                         {
                             TestPropertyMethodId = 12,
                             IsActive = true,
-                            TestPropertyMethodName = "EN 14078"
+                            TestPropertyMethodName = "ASTM D4927"
                         },
                         new
                         {
                             TestPropertyMethodId = 13,
                             IsActive = true,
-                            TestPropertyMethodName = "Calculated"
+                            TestPropertyMethodName = "ASTM D6443"
                         },
                         new
                         {
                             TestPropertyMethodId = 14,
                             IsActive = true,
-                            TestPropertyMethodName = "ASTM D6304"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 15,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM E203"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 16,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D4868"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 17,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D130"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 18,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D6890"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 19,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D482"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 20,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D2500"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 21,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D97"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 22,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D95"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 23,
-                            IsActive = true,
-                            TestPropertyMethodName = "ASTM D7687"
-                        },
-                        new
-                        {
-                            TestPropertyMethodId = 24,
-                            IsActive = true,
-                            TestPropertyMethodName = "In-House"
+                            TestPropertyMethodName = "Crackle Test"
                         });
                 });
 
