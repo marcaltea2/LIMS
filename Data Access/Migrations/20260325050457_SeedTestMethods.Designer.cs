@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data_Access.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260325025845_AddNewSeeder")]
-    partial class AddNewSeeder
+    [Migration("20260325050457_SeedTestMethods")]
+    partial class SeedTestMethods
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -2829,33 +2829,6 @@ namespace Data_Access.Migrations
                     b.HasKey("TestId");
 
                     b.ToTable("RequiredTests");
-
-                    b.HasData(
-                        new
-                        {
-                            TestId = 1,
-                            TestName = "Density / API Gravity"
-                        },
-                        new
-                        {
-                            TestId = 2,
-                            TestName = "Viscosity"
-                        },
-                        new
-                        {
-                            TestId = 3,
-                            TestName = "Flash Point"
-                        },
-                        new
-                        {
-                            TestId = 4,
-                            TestName = "Pour Point / Cloud Point"
-                        },
-                        new
-                        {
-                            TestId = 5,
-                            TestName = "Distillation Range (boiling characteristics)"
-                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.Role", b =>
@@ -2895,7 +2868,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "ab84bad8-0c8b-4e63-9c85-45962f1a61f6",
+                            ConcurrencyStamp = "f762c8bb-ffaf-45f9-8093-e03252869042",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -2903,7 +2876,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "6601f849-a8bb-4b7f-b96a-6538edd08e09",
+                            ConcurrencyStamp = "ad96ad5e-d76b-4cba-92b5-03285970512b",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -2911,7 +2884,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "c5d89b1a-8ced-4521-95a3-551d24659f7a",
+                            ConcurrencyStamp = "3ef457a4-96e2-482e-a58d-b6ffca09e1e5",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -2919,7 +2892,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "f6e1f661-d775-47cb-8671-a8dad0116d6a",
+                            ConcurrencyStamp = "8bf619d2-e929-4a7a-bf1e-2ddd57a66716",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -2927,7 +2900,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "ab5f90a9-9ece-48f0-91d2-34d9605f17be",
+                            ConcurrencyStamp = "9acf97a4-f00a-4eeb-b6e0-df3d5d603a65",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -2935,7 +2908,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 6,
-                            ConcurrencyStamp = "1854d076-ae11-43b5-8d86-26fea279e385",
+                            ConcurrencyStamp = "1aa76470-ac2e-4a7d-b552-3892f66d6efb",
                             Name = "OIC",
                             NormalizedName = "OIC",
                             RoleName = "OIC"
@@ -3182,280 +3155,6 @@ namespace Data_Access.Migrations
                     b.HasIndex("TestPropertyMethodId");
 
                     b.ToTable("TestProperties");
-
-                    b.HasData(
-                        new
-                        {
-                            TestPropertyId = 1,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 2,
-                            TestPropertyName = "Flash Point, COC, °C"
-                        },
-                        new
-                        {
-                            TestPropertyId = 2,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 3,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 4,
-                            TestPropertyName = "Pentane Insolubles, %wt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 4,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Total Base Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 5,
-                            IsActive = true,
-                            TestPropertyCategoryId = 1,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Water by Distillation, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 6,
-                            IsActive = true,
-                            TestPropertyCategoryId = 2,
-                            TestPropertyMethodId = 2,
-                            TestPropertyName = "Flash Point, COC, °C"
-                        },
-                        new
-                        {
-                            TestPropertyId = 7,
-                            IsActive = true,
-                            TestPropertyCategoryId = 2,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 8,
-                            IsActive = true,
-                            TestPropertyCategoryId = 2,
-                            TestPropertyMethodId = 4,
-                            TestPropertyName = "Pentane Insolubles, %wt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 9,
-                            IsActive = true,
-                            TestPropertyCategoryId = 2,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Total Base Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 10,
-                            IsActive = true,
-                            TestPropertyCategoryId = 2,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Water by Distillation, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 11,
-                            IsActive = true,
-                            TestPropertyCategoryId = 3,
-                            TestPropertyMethodId = 7,
-                            TestPropertyName = "Acid Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 12,
-                            IsActive = true,
-                            TestPropertyCategoryId = 3,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 13,
-                            IsActive = true,
-                            TestPropertyCategoryId = 3,
-                            TestPropertyMethodId = 4,
-                            TestPropertyName = "Pentane Insolubles, %wt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 14,
-                            IsActive = true,
-                            TestPropertyCategoryId = 3,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Water by Distillation, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 15,
-                            IsActive = true,
-                            TestPropertyCategoryId = 4,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 16,
-                            IsActive = true,
-                            TestPropertyCategoryId = 4,
-                            TestPropertyMethodId = 4,
-                            TestPropertyName = "Pentane Insolubles, %wt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 17,
-                            IsActive = true,
-                            TestPropertyCategoryId = 4,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Total Base Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 18,
-                            IsActive = true,
-                            TestPropertyCategoryId = 4,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Water by Distillation, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 19,
-                            IsActive = true,
-                            TestPropertyCategoryId = 5,
-                            TestPropertyMethodId = 2,
-                            TestPropertyName = "Flash Point, COC, °C"
-                        },
-                        new
-                        {
-                            TestPropertyId = 20,
-                            IsActive = true,
-                            TestPropertyCategoryId = 5,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 21,
-                            IsActive = true,
-                            TestPropertyCategoryId = 5,
-                            TestPropertyMethodId = 4,
-                            TestPropertyName = "Pentane Insolubles, %wt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 22,
-                            IsActive = true,
-                            TestPropertyCategoryId = 5,
-                            TestPropertyMethodId = 5,
-                            TestPropertyName = "Total Base Number, mg KOH/g"
-                        },
-                        new
-                        {
-                            TestPropertyId = 23,
-                            IsActive = true,
-                            TestPropertyCategoryId = 5,
-                            TestPropertyMethodId = 6,
-                            TestPropertyName = "Water by Distillation, %vol."
-                        },
-                        new
-                        {
-                            TestPropertyId = 24,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 1,
-                            TestPropertyName = "Appearance"
-                        },
-                        new
-                        {
-                            TestPropertyId = 25,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 8,
-                            TestPropertyName = "Color, ASTM Color"
-                        },
-                        new
-                        {
-                            TestPropertyId = 26,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 9,
-                            TestPropertyName = "Density at 15°C, kg/L"
-                        },
-                        new
-                        {
-                            TestPropertyId = 27,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 40°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 28,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 3,
-                            TestPropertyName = "Kinematic Viscosity at 100°C, cSt."
-                        },
-                        new
-                        {
-                            TestPropertyId = 29,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 10,
-                            TestPropertyName = "Viscosity Index"
-                        },
-                        new
-                        {
-                            TestPropertyId = 30,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 11,
-                            TestPropertyName = "Zinc, ppm"
-                        },
-                        new
-                        {
-                            TestPropertyId = 31,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 12,
-                            TestPropertyName = "Zinc, mass %"
-                        },
-                        new
-                        {
-                            TestPropertyId = 32,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 13,
-                            TestPropertyName = "Zinc, mass %"
-                        },
-                        new
-                        {
-                            TestPropertyId = 33,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 1,
-                            TestPropertyName = "Sediments"
-                        },
-                        new
-                        {
-                            TestPropertyId = 34,
-                            IsActive = true,
-                            TestPropertyCategoryId = 6,
-                            TestPropertyMethodId = 14,
-                            TestPropertyName = "Free Water"
-                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.TestPropertyCategory", b =>

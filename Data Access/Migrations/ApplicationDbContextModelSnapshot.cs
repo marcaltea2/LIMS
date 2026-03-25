@@ -2826,33 +2826,6 @@ namespace Data_Access.Migrations
                     b.HasKey("TestId");
 
                     b.ToTable("RequiredTests");
-
-                    b.HasData(
-                        new
-                        {
-                            TestId = 1,
-                            TestName = "Density / API Gravity"
-                        },
-                        new
-                        {
-                            TestId = 2,
-                            TestName = "Viscosity"
-                        },
-                        new
-                        {
-                            TestId = 3,
-                            TestName = "Flash Point"
-                        },
-                        new
-                        {
-                            TestId = 4,
-                            TestName = "Pour Point / Cloud Point"
-                        },
-                        new
-                        {
-                            TestId = 5,
-                            TestName = "Distillation Range (boiling characteristics)"
-                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.Role", b =>
@@ -2892,7 +2865,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 1,
-                            ConcurrencyStamp = "ab84bad8-0c8b-4e63-9c85-45962f1a61f6",
+                            ConcurrencyStamp = "0b466ffa-b4a2-4a99-94c6-667dca01fda7",
                             Name = "Admin",
                             NormalizedName = "ADMIN",
                             RoleName = "Admin"
@@ -2900,7 +2873,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 2,
-                            ConcurrencyStamp = "6601f849-a8bb-4b7f-b96a-6538edd08e09",
+                            ConcurrencyStamp = "b77feb19-3b17-473d-a0d7-fa516bd5efde",
                             Name = "Client",
                             NormalizedName = "CLIENT",
                             RoleName = "Client"
@@ -2908,7 +2881,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 3,
-                            ConcurrencyStamp = "c5d89b1a-8ced-4521-95a3-551d24659f7a",
+                            ConcurrencyStamp = "00cc03ca-32fc-4c5f-8bdb-f006bccac75c",
                             Name = "Tester",
                             NormalizedName = "TESTER",
                             RoleName = "Tester"
@@ -2916,7 +2889,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 4,
-                            ConcurrencyStamp = "f6e1f661-d775-47cb-8671-a8dad0116d6a",
+                            ConcurrencyStamp = "77a873ee-c3a2-4590-a764-34549afeb05b",
                             Name = "Certifier",
                             NormalizedName = "CERTIFIER",
                             RoleName = "Certifier"
@@ -2924,7 +2897,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 5,
-                            ConcurrencyStamp = "ab5f90a9-9ece-48f0-91d2-34d9605f17be",
+                            ConcurrencyStamp = "1e742ad7-d12d-4447-83dd-dd120d25d438",
                             Name = "Approver",
                             NormalizedName = "APPROVER",
                             RoleName = "Approver"
@@ -2932,7 +2905,7 @@ namespace Data_Access.Migrations
                         new
                         {
                             Id = 6,
-                            ConcurrencyStamp = "1854d076-ae11-43b5-8d86-26fea279e385",
+                            ConcurrencyStamp = "24c8cf61-67ab-492a-b27e-d18d0735ebc3",
                             Name = "OIC",
                             NormalizedName = "OIC",
                             RoleName = "OIC"
