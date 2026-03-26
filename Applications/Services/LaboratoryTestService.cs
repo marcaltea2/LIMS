@@ -230,7 +230,6 @@ namespace Applications.Services
         public async Task<bool> ArchiveLabTests(List<int> ids)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-
             var result = await _unitOfWork.LaboratoryTest.ArchiveLabTests(ids, userId);
 
             if (result)

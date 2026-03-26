@@ -40,7 +40,7 @@ namespace LIMS.Controllers
 
         [Authorize(Policy = Permissions.Product.View)]
         [HttpGet]
-        public async Task<IActionResult> GetProductsByProductId(int? productTypeId)
+        public async Task<IActionResult> GetProductsByProductTypeId(int? productTypeId)
         {
             var products = await _productService.GetAll(p => p.ProductTypeId == productTypeId, includeProperties: "ProductType");
             var result = products?.OrderBy(p => p.ProductName);
