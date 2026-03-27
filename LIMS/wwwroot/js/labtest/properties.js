@@ -73,7 +73,7 @@
 
     function loadProperties(dropdown, callback = null) {
         $.ajax({
-            url: '/TestProperty/GetTestProperties',
+            url: GetTestPropertiesUrl,
             type: 'GET',
             success: function (response) {
                 if (!response.success) {

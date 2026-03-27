@@ -182,7 +182,7 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
     }
 
     $.ajax({
-        url: GetCategoryByProductType,
+        url: GetCategoryByProductTypeUrl,
         type: 'GET',
         data: { productTypeId: productTypeId },
         success: function (response) {
@@ -225,7 +225,7 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
     }
 
     $.ajax({
-        url: GetPropertiesByCategory,
+        url: GetPropertiesByCategoryUrl,
         type: 'GET',
         data: { testCategoryId: testCategoryId },
         success: function (response) {
