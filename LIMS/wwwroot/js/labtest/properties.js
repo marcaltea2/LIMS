@@ -18,10 +18,10 @@
                     <input name="TestResults[${index}].TestPropertyMethod" class="form-control form-control-sm text-center test-property-method" readonly/>
                 </td>
                 <td>
-                    <input name="TestResults[${index}].RawData" class="form-control form-control-sm" />
+                    <input name="TestResults[${index}].RawData" class="form-control form-control-sm text-center" />
                 </td>
                 <td>
-                    <input name="TestResults[${index}].TestSpecification" class="form-control form-control-sm" />
+                    <input name="TestResults[${index}].TestSpecification" class="form-control form-control-sm text-center" />
                 </td>
                 <td>
                     <input name="TestResults[${index}].Result" class="form-control form-control-sm" />
