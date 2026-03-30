@@ -363,11 +363,12 @@ namespace Applications.Services
 
         public async Task<ResultResponse> SendEmailLabTestReturnedToTester(LaboratoryTestDto labTest)
         {
+            var role = _httpContextAccessor.HttpContext?.User.GetUserRole();
             var subject = $"Laboratory Test Returned ({labTest?.LTRNumber ?? ""})";
 
             var sb = new StringBuilder();
             sb.AppendLine($"<p>Dear {labTest?.TestedBy?.FullName ?? "Tester"}</p>");
-            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the certifier.</p>");
+            sb.AppendLine($"<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the {role}.</p>");
 
             sb.AppendLine("<p>Below are the details of the returned laboratory test report:</p>");
 
@@ -435,11 +436,12 @@ namespace Applications.Services
 
         public async Task<ResultResponse> SendEmailLabTestReturnedToCertifier(LaboratoryTestDto labTest)
         {
+            var role = _httpContextAccessor.HttpContext?.User.GetUserRole();
             var subject = $"Laboratory Test Returned ({labTest?.LTRNumber ?? ""})";
 
             var sb = new StringBuilder();
             sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"}</p>");
-            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the approver.</p>");
+            sb.AppendLine($"<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the {role}.</p>");
 
             sb.AppendLine("<p>Below are the details of the returned laboratory test report:</p>");
 
