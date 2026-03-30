@@ -407,7 +407,7 @@ namespace LIMS.Controllers
 
                 if (labTest.IsCertified) // Notify certifier if it is returned from approver
                 {
-                    var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestToApprove(labTest);
+                    var returnToCertifierResult = await _laboratoryTestService.SendEmailLabTestReturnedToCertifier(labTest);
                     if (!returnToCertifierResult.IsSuccess)
                     {
                         return Json(new
