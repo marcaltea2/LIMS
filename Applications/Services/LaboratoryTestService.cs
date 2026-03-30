@@ -380,8 +380,8 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.Sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestReturnHistory?.Remarks ?? ""}");
 
             sb.AppendLine("</p>");
 
@@ -452,8 +452,8 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.Sample?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Return Date:</strong> {labTest?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestReturnHistory?.Remarks ?? ""}");
 
             sb.AppendLine("</p>");
 
