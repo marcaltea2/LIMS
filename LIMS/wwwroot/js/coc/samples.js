@@ -99,7 +99,7 @@
         }
            
         $.ajax({
-            url: GeProductsByProductType,
+            url: GeProductsByProductTypeUrl,
             type: 'GET',
             data: { productTypeId: productTypeId },
             success: function (response) {
@@ -135,7 +135,7 @@
         }
 
         $.ajax({
-            url: GetCategoryByProductType,
+            url: GetCategoryByProductTypeUrl,
             type: 'GET',
             data: { productTypeId: productTypeId },
             success: function (response) {
