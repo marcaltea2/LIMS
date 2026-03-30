@@ -509,7 +509,7 @@ namespace Applications.Services
 
         public async Task<ResultResponse> SendEmailLabTestResubmit(LaboratoryTestDto labTest)
         {
-            var subject = $"Laboratory Test Re-submitted ({labTest?.LTRNumber ?? ""})";
+            var subject = $"Laboratory Test Re-Submitted ({labTest?.LTRNumber ?? ""})";
 
             var sb = new StringBuilder();
             sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"},</p>");
@@ -740,7 +740,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestOICHistory?.Remarks ?? ""}");
             sb.AppendLine("</p>");
 
             sb.AppendLine("<p>Please log in to the <strong>Laboratory Information Management System (LIMS)</strong> to review and complete the approval process at your earliest convenience.</p>");
