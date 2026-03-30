@@ -171,13 +171,11 @@
     $(document).on('change', '#IsReceived', function () {
         const $dateReceived = $('#DateReceived');
         const $isReturned = $('#IsReturned')
-        const $remarks = $('#Remarks')
         const currentValue = $dateReceived.val();
 
         if (this.checked) {
             $dateReceived.prop('disabled', false);
             $isReturned.prop('disabled', true);
-            $remarks.prop('disabled', true); 
 
             if (!currentValue) {
                 const now = new Date();
@@ -187,7 +185,6 @@
         } else {
             $dateReceived.prop('disabled', true);
             $isReturned.prop('disabled', false);
-            $remarks.prop('disabled', false); 
         }
     });
 
@@ -364,7 +361,7 @@
         }
 
         $.ajax({
-            url: '/Product/GetProductsByProductId',
+            url: GeProductsByProductTypeUrl,
             type: 'GET',
             data: { productTypeId: productTypeId },
             success: function (response) {
@@ -397,7 +394,7 @@
         }
 
         $.ajax({
-            url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+            url: GetCategoryByProductTypeUrl,
             type: 'GET',
             data: { productTypeId: productTypeId },
             success: function (response) {

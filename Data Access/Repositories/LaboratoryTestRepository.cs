@@ -202,24 +202,23 @@ namespace Data_Access.Repositories
             if (ids == null || !ids.Any())
                 return false;
 
-            //var tests = await _db.LaboratoryTests
-            //    .Where(t => ids.Contains(t.LabTestId))
-            //    .ToListAsync();
+            var tests = await _db.LaboratoryTests
+                .Where(t => ids.Contains(t.LabTestId))
+                .Include(s => s.Sample)
+                .ToListAsync();
 
             var idList = string.Join(",", ids);
 
-            var tests = await _db.LaboratoryTests
-                .FromSqlRaw($"SELECT * FROM LaboratoryTests WHERE LabTestId IN ({idList})")
-
-                .ToListAsync();
             if (!tests.Any())
                 return false; 
 
             foreach (var test in tests)
             {
+                test.StatusId = 5; // Archived lab test status
+                test.Sample.StatusId = 5; // Archived sample status
                 test.IsArchived = true;
                 test.ModifiedBy = userId;
-                test.ModifiedDate = DateTime.UtcNow; // if you have tracking
+                test.ModifiedDate = DateTime.UtcNow; 
             }
 
             return true;
@@ -356,6 +355,7 @@ namespace Data_Access.Repositories
 
             return result;
         }
+
         public async Task<string> GenerateLTRNumber(string labLocationCode, string productTypeCode)
         {
             var year = DateTime.UtcNow.Year;
@@ -384,6 +384,7 @@ namespace Data_Access.Repositories
             var newLTR = $"{labLocationCode}-{year}-{productTypeCode}-{nextSeq:D5}";
             return newLTR;
         }
+
         private async Task UpdateTestResultsAsync(LaboratoryTest existingLabTest, List<TestResult> newTestResults)
         {
             var existingTestResults = existingLabTest.TestResults.ToList();
@@ -417,7 +418,5 @@ namespace Data_Access.Repositories
                 await _db.TestResults.AddAsync(newTestResult);
             }
         }
-
-        
     }
 }

@@ -230,7 +230,6 @@ namespace Applications.Services
         public async Task<bool> ArchiveLabTests(List<int> ids)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-
             var result = await _unitOfWork.LaboratoryTest.ArchiveLabTests(ids, userId);
 
             if (result)
@@ -440,7 +439,7 @@ namespace Applications.Services
 
             var sb = new StringBuilder();
             sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"}</p>");
-            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the certifier.</p>");
+            sb.AppendLine("<p>This is to inform you that the following Laboratory Test Report (LTR)<strong>has been returned</strong> with remarks from the approver.</p>");
 
             sb.AppendLine("<p>Below are the details of the returned laboratory test report:</p>");
 
@@ -508,7 +507,7 @@ namespace Applications.Services
 
         public async Task<ResultResponse> SendEmailLabTestResubmit(LaboratoryTestDto labTest)
         {
-            var subject = $"Laboratory Test Returned ({labTest?.LTRNumber ?? ""})";
+            var subject = $"Laboratory Test Re-submitted ({labTest?.LTRNumber ?? ""})";
 
             var sb = new StringBuilder();
             sb.AppendLine($"<p>Dear {labTest?.CertifiedBy?.FullName ?? "Certifier"},</p>");

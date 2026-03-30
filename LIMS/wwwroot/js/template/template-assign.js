@@ -174,7 +174,7 @@ $(document).ready(function () {
 function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
 
     var productTypeId = productTypeDropdown.val();
-    var testCategoryDropdown = $('#ddlCategory'); // ✅ direct selector
+    var testCategoryDropdown = $('#ddlCategory');
 
     if (!productTypeId) {
         testCategoryDropdown.html('<option value="">-- Select Test Category --</option>');
@@ -182,7 +182,7 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
     }
 
     $.ajax({
-        url: '/TestPropertyCategory/GetTestPropertyCategoryByProductTypeId',
+        url: GetCategoryByProductTypeUrl,
         type: 'GET',
         data: { productTypeId: productTypeId },
         success: function (response) {
@@ -203,7 +203,6 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
                 "Select Test Category"
             );
 
-            // ✅ AUTO trigger loading of properties if category exists
             if (selectedCategoryId) {
                 loadTestProperty($('#ddlCategory'));
             }
@@ -218,7 +217,7 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
 function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
 
     var testCategoryId = testCategoryDropdown.val();
-    var testDropdown = $('#ddlTestProperty'); // ✅ direct selector
+    var testDropdown = $('#ddlTestProperty');
 
     if (!testCategoryId) {
         testDropdown.html('<option value="">-- Select Test Property --</option>');
@@ -226,7 +225,7 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
     }
 
     $.ajax({
-        url: '/TestProperty/GetTestPropertiesByTestCategoryId',
+        url: GetPropertiesByCategoryUrl,
         type: 'GET',
         data: { testCategoryId: testCategoryId },
         success: function (response) {

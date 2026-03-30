@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Applications.DTOs
 {
-    public class TestPropertyCategoryDto
+    public class TestPropertyCategoryDto : BaseEntityDto
     {
         public int TestPropertyCategoryId { get; set; }
         [Required(ErrorMessage = "Category Name is required.")]

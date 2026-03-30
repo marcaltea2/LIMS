@@ -97,7 +97,9 @@ builder.Host.UseSerilog((ctx, config) =>
 
 #region Database Connection
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("ConnString")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ConnString"),
+    o => o.UseCompatibilityLevel(120) // This is to ensure compatibility with SQL Server 2014, which is the minimum supported version for EF Core 8.0
+    ));
 #endregion
 
 #region Add Identity

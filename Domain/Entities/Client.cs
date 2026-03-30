@@ -1,4 +1,5 @@
-﻿using Domain.Interfaces;
+﻿using Common.Helpers.Models;
+using Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class Client
+    public class Client : BaseEntity
     {
         [Key]
         public int ClientId { get; set; }

@@ -1,5 +1,7 @@
-﻿using Data_Access.Seeder;
+﻿using Common.Helpers;
+using Data_Access.Seeder;
 using Domain.Entities;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -13,11 +15,14 @@ using System.Threading.Tasks;
 
 namespace Data_Access.DbContext
 {
+
     public class ApplicationDbContext : IdentityDbContext<User, Role, int>
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
+        {
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public DbSet<Client> Clients { get; set; }
@@ -527,6 +532,26 @@ namespace Data_Access.DbContext
             #region RequiredTest
             builder.Entity<RequiredTest>().Property(t => t.TestId).ValueGeneratedOnAdd();
             #endregion
+        }
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+
+            foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    entry.Entity.CreatedBy = userId;
+                    entry.Entity.CreatedDate = DateTime.UtcNow;
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    entry.Entity.ModifiedBy = userId;
+                    entry.Entity.ModifiedDate = DateTime.UtcNow;
+                }
+            }
+
+            return await base.SaveChangesAsync(cancellationToken);
         }
     }
 }

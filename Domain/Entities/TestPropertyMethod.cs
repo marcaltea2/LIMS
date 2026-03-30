@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Entities
 {
-    public class TestPropertyMethod
+    public class TestPropertyMethod : BaseEntity
     {
         [Key]
         public int TestPropertyMethodId { get; set; }
