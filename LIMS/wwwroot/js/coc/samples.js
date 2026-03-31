@@ -25,7 +25,7 @@
                 </td>
 
                 <td>
-                    <select name="ChainOfCustody.Samples[${index}].RequiredTestId" class="form-select form-select-sm test-select" data-required="true">${testOptions}</select>
+                    <select name="ChainOfCustody.Samples[${index}].TestPropertyCategoryId" class="form-select form-select-sm test-select" data-required="true">${testOptions}</select>
                 </td>
 
                 <td>
