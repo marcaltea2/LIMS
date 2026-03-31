@@ -110,7 +110,11 @@ namespace Applications.Services
             laboratoryTest = await _unitOfWork.LaboratoryTest.UpdateLabTest(laboratoryTest);
             await _unitOfWork.Save();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+            if(dto.IsReturned)
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Resubmitted.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+            else
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Update", "Laboratory Test has been updated.");
                         
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
