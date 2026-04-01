@@ -181,7 +181,7 @@
         reindexRows();
     });
 
-    $("form").on("submit", function (e) {
+    function validateForm() {
         let isValid = true;
 
         $('[data-required="true"]').each(function () {
@@ -198,7 +198,27 @@
             }
         });
 
-        if (!isValid) e.preventDefault();
+        return isValid;
+    }
+
+    $("#cocForm").on("submit", function (e) {
+        e.preventDefault();
+        const form = $(this);
+
+        if (form.data('submitting')) return;
+
+        // **Use custom validation for all dynamic rows**
+        if (!validateForm()) return;
+
+        form.data('submitting', true);
+        const submitButton = form.find('[type="submit"]');
+        const originalButtonText = submitButton.html();
+
+        submitButton.prop('disabled', true).html('Saving...');
+
+        const formData = form.serialize();
+
+        // Ajax save or normal submit here
     });
 
     // Hide tooltip on input/change
@@ -219,9 +239,10 @@
         if (form.data('submitting')) return;
 
         // Client-side validation check
-        if (!form.valid()) {
-            return;
-        }
+        if (!validateForm()) return;
+        //if (!form.valid()) {
+        //    return;
+        //}
 
         // Mark as submitting
         form.data('submitting', true);
