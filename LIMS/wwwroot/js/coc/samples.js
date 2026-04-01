@@ -181,9 +181,10 @@
         reindexRows();
     });
 
-    $("form").on("submit", function (e) {
+    function validateCOCForm() {
         let isValid = true;
 
+        // Loop through all required fields
         $('[data-required="true"]').each(function () {
             const $el = $(this);
             const val = $el.val();
@@ -198,8 +199,8 @@
             }
         });
 
-        if (!isValid) e.preventDefault();
-    });
+        return isValid;
+    }
 
     // Hide tooltip on input/change
     $(document).on('input change', '[data-required="true"]', function () {
@@ -212,14 +213,16 @@
     // Save/Edit
     $("#cocForm").on("submit", function (e) {
         e.preventDefault();
+
         const form = $(this);
         const submitButton = form.find('[type="submit"]');
 
         // Prevent double submission
         if (form.data('submitting')) return;
 
-        // Client-side validation check
-        if (!form.valid()) {
+        // Validate all required fields including dynamic rows
+        if (!validateCOCForm()) {
+            // Stop submission if invalid
             return;
         }
 
