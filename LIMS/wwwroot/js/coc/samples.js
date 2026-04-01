@@ -3,6 +3,7 @@
     initSelect2();
     initTooltips();
     initSelect2Tooltips();
+    initialLoadDropdowns();
         
     let rowIndex = $("#samplesTable tbody tr").length;
     let productOptions = $("#samplesTable select.product-select:first").html();
@@ -64,28 +65,31 @@
         initSelect2();
         initTooltips();
         initSelect2Tooltips();
+        initialLoadDropdowns();
 
         rowIndex++;
-    });
-
-    // populate product dropdown based on selected product type
-    $('.producttype-select').each(function () {
-        var row = $(this).closest('tr');
-
-        var productDropdown = row.find('.product-select');
-        var selectedProductId = productDropdown.data('selected');
-
-        var requiredTestDropdown = row.find('.test-select');
-        var selectedTestCategoryId = requiredTestDropdown.data('selected');
-
-        loadProducts($(this), selectedProductId);
-        loadTestCategory($(this), selectedTestCategoryId);
     });
 
     $(document).on('change', '.producttype-select', function () {
         loadProducts($(this));
         loadTestCategory($(this));
     });
+
+    function initialLoadDropdowns() {
+        // populate product dropdown based on selected product type
+        $('.producttype-select').each(function () {
+            var row = $(this).closest('tr');
+
+            var productDropdown = row.find('.product-select');
+            var selectedProductId = productDropdown.data('selected');
+
+            var requiredTestDropdown = row.find('.test-select');
+            var selectedTestCategoryId = requiredTestDropdown.data('selected');
+
+            loadProducts($(this), selectedProductId);
+            loadTestCategory($(this), selectedTestCategoryId);
+        });
+    }
 
     function loadProducts(productTypeDropdown, selectedProductId = null) {
 
