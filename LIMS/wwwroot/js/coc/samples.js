@@ -65,7 +65,6 @@
         initSelect2();
         initTooltips();
         initSelect2Tooltips();
-        initialLoadDropdowns();
 
         rowIndex++;
     });

@@ -83,8 +83,6 @@ namespace Applications.Services
 
             foreach (var sample in chainOfCustody.Samples)
             {
-                if (sample.SampleId == Guid.Empty)
-                    sample.SampleId = Guid.NewGuid();
 
                 if (string.IsNullOrEmpty(sample.QRCode))
                     sample.QRCode = QRCodeHelper.GenerateQRCodeBase64(sample.SampleId.ToString());
@@ -94,10 +92,10 @@ namespace Applications.Services
             await _unitOfWork.Save();
 
             // Log sample history for all samples in the chain of custody
-            //foreach (var sampleHistory in chainOfCustody.Samples)
-            //{
-            //    await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), sampleHistory.Notes, sampleHistory.SampleId, null);
-            //}
+            foreach (var sampleHistory in chainOfCustody.Samples)
+            {
+                await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Updated.ToString(), sampleHistory.Notes, sampleHistory.SampleId, null);
+            }
 
             await _activityLoggerService.LogInfoAsync("COC/Update", "Chain Of Custody has been updated.");
 
