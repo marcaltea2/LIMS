@@ -173,6 +173,7 @@ namespace Data_Access.Repositories
                 return result;
             }
         }
+
         public async Task<string> GenerateCOCNumber(string labLocationCode, string clientCode)
         {
             var year = DateTime.UtcNow.Year;
@@ -207,10 +208,20 @@ namespace Data_Access.Repositories
             var newSampleIds = newSamples.Where(s => s.SampleId != Guid.Empty).Select(s => s.SampleId).ToList();
             var existingSampleIds = existingSamples.Select(s => s.SampleId).ToList();
 
+
+
+
             // DELETE - Remove samples that are not in the new list
             var samplesToDelete = existingSamples.Where(s => !newSampleIds.Contains(s.SampleId)).ToList();
+
             if (samplesToDelete.Any())
             {
+                var sampleIdsToDelete = samplesToDelete.Select(s => s.SampleId).ToList();
+
+                // Delete Related Sample Histories
+                var historiesToDelete = _db.SampleHistories.Where(h => sampleIdsToDelete.Contains(h.SampleId));
+
+                _db.SampleHistories.RemoveRange(historiesToDelete);
                 _db.Samples.RemoveRange(samplesToDelete);
             }
 

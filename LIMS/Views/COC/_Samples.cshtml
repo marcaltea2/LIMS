@@ -26,13 +26,14 @@
                 for (int i = 0; i < Model.ChainOfCustody.Samples.Count; i++)
                 {
                     <tr>
+                        <input type="hidden" asp-for="ChainOfCustody.Samples[@i].SampleId" />
                         <td>
                             <select asp-for="ChainOfCustody.Samples[@i].Product.ProductTypeId" class="form-select form-select-sm producttype-select" asp-items="Model.ProductTypeList" data-required="true" disabled="@(isLocked)">
                                 <option value="">-- Select Sample Type --</option>
                             </select>
                         </td>
                         <td>
-                            <select asp-for="ChainOfCustody.Samples[@i].ProductId" class="form-select form-select-sm product-select" data-selected="@Model.ChainOfCustody.Samples[i].ProductId">
+                            <select asp-for="ChainOfCustody.Samples[@i].ProductId" class="form-select form-select-sm product-select" data-selected="@Model.ChainOfCustody.Samples[@i].ProductId" asp-items="Model.ProductList" data-required="true" disabled="@(isLocked)">
                                 <option value="">-- Select Sample --</option>
                             </select>
                         </td>
