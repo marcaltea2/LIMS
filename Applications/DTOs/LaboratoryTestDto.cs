@@ -101,6 +101,10 @@ namespace Applications.DTOs
         public DateTime? ModifiedDate { get; set; }
 
         // 🔗 Navigation properties
+        public IEnumerable<SampleHistoryDto> AllHistories => SampleHistories?
+              .OrderByDescending(h => h.TimeStamp)
+            ?? Enumerable.Empty<SampleHistoryDto>();
+
         public SampleHistoryDto? LatestReturnHistory => SampleHistories?
             .Where(h => h.Action == SampleHistoryActions.Returned.ToString())
             .OrderByDescending(h => h.TimeStamp)

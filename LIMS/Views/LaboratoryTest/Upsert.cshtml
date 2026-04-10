@@ -19,174 +19,262 @@
 
 <link href="~/css/custom-elements.css" rel="stylesheet" />
 
-<div class="container">
-    <form id="labTestForm" method="post">
-        <input type="hidden" asp-for="LabTestId" />
-        <input type="hidden" asp-for="SampleId" />
-        <input type="hidden" asp-for="IsReturned" />
+<div class="container pt-3">
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="Sample.ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
-
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="Sample.Product.ProductName" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.Product.ProductName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label asp-for="Sample.ChainOfCustody.Client.ClientName" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.ChainOfCustody.Client.ClientName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label asp-for="Sample.ChainOfCustody.Client.ClientAddress" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.ChainOfCustody.Client.ClientAddress" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
-        <div hidden class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="Sample.Product.ProductType.ProductTypeName" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.Product.ProductType.ProductTypeName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="Sample.SampledDate" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.SampledDate" class="form-control form-control-sm" type="datetime-local" value="@Model.Sample.SampledDate.ToString("yyyy-MM-ddTHH:mm")" readonly />
-            </div>
-            <div class="col-md-4">
-                <label asp-for="DateReceived" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="DateReceived" class="form-control form-control-sm" type="datetime-local" value="@Model.DateReceived.ToString("yyyy-MM-ddTHH:mm")" readonly/>
-            </div>
-            <div class="col-md-4">
-                <label asp-for="DateTested" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="DateTested" class="form-control form-control-sm" type="datetime-local" value="@Model.DateTested.ToString("yyyy-MM-ddTHH:mm")" />
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="Sample.SampleSource" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.SampleSource" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label asp-for="Sample.Quantity" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.Quantity" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label asp-for="Sample.UOM.UnitOfMeasureName" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Sample.UOM.UnitOfMeasureName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label asp-for="BargeNumber" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="BargeNumber" class="form-control form-control-sm" />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
-                <input type="text" id="TATTypeDisplay" class="form-control form-control-sm" value="@Model.Sample.ChainOfCustody.TATTypeDisplay" readonly />
-                <input asp-for="Sample.ChainOfCustody.IsRegularTAT" type="hidden" />
-            </div>
+    <div class="card card-primary card-outline">
+        <div class="card-header p-0 border-bottom-0">
+            <ul class="nav nav-tabs" id="sampleTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab"
+                            data-bs-toggle="tab" data-bs-target="#sampleDetails"
+                            type="button" role="tab"
+                            aria-controls="sampleDetails" aria-selected="true">
+                        <i class="fas fa-flask mr-1"></i> Details
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="history-tab"
+                            data-bs-toggle="tab" data-bs-target="#sampleHistory"
+                            type="button" role="tab"
+                            aria-controls="sampleHistory" aria-selected="false">
+                        <i class="fas fa-history mr-1"></i> History
+                    </button>
+                </li>
+            </ul>
         </div>
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label asp-for="EquipmentId" class="font-weight-normal small-label">Equipment</label>
-                <select asp-for="EquipmentId" id="EquipmentId" class="form-control form-control-sm">
-                    <option value="">-- Select Equipment --</option>
-                    @if (equipments != null && equipments.Any())
-                    {
-                        foreach (var equipment in equipments)
+        <div class="card-body">
+            <div class="tab-content" id="sampleTabContent">
+
+                <div class="tab-pane fade show active" id="sampleDetails" role="tabpanel" aria-labelledby="details-tab">
+
+                    <form id="labTestForm" method="post">
+                        <input type="hidden" asp-for="LabTestId" />
+                        <input type="hidden" asp-for="SampleId" />
+                        <input type="hidden" asp-for="IsReturned" />
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label asp-for="Sample.ChainOfCustody.COCNumber" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.ChainOfCustody.COCNumber" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label asp-for="Sample.Product.ProductName" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.Product.ProductName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Sample.ChainOfCustody.Client.ClientName" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.ChainOfCustody.Client.ClientName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Sample.ChainOfCustody.Client.ClientAddress" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.ChainOfCustody.Client.ClientAddress" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div hidden class="row mb-2">
+                            <div class="col-md-4">
+                                <label asp-for="Sample.Product.ProductType.ProductTypeName" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.Product.ProductType.ProductTypeName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.Product.ProductType.ProductTypeCode" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label asp-for="Sample.SampledDate" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.SampledDate" class="form-control form-control-sm" type="datetime-local" value="@Model.Sample.SampledDate.ToString("yyyy-MM-ddTHH:mm")" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="DateReceived" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="DateReceived" class="form-control form-control-sm" type="datetime-local" value="@Model.DateReceived.ToString("yyyy-MM-ddTHH:mm")" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="DateTested" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="DateTested" class="form-control form-control-sm" type="datetime-local" value="@Model.DateTested.ToString("yyyy-MM-ddTHH:mm")" />
+                            </div>
+                        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label asp-for="Sample.SampleSource" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.SampleSource" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="Sample.Quantity" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.Quantity" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="Sample.UOM.UnitOfMeasureName" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Sample.UOM.UnitOfMeasureName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="BargeNumber" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="BargeNumber" class="form-control form-control-sm" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
+                                <input type="text" id="TATTypeDisplay" class="form-control form-control-sm" value="@Model.Sample.ChainOfCustody.TATTypeDisplay" readonly />
+                                <input asp-for="Sample.ChainOfCustody.IsRegularTAT" type="hidden" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label asp-for="EquipmentId" class="font-weight-normal small-label">Equipment</label>
+                                <select asp-for="EquipmentId" id="EquipmentId" class="form-control form-control-sm">
+                                    <option value="">-- Select Equipment --</option>
+                                    @if (equipments != null && equipments.Any())
+                                    {
+                                        foreach (var equipment in equipments)
+                                        {
+                                            <option value="@equipment.EquipmentId">@equipment.Name</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No equipment available</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="EquipmentId" class="text-danger small-label"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="Quantity" class="form-label font-weight-normal small-label mb-1"></label>
+                                <input asp-for="Quantity" class="form-control form-control-sm" />
+                                <span asp-validation-for="Quantity" class="text-danger small-label"></span>
+                            </div>
+                            <div class="col-md-2">
+                                <label asp-for="UomId" class="font-weight-normal small-label">UOM</label>
+                                <select asp-for="UomId" id="UomId" class="form-control form-control-sm">
+                                    <option value="">-- Select Unit Of Measure --</option>
+                                    @if (uoms != null && uoms.Any())
+                                    {
+                                        foreach (var uom in uoms)
+                                        {
+                                            <option value="@uom.UnitOfMeasureId">@uom.UnitOfMeasureName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No Unit Of Measure available</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="UomId" class="text-danger small-label"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-label font-weight-normal small-label mb-1">Required Test</label>
+                                <input asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+                        <hr />
+
+                        @await Html.PartialAsync("_Properties", Model)
+
+                        <hr />
+
+                        <div class="row mb-1">
+                            <div class="col-md-12">
+                                <label asp-for="Remarks" class="form-label font-weight-normal small-label"></label>
+                                <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        @if (Model.LatestReturnHistory != null && Model.IsReturned)
                         {
-                            <option value="@equipment.EquipmentId">@equipment.Name</option>
-                        }
-                    }
-                    else
-                    {
-                        <option disabled>No equipment available</option>
-                    }
-                </select>
-                <span asp-validation-for="EquipmentId" class="text-danger small-label"></span>
-            </div>
-            <div class="col-md-2">
-                <label asp-for="Quantity" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Quantity" class="form-control form-control-sm" />
-                <span asp-validation-for="Quantity" class="text-danger small-label"></span>
-            </div>
-            <div class="col-md-2">
-                <label asp-for="UomId" class="font-weight-normal small-label">UOM</label>
-                <select asp-for="UomId" id="UomId" class="form-control form-control-sm">
-                    <option value="">-- Select Unit Of Measure --</option>
-                    @if (uoms != null && uoms.Any())
-                    {
-                        foreach (var uom in uoms)
-                        {
-                            <option value="@uom.UnitOfMeasureId">@uom.UnitOfMeasureName</option>
-                        }
-                    }
-                    else
-                    {
-                        <option disabled>No Unit Of Measure available</option>
-                    }
-                </select>
-                <span asp-validation-for="UomId" class="text-danger small-label"></span>
-            </div>
-            <div class="col-md-4">
-                <label asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-label font-weight-normal small-label mb-1">Required Test</label>
-                <input asp-for="Sample.TestPropertyCategory.TestPropertyCategoryName" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
-        <hr />
-       
-        @await Html.PartialAsync("_Properties", Model)
+                            <div class="row mb-2">
+                                <div class="col-md-12">
+                                    @{
+                                        var user = Model.LatestReturnHistory?.User;
+                                        var role = Model.LatestReturnHistory?.Role?.RoleName;
+                                    }
 
-        <hr />
+                                    <label class="form-label font-weight-normal small-label">Return Remarks from @(string.IsNullOrEmpty(role) ? "Unknown" : role)</label>
+                                    <div class="alert alert-danger p-3 rounded" style="background-color: #f7ecec !important; border: none !important; border-left: 3px solid #a73d39 !important;">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar avatar-sm" style="background-color:@user?.AvatarColor;">
+                                                    @user?.Initials
+                                                </div>
 
-        <div class="row mb-1">
-            <div class="col-md-12">
-                <label asp-for="Remarks" class="form-label font-weight-normal small-label"></label>
-                <textarea asp-for="Remarks" class="form-control form-control-sm" rows="2"></textarea>
-            </div>
-        </div>
+                                                <div>
+                                                    <label class="mr-2 text-black text-sm">@(string.IsNullOrEmpty(user?.FullName) ? "Unknown" : user.FullName)</label>
+                                                    <small class="text-muted">@(string.IsNullOrEmpty(role) ? "Unknown" : role)</small>
+                                                </div>
+                                            </div>
 
-        @if (Model.LatestReturnHistory != null && Model.IsReturned)
-        {
-            <div class="row mb-2">
-                <div class="col-md-12">
-                    @{
-                        var user = Model.LatestReturnHistory?.User;
-                        var role = Model.LatestReturnHistory?.Role?.RoleName;
-                    }
+                                            <small class="text-muted">@Model.LatestReturnHistory?.TimeStamp.ToLocalTime().ToString("MMM dd HH:mm tt")</small>
+                                        </div>
 
-                    <label class="form-label font-weight-normal small-label">Return Remarks from @(string.IsNullOrEmpty(role) ? "Unknown" : role)</label>
-                    <div class="alert alert-danger p-3 rounded" style="background-color: #f7ecec !important; border: none !important; border-left: 3px solid #a73d39 !important;">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="avatar avatar-sm" style="background-color:@user?.AvatarColor;">
-                                    @user?.Initials
-                                </div>
-
-                                <div>
-                                    <label class="mr-2 text-black text-sm">@(string.IsNullOrEmpty(user?.FullName) ? "Unknown" : user.FullName)</label>
-                                    <small class="text-muted">@(string.IsNullOrEmpty(role) ? "Unknown" : role)</small>
+                                        <div>
+                                            <small class="mb-0 text-sm">@(string.IsNullOrEmpty(Model.LatestReturnHistory?.Remarks) ? "No Remarks" : Model.LatestReturnHistory.Remarks)</small>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+                        }
 
-                            <small class="text-muted">@Model.LatestReturnHistory?.TimeStamp.ToLocalTime().ToString("MMM dd HH:mm tt")</small>
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label asp-for="CertifiedById" class="font-weight-normal small-label">Assign Certifier</label>
+                                <select asp-for="CertifiedById" id="CertifiedById" class="form-control form-control-sm">
+                                    <option value="">-- Select Certifier --</option>
+                                    @if (certifiers != null && certifiers.Any())
+                                    {
+                                        foreach (var certifier in certifiers)
+                                        {
+                                            <option value="@certifier.id">@certifier.FullName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No certifiers available</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="CertifiedById" class="text-danger small-label"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="ApprovedById" class="font-weight-normal small-label">Assign Approver</label>
+                                <select asp-for="ApprovedById" id="ApprovedById" class="form-control form-control-sm">
+                                    <option value="">-- Select Approver --</option>
+                                    @if (approvers != null && approvers.Any())
+                                    {
+                                        foreach (var approver in approvers)
+                                        {
+                                            <option value="@approver.id">@approver.FullName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No approvers available</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="ApprovedById" class="text-danger small-label"></span>
+                            </div>
                         </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">@(Model.IsReturned ? "Re-submit" : "Save")</button>
+                            <a asp-controller="Samples"
+                               asp-action="Index"
+                               asp-route-category="@category"
+                               asp-route-title="@title"
+                               class="btn btn-secondary">
+                                Back
+                            </a>
+                        </div>
+                    </form>
 
-                        <div>
-                            <small class="mb-0 text-sm">@(string.IsNullOrEmpty(Model.LatestReturnHistory?.Remarks) ? "No Remarks" : Model.LatestReturnHistory.Remarks)</small>
-                        </div>
-                    </div>
                 </div>
+
+                <div class="tab-pane fade" id="sampleHistory" role="tabpanel" aria-labelledby="history-tab">
+                    @await Html.PartialAsync("_History", Model)
+                </div>
+
             </div>
-        }
+        </div>
+    </div>
 
         <div class="row mb-3">
             <div class="col-md-3">

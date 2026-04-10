@@ -1,0 +1,127 @@
+﻿@using Applications.DTOs
+@model LaboratoryTestDto
+
+@if (Model.AllHistories.Any())
+{
+    <div class="timeline">
+        @foreach (var history in Model.AllHistories)
+        {
+            var hUser = history.User;
+            var hRole = history.Role?.RoleName;
+            var action = history.Action;
+
+            var badgeClass = action switch
+            {
+                "Returned" => "badge-danger",
+                "Approved" => "badge-success",
+                "Certified" => "badge-info",
+                "Submitted" => "badge-primary",
+                "Resubmitted" => "badge-dark",
+                "Tested" => "badge-warning",
+                "Updated" => "badge-secondary",
+                "Received" => "badge-success",
+                _ => "badge-secondary"
+            };
+
+            var borderColor = action switch
+            {
+                "Returned" => "#dc3545",
+                "Approved" => "#28a745",
+                "Certified" => "#17a2b8",
+                "Submitted" => "#007bff",
+                "Resubmitted" => "#343a40",
+                "Tested" => "#ffc107",
+                "Updated" => "#6c757d",
+                "Received" => "#20c997",
+                _ => "#6c757d"
+            };
+
+            var bgColor = action switch
+            {
+                "Returned" => "#fff5f5",
+                "Approved" => "#f0fff4",
+                "Certified" => "#f0faff",
+                "Submitted" => "#f0f4ff",
+                "Resubmitted" => "#f5f5f5",
+                "Tested" => "#fffdf0",
+                "Updated" => "#f8f9fa",
+                "Received" => "#f0fff9",
+                _ => "#f8f9fa"
+            };
+
+            var iconClass = action switch
+            {
+                "Returned" => "fas fa-undo text-danger",
+                "Approved" => "fas fa-check-circle text-success",
+                "Certified" => "fas fa-certificate text-info",
+                "Submitted" => "fas fa-paper-plane text-primary",
+                "Resubmitted" => "fas fa-reply text-dark",
+                "Tested" => "fas fa-flask text-warning",
+                "Updated" => "fas fa-pencil-alt text-secondary",
+                "Received" => "fas fa-inbox text-success",
+                _ => "fas fa-circle text-secondary"
+            };
+
+            <div class="d-flex gap-3 mb-3">
+
+                @* Icon column *@
+                <div class="d-flex flex-column align-items-center">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center"
+                         style="width:36px; height:36px; min-width:36px;
+                                        border: 2px solid @borderColor; background-color: @bgColor;">
+                        <i class="@iconClass"></i>
+                    </div>
+                    <div class="mt-1" style="width:2px; min-height:20px; background-color: @borderColor; opacity:0.3;"></div>
+                </div>
+
+                @* Content card *@
+                <div class="flex-grow-1 pb-2">
+                    <div class="card mb-0"
+                         style="border-left: 4px solid @borderColor !important;
+                                        background-color: @bgColor;">
+                        <div class="card-body p-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="avatar avatar-sm" style="background-color:@hUser?.AvatarColor;">
+                                        @hUser?.Initials
+                                    </div>
+                                    <div>
+                                        <span class="text-sm font-weight-bold">
+                                            @(string.IsNullOrEmpty(hUser?.FullName) ? "Unknown" : hUser.FullName)
+                                        </span>
+                                        <br />
+                                        <small class="text-muted">
+                                            @(string.IsNullOrEmpty(hRole) ? "Unknown" : hRole)
+                                        </small>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="badge @badgeClass">@action</span>
+                                    <br />
+                                    <small class="text-muted">
+                                        @history.TimeStamp.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt")
+                                    </small>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(history.Remarks))
+                            {
+                                <div class="mt-2 p-2 rounded" style="background-color: rgba(0,0,0,0.04);">
+                                    <small>@history.Remarks</small>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center text-muted py-4">
+        <i class="fas fa-history fa-2x mb-2 d-block"></i>
+        <p>No history available.</p>
+    </div>
+}
