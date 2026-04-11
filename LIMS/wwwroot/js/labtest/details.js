@@ -375,8 +375,10 @@ function renderLabTestDetails(vm) {
         $('#approvedByDate').val(formatDate(labTest.dateApproved));
         $('#approvedByPRC').val(labTest.approvedBy.prcLicenseNo || '');
         $('#approvedBySection').show();
+        $('#sampleTab').hide();
     } else {
         $('#approvedBySection').hide();
+        $('#sampleTab').show();
     }
 
     // OIC Approved By
