@@ -7,6 +7,7 @@
 
 $(document).ready(function () {
     initSelect2();
+    initialLoadDropdowns();
 
     $("#tblProperties tbody").sortable({
         helper: function (e, ui) {
@@ -30,38 +31,7 @@ $(document).ready(function () {
         const productTypeId = $(this).val();
         $("#tblProperties tbody").empty();
 
-        if (!productTypeId) return;
-
-        $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${productTypeId}`, function (data) {
-
-            let selectedCategoryId = null;
-
-            if (data && data.length > 0) {
-                selectedCategoryId = data[0]?.testpropertyCategoryId ?? null;
-
-                data.forEach(item => {
-                    let row = `
-                <tr data-id="${item.testPropertyId}" style="cursor: grab;">
-                    <td>${item.rowNumber}</td>
-                    <td>${item.testPropertyName}</td>
-                    <td>${item.testMethod}</td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-danger btnRemove">
-                            <i class="fas fa-minus"></i>
-                        </button>
-                        <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
-                    </td>
-                </tr>`;
-                    $("#tblProperties tbody").append(row);
-                });
-
-                refreshRowNumbers();
-            }
-
-            // ✅ Load category AFTER getting selectedCategoryId
-            loadTestCategory($("#ddlProductType"), selectedCategoryId);
-            loadTestProperty($("#ddlTestProperty"));
-        });
+        getTemplate(productTypeId)
     });
 
     $(document).on('change', '#ddlCategory', function () {
@@ -170,6 +140,27 @@ $(document).ready(function () {
     });
 });
 
+// Initial population of dropdowns
+function initialLoadDropdowns() {
+    // populate product dropdown based on selected product type
+    $('.producttype-select').each(function () {
+        var row = $(this).closest('tr');
+        var selectedProductTypeId = $(this).val();
+
+        var testCategoryDropdown = row.find('.testcategory-select');
+        var selectedCategoryId = testCategoryDropdown.data('selected');
+
+        var testPropertyDropdown = row.find('.property-select');
+        var selectedTestPropertyId = testPropertyDropdown.data('selected');
+
+        getTemplate(selectedProductTypeId);
+
+        if (!selectedProductTypeId) {
+            loadTestCategory($(this), selectedCategoryId);
+            loadTestProperty($(this), selectedTestPropertyId);
+        }
+    });
+}
 // Populate Test Property Categories based on selected sample type
 function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
 
@@ -212,7 +203,6 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
         }
     });
 }
-
 // Populate Test Properties based on selected test category
 function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
 
@@ -251,6 +241,42 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
         }
     });
 }
+// Get template by product type
+function getTemplate(selectedProductTypeId) {
+    if (!selectedProductTypeId) return;
+
+    $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${selectedProductTypeId}`, function (data) {
+
+        let selectedCategoryId = null;
+
+        if (data && data.length > 0) {
+            selectedCategoryId = data[0]?.testpropertyCategoryId ?? null;
+
+            data.forEach(item => {
+                let row = `
+                <tr data-id="${item.testPropertyId}" style="cursor: grab;">
+                    <td>${item.rowNumber}</td>
+                    <td>${item.testPropertyName}</td>
+                    <td>${item.testMethod}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-danger btnRemove">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
+                    </td>
+                </tr>`;
+                $("#tblProperties tbody").append(row);
+            });
+
+            refreshRowNumbers();
+        }
+
+        // ✅ Load category AFTER getting selectedCategoryId
+        loadTestCategory($("#ddlProductType"), selectedCategoryId);
+        loadTestProperty($("#ddlTestProperty"));
+    });
+}
+
 function initSelect2() {
     $("#ddlTestProperty").select2({
         theme: 'bootstrap4',

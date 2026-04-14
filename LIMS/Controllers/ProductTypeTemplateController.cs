@@ -28,29 +28,67 @@ namespace LIMS.Controllers
         [Authorize(Policy = Permissions.ProductTypeTemplate.View)]
         public async Task<IActionResult> Index()
         {
-            //var properties = await _testPropertyService.GetAll(includeProperties: "TestPropertyMethod") ?? Enumerable.Empty<TestPropertyDto>();
+            return View();
+        }
+
+        public async Task<IActionResult> GetSavedTemplates()
+        {
+            var templates = await _productTypeTemplateService.GetAll(includeProperties: "ProductType");
+
+            var result = templates?
+                .Select(t => new
+                {
+                    productTypeId = t.ProductType?.ProductTypeId,
+                    productTypeName = t.ProductType?.ProductTypeName ?? string.Empty
+                }).Distinct() ?? Enumerable.Empty<object>();
+
+            return Json(result);
+        }
+
+        [Authorize(Policy = Permissions.ProductTypeTemplate.View)]
+        public async Task<IActionResult> Upsert(int? productTypeId)
+        {
             var productTypes = await _productTypeService.GetAll() ?? Enumerable.Empty<ProductTypeDto>();
-            //var categories = await _testPropertyCategoryService.GetAll() ?? Enumerable.Empty<TestPropertyCategoryDto>();
+            var testCategories = await _testPropertyCategoryService.GetAll() ?? Enumerable.Empty<TestPropertyCategoryDto>();
+            var testProperties = await _testPropertyService.GetAll() ?? Enumerable.Empty<TestPropertyDto>();
+
+            ProductTypeTemplateDto? template = null;
+
+            if (productTypeId.HasValue && productTypeId.Value != 0)
+            {
+                template = (await _productTypeTemplateService.GetAll(t => t.ProductTypeId == productTypeId, includeProperties: "TestPropertyCategory"))
+                    ?.OrderBy(t => t.RowNumber)
+                    .FirstOrDefault();
+            }
 
             var viewModel = new ProductTypeTemplateVM
             {
-                //Properties = properties.OrderBy(p => p.TestPropertyName).Select(p => new SelectListItem
-                //{
-                //    Value = p.TestPropertyId.ToString(),
-                //    Text = $"{p.TestPropertyName} | {p.TestPropertyMethod?.TestPropertyMethodName}"
-                //}),
+                ProductTypeId = productTypeId ?? 0,
+                TestPropertyCategoryId = template?.TestPropertyCategoryId ?? 0,
 
-                ProductTypes = productTypes.OrderBy(t => t.ProductTypeName).Select(pt => new SelectListItem
-                {
-                    Value = pt.ProductTypeId.ToString(),
-                    Text = pt.ProductTypeName
-                }),
+                ProductTypes = productTypes
+                    .OrderBy(t => t.ProductTypeName)
+                    .Select(pt => new SelectListItem
+                    {
+                        Value = pt.ProductTypeId.ToString(),
+                        Text = pt.ProductTypeName
+                    }),
 
-                //Categories = categories.OrderBy(t => t.TestPropertyCategoryName).Select(pt => new SelectListItem
-                //{
-                //    Value = pt.TestPropertyCategoryId.ToString(),
-                //    Text = pt.TestPropertyCategoryName
-                //})
+                Categories = testCategories
+                    .OrderBy(c => c.TestPropertyCategoryName)
+                    .Select(c => new SelectListItem
+                    {
+                        Value = c.TestPropertyCategoryId.ToString(),
+                        Text = c.TestPropertyCategoryName
+                    }),
+
+                Properties = testProperties
+                    .OrderBy(c => c.TestPropertyName)
+                    .Select(c => new SelectListItem
+                    {
+                        Value = c.TestPropertyId.ToString(),
+                        Text = c.TestPropertyName
+                    }),
             };
 
             return View(viewModel);
