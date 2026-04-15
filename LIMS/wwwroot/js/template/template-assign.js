@@ -154,10 +154,15 @@ function initialLoadDropdowns() {
         var selectedTestPropertyId = testPropertyDropdown.data('selected');
 
         getTemplate(selectedProductTypeId);
+        $('.producttype-select').prop('disabled', true);
+        $('.testcategory-select').prop('disabled', true);
 
         if (!selectedProductTypeId) {
             loadTestCategory($(this), selectedCategoryId);
             loadTestProperty($(this), selectedTestPropertyId);
+
+            $('.producttype-select').prop('disabled', false);
+            $('.testcategory-select').prop('disabled', false);
         }
     });
 }
