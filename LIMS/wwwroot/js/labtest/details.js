@@ -437,12 +437,13 @@ function renderLabTestDetails(vm) {
 
     // Print button
     if (labTest.isApproved && !labTest.isArchived && (!isClient || isRequester)) {
-        $('#printBtn')
-            .data('labtestid', labTest.labTestId)
-            .show();
-
+        $('#printBtn').data('labtestid', labTest.labTestId).show();
         $('#assignOicBtn').hide();
         $('#returnBtn').hide();
+
+        if (userRole == "Tester") {
+            $('#updateBtn').show();
+        }
     }
 }
 function formatDate(dateString) {
