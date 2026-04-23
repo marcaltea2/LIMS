@@ -249,7 +249,7 @@ function renderLabTestDetails(vm) {
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
-    if (labTest.oicApprovedById && userRole === Roles.OIC) {
+    if (labTest.isOicApproved === true && userRole === Roles.OIC) {
 
         const user = labTest.latestOICHistory.user || {};
         const role = labTest.latestOICHistory.role.roleName
@@ -443,6 +443,10 @@ function renderLabTestDetails(vm) {
 
         if (userRole == "Tester") {
             $('#updateBtn').show();
+        }
+
+        if (userRole == "OIC") {
+            $('#detailsBtn').hide();
         }
     }
 }
