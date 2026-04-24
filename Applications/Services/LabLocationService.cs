@@ -52,29 +52,39 @@ namespace Applications.Services
 
         public async Task<LabLocationDto> Update(LabLocationDto dto)
         {
-            var duplicate = await _unitOfWork.LabLocation.Get(c =>
-                c.Name == dto.Name &&
-                c.LabLocationId != dto.LabLocationId);
-
+            var duplicate = await _unitOfWork.LabLocation.Get(
+                c => c.Name == dto.Name && c.LabLocationId != dto.LabLocationId,
+                asNoTracking: true);
             DuplicateValidator.ValidateDuplicate(duplicate, "LabLocation", dto.Name, x => x.IsActive);
+
+            var existing = await _unitOfWork.LabLocation.Get(
+                c => c.LabLocationId == dto.LabLocationId,
+                asNoTracking: true);
+            var existingLogoPath = existing?.LogoPath;
 
             var labLocation = _mapper.Map<LabLocation>(dto);
 
             if (dto.Logo != null)
             {
-                //  delete old logo first
-                if (!string.IsNullOrEmpty(dto.LogoPath))
-                    await _fileStorageService.DeleteAsync(dto.LogoPath);
+                // Replace: delete old, upload new
+                if (!string.IsNullOrEmpty(existingLogoPath))
+                    await _fileStorageService.DeleteAsync(existingLogoPath);
 
-                labLocation.LogoPath = await _fileStorageService.UploadAsync(dto.Logo.OpenReadStream(), dto.Logo.FileName, "lab-logos");
+                labLocation.LogoPath = await _fileStorageService.UploadAsync(
+                    dto.Logo.OpenReadStream(), dto.Logo.FileName, "lab-logos");
+            }
+            else if (string.IsNullOrEmpty(dto.LogoPath))
+            {
+                // Remove: delete stored file, clear path
+                if (!string.IsNullOrEmpty(existingLogoPath))
+                    await _fileStorageService.DeleteAsync(existingLogoPath);
+
+                labLocation.LogoPath = null;
             }
 
             _unitOfWork.LabLocation.Update(labLocation);
-
             await _unitOfWork.Save();
-
             await _activityLoggerService.LogInfoAsync("LabLocation/Update", $"Lab Location {dto.Name} has been updated.");
-
             return _mapper.Map<LabLocationDto>(labLocation);
         }
 

@@ -31,11 +31,14 @@ namespace Data_Access.Repositories
             dbSet.Update(entity);
         }
 
-        public async Task<T?> Get(Expression<Func<T, bool>> filter, string? includeProperties = null)
+        public async Task<T?> Get(Expression<Func<T, bool>> filter, string? includeProperties = null, bool asNoTracking = false)
         {
             IQueryable<T> query = dbSet;
-            query = query.Where(filter);
 
+            if (asNoTracking)
+                query = query.AsNoTracking();
+
+            query = query.Where(filter);
             if (!string.IsNullOrEmpty(includeProperties))
             {
                 foreach (var includeProp in includeProperties
@@ -44,25 +47,25 @@ namespace Data_Access.Repositories
                     query = query.Include(includeProp);
                 }
             }
-
             return await query.FirstOrDefaultAsync();
         }
 
-        public async Task<IEnumerable<T>?> GetAll(Expression<Func<T, bool>>? filter = null, string? includeProperties = null)
+        public async Task<IEnumerable<T>?> GetAll(Expression<Func<T, bool>>? filter = null, string? includeProperties = null, bool asNoTracking = false)
         {
             IQueryable<T> query = dbSet;
+
+            if (asNoTracking)
+                query = query.AsNoTracking();
 
             var isActiveProperty = typeof(T).GetProperty("IsActive");
             if (isActiveProperty != null && isActiveProperty.PropertyType == typeof(bool))
             {
                 query = query.Where(x => EF.Property<bool>(x, "IsActive") == true);
             }
-
             if (filter != null)
             {
                 query = query.Where(filter);
             }
-
             if (!string.IsNullOrEmpty(includeProperties))
             {
                 foreach (var includeProp in includeProperties
@@ -71,7 +74,6 @@ namespace Data_Access.Repositories
                     query = query.Include(includeProp);
                 }
             }
-
             return await query.ToListAsync();
         }
 
