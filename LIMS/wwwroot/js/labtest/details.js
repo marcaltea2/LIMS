@@ -249,7 +249,7 @@ function renderLabTestDetails(vm) {
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
-    if (labTest.isOicApproved === true && userRole === Roles.OIC) {
+    if (labTest.isOICApproved === false && userRole === Roles.OIC) {
 
         const user = labTest.latestOICHistory.user || {};
         const role = labTest.latestOICHistory.role.roleName
