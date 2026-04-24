@@ -602,15 +602,18 @@ namespace LIMS.Controllers
 
             if (!string.IsNullOrEmpty(labLocation.LogoPath))
             {
-                var fullPath = Path.Combine(_env.WebRootPath, labLocation.LogoPath.TrimStart('/'));
+                const string marker = "/uploads/";
+                var idx = labLocation.LogoPath.IndexOf(marker);
 
-                if (System.IO.File.Exists(fullPath))
+                if (idx >= 0)
                 {
-                    labLocationLogo.Logo = System.IO.File.ReadAllBytes(fullPath);
-                }
-                else
-                {
-                    labLocationLogo.Logo = null; 
+                    var relativePath = labLocation.LogoPath.Substring(idx + marker.Length); // "lab-logos/filename.png"
+                    var fullPath = Path.Combine(_env.WebRootPath, "uploads", relativePath);
+
+                    if (System.IO.File.Exists(fullPath))
+                    {
+                        labLocationLogo.Logo = System.IO.File.ReadAllBytes(fullPath);
+                    }
                 }
             }
             else

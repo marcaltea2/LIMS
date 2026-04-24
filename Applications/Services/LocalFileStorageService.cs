@@ -17,7 +17,7 @@ namespace Applications.Services
         public LocalFileStorageService(IConfiguration configuration, IWebHostEnvironment environment)
         {
             _basePath = Path.Combine(environment.WebRootPath, "uploads");  // ← use WebRootPath
-            _baseUrl = "/uploads";
+            _baseUrl = configuration["FileStorage:BaseUrl"] ?? "/uploads";
         }
 
         public async Task<string> UploadAsync(Stream fileStream, string fileName, string folder)
@@ -36,7 +36,14 @@ namespace Applications.Services
 
         public Task DeleteAsync(string filePath)
         {
-            var fullPath = Path.Combine(_basePath, filePath.TrimStart('/').Replace("uploads/", ""));
+            // Works for both "/uploads/..." and "/lims/uploads/..."
+            const string marker = "/uploads/";
+            var idx = filePath.IndexOf(marker);
+
+            if (idx < 0) return Task.CompletedTask; // path doesn't contain /uploads/, skip
+
+            var relativePath = filePath.Substring(idx + marker.Length); // "lab-logos/filename.png"
+            var fullPath = Path.Combine(_basePath, relativePath);
 
             if (File.Exists(fullPath))
                 File.Delete(fullPath);
