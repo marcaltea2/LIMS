@@ -31,19 +31,7 @@
             { data: 'quantity' },
             { data: 'testedBy' },
             { data: 'requestedBy' },
-            {
-                data: 'dateApproved', width: "10%",
-                render: function (data) {
-                    if (!data) return '';
-
-                    let date = new Date(data);
-                    let day = String(date.getDate()).padStart(2, '0');
-                    let month = date.toLocaleString('en-US', { month: 'short' });
-                    let year = String(date.getFullYear()).slice(-2);
-
-                    return `${day}-${month}-${year}`;
-                }
-            },
+            { data: 'dateApproved'},
             { data: 'status' }
         ],
         columnDefs: [
@@ -56,9 +44,26 @@
                     }
                     return data;
                 }
-            },
+            },  
             {
                 targets: 8,
+                type: 'date',
+                render: function (data, type, row) {
+                    if (type === 'display' && data) {
+                        return new Date(data).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
+                    }
+                    return data;
+                }
+            },
+            {
+                targets: 12,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display' && data) {
