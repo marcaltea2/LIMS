@@ -2,7 +2,7 @@
     const listUrl = $('#list-id-url').val();
 
     $('#templates-table').DataTable({
-        ajax: {
+        ajax: { 
             url: listUrl,
             type: 'GET',
             dataSrc: ''
@@ -10,9 +10,29 @@
         columns: [
             { data: 'productTypeId', visible: false, searchable: false },
             { data: 'productTypeName', width: "40%" },
+            { data: 'createdDate', width: "30%" }
         ],
         columnDefs: [
-            { className: 'text-center', targets: '_all' }
+            { className: 'text-center', targets: '_all' },
+            {
+                targets: 2,
+                type: 'date',
+                render: function (data, type, row) {
+                    if (type === 'display' && data) {
+                        // Append 'Z' to treat as UTC, so browser converts to local time
+                        const utcString = data.endsWith('Z') ? data : data + 'Z';
+                        return new Date(utcString).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
+                    }
+                    return data;
+                }
+            },
         ],
         responsive: false,
         pageLength: 10,

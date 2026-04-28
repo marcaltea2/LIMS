@@ -1,6 +1,6 @@
 ﻿namespace Applications.DTOs
 {
-    public class ProductTypeTemplateDto
+    public class ProductTypeTemplateDto : BaseEntityDto
     {
         public int ProductTypeTemplateId { get; set; }
         public int ProductTypeId { get; set; }

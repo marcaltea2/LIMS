@@ -36,11 +36,15 @@ namespace LIMS.Controllers
             var templates = await _productTypeTemplateService.GetAll(includeProperties: "ProductType");
 
             var result = templates?
+                .GroupBy(t => t.ProductType?.ProductTypeId)
+                .Select(g => g.First())
                 .Select(t => new
                 {
                     productTypeId = t.ProductType?.ProductTypeId,
-                    productTypeName = t.ProductType?.ProductTypeName ?? string.Empty
-                }).Distinct() ?? Enumerable.Empty<object>();
+                    productTypeName = t.ProductType?.ProductTypeName ?? string.Empty,
+                    createdDate = t.CreatedDate,
+                    modifiedDate = t.ModifiedDate
+                }) ?? Enumerable.Empty<object>();
 
             return Json(result);
         }
