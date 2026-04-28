@@ -40,6 +40,7 @@ namespace Applications.DTOs
         public string? Remarks { get; set; }
 
         [Display(Name = "Tested By")]
+        [Required(ErrorMessage = "Tester is required.")]
         public int? TestedById { get; set; }
 
         [Required(ErrorMessage = "Certifier is required.")]

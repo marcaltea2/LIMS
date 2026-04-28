@@ -72,6 +72,7 @@ namespace LIMS.Controllers
             {
                 ViewBag.Certifiers = users.Where(u => u.Role!.RoleName == "Certifier").OrderBy(u => u.FullName).ToList();
                 ViewBag.Approvers = users.Where(u => u.Role!.RoleName == "Approver").OrderBy(u => u.FullName).ToList();
+                ViewBag.Testers = users.Where(u => u.Role!.RoleName == "Tester").OrderBy(u => u.FullName).ToList();
             }
 
             if (equipments != null)
