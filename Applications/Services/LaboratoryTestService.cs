@@ -69,7 +69,7 @@ namespace Applications.Services
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(laboratoryTest.LabTestId, false, false) ?? new LaboratoryTest();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId, laboratoryTest.TestedById);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
