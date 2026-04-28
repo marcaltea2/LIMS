@@ -24,7 +24,7 @@
     <div class="card card-primary card-outline">
         <div class="card-header p-0 border-bottom-0">
             <ul class="nav nav-tabs" id="sampleTab" role="tablist">
-                <li class="nav-item" role="presentation"> 
+                <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="details-tab"
                             data-bs-toggle="tab" data-bs-target="#sampleDetails"
                             type="button" role="tab"
@@ -276,85 +276,17 @@
         </div>
     </div>
 
-        <div class="row mb-3">
-            <div class="col-md-3">
-                <label asp-for="TestedById" class="font-weight-normal small-label">Assign Tester</label>
-                <select asp-for="TestedById" id="TestedById" class="form-control form-control-sm">
-                    <option value="">-- Select Tester --</option>
-                    @if (testers != null && testers.Any())
-                    {
-                        foreach (var tester in testers)
-                        {
-                            <option value="@tester.id">@tester.FullName</option>
-                        }
-                    }
-                    else
-                    {
-                        <option disabled>No tersters available</option>
-                    }
-                </select>
-                <span asp-validation-for="TestedById" class="text-danger small-label"></span>
-            </div>
-            <div class="col-md-3">
-                <label asp-for="CertifiedById" class="font-weight-normal small-label">Assign Certifier</label>
-                <select asp-for="CertifiedById" id="CertifiedById" class="form-control form-control-sm">
-                    <option value="">-- Select Certifier --</option>
-                    @if (certifiers != null && certifiers.Any())
-                    {
-                        foreach (var certifier in certifiers)
-                        {
-                            <option value="@certifier.id">@certifier.FullName</option>
-                        }
-                    }
-                    else
-                    {
-                        <option disabled>No certifiers available</option>
-                    }
-                </select>
-                <span asp-validation-for="CertifiedById" class="text-danger small-label"></span>
-            </div>
-            <div class="col-md-3">
-                <label asp-for="ApprovedById" class="font-weight-normal small-label">Assign Approver</label>
-                <select asp-for="ApprovedById" id="ApprovedById" class="form-control form-control-sm">
-                    <option value="">-- Select Approver --</option>
-                    @if (approvers != null && approvers.Any())
-                    {
-                        foreach (var approver in approvers)
-                        {
-                            <option value="@approver.id">@approver.FullName</option>
-                        }
-                    }
-                    else
-                    {
-                        <option disabled>No approvers available</option>
-                    }
-                </select>
-                <span asp-validation-for="ApprovedById" class="text-danger small-label"></span>
-            </div>
-        </div>
-        <div class="text-end">
-            <button type="submit" class="btn btn-primary">@(Model.IsReturned ? "Re-submit" : "Save")</button>
-            <a asp-controller="Samples"
-               asp-action="Index"
-               asp-route-category="@category"
-               asp-route-title="@title"
-               class="btn btn-secondary">
-                Back
-            </a>
-        </div>
-    </form>
-</div>
 
 @section Scripts {
-    <script>
-        const baseUrl = '@Url.Content("~/")';
-        const labTestSendEmailUrl = '@Url.Action("SendEmailLabTest", "LaboratoryTest")';
-        const labTestSendEmailResubmitUrl = '@Url.Action("SendEmailResubmit", "LaboratoryTest")';
-        const labTestSaveUrl = '@Url.Action("Save", "LaboratoryTest")';
-        const labTestDeleteUrl = '@Url.Action("Delete", "LaboratoryTest")';
-        const GetLabTestUrl = '@Url.Action("Upsert", "LaboratoryTest")';
-        const GetTestPropertiesUrl = '@Url.Action("GetTestProperties", "TestProperty")';
-    </script>
+        <script>
+            const baseUrl = '@Url.Content("~/")';
+            const labTestSendEmailUrl = '@Url.Action("SendEmailLabTest", "LaboratoryTest")';
+            const labTestSendEmailResubmitUrl = '@Url.Action("SendEmailResubmit", "LaboratoryTest")';
+            const labTestSaveUrl = '@Url.Action("Save", "LaboratoryTest")';
+            const labTestDeleteUrl = '@Url.Action("Delete", "LaboratoryTest")';
+            const GetLabTestUrl = '@Url.Action("Upsert", "LaboratoryTest")';
+            const GetTestPropertiesUrl = '@Url.Action("GetTestProperties", "TestProperty")';
+        </script>
 
-    <script src="~/js/labtest/properties.js" asp-append-version="true"></script>
+        <script src="~/js/labtest/properties.js" asp-append-version="true"></script>
 }
