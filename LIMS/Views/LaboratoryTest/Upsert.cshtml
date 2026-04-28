@@ -218,7 +218,7 @@
 
                         <div class="row mb-3">
                             <div class="col-md-3">
-                                <label asp-for="TestedById" class="font-weight-normal small-label">Assign TestedById</label>
+                                <label asp-for="TestedById" class="font-weight-normal small-label">Assign Tester</label>
                                 <select asp-for="TestedById" id="TestedById" class="form-control form-control-sm">
                                     <option value="">-- Select Tester --</option>
                                     @if (testers != null && testers.Any())
@@ -230,7 +230,7 @@
                                     }
                                     else
                                     {
-                                        <option disabled>No testers available</option>
+                                        <option disabled>No tersters available</option>
                                     }
                                 </select>
                                 <span asp-validation-for="TestedById" class="text-danger small-label"></span>
