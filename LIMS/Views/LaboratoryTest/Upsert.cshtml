@@ -218,6 +218,24 @@
 
                         <div class="row mb-3">
                             <div class="col-md-3">
+                                <label asp-for="TestedById" class="font-weight-normal small-label">Assign TestedById</label>
+                                <select asp-for="TestedById" id="TestedById" class="form-control form-control-sm">
+                                    <option value="">-- Select Tester --</option>
+                                    @if (testers != null && testers.Any())
+                                    {
+                                        foreach (var tester in testers)
+                                        {
+                                            <option value="@tester.id">@tester.FullName</option>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option disabled>No testers available</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="TestedById" class="text-danger small-label"></span>
+                            </div>
+                            <div class="col-md-3">
                                 <label asp-for="CertifiedById" class="font-weight-normal small-label">Assign Certifier</label>
                                 <select asp-for="CertifiedById" id="CertifiedById" class="form-control form-control-sm">
                                     <option value="">-- Select Certifier --</option>
