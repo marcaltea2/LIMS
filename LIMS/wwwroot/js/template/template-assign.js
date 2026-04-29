@@ -6,6 +6,7 @@
 }
 
 $(document).ready(function () {
+    let isDeleting = false;
     initSelect2();
     initialLoadDropdowns();
 
@@ -78,6 +79,78 @@ $(document).ready(function () {
     $(document).on("click", ".btnRemove", function () {
         $(this).closest("tr").remove();
         refreshRowNumbers();
+    });
+
+    $("#btnDelete").click(function () {
+        if (isDeleting) return;
+
+        let button = $(this);
+        let originalText = button.html();
+        const selectedProductTypeId = $("#ddlProductType").val();
+
+        if (!selectedProductTypeId) {
+            Swal.fire({
+                title: "No template selected",
+                text: "Please select a template to delete.",
+                icon: "warning"
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This action cannot be undone.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                isDeleting = true;
+                button.prop('disabled', true);
+                button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
+
+                const url = `${templateDeleteUrl}/${selectedProductTypeId}`;
+
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: response.message || "Template has been deleted.",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: response.message || "Failed to delete template.",
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: "Error",
+                            text: "An error occurred while deleting the template.",
+                            icon: "error"
+                        });
+                    },
+                    complete: function () {
+                        isDeleting = false;
+                        button.prop('disabled', false);
+                        button.html(originalText);
+                    }
+                });
+            }
+        });
+
     });
 
     // Save all templates (row numbers based on current order)

@@ -2,6 +2,7 @@
 using Data_Access.DbContext;
 using Domain.Entities;
 using Domain.Interfaces;
+using Microsoft.Identity.Web.TokenCacheProviders.InMemory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,6 +18,12 @@ namespace Data_Access.Repositories
         public ProductTypeTemplateRepository(ApplicationDbContext db) : base(db)
         {
             _db = db;
+        }
+
+        public async Task DeleteTemplate (int productTypeId)
+        {
+            var existing = _db.ProductTypeTemplates.Where(t => t.ProductTypeId == productTypeId);
+            _db.ProductTypeTemplates.RemoveRange(existing);
         }
 
         public async Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates)

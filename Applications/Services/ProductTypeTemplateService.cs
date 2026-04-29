@@ -18,11 +18,13 @@ namespace Applications.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IActivityLoggerService _activityLoggerService;
 
-        public ProductTypeTemplateService(IUnitOfWork unitOfWork, IMapper mapper)
+        public ProductTypeTemplateService(IUnitOfWork unitOfWork, IMapper mapper, IActivityLoggerService activityLoggerService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _activityLoggerService = activityLoggerService;
         }
 
         public async Task<IEnumerable<ProductTypeTemplateDto>?> GetAll(Expression<Func<ProductTypeTemplate, bool>>? filter = null, string? includeProperties = null)
@@ -36,6 +38,24 @@ namespace Applications.Services
 
             return _mapper.Map<IEnumerable<ProductTypeTemplateDto>>(templates);
         }
+
+        public async Task<bool> DeleteTemplate(int productTypeId)
+        {
+            var template = await _unitOfWork.ProductTypeTemplate.Get(t => t.ProductTypeId == productTypeId, includeProperties: "ProductType");
+
+            if (template == null)
+            {
+                return false;
+            }
+
+            await _unitOfWork.ProductTypeTemplate.DeleteTemplate(productTypeId);
+            await _unitOfWork.Save();
+
+            await _activityLoggerService.LogInfoAsync("Template/Update", $"Template {template.ProductType.ProductTypeName} has been deleted.");
+
+            return true;
+        }
+
 
         public async Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates)
         {

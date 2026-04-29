@@ -127,5 +127,20 @@ namespace LIMS.Controllers
             await _productTypeTemplateService.SaveTemplates(request.ProductTypeId, request.TestPropertyCategoryId, request.Templates);
             return Json(new { success = true });
         }
+
+        [Authorize(Policy = Permissions.ProductTypeTemplate.Add)]
+        [HttpDelete]
+        public async Task<IActionResult> DeleteTemplate(int id)
+        {
+            var deleted = await _productTypeTemplateService.DeleteTemplate(id);
+
+            if (!deleted)
+            {
+                return Json(new { success = false, message = "Template not found." });
+            }
+
+            return Json(new { success = true, message = "Template deleted successfully." });
+
+        }
     }
 }
