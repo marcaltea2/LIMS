@@ -87,7 +87,7 @@ $(document).ready(function () {
         let button = $(this);
         let originalText = button.html();
         const selectedProductTypeId = $("#ddlProductType").val();
-
+        var returnUrl = $("#returnUrl").val() || templateListUrl;
         if (!selectedProductTypeId) {
             Swal.fire({
                 title: "No template selected",
@@ -111,7 +111,6 @@ $(document).ready(function () {
                 isDeleting = true;
                 button.prop('disabled', true);
                 button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
-
                 const url = `${templateDeleteUrl}/${selectedProductTypeId}`;
 
                 $.ajax({
@@ -125,8 +124,9 @@ $(document).ready(function () {
                                 icon: "success",
                                 timer: 1500,
                                 showConfirmButton: false
+                            }).then(() => {
+                                window.location.href = returnUrl;
                             });
-
                         } else {
                             Swal.fire({
                                 title: "Error",

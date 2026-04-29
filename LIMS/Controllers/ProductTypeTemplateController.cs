@@ -55,6 +55,7 @@ namespace LIMS.Controllers
             var productTypes = await _productTypeService.GetAll() ?? Enumerable.Empty<ProductTypeDto>();
             var testCategories = await _testPropertyCategoryService.GetAll() ?? Enumerable.Empty<TestPropertyCategoryDto>();
             var testProperties = await _testPropertyService.GetAll() ?? Enumerable.Empty<TestPropertyDto>();
+            ViewBag.ReturnUrl = Request.Headers["Referer"].ToString();
 
             ProductTypeTemplateDto? template = null;
 
