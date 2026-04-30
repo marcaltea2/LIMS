@@ -11,13 +11,20 @@
 
 <div class="container py-3 small-container">
 
-    <div class="d-flex justify-content-end gap-2 mb-4 pb-3 border-bottom">
-        <button type="button" class="btn btn-sm btn-success" id="btnSave">
-            <i class="bi bi-check2 me-1"></i>Save Template
-        </button>
-        <button type="button" class="btn btn-sm btn-outline-danger" id="btnDelete">
-            <i class="bi bi-trash me-1"></i>Delete Template
-        </button>
+    <div class="d-flex align-items-start justify-content-between mb-4 pb-3 border-bottom">
+        <div>
+            <a href="@Url.Action("Index", "ProductTypeTemplate")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn btn-success" id="btnSave">
+                <i class="bi bi-check2 me-1"></i>Save Template
+            </button>
+            <button type="button" class="btn btn btn-outline-danger" id="btnDelete">
+                <i class="bi bi-trash me-1"></i>Delete Template
+            </button>
+        </div>
     </div>
     <div class="card border mb-3">
         <div class="card-body">
