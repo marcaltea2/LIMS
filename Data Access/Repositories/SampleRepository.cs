@@ -122,6 +122,16 @@ namespace Data_Access.Repositories
             sample.TestPropertyCategory = await multi.ReadFirstOrDefaultAsync<TestPropertyCategory>();
             sample.ReturnedBy = await multi.ReadFirstOrDefaultAsync<User>();
             sample.ReceivedBy = await multi.ReadFirstOrDefaultAsync<User>();
+            sample.SampleHistories = (await multi.ReadAsync<SampleHistory>()).ToList();
+            var historyUsers = (await multi.ReadAsync<User>()).ToList();
+
+            if (sample.SampleHistories != null)
+            {
+                foreach (var history in sample.SampleHistories)
+                {
+                    history.User = historyUsers.FirstOrDefault(u => u.Id == history.UserId);
+                }
+            }
 
             return sample;
         }

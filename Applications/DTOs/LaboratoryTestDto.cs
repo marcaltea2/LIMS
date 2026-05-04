@@ -101,19 +101,6 @@ namespace Applications.DTOs
         public DateTime? ModifiedDate { get; set; }
 
         // 🔗 Navigation properties
-        public IEnumerable<SampleHistoryDto> AllHistories => SampleHistories?
-              .OrderByDescending(h => h.TimeStamp)
-            ?? Enumerable.Empty<SampleHistoryDto>();
-
-        public SampleHistoryDto? LatestReturnHistory => SampleHistories?
-            .Where(h => h.Action == SampleHistoryActions.Returned.ToString())
-            .OrderByDescending(h => h.TimeStamp)
-            .FirstOrDefault();
-
-        public SampleHistoryDto? LatestOICHistory => SampleHistories?
-            .Where(h => h.Action == SampleHistoryActions.AssignedOIC.ToString())
-            .OrderByDescending(h => h.TimeStamp)
-            .FirstOrDefault();
 
         [ValidateNever]
         public virtual SampleDto Sample { get; set; }
@@ -134,8 +121,6 @@ namespace Applications.DTOs
 
         [Required(ErrorMessage = "Test Results is required is required.")]
         public virtual List<TestResultDto> TestResults { get; set; }
-        [ValidateNever]
-        public virtual List<SampleHistoryDto> SampleHistories { get; set; }
         [ValidateNever]
         public virtual UnitOfMeasureDto? UOM { get; set; }
         [ValidateNever]
