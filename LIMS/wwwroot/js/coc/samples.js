@@ -468,7 +468,7 @@
 
     function initTooltips() {
         $('[data-required="true"]').tooltip({
-            title: "This field is required",
+            title: "",
             placement: "top",
             trigger: "manual"
         });
