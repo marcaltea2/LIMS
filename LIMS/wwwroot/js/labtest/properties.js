@@ -18,7 +18,7 @@
                     <input name="TestResults[${index}].TestPropertyMethod" class="form-control form-control-sm text-center test-property-method" readonly/>
                 </td>
                 <td>
-                    <input name="TestResults[${index}].RawData" class="form-control form-control-sm text-center" />
+                    <input name="TestResults[${index}].RawData" class="form-control form-control-sm text-center" disabled />
                 </td>
                 <td>
                     <input name="TestResults[${index}].TestSpecification" class="form-control form-control-sm text-center" />
@@ -51,7 +51,8 @@
         const dropdown = $(this);
         const selectedVal = dropdown.val(); // save selected value
         loadProperties(dropdown, function () {
-            dropdown.val(selectedVal); // ✅ restore after populated
+            dropdown.val(selectedVal); 
+            dropdown.trigger("change");
         });
     });
 
@@ -59,16 +60,21 @@
         const selectedId = parseInt($(this).val());
         const row = $(this).closest("tr");
         const methodInput = row.find(".test-property-method");
+        const rawDataInput = row.find('input[name*="RawData"]');
 
         if (!selectedId) {
             methodInput.val("");
+            rawDataInput.prop('disabled', true).val('');
             return;
         }
 
         const property = cachedProperties.find(p => p.testPropertyId === selectedId);
         const methodName = property?.testPropertyMethod?.testPropertyMethodName ?? "";
+        const isKinematic = property?.testPropertyName?.toLowerCase().includes("kinematic viscosity");
 
         methodInput.val(methodName);
+        rawDataInput.prop('disabled', !isKinematic);
+        if (!isKinematic) rawDataInput.val('');
     });
 
     function loadProperties(dropdown, callback = null) {
