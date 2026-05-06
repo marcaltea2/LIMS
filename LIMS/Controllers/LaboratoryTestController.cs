@@ -153,12 +153,32 @@ namespace LIMS.Controllers
 
         [Authorize(Policy = Permissions.LaboratoryTest.View)]
         public async Task<IActionResult> Details(int labTestId, bool archived = false)
-        {            
+        {
             ViewBag.ReturnUrl = Request.Headers["Referer"].ToString();
             ViewBag.LabTestId = labTestId;
             ViewBag.Archived = archived;
 
-            return View();
+            var userId = int.Parse(User.GetUserId() ?? "0");
+            var role = User.GetUserRole();
+            var users = await _userService.GetUsers();
+            var oicApprovers = users
+                .Where(u => u.Role!.RoleName == "OIC")
+                .OrderBy(u => u.FullName)
+                .ToList();
+
+            var labTest = await _laboratoryTestService.Get(labTestId, archived, false);
+            if (labTest == null)
+                return NotFound();
+
+            var vm = new LaboratoryTestDetailsVM
+            {
+                LaboratoryTest = labTest,
+                UserRole = role,
+                isRequester = userId == labTest.Sample.ChainOfCustody.CreatedBy,
+                OICApprovers = oicApprovers
+            };
+
+            return View(vm);
         }
 
         [HttpGet]

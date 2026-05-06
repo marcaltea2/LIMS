@@ -37,5 +37,6 @@ namespace Domain.Entities
         public virtual User? ReturnedBy { get; set; }
         public virtual User? ReceivedBy { get; set; }
         public virtual UnitOfMeasure? UOM { get; set; }
+        public virtual ICollection<SampleHistory> SampleHistories { get; set; }
     }
 }

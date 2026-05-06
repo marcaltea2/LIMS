@@ -21,10 +21,11 @@ namespace Applications.Services
             _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task LogSampleHistory(string action, string message, Guid sampleId, int? labTestId)
+        public async Task LogSampleHistory(string action, string message, Guid sampleId, int? labTestId, int? testedById = null)
         {
             var context = _httpContextAccessor.HttpContext;
-            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var currentUserId = int.TryParse(context?.User.GetUserId(), out var id) ? id : 0;
+            int userId = testedById ?? currentUserId;
             var roleId = _httpContextAccessor.HttpContext?.User.GetRoleId() ?? 0;
 
             await _unitOfWork.SampleHistory.LogSampleHistory(action, message, userId, roleId, sampleId, labTestId);

@@ -69,7 +69,7 @@ namespace Applications.Services
 
             laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(laboratoryTest.LabTestId, false, false) ?? new LaboratoryTest();
 
-            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId);
+            await _sampleHistoryLoggerService.LogSampleHistory(SampleHistoryActions.Tested.ToString(), laboratoryTest.Remarks, laboratoryTest.SampleId, laboratoryTest.LabTestId, laboratoryTest.TestedById);
             await _activityLoggerService.LogInfoAsync("LaboratoryTest/Save", "Laboratory Test has been created.");
            
             return _mapper.Map<LaboratoryTestDto>(laboratoryTest);
@@ -386,7 +386,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Return Date:</strong> {labTest?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestReturnHistory?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Sample?.LatestReturnHistory?.Remarks ?? ""}");
 
             sb.AppendLine("</p>");
 
@@ -459,7 +459,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Return Date:</strong> {labTest?.DateReturned?.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestReturnHistory?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Sample?.LatestReturnHistory?.Remarks ?? ""}");
 
             sb.AppendLine("</p>");
 
@@ -744,7 +744,7 @@ namespace Applications.Services
             sb.AppendLine($"<strong>Date Sampled:</strong> {labTest?.Sample?.SampledDate.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Received:</strong> {labTest?.DateReceived.ToString("MMMM dd, yyyy") ?? ""}<br/>");
             sb.AppendLine($"<strong>Date Tested:</strong> {labTest?.DateTested.ToString("MMMM dd, yyyy") ?? ""}<br/>");
-            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.LatestOICHistory?.Remarks ?? ""}");
+            sb.AppendLine($"<strong>Remarks:</strong> {labTest?.Sample?.LatestOICHistory?.Remarks ?? ""}");
             sb.AppendLine("</p>");
 
             sb.AppendLine("<p>Please log in to the <strong>Laboratory Information Management System (LIMS)</strong> to review and complete the approval process at your earliest convenience.</p>");

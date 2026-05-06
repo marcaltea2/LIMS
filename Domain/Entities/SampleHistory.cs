@@ -21,7 +21,5 @@ namespace Domain.Entities
 
         public virtual User? User { get; set; }
         public virtual Role? Role { get; set; }
-        public virtual Sample? Sample { get; set; }
-        public virtual LaboratoryTest? LaboratoryTest { get; set; }
     }
 }
