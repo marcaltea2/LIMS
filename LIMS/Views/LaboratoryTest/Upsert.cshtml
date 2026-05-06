@@ -144,12 +144,12 @@
                             </div>
                             <div class="col-md-2">
                                 <label asp-for="Quantity" class="form-label font-weight-normal small-label mb-1"></label>
-                                <input asp-for="Quantity" class="form-control form-control-sm" />
+                                <input asp-for="Quantity" class="form-control form-control-sm" disabled="@(!isLubes)" />
                                 <span asp-validation-for="Quantity" class="text-danger small-label"></span>
                             </div>
                             <div class="col-md-2">
                                 <label asp-for="UomId" class="font-weight-normal small-label">UOM</label>
-                                <select asp-for="UomId" id="UomId" class="form-control form-control-sm">
+                                <select asp-for="UomId" id="UomId" class="form-control form-control-sm" disabled="@(!isLubes)">
                                     <option value="">-- Select Unit Of Measure --</option>
                                     @if (uoms != null && uoms.Any())
                                     {
