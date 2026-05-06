@@ -172,8 +172,20 @@ $(document).ready(function () {
 
     $("#returnLabTestForm").on("submit", function (e) {
         e.preventDefault();
+
         var remarks = $("#returnRemarks").val().trim();
         const $btn = $("#btnReturnRemarks");
+
+        // Validate Remarks
+        if (!remarks) {
+            $('#returnRemarks').addClass('is-invalid');
+            $('#returnRemarks').next('.text-danger').text('Remarks is required.');
+            return;
+        } else {
+            $('#returnRemarks').removeClass('is-invalid');
+            $('#returnRemarks').next('.text-danger').text('');
+        }
+
         updateLabTest("Return", labTestId, $btn, remarks)
     });
 
@@ -249,7 +261,7 @@ function renderLabTestDetails(vm) {
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
-    if (labTest.oicApprovedById && userRole === Roles.OIC) {
+    if (labTest.isOICApproved === false && userRole === Roles.OIC) {
 
         const user = labTest.latestOICHistory.user || {};
         const role = labTest.latestOICHistory.role.roleName
@@ -437,12 +449,17 @@ function renderLabTestDetails(vm) {
 
     // Print button
     if (labTest.isApproved && !labTest.isArchived && (!isClient || isRequester)) {
-        $('#printBtn')
-            .data('labtestid', labTest.labTestId)
-            .show();
-
+        $('#printBtn').data('labtestid', labTest.labTestId).show();
         $('#assignOicBtn').hide();
         $('#returnBtn').hide();
+
+        if (userRole == "Tester") {
+            $('#updateBtn').show();
+        }
+
+        if (userRole == "OIC") {
+            $('#detailsBtn').hide();
+        }
     }
 }
 function formatDate(dateString) {

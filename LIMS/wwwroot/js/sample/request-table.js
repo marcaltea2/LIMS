@@ -1,4 +1,5 @@
 ﻿$(document).ready(function () {
+    initTooltips();
     const listUrl = $('#list-id-url').val();
 
     let samplesTable = $('#samples-table').DataTable({
@@ -218,6 +219,17 @@
 
         if (form.data('submitting')) {
             return;
+        }
+
+        // Validate Remarks
+        const remarks = $('#Remarks').val()?.trim();
+        if (!remarks) {
+            $('#Remarks').addClass('is-invalid');
+            $('#Remarks').next('.text-danger').text('Remarks is required.');
+            return;
+        } else {
+            $('#Remarks').removeClass('is-invalid');
+            $('#Remarks').next('.text-danger').text('');
         }
 
         const isReceived = $('#IsReceived').is(':checked');
@@ -463,6 +475,12 @@
         let submitButton = $("#btnClientResubmit");
         if (submitButton.data("submitting")) return;
 
+        // Validate all required fields including dynamic rows
+        if (!validateSampleDetails()) {
+            // Stop submission if invalid
+            return;
+        }
+
         submitButton.data("submitting", true);
         let originalText = submitButton.html();
 
@@ -475,6 +493,7 @@
             Quantity: $modal.find('input[name="Quantity"]').val(),
             SampledDate: $modal.find('input[name="SampledDate"]').val(),
             Notes: $modal.find('textarea[name="Notes"]').val(),
+            Remarks: $modal.find('textarea[name="Remarks"]').val(),
             IsReturned: false
         };
 
@@ -580,4 +599,33 @@
 
     // EVENT: Button click to resubmit
     $("#btnClientResubmit").on("click", submitClientSample);
+
+    function validateSampleDetails() {
+        let isValid = true;
+
+        // Loop through all required fields
+        $('[data-required="true"]').each(function () {
+            const $el = $(this);
+            const val = $el.val();
+
+            if (!val || val === '') {
+                isValid = false;
+                $el.addClass('is-invalid');
+                $el.tooltip('show');
+            } else {
+                $el.removeClass('is-invalid');
+                $el.tooltip('hide');
+            }
+        });
+
+        return isValid;
+
+    }
+    function initTooltips() {
+        $('[data-required="true"]').tooltip({
+            title: "",
+            placement: "top",
+            trigger: "manual"
+        });
+    }
 });

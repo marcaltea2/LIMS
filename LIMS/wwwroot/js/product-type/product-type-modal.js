@@ -123,8 +123,8 @@
                                                 
                         row.data({
                             productTypeId: response.data.productTypeId,
-                            productTypeName: response.data.productTypeCode,
-                            productTypeCode: response.data.productTypeName
+                            productTypeCode: response.data.productTypeCode,
+                            productTypeName: response.data.productTypeName
                         }).draw(false);
 
                         productTypeModal.hide();
@@ -133,8 +133,8 @@
                         // Add new row
                         productTypeTable.row.add({
                             productTypeId: response.data.productTypeId,
-                            productTypeName: response.data.productTypeCode,
-                            productTypeCode: response.data.productTypeName
+                            productTypeCode: response.data.productTypeCode,
+                            productTypeName: response.data.productTypeName
                         }).draw(false);
 
                         resetproductTypeForm();

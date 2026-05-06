@@ -69,6 +69,7 @@ namespace Data_Access.Repositories
             existingLabTest.Sample.IsReturned = entity.Sample.IsReturned;
             existingLabTest.Sample.StatusId = entity.Sample.StatusId;
 
+            existingLabTest.TestedById = entity.TestedById;
             existingLabTest.CertifiedById = entity.CertifiedById;
             existingLabTest.ApprovedById = entity.ApprovedById;
 

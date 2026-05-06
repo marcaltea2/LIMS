@@ -12,12 +12,15 @@
     var title = Model.LabTestId == 0 ? "Samples for Testing" : "Tested Samples";
     var certifiers = ViewBag.Certifiers as List<UserDto>;
     var approvers = ViewBag.Approvers as List<UserDto>;
+    var testers = ViewBag.Testers as List<UserDto>;
     var equipments = ViewBag.Equipments as List<EquipmentDto>;
     var uoms = ViewBag.UnitOfMeasures as List<UnitOfMeasureDto>;
+
+    var isLubes = Model.Sample?.Product?.ProductType?.ProductTypeName?.Contains("Technical - Lubes") == true; // Refactor this for more robust approach
 }
 
-<link href="~/css/custom-elements.css" rel="stylesheet" />
 
+<link href="~/css/custom-elements.css" rel="stylesheet" />
 <div class="container">
     <form id="labTestForm" method="post">
         <input type="hidden" asp-for="LabTestId" />
@@ -69,6 +72,7 @@
                 <input asp-for="DateTested" class="form-control form-control-sm" type="datetime-local" value="@Model.DateTested.ToString("yyyy-MM-ddTHH:mm")" />
             </div>
         </div>
+
         <div class="row mb-2">
             <div class="col-md-4">
                 <label asp-for="Sample.SampleSource" class="form-label font-weight-normal small-label mb-1"></label>
@@ -114,12 +118,12 @@
             </div>
             <div class="col-md-2">
                 <label asp-for="Quantity" class="form-label font-weight-normal small-label mb-1"></label>
-                <input asp-for="Quantity" class="form-control form-control-sm" />
+                <input asp-for="Quantity" class="form-control form-control-sm" disabled="@(!isLubes)" />
                 <span asp-validation-for="Quantity" class="text-danger small-label"></span>
             </div>
             <div class="col-md-2">
                 <label asp-for="UomId" class="font-weight-normal small-label">UOM</label>
-                <select asp-for="UomId" id="UomId" class="form-control form-control-sm">
+                <select asp-for="UomId" id="UomId" class="form-control form-control-sm" disabled="@(!isLubes)">
                     <option value="">-- Select Unit Of Measure --</option>
                     @if (uoms != null && uoms.Any())
                     {
@@ -188,6 +192,24 @@
         }
 
         <div class="row mb-3">
+            <div class="col-md-3">
+                <label asp-for="TestedById" class="font-weight-normal small-label">Assign Tester</label>
+                <select asp-for="TestedById" id="TestedById" class="form-control form-control-sm">
+                    <option value="">-- Select Tester --</option>
+                    @if (testers != null && testers.Any())
+                    {
+                        foreach (var tester in testers)
+                        {
+                            <option value="@tester.id">@tester.FullName</option>
+                        }
+                    }
+                    else
+                    {
+                        <option disabled>No tersters available</option>
+                    }
+                </select>
+                <span asp-validation-for="TestedById" class="text-danger small-label"></span>
+            </div>
             <div class="col-md-3">
                 <label asp-for="CertifiedById" class="font-weight-normal small-label">Assign Certifier</label>
                 <select asp-for="CertifiedById" id="CertifiedById" class="form-control form-control-sm">

@@ -56,6 +56,10 @@ namespace Applications.DTOs
         [Display(Name = "Date Returned")]
         public DateTime? DateReturned { get; set; }
         public int? ReturnedById { get; set; }
+
+        [Required(ErrorMessage = "Remarks is required")]
+        [StringLength(200, ErrorMessage = "Remarks cannot exceed 200 characters.")]
+        [Display(Name = "Remarks")]
         public string? Remarks { get; set; }
 
         [Display(Name = "Received")]

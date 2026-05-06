@@ -20,6 +20,7 @@
             form.find(".error").removeClass("error"); // remove error classes
         }
 
+        $('#logoPreviewContainer').hide(); // hide logo
         // Reset unobtrusive validation state
         $.validator.unobtrusive.parse(form);
     }

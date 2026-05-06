@@ -58,7 +58,7 @@ namespace Applications.Services
 
             laboratoryTest.LTRNumber = await _unitOfWork.LaboratoryTest.GenerateLTRNumber(labLocationCode, laboratoryTest.Sample.Product.ProductType.ProductTypeCode);
             laboratoryTest.Sample = null!;
-            laboratoryTest.TestedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            //laboratoryTest.TestedById = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.CreatedDate = DateTime.UtcNow;
             laboratoryTest.StatusId = 2;

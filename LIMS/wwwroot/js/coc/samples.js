@@ -195,10 +195,13 @@
             if (!val || val === '') {
                 isValid = false;
                 $el.addClass('is-invalid');
-                $el.tooltip('show');
+                // Ensure sibling feedback div exists
+                if ($el.next('.invalid-feedback').length === 0) {
+                    $el.after('<div class="invalid-feedback" style="font-size:0.7rem;">This field is required.</div>');
+                }
             } else {
                 $el.removeClass('is-invalid');
-                $el.tooltip('hide');
+                $el.next('.invalid-feedback').remove();
             }
         });
 
@@ -209,7 +212,8 @@
     $(document).on('input change', '[data-required="true"]', function () {
         const $el = $(this);
         if ($el.val()) {
-            $el.removeClass('is-invalid').tooltip('hide');
+            $el.removeClass('is-invalid');
+            $el.next('.invalid-feedback').remove();
         }
     });
 
@@ -469,7 +473,7 @@
     function initTooltips() {
         $('[data-required="true"]').tooltip({
             title: "This field is required",
-            placement: "top",
+            placement: "bottom",
             trigger: "manual"
         });
     }
