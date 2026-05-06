@@ -221,6 +221,17 @@
             return;
         }
 
+        // Validate Remarks
+        const remarks = $('#Remarks').val()?.trim();
+        if (!remarks) {
+            $('#Remarks').addClass('is-invalid');
+            $('#Remarks').next('.text-danger').text('Remarks is required.');
+            return;
+        } else {
+            $('#Remarks').removeClass('is-invalid');
+            $('#Remarks').next('.text-danger').text('');
+        }
+
         const isReceived = $('#IsReceived').is(':checked');
         const isReturned = $('#IsReturned').is(':checked');
 
@@ -482,6 +493,7 @@
             Quantity: $modal.find('input[name="Quantity"]').val(),
             SampledDate: $modal.find('input[name="SampledDate"]').val(),
             Notes: $modal.find('textarea[name="Notes"]').val(),
+            Remarks: $modal.find('textarea[name="Remarks"]').val(),
             IsReturned: false
         };
 
