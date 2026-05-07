@@ -524,8 +524,14 @@ namespace Data_Access.DbContext
             {
                 if (entry.State == EntityState.Added)
                 {
-                    entry.Entity.CreatedBy = userId;
-                    entry.Entity.CreatedDate = DateTime.UtcNow;
+                    if (entry.Entity.CreatedDate == default)
+                        entry.Entity.CreatedDate = DateTime.UtcNow;
+
+                    if (entry.Entity.CreatedBy == 0)
+                        entry.Entity.CreatedBy = userId;
+
+                    entry.Entity.ModifiedBy = userId;
+                    entry.Entity.ModifiedDate = DateTime.UtcNow;
                 }
                 else if (entry.State == EntityState.Modified)
                 {

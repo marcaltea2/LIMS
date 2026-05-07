@@ -10,12 +10,32 @@
         columns: [
             { data: 'productTypeId', visible: false, searchable: false },
             { data: 'productTypeName', width: "40%" },
-            { data: 'createdDate', width: "30%" }
+            { data: 'createdDate', width: "30%" },
+            { data: 'modifiedDate', width: "%30"}
         ],
         columnDefs: [
             { className: 'text-center', targets: '_all' },
             {
                 targets: 2,
+                type: 'date',
+                render: function (data, type, row) {
+                    if (type === 'display' && data) {
+                        // Append 'Z' to treat as UTC, so browser converts to local time
+                        const utcString = data.endsWith('Z') ? data : data + 'Z';
+                        return new Date(utcString).toLocaleString('en-US', {
+                            month: 'numeric',
+                            day: 'numeric',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                            hour12: true
+                        });
+                    }
+                    return data;
+                }
+            },
+            {
+                targets: 3,
                 type: 'date',
                 render: function (data, type, row) {
                     if (type === 'display' && data) {

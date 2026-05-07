@@ -28,27 +28,34 @@ namespace Data_Access.Repositories
 
         public async Task SaveTemplates(int productTypeId, int testPropertyCategoryId, IEnumerable<TemplateRow> templates)
         {
-            // Step 1: Remove all existing templates for this product type
             var existing = _db.ProductTypeTemplates
-                .Where(t => t.ProductTypeId == productTypeId);
+                .Where(t => t.ProductTypeId == productTypeId)
+                .ToList(); // materialize before removal
+
+            bool isNew = !existing.Any();
+            DateTime createdDate = isNew
+                ? DateTime.UtcNow
+                : existing.Min(t => t.CreatedDate);
+
+            int createdBy = isNew
+                ? 0 // will be set by DbContext SaveAsync
+                : existing.First().CreatedBy;
 
             _db.ProductTypeTemplates.RemoveRange(existing);
 
-            // Step 2: Create new templates based on UI order
             var newTemplates = templates.Select(t => new ProductTypeTemplate
             {
                 ProductTypeId = productTypeId,
                 TestPropertyCategoryId = testPropertyCategoryId,
                 TestPropertyId = t.TestPropertyId,
-                RowNumber = t.RowNumber
+                RowNumber = t.RowNumber,
+                CreatedDate = createdDate,  // preserve original
+                CreatedBy = createdBy,      // preserve original
             }).ToList();
 
             if (newTemplates.Any())
-            {
                 await _db.ProductTypeTemplates.AddRangeAsync(newTemplates);
-            }
 
-            // Step 3: Save in a single transaction
             await _db.SaveChangesAsync();
         }
     }
