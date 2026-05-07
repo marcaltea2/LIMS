@@ -104,6 +104,14 @@ namespace LIMS.Controllers
                 });
             }
 
+            if (id == 1) // Technical Lubes should not be deleted
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Default Sample Type cannot be deleted."
+                });
+            }
             return Json(new
             {
                 success = true,
