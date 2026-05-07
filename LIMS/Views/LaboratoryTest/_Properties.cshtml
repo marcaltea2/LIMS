@@ -47,7 +47,7 @@
                         <input asp-for="TestResults[@i].TestProperty.TestPropertyMethod.TestPropertyMethodName" value="@Model.TestResults[@i].TestProperty.TestPropertyMethod?.TestPropertyMethodName" class="form-control form-control-sm text-center test-property-method" readonly />
                     </td>
                     <td>
-                        <input asp-for="TestResults[@i].RawData" class="form-control form-control-sm text-center" />
+                        <input asp-for="TestResults[@i].RawData" class="form-control form-control-sm text-center" disabled />
                     </td>
                     <td>
                         <input asp-for="TestResults[@i].TestSpecification" class="form-control form-control-sm text-center" />

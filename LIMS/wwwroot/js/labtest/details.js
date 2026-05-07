@@ -172,8 +172,20 @@ $(document).ready(function () {
 
     $("#returnLabTestForm").on("submit", function (e) {
         e.preventDefault();
+
         var remarks = $("#returnRemarks").val().trim();
         const $btn = $("#btnReturnRemarks");
+
+        // Validate Remarks
+        if (!remarks) {
+            $('#returnRemarks').addClass('is-invalid');
+            $('#returnRemarks').next('.text-danger').text('Remarks is required.');
+            return;
+        } else {
+            $('#returnRemarks').removeClass('is-invalid');
+            $('#returnRemarks').next('.text-danger').text('');
+        }
+
         updateLabTest("Return", labTestId, $btn, remarks)
     });
 

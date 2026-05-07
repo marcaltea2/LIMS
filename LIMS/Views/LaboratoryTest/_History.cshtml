@@ -1,10 +1,10 @@
 ﻿@using Applications.DTOs
 @model LaboratoryTestDto
 
-@if (Model.AllHistories.Any())
+@if (Model.Sample.AllHistories.Any())
 {
     <div class="timeline">
-        @foreach (var history in Model.AllHistories)
+        @foreach (var history in Model.Sample.AllHistories)
         {
             var hUser = history.User;
             var hRole = history.Role?.RoleName;
