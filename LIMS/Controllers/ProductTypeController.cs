@@ -93,6 +93,15 @@ namespace LIMS.Controllers
         [HttpDelete]
         public async Task<IActionResult> Delete(int id)
         {
+            if (id == 1) // Technical Lubes should not be deleted
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Default Sample Type cannot be deleted."
+                });
+            }
+
             var deleted = await _productTypeService.Delete(id);
 
             if (!deleted)
@@ -101,15 +110,6 @@ namespace LIMS.Controllers
                 {
                     success = false,
                     message = "Product Type not found."
-                });
-            }
-
-            if (id == 1) // Technical Lubes should not be deleted
-            {
-                return Json(new
-                {
-                    success = false,
-                    message = "Default Sample Type cannot be deleted."
                 });
             }
             return Json(new
