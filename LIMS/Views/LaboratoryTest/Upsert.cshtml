@@ -16,7 +16,7 @@
     var equipments = ViewBag.Equipments as List<EquipmentDto>;
     var uoms = ViewBag.UnitOfMeasures as List<UnitOfMeasureDto>;
 
-    var isLubes = Model.Sample?.Product?.ProductType?.ProductTypeName?.Contains("Technical - Lubes") == true; // Refactor this for more robust approach
+    var isLubes = Model.Sample?.Product?.ProductType?.ProductTypeId == 1; // 1 = Technical Lubes
 }
 
 
