@@ -52,7 +52,6 @@ namespace Domain.Entities
         public virtual User? OICApprovedBy { get; set; }
         public virtual User? ReturnedBy { get; set; }
         public virtual ICollection<TestResult> TestResults { get; set; }
-        public virtual ICollection<SampleHistory> SampleHistories { get; set; }
         public virtual User CreatedByUser { get; set; }
         public virtual User? ModifiedByUser { get; set; }
         public virtual UnitOfMeasure? UOM { get; set; }

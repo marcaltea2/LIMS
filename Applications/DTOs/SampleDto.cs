@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Applications.Enums;
+using Domain.Entities;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Newtonsoft.Json;
 using System;
@@ -66,6 +67,20 @@ namespace Applications.DTOs
 
 
         // Navigation properties
+        public IEnumerable<SampleHistoryDto> AllHistories => SampleHistories?
+            .OrderByDescending(h => h.TimeStamp)
+            ?? Enumerable.Empty<SampleHistoryDto>();
+
+        public SampleHistoryDto? LatestReturnHistory => SampleHistories?
+            .Where(h => h.Action == SampleHistoryActions.Returned.ToString())
+            .OrderByDescending(h => h.TimeStamp)
+            .FirstOrDefault();
+
+        public SampleHistoryDto? LatestOICHistory => SampleHistories?
+            .Where(h => h.Action == SampleHistoryActions.AssignedOIC.ToString())
+            .OrderByDescending(h => h.TimeStamp)
+
+            .FirstOrDefault();
         [ValidateNever]
         public virtual ProductDto Product { get; set; }
         [ValidateNever]
@@ -82,5 +97,8 @@ namespace Applications.DTOs
         public virtual UserDto? ReceivedBy { get; set; }
         [ValidateNever] 
         public UnitOfMeasureDto? UOM { get; set; }
+        [ValidateNever]
+        public virtual List<SampleHistoryDto> SampleHistories { get; set; }
+
     }
 }

@@ -124,18 +124,6 @@ namespace Data_Access.DbContext
                     .WithMany()
                     .HasForeignKey(s => s.RoleId)
                     .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(s => s.Sample)
-                    .WithMany()
-                    .HasForeignKey(s => s.SampleId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-
-                entity.HasOne(s => s.LaboratoryTest)
-                      .WithMany()
-                      .HasForeignKey(s => s.LabTestId)
-                      .OnDelete(DeleteBehavior.Restrict);
-
             });
             #endregion
 
@@ -214,11 +202,6 @@ namespace Data_Access.DbContext
                 entity.HasOne(c => c.Client)
                     .WithMany()
                     .HasForeignKey(c => c.ClientId)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasMany(c => c.Samples)
-                    .WithOne()
-                    .HasForeignKey("COCId")
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasOne(c => c.CreatedByUser)

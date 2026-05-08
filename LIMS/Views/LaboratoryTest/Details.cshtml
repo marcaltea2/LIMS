@@ -17,208 +17,240 @@
     <p class="mt-3">Loading laboratory test details...</p>
 </div>
 
-<div id="content"
-     class="container"
-     data-labtestid="@ViewBag.LabTestId"
-     data-archived="@ViewBag.Archived"
-     style="display: none;">
+<div id="content" class="container pt-3" data-labtestid="@ViewBag.LabTestId" data-archived="@ViewBag.Archived" style="display: none;">
 
-    <form id="labTestForm" method="post">
-        <input type="hidden" id="labTestId" />
-        <input type="hidden" id="sampleId" />
-
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">COC Number</label>
-                <input id="cocNumber" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">LTR Number</label>
-                <input id="ltrNumber" class="form-control form-control-sm" readonly />
-            </div>
+    <div class="card card-primary card-outline">
+        <div class="card-header p-0 border-bottom-0">
+            <ul class="nav nav-tabs" id="sampleTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab"
+                            data-bs-toggle="tab" data-bs-target="#sampleDetails"
+                            type="button" role="tab"
+                            aria-controls="sampleDetails" aria-selected="true">
+                        <i class="fas fa-flask mr-1"></i> Details
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="history-tab"
+                            data-bs-toggle="tab" data-bs-target="#sampleHistory"
+                            type="button" role="tab"
+                            aria-controls="sampleHistory" aria-selected="false">
+                        <i class="fas fa-history mr-1"></i> History
+                    </button>
+                </li>
+            </ul>
         </div>
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Product Name</label>
-                <input id="productName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Client Name</label>
-                <input id="clientName" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Client Address</label>
-                <input id="clientAddress" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
+        <div class="card-body">
+            <div class="tab-content" id="sampleTabContent">
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Date Received</label>
-                <input id="dateReceived" class="form-control form-control-sm" type="datetime-local" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Sampled Date</label>
-                <input id="sampledDate" class="form-control form-control-sm" type = "datetime-local" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Date Tested</label>
-                <input id="dateTested" class="form-control form-control-sm" type="datetime-local" readonly />
-            </div>
-        </div>
+                <div class="tab-pane fade show active" id="sampleDetails" role="tabpanel" aria-labelledby="details-tab">
+                    <form id="labTestForm" method="post">
+                        <input type="hidden" id="labTestId" />
+                        <input type="hidden" id="sampleId" />
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Sample Source</label>
-                <input id="sampleSource" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">Quantity</label>
-                <input id="quantity" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
-                <input id="uomQuantity" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">Barge Number</label>
-                <input id="bargeNumber" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
-                <input id="isRushTAT" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">COC Number</label>
+                                <input id="cocNumber" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">LTR Number</label>
+                                <input id="ltrNumber" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
 
-        <div class="row mb-2">
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Equipmet</label>
-                <input id="equipment" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">Service Hours</label>
-                <input id="serviceHours" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
-                <input id="uomServiceHours" class="form-control form-control-sm" readonly />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label font-weight-normal small-label mb-1">Required Test</label>
-                <input id="requiredTest" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Product Name</label>
+                                <input id="productName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Client Name</label>
+                                <input id="clientName" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Client Address</label>
+                                <input id="clientAddress" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Date Received</label>
+                                <input id="dateReceived" class="form-control form-control-sm" type="datetime-local" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Sampled Date</label>
+                                <input id="sampledDate" class="form-control form-control-sm" type="datetime-local" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Date Tested</label>
+                                <input id="dateTested" class="form-control form-control-sm" type="datetime-local" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Sample Source</label>
+                                <input id="sampleSource" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">Quantity</label>
+                                <input id="quantity" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
+                                <input id="uomQuantity" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">Barge Number</label>
+                                <input id="bargeNumber" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">TAT Type</label>
+                                <input id="isRushTAT" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
+
+                        <div class="row mb-1">
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Equipmet</label>
+                                <input id="equipment" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">Service Hours</label>
+                                <input id="serviceHours" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label font-weight-normal small-label mb-1">UOM</label>
+                                <input id="uomServiceHours" class="form-control form-control-sm" readonly />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label font-weight-normal small-label mb-1">Required Test</label>
+                                <input id="requiredTest" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
 
 
-        <hr />
+                        <hr />
 
-        <div class="row mb-2">
-            <div class="col-md-12">
-                <table class="table table-sm table-bordered align-middle custom-table" id="propertiesTable">
-                    <thead>
-                        <tr>
-                            <th hidden></th>
-                            <th style="width: 25%">Property</th>
-                            <th style="width: 20%">Test Method</th>
-                            <th style="width: 20%">Raw Data</th>
-                            <th style="width: 25%">Specification</th>
-                            <th style="width: 25%">Result</th>
-                        </tr>
-                    </thead>
-                    <tbody id="testResultsBody">
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-12">
+                                <table class="table table-sm table-bordered align-middle custom-table" id="propertiesTable">
+                                    <thead>
+                                        <tr>
+                                            <th hidden></th>
+                                            <th style="width: 25%">Property</th>
+                                            <th style="width: 20%">Test Method</th>
+                                            <th style="width: 20%">Raw Data</th>
+                                            <th style="width: 25%">Specification</th>
+                                            <th style="width: 25%">Result</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="testResultsBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-        <hr />
+                        <hr />
 
-        <div class="row mb-2">
-            <div class="col-md-12">
-                <label class="form-label font-weight-normal small-label">Remarks</label>
-                <textarea id="remarks" class="form-control form-control-sm" rows="2" readonly></textarea>
-            </div>
-        </div>
+                        <div class="row mb-1">
+                            <div class="col-md-12">
+                                <label class="form-label font-weight-normal small-label">Remarks</label>
+                                <textarea id="remarks" class="form-control form-control-sm" rows="2" readonly></textarea>
+                            </div>
+                        </div>
 
-        <div class="row mb-2">
-            <div id="oicReasonRemarks" class="col-md-12">
-                
-            </div>
-        </div>
+                        <div class="row mb-2">
+                            <div id="oicReasonRemarks" class="col-md-12">
+                            </div>
+                        </div>
 
-        <div class="row mb-4 g-2">
-            <div class="col" id="testedBySection">
-                <label class="form-label font-weight-normal small-label">Tested By</label>
-                <input id="testedByName" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">Date Tested</label>
-                <input id="testedByDate" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">PRC License No</label>
-                <input id="testedByPRC" type="text" class="form-control form-control-sm" readonly />
-            </div>
+                        <div class="row mb-4 g-2">
+                            <div class="col" id="testedBySection">
+                                <label class="form-label font-weight-normal small-label">Tested By</label>
+                                <input id="testedByName" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">Date Tested</label>
+                                <input id="testedByDate" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">PRC License No</label>
+                                <input id="testedByPRC" type="text" class="form-control form-control-sm" readonly />
+                            </div>
 
-            <div class="col" id="certifiedBySection" style="display:none;">
-                <label class="form-label font-weight-normal small-label">Certified By</label>
-                <input id="certifiedByName" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">Date Certified</label>
-                <input id="certifiedByDate" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">PRC License No</label>
-                <input id="certifiedByPRC" type="text" class="form-control form-control-sm" readonly />
-            </div>
+                            <div class="col" id="certifiedBySection" style="display:none;">
+                                <label class="form-label font-weight-normal small-label">Certified By</label>
+                                <input id="certifiedByName" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">Date Certified</label>
+                                <input id="certifiedByDate" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">PRC License No</label>
+                                <input id="certifiedByPRC" type="text" class="form-control form-control-sm" readonly />
+                            </div>
 
-            <div class="col-md" id="approvedBySection" style="display:none;">
-                <label class="form-label font-weight-normal small-label">Approved By</label>
-                <input id="approvedByName" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">Date Approved</label>
-                <input id="approvedByDate" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">PRC License No</label>
-                <input id="approvedByPRC" type="text" class="form-control form-control-sm" readonly />
-            </div>
+                            <div class="col-md" id="approvedBySection" style="display:none;">
+                                <label class="form-label font-weight-normal small-label">Approved By</label>
+                                <input id="approvedByName" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">Date Approved</label>
+                                <input id="approvedByDate" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">PRC License No</label>
+                                <input id="approvedByPRC" type="text" class="form-control form-control-sm" readonly />
+                            </div>
 
-            <div class="col" id="oicApprovedBySection" style="display:none;">
-                <label class="form-label font-weight-normal small-label">OIC Approved By</label>
-                <input id="oicApprovedByName" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">Date OIC Approved</label>
-                <input id="oicApprovedByDate" type="text" class="form-control form-control-sm" readonly />
-                <label class="form-label font-weight-normal small-label">PRC License No</label>
-                <input id="oicApprovedByPRC" type="text" class="form-control form-control-sm" readonly />
-            </div>
-        </div>
+                            <div class="col" id="oicApprovedBySection" style="display:none;">
+                                <label class="form-label font-weight-normal small-label">OIC Approved By</label>
+                                <input id="oicApprovedByName" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">Date OIC Approved</label>
+                                <input id="oicApprovedByDate" type="text" class="form-control form-control-sm" readonly />
+                                <label class="form-label font-weight-normal small-label">PRC License No</label>
+                                <input id="oicApprovedByPRC" type="text" class="form-control form-control-sm" readonly />
+                            </div>
+                        </div>
 
-        <div id="archivedAlert" class="row mb-2" style="display:none;">
-            <div class="col-md-12">
-                <div class="alert alert-warning" role="alert">
-                    <i class="fas fa-archive me-2"></i>
-                    This laboratory test report has been archived.
+                        <div id="archivedAlert" class="row mb-2" style="display:none;">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning" role="alert">
+                                    <i class="fas fa-archive me-2"></i>
+                                    This laboratory test report has been archived.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="button" id="returnBtn" class="btn btn-danger" style="display:none;">
+                                Return
+                            </button>
+
+                            <button id="detailsBtn" class="btn btn-primary" style="display:none;">
+                                Action
+                            </button>
+
+                            <button class="btn btn-warning" id="printBtn" style="display:none;">
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                <span class="btn-text"><i class="fas fa-print"></i> Print</span>
+                            </button>
+
+                            <button type="button" id="updateBtn" class="btn btn-primary" style="display:none;">
+                                Update
+                            </button>
+
+                            <button type="button" id="assignOicBtn" class="btn btn-primary" style="display:none;">
+                                Assign OIC
+                            </button>
+
+                            <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
+                        </div>
+                    </form>
                 </div>
+
+                <div class="tab-pane fade" id="sampleHistory" role="tabpanel" aria-labelledby="history-tab">
+                    @await Html.PartialAsync("_History", Model.LaboratoryTest)
+                </div>
+
             </div>
         </div>
+    </div>
 
-        <div class="text-end">
-            <button type="button" id="returnBtn" class="btn btn-danger" style="display:none;">
-                Return
-            </button>
 
-            <button id="detailsBtn" class="btn btn-primary" style="display:none;">
-                Action
-            </button>
-
-            <button class="btn btn-warning" id="printBtn" style="display:none;">
-                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                <span class="btn-text"><i class="fas fa-print"></i> Print</span>
-            </button>
-
-            <button type="button" id="updateBtn" class="btn btn-primary" style="display:none;">
-                Update
-            </button>
-
-            <button type="button" id="assignOicBtn" class="btn btn-primary" style="display:none;">
-                Assign OIC
-            </button>
-
-            <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
-        </div>
-    </form>
 </div>
 
 @await Html.PartialAsync("_Remarks", new LaboratoryTestDto())

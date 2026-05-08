@@ -340,7 +340,7 @@ namespace Data_Access.Repositories
             labTest.OICApprovedBy = users.FirstOrDefault(u => labTest.OICApprovedById.HasValue && u.Id == labTest.OICApprovedById.Value);
             labTest.TestedBy = users.FirstOrDefault(u => labTest.TestedById.HasValue && u.Id == labTest.TestedById.Value);
             labTest.TestResults = testResults;
-            labTest.SampleHistories = sampleHistories;
+            labTest.Sample.SampleHistories = sampleHistories;
             return labTest;
         }
 
