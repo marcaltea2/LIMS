@@ -6,7 +6,9 @@
 }
 
 $(document).ready(function () {
+    let isDeleting = false;
     initSelect2();
+    initialLoadDropdowns();
 
     $("#tblProperties tbody").sortable({
         helper: function (e, ui) {
@@ -30,38 +32,7 @@ $(document).ready(function () {
         const productTypeId = $(this).val();
         $("#tblProperties tbody").empty();
 
-        if (!productTypeId) return;
-
-        $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${productTypeId}`, function (data) {
-
-            let selectedCategoryId = null;
-
-            if (data && data.length > 0) {
-                selectedCategoryId = data[0]?.testpropertyCategoryId ?? null;
-
-                data.forEach(item => {
-                    let row = `
-                <tr data-id="${item.testPropertyId}" style="cursor: grab;">
-                    <td>${item.rowNumber}</td>
-                    <td>${item.testPropertyName}</td>
-                    <td>${item.testMethod}</td>
-                    <td>
-                        <button type="button" class="btn btn-sm btn-danger btnRemove">
-                            <i class="fas fa-minus"></i>
-                        </button>
-                        <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
-                    </td>
-                </tr>`;
-                    $("#tblProperties tbody").append(row);
-                });
-
-                refreshRowNumbers();
-            }
-
-            // ✅ Load category AFTER getting selectedCategoryId
-            loadTestCategory($("#ddlProductType"), selectedCategoryId);
-            loadTestProperty($("#ddlTestProperty"));
-        });
+        getTemplate(productTypeId)
     });
 
     $(document).on('change', '#ddlCategory', function () {
@@ -108,6 +79,78 @@ $(document).ready(function () {
     $(document).on("click", ".btnRemove", function () {
         $(this).closest("tr").remove();
         refreshRowNumbers();
+    });
+
+    $("#btnDelete").click(function () {
+        if (isDeleting) return;
+
+        let button = $(this);
+        let originalText = button.html();
+        const selectedProductTypeId = $("#ddlProductType").val();
+        var returnUrl = $("#returnUrl").val() || templateListUrl;
+        if (!selectedProductTypeId) {
+            Swal.fire({
+                title: "No template selected",
+                text: "Please select a template to delete.",
+                icon: "warning"
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This action cannot be undone.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                isDeleting = true;
+                button.prop('disabled', true);
+                button.html('<span class="spinner-border spinner-border-sm me-2"></span>Deleting...');
+                const url = `${templateDeleteUrl}/${selectedProductTypeId}`;
+
+                $.ajax({
+                    url: url,
+                    type: "DELETE",
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: response.message || "Template has been deleted.",
+                                icon: "success",
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => {
+                                window.location.href = returnUrl;
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error",
+                                text: response.message || "Failed to delete template.",
+                                icon: "error"
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            title: "Error",
+                            text: "An error occurred while deleting the template.",
+                            icon: "error"
+                        });
+                    },
+                    complete: function () {
+                        isDeleting = false;
+                        button.prop('disabled', false);
+                        button.html(originalText);
+                    }
+                });
+            }
+        });
+
     });
 
     // Save all templates (row numbers based on current order)
@@ -170,6 +213,32 @@ $(document).ready(function () {
     });
 });
 
+// Initial population of dropdowns
+function initialLoadDropdowns() {
+    // populate product dropdown based on selected product type
+    $('.producttype-select').each(function () {
+        var row = $(this).closest('tr');
+        var selectedProductTypeId = $(this).val();
+
+        var testCategoryDropdown = row.find('.testcategory-select');
+        var selectedCategoryId = testCategoryDropdown.data('selected');
+
+        var testPropertyDropdown = row.find('.property-select');
+        var selectedTestPropertyId = testPropertyDropdown.data('selected');
+
+        getTemplate(selectedProductTypeId);
+        $('.producttype-select').prop('disabled', true);
+        $('.testcategory-select').prop('disabled', true);
+
+        if (!selectedProductTypeId) {
+            loadTestCategory($(this), selectedCategoryId);
+            loadTestProperty($(this), selectedTestPropertyId);
+
+            $('.producttype-select').prop('disabled', false);
+            $('.testcategory-select').prop('disabled', false);
+        }
+    });
+}
 // Populate Test Property Categories based on selected sample type
 function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
 
@@ -212,7 +281,6 @@ function loadTestCategory(productTypeDropdown, selectedCategoryId = null) {
         }
     });
 }
-
 // Populate Test Properties based on selected test category
 function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
 
@@ -251,6 +319,42 @@ function loadTestProperty(testCategoryDropdown, selectedTestPropertyId = null) {
         }
     });
 }
+// Get template by product type
+function getTemplate(selectedProductTypeId) {
+    if (!selectedProductTypeId) return;
+
+    $.getJSON(`${baseUrl}ProductTypeTemplate/GetTemplates?productTypeId=${selectedProductTypeId}`, function (data) {
+
+        let selectedCategoryId = null;
+
+        if (data && data.length > 0) {
+            selectedCategoryId = data[0]?.testpropertyCategoryId ?? null;
+
+            data.forEach(item => {
+                let row = `
+                <tr data-id="${item.testPropertyId}" style="cursor: grab;">
+                    <td>${item.rowNumber}</td>
+                    <td>${item.testPropertyName}</td>
+                    <td>${item.testMethod}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-danger btnRemove">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <input type="hidden" name="TestPropertyIds" value="${item.testPropertyId}" />
+                    </td>
+                </tr>`;
+                $("#tblProperties tbody").append(row);
+            });
+
+            refreshRowNumbers();
+        }
+
+        // ✅ Load category AFTER getting selectedCategoryId
+        loadTestCategory($("#ddlProductType"), selectedCategoryId);
+        loadTestProperty($("#ddlTestProperty"));
+    });
+}
+
 function initSelect2() {
     $("#ddlTestProperty").select2({
         theme: 'bootstrap4',

@@ -349,7 +349,7 @@ function renderLabTestDetails(vm) {
                     <td class="text-center">${item.testProperty.testPropertyMethod.testPropertyMethodName || ''}</td>
                     <td class="text-center">${item.rawData || ''}</td>
                     <td class="text-center">${item.testSpecification || ''}</td>
-                    <td>${item.result || ''}</td>
+                    <td class="text-center">${item.result || ''}</td>
                 </tr>
             `;
         });

@@ -1,0 +1,96 @@
+﻿@model LIMS.Models.ProductTypeTemplateVM
+@{
+    ViewData["Title"] = "Product Type Template Assignment";
+}
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<link href="~/css/templateassign.css" rel="stylesheet" />
+
+<input type="hidden" id="returnUrl" value="@ViewBag.ReturnUrl" />
+
+
+<div class="container py-3 small-container">
+
+    <div class="d-flex align-items-start justify-content-between mb-4 pb-3 border-bottom">
+        <div>
+            <a href="@Url.Action("Index", "ProductTypeTemplate")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn btn-success" id="btnSave">
+                <i class="bi bi-check2 me-1"></i>Save Template
+            </button>
+            <button type="button" class="btn btn btn-outline-danger" id="btnDelete">
+                <i class="bi bi-trash me-1"></i>Delete Template
+            </button>
+        </div>
+    </div>
+    <div class="card border mb-3">
+        <div class="card-body">
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Sample Type</label>
+                    @Html.DropDownListFor(
+                    m => m.ProductTypeId,
+                                        Model.ProductTypes,
+                                        "-- Select Product Type --",
+                                        new { @class = "form-control form-control-sm producttype-select", @id = "ddlProductType" })
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold text-muted">Test Property Category</label>
+                    @Html.DropDownListFor(
+                                        m => m.TestPropertyCategoryId,
+                                        Model.Categories,
+                                        "-- Select Test Category --",
+                                        new { @class = "form-control form-control-sm testcategory-select", @id = "ddlCategory" })
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2 align-items-end">
+                <div class="col">
+                    <label class="form-label small fw-semibold text-muted">Test Property</label>
+                    @Html.DropDownListFor(
+                                        m => m.TestPropertyId,
+                                        Model.Properties,
+                                        "-- Select Test Property --",
+                                        new { @class = "form-select form-select-sm", id = "ddlTestProperty" })
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-sm btn-primary" id="btnAdd">
+                        <i class="bi bi-plus-lg me-1"></i>Add Property
+                    </button>
+                </div>
+            </div>
+
+            <div class="card border overflow-hidden">
+                <table class="table table-sm table-hover mb-0" id="tblProperties">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:36px"></th>
+                            <th class="text-uppercase small fw-semibold" style="letter-spacing:.04em;">Property</th>
+                            <th class="text-uppercase small fw-semibold" style="letter-spacing:.04em;">Test Method</th>
+                            <th class="text-uppercase small fw-semibold text-center" style="width:70px;letter-spacing:.04em;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const baseUrl = '@Url.Content("~/")';
+        const templateSaveUrl = '@Url.Action("SaveTemplates", "ProductTypeTemplate")';
+        const templateDeleteUrl = '@Url.Action("DeleteTemplate", "ProductTypeTemplate")';
+        const templateListUrl = '@Url.Action("Index", "ProductTypeTemplate")';
+        const GetCategoryByProductTypeUrl = '@Url.Action("GetTestPropertyCategoryByProductTypeId", "TestPropertyCategory")';
+        const GetPropertiesByCategoryUrl = '@Url.Action("GetTestPropertiesByTestCategoryId", "TestProperty")';
+    </script>
+    @* <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script> *@
+    <script src="~/js/template/template-assign.js" asp-append-version="true"></script>
+}

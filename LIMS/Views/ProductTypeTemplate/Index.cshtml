@@ -1,72 +1,42 @@
-﻿@model LIMS.Models.ProductTypeTemplateVM
+﻿@using Applications.DTOs
 @{
-    ViewData["Title"] = "Product Type Template Assignment";
+    ViewData["Title"] = "Report Templates";
 }
+<input type="hidden" id="list-id-url" value="@Url.Action("GetSavedTemplates", "ProductTypeTemplate")" />
 
-<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-<link href="~/css/templateassign.css" rel="stylesheet" />
-
-<div class="container py-3 small-container">
-    <div class="row mb-2">
-        <div class="col-md-4">
-            <label class="form-label small-label">Sample Type</label>
-            @Html.DropDownListFor(
-            m => m.ProductTypeId,
-                        Model.ProductTypes,
-                        "-- Select Product Type --",
-                        new { @class = "form-control form-control-sm producttype-select", @id = "ddlProductType" })
-        </div>
-        <div class="col-md-4">
-            <label class="form-label small-label">Test Property Category</label>
-            @Html.DropDownListFor(
-                        m => m.TestPropertyCategoryId,
-                        Model.Categories,
-                        "-- Select Test Category --",
-                        new { @class = "form-control form-control-sm testcategory-select", @id = "ddlCategory" })
+<div class="container-fluid h-100 pt-3">
+    <div class="card card-primary card-outline">
+        <div class="card-header d-flex">
+            <div class="ml-auto p-3">
+                <a class="btn btn-primary" asp-controller="ProductTypeTemplate" asp-action="Upsert"><i class="fas fa-plus"></i> Add Template</a>
+            </div>
         </div>
 
-        <div class="col-md-4 text-end align-self-end">
-            <button type="button" class="btn btn-success btn-sm" id="btnSave">Save Template</button>
+        <div class="card-body">
+
+            <table id="templates-table" class="table table-bordered table-hover table-striped table-sm text-sm" width="100%">
+                <thead class="bg-gray">
+                    <tr>
+                        <th></th>
+                        <th>Name</th>
+                        <th>Created Date</th>
+                        <th>Modified Date</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
         </div>
     </div>
-
-    <div class="row mb-2">
-        <div class="col-md-8">
-            <label class="form-label small-label">Test Property</label>
-            @Html.DropDownListFor(
-                        m => m.TestPropertyId,
-                        Model.Properties,
-                        "-- Select Test Property --",
-                        new { @class = "form-control form-control-sm property-select", @id = "ddlTestProperty" })
-        </div>
-        <div class="col-md-4 align-self-end">
-            <button type="button" class="btn btn-primary btn-sm" id="btnAdd">Add Property</button>
-        </div>
-
-    </div>
-
-    <table class="table table-bordered table-hover table-striped table-sm text-sm" id="tblProperties">
-        <thead class="table-light text-center">
-            <tr>
-                <th style="width: 50px;"></th>
-                <th>Property</th>
-                <th>Test Method</th>
-                <th style="width: 90px;">Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
 </div>
+
+@* @await Html.PartialAsync("_Upsert", new LabLocationDto()) *@
 
 @section Scripts {
     <script>
-        const baseUrl = '@Url.Content("~/")';
-        const templateSaveUrl = '@Url.Action("SaveTemplates", "ProductTypeTemplate")';
+        const templateBaseUrl = '@Url.Content("~/ProductTypeTemplate/")';
+        </script>
 
-        const GetCategoryByProductTypeUrl = '@Url.Action("GetTestPropertyCategoryByProductTypeId", "TestPropertyCategory")';
-        const GetPropertiesByCategoryUrl = '@Url.Action("GetTestPropertiesByTestCategoryId", "TestProperty")';
-    </script>
-    @* <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script> *@
-    <script src="~/js/template/template-assign.js" asp-append-version="true"></script>
+    <script src="~/js/template/template-list.js" asp-append-version="true"></script>
 }
+
+
