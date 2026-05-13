@@ -256,7 +256,7 @@
 
         const loadNextCOCNumber = () => {
             $.ajax({
-                url: '/COC/GenerateNextCOCNumber',
+                url: GenerateNextCOCNumberUrl,
                 type: 'GET',
                 success: function (data) {
                     $("#ChainOfCustody_COCNumber").val(data);
