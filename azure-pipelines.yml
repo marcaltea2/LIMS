@@ -1,0 +1,65 @@
+trigger:
+- master
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  buildId: $(Build.BuildId)
+
+steps:
+
+# Restore
+- task: DotNetCoreCLI@2
+  displayName: Restore
+  inputs:
+    command: 'restore'
+    projects: '**/*.csproj'
+
+# Build
+- task: DotNetCoreCLI@2
+  displayName: Build
+  inputs:
+    command: 'build'
+    projects: '**/*.csproj'
+    arguments: '--configuration $(buildConfiguration)'
+
+# Test
+- task: DotNetCoreCLI@2
+  displayName: Test
+  inputs:
+    command: 'test'
+    projects: '**/*Tests/*.csproj'
+    arguments: '--configuration $(buildConfiguration)'
+
+# Create build/output
+- script: mkdir build\output
+  displayName: Create build/output folder
+
+# Publish to build/output
+- task: DotNetCoreCLI@2
+  displayName: Publish to build/output
+  inputs:
+    command: 'publish'
+    publishWebProjects: true
+    arguments: '--configuration $(buildConfiguration) --output build/output'
+
+# Generate Release Notes
+- task: PowerShell@2
+  displayName: Generate Release Notes
+  inputs:
+    targetType: 'inline'
+    script: |
+      Write-Host "Generating Release Notes..."
+      Write-Host "Build Date: $env:BUILD_DATE"
+  env:
+    BUILD_DATE: $(Build.QueuedTime)
+
+# Publish Artifact
+- task: PublishBuildArtifacts@1
+  displayName: Publish Artifact
+  inputs:
+    PathtoPublish: 'build/output'
+    ArtifactName: '$(buildId)-lims'
+    publishLocation: 'Container'
