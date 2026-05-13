@@ -32,6 +32,7 @@ namespace LIMS.Controllers
         private readonly IUnitOfMeasureService _unitOfMeasureService;
         private readonly ITestPropertyService _testPropertyService;
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _configuration;
 
 
         public LaboratoryTestController(ILaboratoryTestService laboratoryTestService, 
@@ -44,7 +45,8 @@ namespace LIMS.Controllers
                                         IEquipmentService equipmentService,
                                         IUnitOfMeasureService unitOfMeasureService,
                                         ITestPropertyService testPropertyService,
-                                        IWebHostEnvironment env)
+                                        IWebHostEnvironment env,
+                                        IConfiguration configuration)
         {
             _laboratoryTestService = laboratoryTestService;
             _sampleService = sampleService;
@@ -57,6 +59,7 @@ namespace LIMS.Controllers
             _unitOfMeasureService = unitOfMeasureService;
             _testPropertyService = testPropertyService;
             _env = env;
+            _configuration = configuration;
         }
 
         [Authorize(Policy = Permissions.LaboratoryTest.Add)]
@@ -623,18 +626,19 @@ namespace LIMS.Controllers
 
             if (!string.IsNullOrEmpty(labLocation.LogoPath))
             {
-                const string marker = "/uploads/";
-                var idx = labLocation.LogoPath.IndexOf(marker);
+                var basePath = (_configuration["FileStorage:BasePath"] ?? "").TrimEnd('\\', '/');
+                var urlPrefix = (_configuration["FileStorage:UrlPrefix"] ?? "").TrimEnd('/');
 
-                if (idx >= 0)
+                var relative = labLocation.LogoPath
+                    .Replace(urlPrefix, "")
+                    .TrimStart('/', '\\')
+                    .Replace('/', '\\');
+
+                var fullPath = Path.Combine(basePath, relative);
+
+                if (System.IO.File.Exists(fullPath))
                 {
-                    var relativePath = labLocation.LogoPath.Substring(idx + marker.Length); // "lab-logos/filename.png"
-                    var fullPath = Path.Combine(_env.WebRootPath, "uploads", relativePath);
-
-                    if (System.IO.File.Exists(fullPath))
-                    {
-                        labLocationLogo.Logo = System.IO.File.ReadAllBytes(fullPath);
-                    }
+                    labLocationLogo.Logo = System.IO.File.ReadAllBytes(fullPath);
                 }
             }
             else
