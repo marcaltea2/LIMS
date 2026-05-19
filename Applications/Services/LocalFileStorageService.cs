@@ -8,8 +8,8 @@ public class LocalFileStorageService : IFileStorageService
 
     public LocalFileStorageService(IConfiguration configuration)
     {
-        _basePath = (configuration["FileStorage:BasePath"]
-            ?? throw new InvalidOperationException("FileStorage:BasePath is not configured."))
+        _basePath = (configuration["FileStorage:FileServer"]
+            ?? throw new InvalidOperationException("FileStorage:FileServer is not configured."))
             .TrimEnd('\\', '/');
 
         _urlPrefix = (configuration["FileStorage:UrlPrefix"]

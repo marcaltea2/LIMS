@@ -626,7 +626,7 @@ namespace LIMS.Controllers
 
             if (!string.IsNullOrEmpty(labLocation.LogoPath))
             {
-                var basePath = (_configuration["FileStorage:BasePath"] ?? "").TrimEnd('\\', '/');
+                var basePath = (_configuration["FileStorage:FileServer"] ?? "").TrimEnd('\\', '/');
                 var urlPrefix = (_configuration["FileStorage:UrlPrefix"] ?? "").TrimEnd('/');
 
                 var relative = labLocation.LogoPath

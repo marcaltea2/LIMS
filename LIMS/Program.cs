@@ -146,16 +146,18 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+var pathBase = builder.Configuration["PathBase"] ?? "/lims";
 if (!app.Environment.IsDevelopment())
 {
-    app.UsePathBase("/lims");
+    app.UsePathBase(pathBase);
 }
 
-var limsBasePath = builder.Configuration["FileStorage:BasePath"] ?? @"\\petron.local\public\BSG\Attachments\LIMS";
+var fileServer = builder.Configuration["FileStorage:FileServer"] ?? @"\\petron.local\public\BSG\Attachments\LIMS";
+var urlPrefix = builder.Configuration["FileStorage:UrlPrefix"] ?? "/lims-files";
 app.UseStaticFiles(new StaticFileOptions
 {
-    FileProvider = new PhysicalFileProvider(limsBasePath),
-    RequestPath = "/lims-files"
+    FileProvider = new PhysicalFileProvider(fileServer),
+    RequestPath = urlPrefix
 });
 
 // Configure the HTTP request pipeline.
