@@ -146,9 +146,15 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+if (!app.Environment.IsDevelopment())
+{
+    app.UsePathBase("/lims");
+}
+
+var limsBasePath = builder.Configuration["FileStorage:BasePath"] ?? @"\\petron.local\public\BSG\Attachments\LIMS";
 app.UseStaticFiles(new StaticFileOptions
 {
-    FileProvider = new PhysicalFileProvider(@"\\petron.local\public\BSG\Attachments\LIMS"),
+    FileProvider = new PhysicalFileProvider(limsBasePath),
     RequestPath = "/lims-files"
 });
 

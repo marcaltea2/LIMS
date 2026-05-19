@@ -77,7 +77,9 @@
                     $('#LogoPath').val(labLocation.logoPath);
 
                     if (labLocation.logoPath) {
-                        $('#logoPreview').attr('src', labLocation.logoPath).show();
+                        const logoSrc = baseUrl + labLocation.logoPath.replace(/^\//, '');
+
+                        $('#logoPreview').attr('src', logoSrc).show();
                         $('#logoPreviewContainer').show();
                     } else {
                         $('#logoPreview').hide();
