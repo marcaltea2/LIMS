@@ -10,8 +10,10 @@
         <div class="modal-content card-primary card-outline">
             <div class="modal-header">
                 <h5 class="modal-title" id="testPropertyModalLabel">"Add Property"</h5>
-                <button type="button" id="close-modal-testProperty" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
                 </button>
             </div>
             <form id="testPropertyForm" method="post">
@@ -60,7 +62,7 @@
                     <button type="button" id="deleteTestPropertyBtn" class="btn btn-danger btn-sm me-auto">
                         <i class="fas fa-trash"></i> Delete
                     </button>
-                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary btn-sm">
                         <i class="fas fa-save"></i> Save
                     </button>
