@@ -261,11 +261,11 @@ function renderLabTestDetails(vm) {
 
     $('#isRushTAT').val(labTest.sample.chainOfCustody?.isRegularTAT ? 'Regular TAT' : 'Rush TAT');
 
-    if (labTest.isOICApproved === false && userRole === Roles.OIC) {
+    if (labTest.isOICApproved === false && labTest.isApproved === false && userRole === Roles.OIC) {
 
-        const user = labTest.latestOICHistory.user || {};
-        const role = labTest.latestOICHistory.role.roleName
-        const history = labTest.latestOICHistory || {};
+        const user = labTest.sample.latestOICHistory.user || {};
+        const role = labTest.sample.latestOICHistory.role.roleName
+        const history = labTest.sample.latestOICHistory || {};
 
         const fullName = user.fullName || "Unknown";
         const initials = user.initials || "";
