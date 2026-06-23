@@ -21,6 +21,7 @@
         }
 
         $('#logoPreviewContainer').hide(); // hide logo
+        $('#LogoPath').val('')
         // Reset unobtrusive validation state
         $.validator.unobtrusive.parse(form);
     }
