@@ -65,9 +65,12 @@
             {
                 targets: 12,
                 type: 'date',
-                render: function (data, type, row) {
+                render: function (data, type) {
                     if (type === 'display' && data) {
-                        return new Date(data).toLocaleString('en-US', {
+                        const utcDate = new Date(data + "Z");
+
+                        return utcDate.toLocaleString('en-US', {
+                            timeZone: 'Asia/Manila',
                             month: 'numeric',
                             day: 'numeric',
                             year: 'numeric',
