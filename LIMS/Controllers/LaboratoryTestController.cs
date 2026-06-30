@@ -131,25 +131,29 @@ namespace LIMS.Controllers
 
             var labLocationId = User.GetLabLocationId();
             if (!labLocationId.HasValue)
-                return BadRequest("Lab Location ID is missing");
+                return BadRequest("Lab Location ID is missing.");
 
             var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
             if (labLocation == null)
                 return BadRequest("Lab Location not found.");
 
-            var dto = labTestDto;
+            bool isEdit = labTestDto.LabTestId > 0;
 
-            bool isEdit = dto.LabTestId > 0;
+            // Save or update
+            var savedDto = isEdit
+                ? await _laboratoryTestService.Update(labTestDto)
+                : await _laboratoryTestService.Save(labTestDto, labLocation.Code);
 
-            dto = isEdit
-                ? await _laboratoryTestService.Update(dto)
-                : await _laboratoryTestService.Save(dto, labLocation.Code);
+            // Reload the complete record from the database
+            var data = await _laboratoryTestService.Get(savedDto.LabTestId);
 
             return Json(new
             {
                 success = true,
-                message = isEdit ? "Laboratory Test updated successfully." : "Laboratory Test added successfully.",
-                data = dto,
+                message = isEdit
+                    ? "Laboratory Test updated successfully."
+                    : "Laboratory Test added successfully.",
+                data,
                 isEdit
             });
         }
