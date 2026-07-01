@@ -274,6 +274,24 @@ namespace LIMS.Controllers
             var result = await _laboratoryTestService.ArchiveLabTests(labTestIds);
             return Json(new { success = result, message = "Laboratory Tests archived successfully." });
         }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
+        [Authorize(Roles = RoleNames.Admin)]
+        [HttpPost]  
+        public async Task<IActionResult> Unarchive(int labTestId, List<int>? labTestIds)
+        {
+            var result = await _laboratoryTestService.UnarchiveLabTest(labTestId);
+            return Json(new { success = result, message = "Laboratory Test unarchived successfully." });
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
+        [Authorize(Roles = RoleNames.Admin)]
+        [HttpPost]  
+        public async Task<IActionResult> UnarchiveMultiple([FromBody] List<int> labTestIds)
+        {
+            var result = await _laboratoryTestService.UnarchiveLabTests(labTestIds);
+            return Json(new { success = result, message = "Laboratory Tests unarchived successfully." });
+        }
             
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]
         [Authorize(Roles = RoleNames.Certifier)]

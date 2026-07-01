@@ -126,10 +126,11 @@ $(document).ready(function () {
         var $btn = $(this);
         var role = $(this).data("role");
         var labTestId = $(this).data("labtestid");
+        var buttonText = $btn.text().trim(); 
 
         switch (role) {
             case Roles.Admin:
-                updateLabTest("Archive", labTestId, $btn);
+                updateLabTest(buttonText === "Unarchive" ? "Unarchive" : "Archive", labTestId, $btn);
                 break;
             case Roles.Certifier:
                 updateLabTest("Certify", labTestId, $btn);
@@ -447,6 +448,54 @@ function renderLabTestDetails(vm) {
             $('#assignOicBtn').hide();
             $('#returnBtn').show();
         }
+    }
+    // Handle button visibility and configuration
+    var isClient = userRole === 'Client';
+
+    // Details button (Certify/Approve/Archive)
+    if (!labTest.isArchived) {
+        var canShowButton =
+            (userRole === 'Certifier' && !labTest.isCertified) ||
+            (userRole === 'Approver' && !labTest.isApproved) ||
+            (userRole === 'OIC' && !labTest.isOicApproved) ||
+            (userRole === 'Admin');
+
+        if (canShowButton) {
+            var buttonText = '';
+            switch (userRole) {
+                case 'Admin':
+                    buttonText = 'Archive';
+                    break;
+                case 'Certifier':
+                    buttonText = 'Certify';
+                    break;
+                case 'Approver':
+                    buttonText = 'Approve';
+                    break;
+                case 'OIC':
+                    buttonText = 'Approve';
+                    break;
+            }
+
+            $('#detailsBtn')
+                .text(buttonText)
+                .data('role', userRole)
+                .data('labtestid', labTest.labTestId)
+                .show();
+
+            $('#assignOicBtn').hide();
+            $('#returnBtn').show();
+        }
+    } else if (userRole === 'Admin') {
+        // Archived + Admin: show Unarchive instead of Archive
+        $('#detailsBtn')
+            .text('Unarchive')
+            .data('role', userRole)
+            .data('labtestid', labTest.labTestId)
+            .show();
+
+        $('#assignOicBtn').hide();
+        $('#returnBtn').hide();
     }
 
     // Print button
