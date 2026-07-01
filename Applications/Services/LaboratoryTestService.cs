@@ -245,6 +245,41 @@ namespace Applications.Services
 
             return result;
         }
+        public async Task<bool> UnarchiveLabTest(int id)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, true, false);
+
+            if (laboratoryTest == null)
+                return false; 
+
+            var result = await _unitOfWork.LaboratoryTest.UnarchiveLabTest(id, userId);
+            if (result)
+            {
+                await _unitOfWork.Save();
+                await _sampleHistoryLoggerService.LogSampleHistory(
+                    SampleHistoryActions.Unarchived.ToString(),
+                    laboratoryTest.Remarks,
+                    laboratoryTest.SampleId,
+                    laboratoryTest.LabTestId);
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/unarchiveLabTest", "Laboratory Test has been unarchived.");
+            }
+            return result;
+        }
+        public async Task<bool> UnarchiveLabTests(List<int> ids)
+        {
+            var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
+            var result = await _unitOfWork.LaboratoryTest.UnarchiveLabTests(ids, userId);
+
+            if (result)
+            {
+                await _unitOfWork.Save();
+
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/UnarchiveLabTests", "Group of Laboratory Test has been unarchived.");                
+            }
+
+            return result;
+        }
 
         public async Task<bool> Delete(int id)
         {
