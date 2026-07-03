@@ -96,6 +96,11 @@ namespace Applications.Services
             laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
             laboratoryTest.StatusId = 2; // Ong-going Testing
 
+            if (dto.IsApproved) {
+                laboratoryTest.Sample.StatusId = 4; 
+                laboratoryTest.StatusId = 4; 
+            }
+
             if (dto.IsReturned)
             {
                 laboratoryTest.IsReturned = false;
