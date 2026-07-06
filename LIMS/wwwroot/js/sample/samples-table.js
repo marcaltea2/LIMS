@@ -3,6 +3,7 @@
     const selectedLabTestIds = new Set();
     let category = $('#category').val(); 
     let userRole = $(".container-fluid").data("user-role");
+    let isArchivedView = category === "ArchivedReports";
 
     let samplesTable =  $('#samples-table').DataTable({
         ajax: {
@@ -224,17 +225,20 @@
     $("#multipleArchive").on("submit", function (e) {
         e.preventDefault();
 
-        if (selectedLabTestIds.size === 0) return
+        if (selectedLabTestIds.size === 0) return;
 
         var $btn = $("#archiveAll");
         var originalText = $btn.html();
+        var actionUrl = isArchivedView ? urls.unarchiveMultipleUrl : urls.archiveMultipleUrl;
+        var processingLabel = isArchivedView ? "Unarchiving..." : "Archiving...";
+        var successLabel = isArchivedView ? "items unarchived." : "items archived.";
 
         $btn.prop("disabled", true).html(`
         <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-        Processing...`);
+        ${processingLabel}`);
 
         $.ajax({
-            url: urls.archiveMultipleUrl, 
+            url: actionUrl,
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify([...selectedLabTestIds]),
@@ -242,7 +246,7 @@
                 if (response.success) {
                     Swal.fire({
                         title: "Success!",
-                        text: response.message || "Operation completed successfully.",
+                        text: response.message || `Selected ${successLabel}`,
                         icon: "success",
                         confirmButtonText: "OK"
                     });
@@ -262,7 +266,6 @@
                     });
                     $btn.prop("disabled", false).html(originalText);
                 }
-
             },
             error: function () {
                 Swal.fire({

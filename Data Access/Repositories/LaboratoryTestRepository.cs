@@ -224,6 +224,48 @@ namespace Data_Access.Repositories
 
             return true;
         }
+        public async Task<bool> UnarchiveLabTest(int id, int userId)
+        {
+            var existingLabTest = await _db.LaboratoryTests.Include(s => s.Sample)
+                    .FirstOrDefaultAsync(l => l.LabTestId == id);
+
+            if (existingLabTest == null)
+                return false;
+
+            existingLabTest.StatusId = 4; // Unarchived lab test status
+            existingLabTest.Sample.StatusId = 4; // Unarchived sample status
+            existingLabTest.IsArchived = false;
+            existingLabTest.ModifiedBy = userId;
+            existingLabTest.ModifiedDate = DateTime.UtcNow;
+
+            return true;
+        }
+        public async Task<bool> UnarchiveLabTests(List<int> ids, int userId)
+        {
+            if (ids == null || !ids.Any())
+                return false;
+
+            var tests = await _db.LaboratoryTests
+                .Where(t => ids.Contains(t.LabTestId))
+                .Include(s => s.Sample)
+                .ToListAsync();
+
+            var idList = string.Join(",", ids);
+
+            if (!tests.Any())
+                return false; 
+
+            foreach (var test in tests)
+            {
+                test.StatusId = 4; // Unarchived lab test status
+                test.Sample.StatusId = 4; // Unarchived sample status
+                test.IsArchived = false;
+                test.ModifiedBy = userId;
+                test.ModifiedDate = DateTime.UtcNow; 
+            }
+
+            return true;
+        }
 
         public async Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived)
         {

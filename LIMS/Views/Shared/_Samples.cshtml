@@ -16,9 +16,8 @@
                         <button type="button" id="deselectAll" class="btn btn-outline-primary btn-sm ">
                             Deselect All
                         </button>
-
                         <button type="submit" id="archiveAll" class="btn btn-outline-primary btn-sm ">
-                            Archive Selected
+                            @(ViewBag.Category == "ArchivedReports" ? "Unarchive Selected" : "Archive Selected")
                         </button>
                     </div>
                 </div>

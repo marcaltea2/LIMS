@@ -131,25 +131,29 @@ namespace LIMS.Controllers
 
             var labLocationId = User.GetLabLocationId();
             if (!labLocationId.HasValue)
-                return BadRequest("Lab Location ID is missing");
+                return BadRequest("Lab Location ID is missing.");
 
             var labLocation = await _labLocationService.Get(l => l.LabLocationId == labLocationId.Value);
             if (labLocation == null)
                 return BadRequest("Lab Location not found.");
 
-            var dto = labTestDto;
+            bool isEdit = labTestDto.LabTestId > 0;
 
-            bool isEdit = dto.LabTestId > 0;
+            // Save or update
+            var savedDto = isEdit
+                ? await _laboratoryTestService.Update(labTestDto)
+                : await _laboratoryTestService.Save(labTestDto, labLocation.Code);
 
-            dto = isEdit
-                ? await _laboratoryTestService.Update(dto)
-                : await _laboratoryTestService.Save(dto, labLocation.Code);
+            // Reload the complete record from the database
+            var data = await _laboratoryTestService.Get(savedDto.LabTestId);
 
             return Json(new
             {
                 success = true,
-                message = isEdit ? "Laboratory Test updated successfully." : "Laboratory Test added successfully.",
-                data = dto,
+                message = isEdit
+                    ? "Laboratory Test updated successfully."
+                    : "Laboratory Test added successfully.",
+                data,
                 isEdit
             });
         }
@@ -269,6 +273,24 @@ namespace LIMS.Controllers
         {
             var result = await _laboratoryTestService.ArchiveLabTests(labTestIds);
             return Json(new { success = result, message = "Laboratory Tests archived successfully." });
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
+        [Authorize(Roles = RoleNames.Admin)]
+        [HttpPost]  
+        public async Task<IActionResult> Unarchive(int labTestId, List<int>? labTestIds)
+        {
+            var result = await _laboratoryTestService.UnarchiveLabTest(labTestId);
+            return Json(new { success = result, message = "Laboratory Test unarchived successfully." });
+        }
+
+        [Authorize(Policy = Permissions.LaboratoryTest.View)]
+        [Authorize(Roles = RoleNames.Admin)]
+        [HttpPost]  
+        public async Task<IActionResult> UnarchiveMultiple([FromBody] List<int> labTestIds)
+        {
+            var result = await _laboratoryTestService.UnarchiveLabTests(labTestIds);
+            return Json(new { success = result, message = "Laboratory Tests unarchived successfully." });
         }
             
         [Authorize(Policy = Permissions.LaboratoryTest.Edit)]

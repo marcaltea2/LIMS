@@ -21,6 +21,8 @@ namespace Applications.Interfaces
         Task<bool> AssignOICLabTest(int oicApproverId, int id, string? remarks);
         Task<bool> ArchiveLabTest(int id);
         Task<bool> ArchiveLabTests(List<int> ids);
+        Task<bool> UnarchiveLabTest(int id);
+        Task<bool> UnarchiveLabTests(List<int> ids);
         Task<bool> Delete(int id);
         Task<LaboratoryTestDto?> Get(int id, bool isArchived = false, bool includeUserImages = false);
         Task<ApproversImagesDto> GetApproverImagesAsync(int id, bool isArchived = false);

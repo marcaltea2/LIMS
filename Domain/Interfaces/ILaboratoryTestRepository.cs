@@ -23,6 +23,8 @@ namespace Domain.Interfaces
         Task<bool> AssignOICLabTest(int oicApproverId, int id, int userId);
         Task<bool> ArchiveLabTest(int id, int userId);
         Task<bool> ArchiveLabTests(List<int> ids, int userId);
+        Task<bool> UnarchiveLabTest(int id, int userId);
+        Task<bool> UnarchiveLabTests(List<int> ids, int userId);
         Task<LaboratoryTest?> GetLaboratoryTest(int id, bool isArchived, bool includeUserImages);
         Task<ApproversImages> GetApproversImagesAsync(int id, bool isArchived);
         Task<DashboardCounts> GetDashboardCount(int? userId, int? clientId, string role);

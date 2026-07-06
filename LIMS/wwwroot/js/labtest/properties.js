@@ -236,8 +236,7 @@
                             timer: 1500,
                             showConfirmButton: false
                         }).then(() => {
-                            window.location.href = `${baseUrl}Samples/Index?category=SamplesForTesting&title=Samples%20for%20Testing`;
-                        });
+                            window.location.href = `${baseUrl}Samples?category=TestedSamples&title=Tested%20Samples`;                        });
                     } else {
                         Swal.fire({
                             title: "Error",
