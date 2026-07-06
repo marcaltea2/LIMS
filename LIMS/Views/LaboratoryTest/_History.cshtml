@@ -1,6 +1,13 @@
 ﻿@using Applications.DTOs
 @model LaboratoryTestDto
 
+<style>
+    .badge-purple {
+        color: #fff;
+        background-color: #6f42c1;
+    }
+</style>
+
 @if (Model.Sample.AllHistories.Any())
 {
     <div class="timeline">
@@ -22,9 +29,10 @@
                 "Tested" => "badge-warning",
                 "Updated" => "badge-secondary",
                 "Received" => "badge-success",
+                "Archived" => "badge-secondary",
+                "Unarchived" => "badge-purple",
                 _ => "badge-secondary"
             };
-
             var borderColor = action switch
             {
                 "Returned" => "#dc3545",
@@ -37,6 +45,8 @@
                 "Tested" => "#ffc107",
                 "Updated" => "#6c757d",
                 "Received" => "#20c997",
+                "Archived" => "#495057",
+                "Unarchived" => "#6f42c1",
                 _ => "#6c757d"
             };
 
@@ -52,6 +62,8 @@
                 "Tested" => "#fffdf0",
                 "Updated" => "#f8f9fa",
                 "Received" => "#f0fff9",
+                "Archived" => "#f1f2f3",
+                "Unarchived" => "#f6f0ff",
                 _ => "#f8f9fa"
             };
 
@@ -67,6 +79,8 @@
                 "Tested" => "fas fa-flask text-warning",
                 "Updated" => "fas fa-pencil-alt text-secondary",
                 "Received" => "fas fa-inbox text-success",
+                "Archived" => "fas fa-archive text-secondary",
+                "Unarchived" => "fas fa-box-open",
                 _ => "fas fa-circle text-secondary"
             };
 

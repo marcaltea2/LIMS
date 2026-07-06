@@ -93,12 +93,10 @@ namespace Applications.Services
             laboratoryTest.ModifiedBy = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
             laboratoryTest.ModifiedDate = DateTime.UtcNow;
 
-            laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
-            laboratoryTest.StatusId = 2; // Ong-going Testing
 
-            if (dto.IsApproved) {
-                laboratoryTest.Sample.StatusId = 4; 
-                laboratoryTest.StatusId = 4; 
+            if (!dto.IsApproved) {
+                laboratoryTest.Sample.StatusId = 2; // Ong-going Testing
+                laboratoryTest.StatusId = 2; // Ong-going Testing
             }
 
             if (dto.IsReturned)
@@ -239,15 +237,30 @@ namespace Applications.Services
         public async Task<bool> ArchiveLabTests(List<int> ids)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-            var result = await _unitOfWork.LaboratoryTest.ArchiveLabTests(ids, userId);
 
+            var laboratoryTests = new List<LaboratoryTest>();
+            foreach (var id in ids)
+            {
+                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, false, false) ?? new LaboratoryTest();
+                laboratoryTests.Add(laboratoryTest);
+            }
+
+            var result = await _unitOfWork.LaboratoryTest.ArchiveLabTests(ids, userId);
             if (result)
             {
                 await _unitOfWork.Save();
 
-                await _activityLoggerService.LogInfoAsync("LaboratoryTest/ArchiveLabTests", "Group of Laboratory Test has been archived.");                
-            }
+                foreach (var laboratoryTest in laboratoryTests)
+                {
+                    await _sampleHistoryLoggerService.LogSampleHistory(
+                        SampleHistoryActions.Archived.ToString(),
+                        laboratoryTest.Remarks,
+                        laboratoryTest.SampleId,
+                        laboratoryTest.LabTestId);
+                }
 
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/ArchiveLabTests", "Group of Laboratory Test has been archived.");
+            }
             return result;
         }
         public async Task<bool> UnarchiveLabTest(int id)
@@ -274,15 +287,30 @@ namespace Applications.Services
         public async Task<bool> UnarchiveLabTests(List<int> ids)
         {
             var userId = int.Parse(_httpContextAccessor.HttpContext?.User.GetUserId() ?? "0");
-            var result = await _unitOfWork.LaboratoryTest.UnarchiveLabTests(ids, userId);
 
+            var laboratoryTests = new List<LaboratoryTest>();
+            foreach (var id in ids)
+            {
+                var laboratoryTest = await _unitOfWork.LaboratoryTest.GetLaboratoryTest(id, true, false) ?? new LaboratoryTest();
+                laboratoryTests.Add(laboratoryTest);
+            }
+
+            var result = await _unitOfWork.LaboratoryTest.UnarchiveLabTests(ids, userId);
             if (result)
             {
                 await _unitOfWork.Save();
 
-                await _activityLoggerService.LogInfoAsync("LaboratoryTest/UnarchiveLabTests", "Group of Laboratory Test has been unarchived.");                
-            }
+                foreach (var laboratoryTest in laboratoryTests)
+                {
+                    await _sampleHistoryLoggerService.LogSampleHistory(
+                        SampleHistoryActions.Unarchived.ToString(),
+                        laboratoryTest.Remarks,
+                        laboratoryTest.SampleId,
+                        laboratoryTest.LabTestId);
+                }
 
+                await _activityLoggerService.LogInfoAsync("LaboratoryTest/UnarchiveLabTests", "Group of Laboratory Test has been unarchived.");
+            }
             return result;
         }
 
